@@ -1,0 +1,32 @@
+# Python / Build
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*~
+~$*
+
+# Raw downloaded Zenodo hardware binaries (fetched on-demand via scripts/04_run_hardware_transfer.py --download-zenodo)
+data/raw/
+*.b8
+*.part
+
+# LaTeX build intermediates
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.synctex.gz

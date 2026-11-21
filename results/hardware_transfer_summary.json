@@ -1,0 +1,36 @@
+{
+  "test_shots": 8192,
+  "interior_rounds": 1000,
+  "detectors": 28,
+  "detector_decisions": 229376000,
+  "static_logloss": 0.19627962608611838,
+  "static_brier": 0.046997859376511276,
+  "lag1_logloss": 0.1797282729991661,
+  "age_logloss": 0.17965992338004544,
+  "age_brier": 0.04395574384443651,
+  "logloss_gain": {
+    "point": 0.016619702706072922,
+    "lo": 0.016446682813272592,
+    "hi": 0.016792722598873253,
+    "lag1_share": 0.9958874343103808
+  },
+  "subcode_d5": {
+    "shots": 8192,
+    "static_errors": 1671,
+    "age_errors": 1674,
+    "static_rate_pct": 20.39794921875,
+    "age_rate_pct": 20.4345703125,
+    "rescued": 226,
+    "spoiled": 229,
+    "gain_pp": {
+      "point": -0.03662109375,
+      "lo": -0.7184667196163983,
+      "hi": 0.6452245321163983
+    }
+  },
+  "full_d29": {
+    "shots": 2048,
+    "static_errors": 0,
+    "age_errors": 0
+  }
+}

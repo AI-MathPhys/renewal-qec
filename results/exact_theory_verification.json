@@ -1,0 +1,40 @@
+{
+  "three_round_witness": {
+    "two_round_tables_equal": true,
+    "M": "1/9",
+    "C1": "-1/27",
+    "C2_A": "5/81",
+    "C2_B": "23/243",
+    "posterior_X123_A": "29/45",
+    "posterior_X123_A_float": 0.6444444444444445,
+    "posterior_I_B": "1024/1755",
+    "posterior_I_B_float": 0.5834757834757834,
+    "minimax_excess_risk": "3809/469476",
+    "minimax_excess_risk_pp": 0.8113300786408677,
+    "hoeffding_shots_5pct": 22112
+  },
+  "two_round_theorem": {
+    "refractory_risk_renewal": "3/8",
+    "refractory_risk_iid": "5/12",
+    "refractory_excess_risk": "1/24",
+    "disagreement_records": 3,
+    "persistent_masses_4096": {
+      "iid": [
+        90,
+        54
+      ],
+      "persistent": [
+        14,
+        66
+      ]
+    }
+  },
+  "noisy_measurement_identification": {
+    "exact_margin_A": "-494141/29160000",
+    "exact_margin_B": "8124157/787320000",
+    "band_A_lo": -0.024108306669669326,
+    "band_A_hi": -0.0029171352102103283,
+    "band_B_lo": 0.0005264646646197705,
+    "band_B_hi": 0.028971018284663478
+  }
+}
