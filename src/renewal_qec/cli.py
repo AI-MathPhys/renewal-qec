@@ -25,7 +25,7 @@ from renewal_qec.exact import (
     exact_horizon_k_minimax,
     verify_all_exact_claims,
 )
-from renewal_qec.zenodo import build_zenodo_archive, download_zenodo_archive
+from renewal_qec.zenodo import build_zenodo_archive, download_zenodo_archive, upload_zenodo_archive
 
 
 def _cmd_info(_args: argparse.Namespace) -> int:
@@ -116,6 +116,21 @@ def _cmd_fetch_zenodo(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_upload_zenodo(args: argparse.Namespace) -> int:
+    import os
+
+    token = args.token or os.environ.get("ZENODO_TOKEN", "")
+    res = upload_zenodo_archive(
+        Path(args.release_dir),
+        token=token,
+        sandbox=args.sandbox,
+        publish=args.publish,
+        deposition_id=args.deposition_id,
+    )
+    print(json.dumps(res, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="renewal-qec",
@@ -151,6 +166,14 @@ def main(argv: list[str] | None = None) -> int:
     p_zf.add_argument("--dest", default=".", help="Destination directory")
     p_zf.add_argument("--filename", default=None, help="Specific filename inside record")
     p_zf.set_defaults(func=_cmd_fetch_zenodo)
+
+    p_zu = sub.add_parser("upload-zenodo", help="Upload staged Zenodo archive via REST API")
+    p_zu.add_argument("--release-dir", default="zenodo_release", help="Directory created by build-zenodo")
+    p_zu.add_argument("--token", default="", help="Zenodo API token (defaults to $ZENODO_TOKEN)")
+    p_zu.add_argument("--sandbox", action="store_true", help="Target sandbox.zenodo.org")
+    p_zu.add_argument("--publish", action="store_true", help="Publish deposition and mint DOI")
+    p_zu.add_argument("--deposition-id", type=int, default=None, help="Update an existing draft deposition")
+    p_zu.set_defaults(func=_cmd_upload_zenodo)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

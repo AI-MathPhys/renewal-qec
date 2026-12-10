@@ -121,6 +121,7 @@ from .stats import (
 from .zenodo import (
     build_zenodo_archive,
     download_zenodo_archive,
+    upload_zenodo_archive,
     verify_sha256sums,
 )
 
@@ -200,6 +201,7 @@ __all__ = [
     "two_round_difference_table",
     "two_round_full_8x8_table",
     "two_round_histories",
+    "upload_zenodo_archive",
     "verify_all_exact_claims",
     "verify_all_identification",
     "verify_calibration_and_regret",

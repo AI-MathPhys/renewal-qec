@@ -71,11 +71,13 @@ def build_zenodo_archive(
             if mp.is_file():
                 add_file(mp, meta_fn)
 
-    # Copy metadata JSON for direct Zenodo API / web upload
+    # Write Zenodo REST API metadata JSON (wrapped in {"metadata": ...})
     zmeta_src = repo_root / ".zenodo.json"
     zmeta_dst = out_dir / "zenodo_metadata.json"
     if zmeta_src.is_file():
-        zmeta_dst.write_text(zmeta_src.read_text(encoding="utf-8"), encoding="utf-8")
+        raw_meta = json.loads(zmeta_src.read_text(encoding="utf-8"))
+        wrapped = raw_meta if "metadata" in raw_meta else {"metadata": raw_meta}
+        zmeta_dst.write_text(json.dumps(wrapped, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # Write Zenodo landing README
     readme_txt = (
@@ -161,3 +163,83 @@ def download_zenodo_archive(record_id: str, dest_dir: Path, filename: str | None
         with zipfile.ZipFile(out_path) as zf:
             zf.extractall(dest_dir)
     return out_path
+
+
+def upload_zenodo_archive(
+    release_dir: Path,
+    token: str,
+    sandbox: bool = False,
+    publish: bool = False,
+    deposition_id: int | None = None,
+) -> dict[str, Any]:
+    """Upload staged files in ``release_dir`` to Zenodo via the bucket PUT REST API.
+
+    Verifies every uploaded file's MD5 digest against Zenodo's response. Set
+    ``publish=True`` to mint the permanent DOI immediately after upload.
+    """
+    import requests
+
+    if not token:
+        raise ValueError("A non-empty Zenodo API token is required.")
+
+    base = "https://sandbox.zenodo.org/api" if sandbox else "https://zenodo.org/api"
+    headers = {"Authorization": f"Bearer {token}"}
+
+    meta_path = release_dir / "zenodo_metadata.json"
+    meta_payload = json.loads(meta_path.read_text(encoding="utf-8"))
+    if "metadata" not in meta_payload:
+        meta_payload = {"metadata": meta_payload}
+
+    if deposition_id is None:
+        r = requests.post(f"{base}/deposit/depositions", json=meta_payload, headers=headers, timeout=60)
+        r.raise_for_status()
+        dep = r.json()
+        dep_id = int(dep["id"])
+    else:
+        dep_id = int(deposition_id)
+        r = requests.put(f"{base}/deposit/depositions/{dep_id}", json=meta_payload, headers=headers, timeout=60)
+        r.raise_for_status()
+        dep = r.json()
+
+    bucket_url = dep["links"]["bucket"]
+    existing = {f["filename"]: f.get("checksum", "") for f in dep.get("files", [])}
+    upload_files = [
+        p
+        for p in sorted(release_dir.iterdir())
+        if p.is_file() and p.name != "zenodo_metadata.json"
+    ]
+
+    uploaded = []
+    for fpath in upload_files:
+        h_md5 = hashlib.md5()
+        with fpath.open("rb") as fp:
+            for chunk in iter(lambda: fp.read(4 << 20), b""):
+                h_md5.update(chunk)
+        local_md5 = h_md5.hexdigest()
+        if existing.get(fpath.name) == local_md5:
+            uploaded.append({"file": fpath.name, "status": "cached", "md5": local_md5})
+            continue
+        with fpath.open("rb") as fp:
+            up = requests.put(f"{bucket_url}/{fpath.name}", data=fp, headers=headers, timeout=600)
+            up.raise_for_status()
+        got_md5 = up.json().get("checksum", "").replace("md5:", "")
+        if got_md5 and got_md5 != local_md5:
+            raise RuntimeError(f"MD5 mismatch for {fpath.name}: local={local_md5}, remote={got_md5}")
+        uploaded.append({"file": fpath.name, "status": "uploaded", "md5": local_md5})
+
+    result: dict[str, Any] = {
+        "deposition_id": dep_id,
+        "draft_url": dep.get("links", {}).get("html"),
+        "prereserved_doi": dep.get("metadata", {}).get("prereserve_doi", {}).get("doi"),
+        "files": uploaded,
+        "published": False,
+    }
+    if publish:
+        pub = requests.post(f"{base}/deposit/depositions/{dep_id}/actions/publish", headers=headers, timeout=120)
+        pub.raise_for_status()
+        pj = pub.json()
+        result["published"] = True
+        result["doi"] = pj.get("doi")
+        result["conceptdoi"] = pj.get("conceptdoi")
+        result["record_url"] = pj.get("links", {}).get("record_html")
+    return result
