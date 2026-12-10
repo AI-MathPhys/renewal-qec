@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use renewal-qec or its accompanying datasets in your research, please cite this work."
 title: "Temporal fault memory and the limits of local noise calibration in quantum error correction"
 type: software
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-10"
 authors:
   - family-names: "Pélissier"
@@ -10,7 +10,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6638-5829"
 repository-code: "https://github.com/AI-MathPhys/renewal-qec"
 url: "https://pypi.org/project/renewal-qec/"
-doi: "10.5281/zenodo.25070105"
+doi: "10.5281/zenodo.25070104"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25070105"

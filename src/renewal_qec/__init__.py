@@ -22,7 +22,7 @@ Optional circuit-decoding modules (``pip install "renewal-qec[circuit]"``):
 
 from __future__ import annotations
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 from .calibration import (
     all_zero_logical_margin,

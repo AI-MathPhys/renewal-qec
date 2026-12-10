@@ -16,10 +16,10 @@ Thumbs.db
 *~
 ~$*
 
-# Raw multi-gigabyte Zenodo binaries (streamed on demand from Google Quantum AI deposits)
-data/raw/
+# Downloaded Zenodo batch archives & raw hardware binaries
+data/
 *.b8
 *.part
 
-# Generated Zenodo upload staging archive (built via experiments/10_build_zenodo_release.py)
+# Generated Zenodo upload staging archive
 zenodo_release/

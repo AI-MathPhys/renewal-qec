@@ -89,8 +89,12 @@ def test_memory_hierarchy_and_fss_thresholds() -> None:
 
 
 def test_hardware_and_replay_archives() -> None:
-    # Verify sealed repetition-code archive directly from data/hardware_replay/
-    hw_rep = rq.summarize_hardware_archive(DATA / "hardware_replay")
+    # Verify repetition-code summary (and raw blocks directly if Zenodo data/ archive is unpacked)
+    hw_rep = (
+        rq.summarize_hardware_archive(DATA / "hardware_replay")
+        if (DATA / "hardware_replay").is_dir()
+        else json.loads((RESULTS / "hardware_transfer_summary.json").read_text())
+    )
     assert abs(hw_rep["static_logloss"] - 0.196280) < 1e-6
     assert abs(hw_rep["age_logloss"] - 0.179660) < 1e-6
     assert hw_rep["subcode_d5"]["static_errors"] == 1671

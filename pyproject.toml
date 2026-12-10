@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "renewal-qec"
-version = "1.0.1"
+version = "1.0.2"
 description = "Temporal fault memory, finite-horizon calibration limits, and history-aware decoding in quantum error correction"
 readme = "README.md"
 license = "MIT"
@@ -67,7 +67,7 @@ renewal-qec = "renewal_qec.cli:main"
 [project.urls]
 Homepage = "https://github.com/AI-MathPhys/renewal-qec"
 Repository = "https://github.com/AI-MathPhys/renewal-qec"
-Dataset = "https://doi.org/10.5281/zenodo.25070105"
+Dataset = "https://doi.org/10.5281/zenodo.25070104"
 Issues = "https://github.com/AI-MathPhys/renewal-qec/issues"
 
 [tool.setuptools.packages.find]
