@@ -159,7 +159,7 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
 
     assert cli_main(["info"]) == 0
     out = capsys.readouterr().out
-    assert "renewal-qec v1.0.0" in out
+    assert f"renewal-qec v{rq.__version__}" in out
     assert cli_main(["check-css", "--code", "gb", "--param", "21"]) == 0
     assert '"v_star": 0.5' in capsys.readouterr().out
 

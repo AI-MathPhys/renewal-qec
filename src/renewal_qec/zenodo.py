@@ -91,7 +91,7 @@ def build_zenodo_archive(
         "> **Temporal fault memory and the limits of local noise calibration in quantum error correction**\n"
         "> Aurélien Pélissier (2026)\n\n"
         "## Companion Software & Raw Experimental Data\n"
-        "- Code & Python library (`pip install renewal-qec`): https://github.com/AI-SysBio/renewal-qec\n"
+        "- Code & Python library (`pip install renewal-qec`): https://github.com/AI-MathPhys/renewal-qec\n"
         "- Raw Google Quantum AI 2024 Willow & d=29 repetition data (CC-BY-4.0): "
         "https://doi.org/10.5281/zenodo.13273331\n"
         "- Raw Google Quantum AI 2026 RL-control Willow data (CC-BY-4.0): "

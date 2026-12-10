@@ -31,7 +31,7 @@ from renewal_qec.zenodo import build_zenodo_archive, download_zenodo_archive, up
 def _cmd_info(_args: argparse.Namespace) -> int:
     print(f"renewal-qec v{__version__}")
     print("Temporal fault memory and the limits of local noise calibration in quantum error correction")
-    print("Repository: https://github.com/AI-SysBio/renewal-qec")
+    print("Repository: https://github.com/AI-MathPhys/renewal-qec")
     for mod in ("numpy", "scipy", "stim", "pymatching", "ldpc", "beliefmatching"):
         try:
             m = __import__(mod)

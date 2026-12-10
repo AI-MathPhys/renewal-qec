@@ -1,7 +1,7 @@
 {
   "title": "Data and Reproducible Results for: Temporal fault memory and the limits of local noise calibration in quantum error correction",
   "upload_type": "dataset",
-  "description": "Complete processed simulation archives, exact rational theory outputs, 199-sector single- and multi-logical CSS/qLDPC non-identifiability verifications, exact distance-three MacWilliams Walsh-Hadamard Bayesian logical-coset decoding benchmarks, controlled 7/8-arm memory-length hierarchy batches (40,960 circuits, d = 3..11), dense near-crossing finite-size scaling and 36-cell paired bootstrap regime-map sweeps (375,808 circuits, d = 5..15), 19-condition matched four-arm surface-code replays (48,640 circuits), phenomenologically hardware-informed burst simulations, and strictly causal 72-qubit repetition-code and 2024/2026 105-qubit Willow superconducting hardware evaluation summaries (1.57 billion held-out detector decisions) accompanying 'Temporal fault memory and the limits of local noise calibration in quantum error correction' (Pélissier, 2026). Companion Python library (pip install renewal-qec) and full source code are maintained at https://github.com/AI-SysBio/renewal-qec.",
+  "description": "Complete processed simulation archives, exact rational theory outputs, 199-sector single- and multi-logical CSS/qLDPC non-identifiability verifications, exact distance-three MacWilliams Walsh-Hadamard Bayesian logical-coset decoding benchmarks, controlled 7/8-arm memory-length hierarchy batches (40,960 circuits, d = 3..11), dense near-crossing finite-size scaling and 36-cell paired bootstrap regime-map sweeps (375,808 circuits, d = 5..15), 19-condition matched four-arm surface-code replays (48,640 circuits), phenomenologically hardware-informed burst simulations, and strictly causal 72-qubit repetition-code and 2024/2026 105-qubit Willow superconducting hardware evaluation summaries (1.57 billion held-out detector decisions) accompanying 'Temporal fault memory and the limits of local noise calibration in quantum error correction' (Pélissier, 2026). Companion Python library (pip install renewal-qec) and full source code are maintained at https://github.com/AI-MathPhys/renewal-qec.",
   "creators": [
     {
       "name": "Pélissier, Aurélien",
@@ -26,7 +26,7 @@
   "version": "1.0.0",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/AI-SysBio/renewal-qec",
+      "identifier": "https://github.com/AI-MathPhys/renewal-qec",
       "relation": "isSupplementedBy",
       "resource_type": "software"
     },
