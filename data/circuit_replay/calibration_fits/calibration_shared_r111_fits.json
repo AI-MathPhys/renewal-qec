@@ -1,0 +1,646 @@
+{
+  "coupling": "shared",
+  "replicate": 111,
+  "seed": 290211100,
+  "n": 4096,
+  "validation_n": 1024,
+  "warm_budget": 30,
+  "specialist_budget": 60,
+  "preparation_cpu": 0.390625,
+  "preparation_wall": 0.38998420001007617,
+  "background": {
+    "p_base": 0.0029786565715153503,
+    "score": 0.2917932101797867,
+    "evaluations": 12,
+    "features": 873
+  },
+  "warm": {
+    "family": "renewal3",
+    "states": 3,
+    "theta": 0.5798768179931715,
+    "training_score": 0.4484226468249788,
+    "selection_score": 0.4548119070886972,
+    "selection": "validation parity score",
+    "transitions": [
+      [
+        [
+          0.0,
+          0.6200874167162099,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.9215942836276153
+        ],
+        [
+          0.0,
+          0.0,
+          0.9815685445564544
+        ]
+      ],
+      [
+        [
+          0.3799125832837901,
+          0.0,
+          0.0
+        ],
+        [
+          0.07840571637238468,
+          0.0,
+          0.0
+        ],
+        [
+          0.018431455443545595,
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "initial": [
+      0.030651170044967237,
+      0.01900640485251301,
+      0.9503424251025197
+    ],
+    "event_rate": 0.030651170044967237,
+    "cpu_budget": 30,
+    "cpu_seconds": 23.46875,
+    "seconds": 24.152057999977842,
+    "selected_origin": "optimized_0",
+    "selected_candidate_cpu_seconds": 0.53125,
+    "evaluations": 4998,
+    "late_objectives_excluded": 0,
+    "attempts": [
+      {
+        "start": "flat",
+        "cpu_seconds": 0.96875,
+        "evaluations": 195,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "short_burst",
+        "cpu_seconds": 0.625,
+        "evaluations": 125,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "refractory",
+        "cpu_seconds": 1.4375,
+        "evaluations": 290,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "flat",
+        "cpu_seconds": 1.203125,
+        "evaluations": 230,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "short_burst",
+        "cpu_seconds": 0.796875,
+        "evaluations": 160,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "refractory",
+        "cpu_seconds": 1.109375,
+        "evaluations": 290,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "flat",
+        "cpu_seconds": 0.484375,
+        "evaluations": 95,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "short_burst",
+        "cpu_seconds": 0.75,
+        "evaluations": 150,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "refractory",
+        "cpu_seconds": 1.3125,
+        "evaluations": 290,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "flat",
+        "cpu_seconds": 1.0,
+        "evaluations": 225,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "short_burst",
+        "cpu_seconds": 0.625,
+        "evaluations": 145,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "refractory",
+        "cpu_seconds": 1.203125,
+        "evaluations": 260,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "flat",
+        "cpu_seconds": 1.0,
+        "evaluations": 205,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "short_burst",
+        "cpu_seconds": 0.609375,
+        "evaluations": 130,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "refractory",
+        "cpu_seconds": 1.34375,
+        "evaluations": 300,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "flat",
+        "cpu_seconds": 0.71875,
+        "evaluations": 165,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "short_burst",
+        "cpu_seconds": 0.953125,
+        "evaluations": 195,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "refractory",
+        "cpu_seconds": 1.3125,
+        "evaluations": 275,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "flat",
+        "cpu_seconds": 1.390625,
+        "evaluations": 285,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "short_burst",
+        "cpu_seconds": 0.703125,
+        "evaluations": 135,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "refractory",
+        "cpu_seconds": 1.234375,
+        "evaluations": 245,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "flat",
+        "cpu_seconds": 0.75,
+        "evaluations": 170,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "short_burst",
+        "cpu_seconds": 0.71875,
+        "evaluations": 165,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      },
+      {
+        "start": "refractory",
+        "cpu_seconds": 1.203125,
+        "evaluations": 270,
+        "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      }
+    ],
+    "seed": 290211102
+  },
+  "fits": {
+    "renewal": {
+      "family": "renewal3",
+      "states": 3,
+      "theta": 0.5425774637649784,
+      "training_score": 0.4484894946035625,
+      "selection_score": 0.454801403232958,
+      "selection": "validation parity score",
+      "transitions": [
+        [
+          [
+            0.0,
+            0.5787978968216981,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9948121641186052
+          ],
+          [
+            0.0,
+            0.0,
+            0.9810999453892894
+          ]
+        ],
+        [
+          [
+            0.42120210317830187,
+            0.0,
+            0.0
+          ],
+          [
+            0.0051878358813948365,
+            0.0,
+            0.0
+          ],
+          [
+            0.018900054610710603,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "initial": [
+        0.031207028167586547,
+        0.018062562269454584,
+        0.9507304095629588
+      ],
+      "event_rate": 0.031207028167586547,
+      "cpu_budget": 60,
+      "cpu_seconds": 21.625,
+      "seconds": 22.65519810002297,
+      "selected_origin": "optimized_21",
+      "selected_candidate_cpu_seconds": 19.125,
+      "evaluations": 4744,
+      "late_objectives_excluded": 0,
+      "attempts": [
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 0.59375,
+          "evaluations": 125,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "flat",
+          "cpu_seconds": 0.875,
+          "evaluations": 195,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "short_burst",
+          "cpu_seconds": 0.5,
+          "evaluations": 125,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "refractory",
+          "cpu_seconds": 1.421875,
+          "evaluations": 290,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 0.75,
+          "evaluations": 165,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "flat",
+          "cpu_seconds": 1.390625,
+          "evaluations": 260,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "short_burst",
+          "cpu_seconds": 0.71875,
+          "evaluations": 130,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "refractory",
+          "cpu_seconds": 1.0625,
+          "evaluations": 250,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 0.890625,
+          "evaluations": 180,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "flat",
+          "cpu_seconds": 0.6875,
+          "evaluations": 130,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "short_burst",
+          "cpu_seconds": 0.578125,
+          "evaluations": 135,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "refractory",
+          "cpu_seconds": 1.40625,
+          "evaluations": 255,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 0.5625,
+          "evaluations": 130,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "flat",
+          "cpu_seconds": 1.109375,
+          "evaluations": 250,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "short_burst",
+          "cpu_seconds": 0.640625,
+          "evaluations": 170,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "refractory",
+          "cpu_seconds": 0.9375,
+          "evaluations": 245,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 0.359375,
+          "evaluations": 85,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "flat",
+          "cpu_seconds": 0.859375,
+          "evaluations": 165,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "short_burst",
+          "cpu_seconds": 0.71875,
+          "evaluations": 160,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "refractory",
+          "cpu_seconds": 1.203125,
+          "evaluations": 300,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 1.15625,
+          "evaluations": 285,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "flat",
+          "cpu_seconds": 1.46875,
+          "evaluations": 345,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "short_burst",
+          "cpu_seconds": 0.375,
+          "evaluations": 85,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "refractory",
+          "cpu_seconds": 1.3125,
+          "evaluations": 280,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        }
+      ],
+      "seed": 290211103,
+      "p_base": 0.0029786565715153503,
+      "training_records": 4096,
+      "validation_records": 1024,
+      "charged_fit_cpu": 45.484375,
+      "heldout_score": 0.40088285659530987
+    },
+    "hmm": {
+      "family": "hmm3",
+      "states": 3,
+      "theta": 0.5735882721416999,
+      "training_score": 0.4484398667790637,
+      "selection_score": 0.4548054735618232,
+      "selection": "validation parity score",
+      "transitions": [
+        [
+          [
+            6.667527255038727e-05,
+            0.6278036679149019,
+            9.522587573089784e-05
+          ],
+          [
+            0.00010086193694983381,
+            0.00011168847863403549,
+            0.9429611133501541
+          ],
+          [
+            8.136409505119307e-05,
+            9.875553805434583e-05,
+            0.9807014738949734
+          ]
+        ],
+        [
+          [
+            0.37194877304957374,
+            2.6566412341740948e-05,
+            5.909147490139833e-05
+          ],
+          [
+            0.056816608322935926,
+            5.4676658032575e-06,
+            4.26024552294391e-06
+          ],
+          [
+            0.019115166894522855,
+            1.7205680717620605e-06,
+            1.5190093263256271e-06
+          ]
+        ]
+      ],
+      "initial": [
+        0.030794315099132996,
+        0.01943130819285481,
+        0.9497743767080122
+      ],
+      "event_rate": 0.03071892813735285,
+      "cpu_budget": 60,
+      "cpu_seconds": 59.828125,
+      "seconds": 63.61277720006183,
+      "selected_origin": "optimized_9",
+      "selected_candidate_cpu_seconds": 21.34375,
+      "evaluations": 12156,
+      "late_objectives_excluded": 0,
+      "attempts": [
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.015625,
+          "evaluations": 476,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.75,
+          "evaluations": 561,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.203125,
+          "evaluations": 510,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.0,
+          "evaluations": 442,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 3.515625,
+          "evaluations": 629,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.625,
+          "evaluations": 493,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.1875,
+          "evaluations": 425,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.3125,
+          "evaluations": 493,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 1.40625,
+          "evaluations": 272,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.75,
+          "evaluations": 544,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 1.984375,
+          "evaluations": 408,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.578125,
+          "evaluations": 527,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 3.15625,
+          "evaluations": 612,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.78125,
+          "evaluations": 510,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.015625,
+          "evaluations": 357,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 1.765625,
+          "evaluations": 374,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.0625,
+          "evaluations": 408,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.25,
+          "evaluations": 561,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.640625,
+          "evaluations": 544,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 1.765625,
+          "evaluations": 391,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.859375,
+          "evaluations": 646,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.9375,
+          "evaluations": 578,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 4.5,
+          "evaluations": 850,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "start": "common_renewal",
+          "cpu_seconds": 2.734375,
+          "evaluations": 544,
+          "termination": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        }
+      ],
+      "seed": 290211104,
+      "p_base": 0.0029786565715153503,
+      "training_records": 4096,
+      "validation_records": 1024,
+      "charged_fit_cpu": 83.6875,
+      "heldout_score": 0.40088554212405836
+    }
+  },
+  "calibration_sha256": "6f7062e5a589fdb394bf0d035916e701dbfd32127fcaca6027716600909dcb3a",
+  "source_labels_used": false,
+  "logical_labels_used": false,
+  "orientation_prior": "Stationary source rate <0.15; known circuit, source axes and coupling layout.",
+  "fit_scope": "Composite parity score; no full-likelihood, identifiability or optimizer-globality guarantee."
+}

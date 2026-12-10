@@ -1,0 +1,160 @@
+"""Command-line interface for ``renewal-qec``."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from renewal_qec import __version__
+from renewal_qec.css import (
+    generalized_bicycle_code,
+    hypergraph_product_code,
+    quantum_bch_31_11_5,
+    quantum_hamming_code,
+    repetition_check,
+    repetition_code,
+    rotated_surface_d3_code,
+    shor_code,
+    shor_hamming_code,
+    steane_code,
+    toric_code,
+)
+from renewal_qec.exact import (
+    exact_horizon_k_minimax,
+    verify_all_exact_claims,
+)
+from renewal_qec.zenodo import build_zenodo_archive, download_zenodo_archive
+
+
+def _cmd_info(_args: argparse.Namespace) -> int:
+    print(f"renewal-qec v{__version__}")
+    print("Temporal fault memory and the limits of local noise calibration in quantum error correction")
+    print("Repository: https://github.com/AI-SysBio/renewal-qec")
+    for mod in ("numpy", "scipy", "stim", "pymatching", "ldpc", "beliefmatching"):
+        try:
+            m = __import__(mod)
+            print(f"  {mod:15s}: {getattr(m, '__version__', 'installed')}")
+        except ImportError:
+            print(f"  {mod:15s}: not installed (optional circuit extra)")
+    return 0
+
+
+def _cmd_verify_theory(args: argparse.Namespace) -> int:
+    exact = verify_all_exact_claims()
+    horizons = {
+        str(K): exact_horizon_k_minimax(K, args.p) for K in range(2, args.max_k + 1)
+    }
+    payload = {"exact_rational_claims": exact, "horizon_k_minimax": horizons}
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def _cmd_check_css(args: argparse.Namespace) -> int:
+    fam = args.code.lower()
+    if fam == "repetition":
+        code = repetition_code(args.param)
+        max_d = args.param
+    elif fam == "steane":
+        code = steane_code()
+        max_d = 3
+    elif fam == "shor":
+        code = shor_code("z" if args.param == 1 else "x")
+        max_d = 3
+    elif fam == "surface":
+        code = rotated_surface_d3_code()
+        max_d = 3
+    elif fam == "toric":
+        code = toric_code(args.param)
+        max_d = args.param
+    elif fam == "hamming":
+        code = quantum_hamming_code(args.param)
+        max_d = 3
+    elif fam == "bch":
+        code = quantum_bch_31_11_5()
+        max_d = 5
+    elif fam == "hgp":
+        h7 = quantum_hamming_code(3).hz
+        code = hypergraph_product_code(h7, repetition_check(args.param), name=f"HGP(Ham7,Rep{args.param})")
+        max_d = max(3, args.param)
+    elif fam == "shor-hamming":
+        code = shor_hamming_code()
+        max_d = 3
+    elif fam == "gb":
+        if args.param == 7:
+            code = generalized_bicycle_code(7, [0, 1, 3], [0, 2, 3, 4], name="GB [[14,6,3]]")
+            max_d = 3
+        elif args.param == 15:
+            code = generalized_bicycle_code(15, [0, 1, 4], [0, 2, 4, 5], name="GB [[30,8,3]]")
+            max_d = 3
+        else:
+            code = generalized_bicycle_code(21, [0, 2, 6], [0, 2, 3, 4], name="GB [[42,6,5]]")
+            max_d = 5
+    else:
+        raise SystemExit(f"Unknown code family: {args.code}")
+
+    res = code.verify_non_identifiability(
+        max_d_search=max_d,
+        run_exact_interior=args.exact_interior,
+        check_k3=args.exact_interior,
+        scan_partitions=True,
+    )
+    print(json.dumps(res, indent=2))
+    return 0
+
+
+def _cmd_build_zenodo(args: argparse.Namespace) -> int:
+    summary = build_zenodo_archive(Path(args.repo_root), Path(args.out_dir), version=__version__)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def _cmd_fetch_zenodo(args: argparse.Namespace) -> int:
+    out = download_zenodo_archive(args.record_id, Path(args.dest), filename=args.filename)
+    print(f"Downloaded and unpacked Zenodo archive to {out}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="renewal-qec",
+        description="Temporal fault memory and finite-horizon calibration limits in QEC.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_info = sub.add_parser("info", help="Print library version and installed backends")
+    p_info.set_defaults(func=_cmd_info)
+
+    p_th = sub.add_parser("verify-theory", help="Verify Theorems 1-2, Props 1-2 & Corollary 1")
+    p_th.add_argument("--p", type=float, default=1e-3, help="Fault rate for horizon-K check")
+    p_th.add_argument("--max-k", type=int, default=4, help="Maximum calibration horizon K")
+    p_th.set_defaults(func=_cmd_verify_theory)
+
+    p_css = sub.add_parser("check-css", help="Verify Theorem 3 on a canonical CSS/qLDPC code")
+    p_css.add_argument(
+        "--code",
+        default="toric",
+        choices=["repetition", "steane", "shor", "surface", "toric", "hamming", "bch", "hgp", "shor-hamming", "gb"],
+    )
+    p_css.add_argument("--param", type=int, default=3, help="Code parameter (d, L, r, etc.)")
+    p_css.add_argument("--exact-interior", action="store_true", help="Run exact K=2,3 SOS DP check")
+    p_css.set_defaults(func=_cmd_check_css)
+
+    p_zb = sub.add_parser("build-zenodo", help="Build checksummed Zenodo data archive")
+    p_zb.add_argument("--repo-root", default=".", help="Repository root containing results/ & data/")
+    p_zb.add_argument("--out-dir", default="zenodo_release", help="Output directory for Zenodo files")
+    p_zb.set_defaults(func=_cmd_build_zenodo)
+
+    p_zf = sub.add_parser("fetch-zenodo", help="Download a published Zenodo record into dest")
+    p_zf.add_argument("--record-id", required=True, help="Numeric Zenodo record ID")
+    p_zf.add_argument("--dest", default=".", help="Destination directory")
+    p_zf.add_argument("--filename", default=None, help="Specific filename inside record")
+    p_zf.set_defaults(func=_cmd_fetch_zenodo)
+
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

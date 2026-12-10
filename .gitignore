@@ -1,0 +1,25 @@
+# Python / Packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*~
+~$*
+
+# Raw multi-gigabyte Zenodo binaries (streamed on demand from Google Quantum AI deposits)
+data/raw/
+*.b8
+*.part
+
+# Generated Zenodo upload staging archive (built via experiments/10_build_zenodo_release.py)
+zenodo_release/

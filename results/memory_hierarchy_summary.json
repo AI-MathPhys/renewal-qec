@@ -1,0 +1,2246 @@
+{
+  "n_batches": 16,
+  "shots_per_batch": 128,
+  "shots_per_cell": 2048,
+  "cal_shots_per_batch": 16384,
+  "bp_iters": 20,
+  "msg_damping": 0.8,
+  "regimes": {
+    "lag2_shared_x": {
+      "spec": {
+        "kind": "lag_k",
+        "lag": 2,
+        "v": 0.75,
+        "p": 0.03,
+        "theta": 0.6,
+        "p_base": 0.002,
+        "basis": "x",
+        "shared": true,
+        "distances": [
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "include_markov3": false
+      },
+      "true_hazards": [
+        0.0,
+        0.75,
+        0.007978723404255319
+      ],
+      "arms": [
+        "independent",
+        "spatial_only",
+        "markov_1",
+        "markov_2",
+        "renewal_fit",
+        "hmm_fit",
+        "oracle"
+      ],
+      "calibration_mean_ren_hazards": [
+        0.0004858898249127611,
+        0.7511132332101966,
+        0.007928279573892576
+      ],
+      "calibration_std_ren_hazards": [
+        0.0008796214313571082,
+        0.0027784696362981357,
+        9.253871981373232e-05
+      ],
+      "calibration_mean_ren_theta": 0.5992293096935424,
+      "calibration_mean_hmm_theta": 0.6209108972098043,
+      "distances": {
+        "3": {
+          "distance": 3,
+          "rounds": 3,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 171,
+            "spatial_only": 180,
+            "markov_1": 172,
+            "markov_2": 151,
+            "renewal_fit": 150,
+            "hmm_fit": 151,
+            "oracle": 151
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 8.349609375,
+              "lo_pp": 7.107961600113795,
+              "hi_pp": 9.591257149886205
+            },
+            "spatial_only": {
+              "mean_pp": 8.7890625,
+              "lo_pp": 7.359029368669001,
+              "hi_pp": 10.219095631331
+            },
+            "markov_1": {
+              "mean_pp": 8.3984375,
+              "lo_pp": 7.068885947006861,
+              "hi_pp": 9.727989052993138
+            },
+            "markov_2": {
+              "mean_pp": 7.373046875,
+              "lo_pp": 6.1764142700230025,
+              "hi_pp": 8.569679479976998
+            },
+            "renewal_fit": {
+              "mean_pp": 7.32421875,
+              "lo_pp": 6.109320460404516,
+              "hi_pp": 8.539117039595483
+            },
+            "hmm_fit": {
+              "mean_pp": 7.373046875,
+              "lo_pp": 6.1667977810395,
+              "hi_pp": 8.5792959689605
+            },
+            "oracle": {
+              "mean_pp": 7.373046875,
+              "lo_pp": 6.1764142700230025,
+              "hi_pp": 8.569679479976998
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 1.025390625,
+              "lo_pp": 0.4227152213465195,
+              "hi_pp": 1.6280660286534805,
+              "a_only": 31,
+              "b_only": 10
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 1.07421875,
+              "lo_pp": 0.4497706409492844,
+              "hi_pp": 1.6986668590507157,
+              "a_only": 31,
+              "b_only": 9
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 0.9765625,
+              "lo_pp": 0.32273929786500366,
+              "hi_pp": 1.6303857021349961,
+              "a_only": 35,
+              "b_only": 15
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.048828125,
+              "lo_pp": -0.05524655984178593,
+              "hi_pp": 0.15290280984178595,
+              "a_only": 1,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 0.390625,
+              "lo_pp": 0.050718502662204595,
+              "hi_pp": 0.7305314973377954,
+              "a_only": 9,
+              "b_only": 1
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 1.416015625,
+              "lo_pp": 0.785239460066178,
+              "hi_pp": 2.046791789933822,
+              "a_only": 35,
+              "b_only": 6
+            }
+          }
+        },
+        "5": {
+          "distance": 5,
+          "rounds": 5,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 200,
+            "spatial_only": 179,
+            "markov_1": 177,
+            "markov_2": 102,
+            "renewal_fit": 104,
+            "hmm_fit": 107,
+            "oracle": 102
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 9.765625,
+              "lo_pp": 8.032435137277607,
+              "hi_pp": 11.498814862722393
+            },
+            "spatial_only": {
+              "mean_pp": 8.740234375,
+              "lo_pp": 7.457396902395202,
+              "hi_pp": 10.023071847604797
+            },
+            "markov_1": {
+              "mean_pp": 8.642578125,
+              "lo_pp": 7.270527959615881,
+              "hi_pp": 10.014628290384119
+            },
+            "markov_2": {
+              "mean_pp": 4.98046875,
+              "lo_pp": 4.008609557435167,
+              "hi_pp": 5.952327942564833
+            },
+            "renewal_fit": {
+              "mean_pp": 5.078125,
+              "lo_pp": 4.092982377720074,
+              "hi_pp": 6.063267622279926
+            },
+            "hmm_fit": {
+              "mean_pp": 5.224609375,
+              "lo_pp": 4.231073091010276,
+              "hi_pp": 6.218145658989724
+            },
+            "oracle": {
+              "mean_pp": 4.98046875,
+              "lo_pp": 4.008609557435167,
+              "hi_pp": 5.952327942564833
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 3.662109375,
+              "lo_pp": 2.6120375800561697,
+              "hi_pp": 4.71218116994383,
+              "a_only": 91,
+              "b_only": 16
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 3.564453125,
+              "lo_pp": 2.489910354024289,
+              "hi_pp": 4.638995895975711,
+              "a_only": 90,
+              "b_only": 17
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 4.78515625,
+              "lo_pp": 3.26599854654204,
+              "hi_pp": 6.30431395345796,
+              "a_only": 130,
+              "b_only": 32
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.146484375,
+              "lo_pp": -0.021331011853483666,
+              "hi_pp": 0.3142997618534837,
+              "a_only": 3,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 0.09765625,
+              "lo_pp": -0.16009061319363424,
+              "hi_pp": 0.35540311319363427,
+              "a_only": 5,
+              "b_only": 3
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 3.759765625,
+              "lo_pp": 2.832390685734109,
+              "hi_pp": 4.687140564265891,
+              "a_only": 93,
+              "b_only": 16
+            }
+          }
+        },
+        "7": {
+          "distance": 7,
+          "rounds": 7,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 240,
+            "spatial_only": 185,
+            "markov_1": 179,
+            "markov_2": 78,
+            "renewal_fit": 75,
+            "hmm_fit": 78,
+            "oracle": 78
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 11.71875,
+              "lo_pp": 9.820135631495326,
+              "hi_pp": 13.617364368504672
+            },
+            "spatial_only": {
+              "mean_pp": 9.033203125,
+              "lo_pp": 7.46102074573032,
+              "hi_pp": 10.60538550426968
+            },
+            "markov_1": {
+              "mean_pp": 8.740234375,
+              "lo_pp": 7.210891201374878,
+              "hi_pp": 10.269577548625122
+            },
+            "markov_2": {
+              "mean_pp": 3.80859375,
+              "lo_pp": 2.8017014288790985,
+              "hi_pp": 4.815486071120902
+            },
+            "renewal_fit": {
+              "mean_pp": 3.662109375,
+              "lo_pp": 2.7794153288403463,
+              "hi_pp": 4.544803421159654
+            },
+            "hmm_fit": {
+              "mean_pp": 3.80859375,
+              "lo_pp": 2.9238569007237083,
+              "hi_pp": 4.693330599276292
+            },
+            "oracle": {
+              "mean_pp": 3.80859375,
+              "lo_pp": 2.8017014288790985,
+              "hi_pp": 4.815486071120902
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 4.931640625,
+              "lo_pp": 3.353956278330508,
+              "hi_pp": 6.509324971669492,
+              "a_only": 131,
+              "b_only": 30
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 5.078125,
+              "lo_pp": 3.4910855842552673,
+              "hi_pp": 6.665164415744733,
+              "a_only": 132,
+              "b_only": 28
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 7.91015625,
+              "lo_pp": 6.177799852034975,
+              "hi_pp": 9.642512647965026,
+              "a_only": 198,
+              "b_only": 36
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.146484375,
+              "lo_pp": -0.021331011853483666,
+              "hi_pp": 0.3142997618534837,
+              "a_only": 3,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 0.29296875,
+              "lo_pp": -0.1336105186226169,
+              "hi_pp": 0.7195480186226169,
+              "a_only": 13,
+              "b_only": 7
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 5.224609375,
+              "lo_pp": 3.6616399808809206,
+              "hi_pp": 6.787578769119079,
+              "a_only": 136,
+              "b_only": 29
+            }
+          }
+        },
+        "9": {
+          "distance": 9,
+          "rounds": 9,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 235,
+            "spatial_only": 193,
+            "markov_1": 192,
+            "markov_2": 54,
+            "renewal_fit": 52,
+            "hmm_fit": 53,
+            "oracle": 54
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 11.474609375,
+              "lo_pp": 10.075459513892664,
+              "hi_pp": 12.873759236107334
+            },
+            "spatial_only": {
+              "mean_pp": 9.423828125,
+              "lo_pp": 8.241766932330897,
+              "hi_pp": 10.605889317669103
+            },
+            "markov_1": {
+              "mean_pp": 9.375,
+              "lo_pp": 8.130737921137667,
+              "hi_pp": 10.619262078862333
+            },
+            "markov_2": {
+              "mean_pp": 2.63671875,
+              "lo_pp": 1.7784969128888946,
+              "hi_pp": 3.4949405871111052
+            },
+            "renewal_fit": {
+              "mean_pp": 2.5390625,
+              "lo_pp": 1.659236346463174,
+              "hi_pp": 3.418888653536826
+            },
+            "hmm_fit": {
+              "mean_pp": 2.587890625,
+              "lo_pp": 1.7317748569214524,
+              "hi_pp": 3.444006393078548
+            },
+            "oracle": {
+              "mean_pp": 2.63671875,
+              "lo_pp": 1.7784969128888946,
+              "hi_pp": 3.4949405871111052
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 6.73828125,
+              "lo_pp": 5.273327622655354,
+              "hi_pp": 8.203234877344645,
+              "a_only": 152,
+              "b_only": 14
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 6.8359375,
+              "lo_pp": 5.3120339002463215,
+              "hi_pp": 8.359841099753679,
+              "a_only": 153,
+              "b_only": 13
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 8.837890625,
+              "lo_pp": 7.577770088046157,
+              "hi_pp": 10.098011161953844,
+              "a_only": 201,
+              "b_only": 20
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.048828125,
+              "lo_pp": -0.05524655984178593,
+              "hi_pp": 0.15290280984178595,
+              "a_only": 1,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 0.048828125,
+              "lo_pp": -0.33779216979045135,
+              "hi_pp": 0.43544841979045135,
+              "a_only": 12,
+              "b_only": 11
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 6.787109375,
+              "lo_pp": 5.412955643542996,
+              "hi_pp": 8.161263106457005,
+              "a_only": 154,
+              "b_only": 15
+            }
+          }
+        },
+        "11": {
+          "distance": 11,
+          "rounds": 11,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 237,
+            "spatial_only": 177,
+            "markov_1": 182,
+            "markov_2": 39,
+            "renewal_fit": 38,
+            "hmm_fit": 38,
+            "oracle": 39
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 11.572265625,
+              "lo_pp": 10.096752309232118,
+              "hi_pp": 13.047778940767882
+            },
+            "spatial_only": {
+              "mean_pp": 8.642578125,
+              "lo_pp": 7.6063509936222085,
+              "hi_pp": 9.67880525637779
+            },
+            "markov_1": {
+              "mean_pp": 8.88671875,
+              "lo_pp": 7.750444324093074,
+              "hi_pp": 10.022993175906926
+            },
+            "markov_2": {
+              "mean_pp": 1.904296875,
+              "lo_pp": 1.1757740811074984,
+              "hi_pp": 2.6328196688925014
+            },
+            "renewal_fit": {
+              "mean_pp": 1.85546875,
+              "lo_pp": 1.160944033058282,
+              "hi_pp": 2.549993466941718
+            },
+            "hmm_fit": {
+              "mean_pp": 1.85546875,
+              "lo_pp": 1.160944033058282,
+              "hi_pp": 2.549993466941718
+            },
+            "oracle": {
+              "mean_pp": 1.904296875,
+              "lo_pp": 1.1757740811074984,
+              "hi_pp": 2.6328196688925014
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 6.982421875,
+              "lo_pp": 5.924130214550752,
+              "hi_pp": 8.040713535449246,
+              "a_only": 153,
+              "b_only": 10
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 7.03125,
+              "lo_pp": 5.989116412994468,
+              "hi_pp": 8.073383587005532,
+              "a_only": 154,
+              "b_only": 10
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 9.66796875,
+              "lo_pp": 8.118688507590118,
+              "hi_pp": 11.217248992409882,
+              "a_only": 213,
+              "b_only": 15
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": -0.244140625,
+              "lo_pp": -0.7180329438340862,
+              "hi_pp": 0.2297516938340862,
+              "a_only": 11,
+              "b_only": 16
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 6.73828125,
+              "lo_pp": 5.675563708381021,
+              "hi_pp": 7.800998791618979,
+              "a_only": 148,
+              "b_only": 10
+            }
+          }
+        }
+      }
+    },
+    "lag2_indep_x": {
+      "spec": {
+        "kind": "lag_k",
+        "lag": 2,
+        "v": 0.75,
+        "p": 0.03,
+        "theta": 0.0,
+        "p_base": 0.002,
+        "basis": "x",
+        "shared": false,
+        "distances": [
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "include_markov3": false
+      },
+      "true_hazards": [
+        0.0,
+        0.75,
+        0.007978723404255319
+      ],
+      "arms": [
+        "independent",
+        "markov_1",
+        "markov_2",
+        "renewal_fit",
+        "hmm_fit",
+        "oracle"
+      ],
+      "calibration_mean_ren_hazards": [
+        0.0005978656980687792,
+        0.7507873554885208,
+        0.007939816007717723
+      ],
+      "calibration_std_ren_hazards": [
+        0.0010228522204200343,
+        0.0029933536297274107,
+        8.583074356317751e-05
+      ],
+      "calibration_mean_ren_theta": 0.0,
+      "calibration_mean_hmm_theta": 0.0,
+      "distances": {
+        "3": {
+          "distance": 3,
+          "rounds": 3,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 121,
+            "markov_1": 121,
+            "markov_2": 108,
+            "renewal_fit": 108,
+            "hmm_fit": 108,
+            "oracle": 108
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 5.908203125,
+              "lo_pp": 4.866416049587423,
+              "hi_pp": 6.949990200412577
+            },
+            "markov_1": {
+              "mean_pp": 5.908203125,
+              "lo_pp": 4.866416049587423,
+              "hi_pp": 6.949990200412577
+            },
+            "markov_2": {
+              "mean_pp": 5.2734375,
+              "lo_pp": 4.161574303299434,
+              "hi_pp": 6.385300696700566
+            },
+            "renewal_fit": {
+              "mean_pp": 5.2734375,
+              "lo_pp": 4.161574303299434,
+              "hi_pp": 6.385300696700566
+            },
+            "hmm_fit": {
+              "mean_pp": 5.2734375,
+              "lo_pp": 4.161574303299434,
+              "hi_pp": 6.385300696700566
+            },
+            "oracle": {
+              "mean_pp": 5.2734375,
+              "lo_pp": 4.161574303299434,
+              "hi_pp": 6.385300696700566
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 0.634765625,
+              "lo_pp": 0.12561450997649162,
+              "hi_pp": 1.1439167400235084,
+              "a_only": 21,
+              "b_only": 8
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 0.634765625,
+              "lo_pp": 0.12561450997649162,
+              "hi_pp": 1.1439167400235084,
+              "a_only": 21,
+              "b_only": 8
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 0.634765625,
+              "lo_pp": 0.12561450997649162,
+              "hi_pp": 1.1439167400235084,
+              "a_only": 21,
+              "b_only": 8
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            }
+          }
+        },
+        "5": {
+          "distance": 5,
+          "rounds": 5,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 115,
+            "markov_1": 113,
+            "markov_2": 45,
+            "renewal_fit": 45,
+            "hmm_fit": 45,
+            "oracle": 45
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 5.615234375,
+              "lo_pp": 4.765893121051108,
+              "hi_pp": 6.464575628948892
+            },
+            "markov_1": {
+              "mean_pp": 5.517578125,
+              "lo_pp": 4.664842886484492,
+              "hi_pp": 6.370313363515508
+            },
+            "markov_2": {
+              "mean_pp": 2.197265625,
+              "lo_pp": 1.644590830294595,
+              "hi_pp": 2.7499404197054047
+            },
+            "renewal_fit": {
+              "mean_pp": 2.197265625,
+              "lo_pp": 1.644590830294595,
+              "hi_pp": 2.7499404197054047
+            },
+            "hmm_fit": {
+              "mean_pp": 2.197265625,
+              "lo_pp": 1.644590830294595,
+              "hi_pp": 2.7499404197054047
+            },
+            "oracle": {
+              "mean_pp": 2.197265625,
+              "lo_pp": 1.644590830294595,
+              "hi_pp": 2.7499404197054047
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 3.3203125,
+              "lo_pp": 2.6844056717117906,
+              "hi_pp": 3.9562193282882094,
+              "a_only": 78,
+              "b_only": 10
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 3.3203125,
+              "lo_pp": 2.6844056717117906,
+              "hi_pp": 3.9562193282882094,
+              "a_only": 78,
+              "b_only": 10
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 3.41796875,
+              "lo_pp": 2.7402835007459796,
+              "hi_pp": 4.09565399925402,
+              "a_only": 80,
+              "b_only": 10
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            }
+          }
+        },
+        "7": {
+          "distance": 7,
+          "rounds": 7,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 101,
+            "markov_1": 103,
+            "markov_2": 21,
+            "renewal_fit": 21,
+            "hmm_fit": 22,
+            "oracle": 21
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 4.931640625,
+              "lo_pp": 4.0231455232527855,
+              "hi_pp": 5.8401357267472145
+            },
+            "markov_1": {
+              "mean_pp": 5.029296875,
+              "lo_pp": 4.15647483409714,
+              "hi_pp": 5.90211891590286
+            },
+            "markov_2": {
+              "mean_pp": 1.025390625,
+              "lo_pp": 0.6313702274436325,
+              "hi_pp": 1.4194110225563674
+            },
+            "renewal_fit": {
+              "mean_pp": 1.025390625,
+              "lo_pp": 0.6313702274436325,
+              "hi_pp": 1.4194110225563674
+            },
+            "hmm_fit": {
+              "mean_pp": 1.07421875,
+              "lo_pp": 0.7057688868630635,
+              "hi_pp": 1.4426686131369364
+            },
+            "oracle": {
+              "mean_pp": 1.025390625,
+              "lo_pp": 0.6313702274436325,
+              "hi_pp": 1.4194110225563674
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 4.00390625,
+              "lo_pp": 3.215865454887265,
+              "hi_pp": 4.791947045112735,
+              "a_only": 90,
+              "b_only": 8
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 4.00390625,
+              "lo_pp": 3.215865454887265,
+              "hi_pp": 4.791947045112735,
+              "a_only": 90,
+              "b_only": 8
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 3.90625,
+              "lo_pp": 3.1772317808248793,
+              "hi_pp": 4.635268219175121,
+              "a_only": 89,
+              "b_only": 9
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.048828125,
+              "lo_pp": -0.05524655984178593,
+              "hi_pp": 0.15290280984178595,
+              "a_only": 1,
+              "b_only": 0
+            }
+          }
+        },
+        "9": {
+          "distance": 9,
+          "rounds": 9,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 93,
+            "markov_1": 94,
+            "markov_2": 8,
+            "renewal_fit": 8,
+            "hmm_fit": 8,
+            "oracle": 8
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 4.541015625,
+              "lo_pp": 3.565078424395179,
+              "hi_pp": 5.516952825604821
+            },
+            "markov_1": {
+              "mean_pp": 4.58984375,
+              "lo_pp": 3.5163094661267853,
+              "hi_pp": 5.663378033873215
+            },
+            "markov_2": {
+              "mean_pp": 0.390625,
+              "lo_pp": 0.17564925538452142,
+              "hi_pp": 0.6056007446154785
+            },
+            "renewal_fit": {
+              "mean_pp": 0.390625,
+              "lo_pp": 0.17564925538452142,
+              "hi_pp": 0.6056007446154785
+            },
+            "hmm_fit": {
+              "mean_pp": 0.390625,
+              "lo_pp": 0.17564925538452142,
+              "hi_pp": 0.6056007446154785
+            },
+            "oracle": {
+              "mean_pp": 0.390625,
+              "lo_pp": 0.17564925538452142,
+              "hi_pp": 0.6056007446154785
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 4.19921875,
+              "lo_pp": 3.1256844661267853,
+              "hi_pp": 5.272753033873215,
+              "a_only": 88,
+              "b_only": 2
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 4.19921875,
+              "lo_pp": 3.1256844661267853,
+              "hi_pp": 5.272753033873215,
+              "a_only": 88,
+              "b_only": 2
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 4.150390625,
+              "lo_pp": 3.192375754841588,
+              "hi_pp": 5.108405495158412,
+              "a_only": 88,
+              "b_only": 3
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            }
+          }
+        },
+        "11": {
+          "distance": 11,
+          "rounds": 11,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 72,
+            "markov_1": 68,
+            "markov_2": 6,
+            "renewal_fit": 6,
+            "hmm_fit": 6,
+            "oracle": 6
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 3.515625,
+              "lo_pp": 2.6692646470880845,
+              "hi_pp": 4.3619853529119155
+            },
+            "markov_1": {
+              "mean_pp": 3.3203125,
+              "lo_pp": 2.480805380144583,
+              "hi_pp": 4.159819619855417
+            },
+            "markov_2": {
+              "mean_pp": 0.29296875,
+              "lo_pp": 0.08481938031642813,
+              "hi_pp": 0.5011181196835719
+            },
+            "renewal_fit": {
+              "mean_pp": 0.29296875,
+              "lo_pp": 0.08481938031642813,
+              "hi_pp": 0.5011181196835719
+            },
+            "hmm_fit": {
+              "mean_pp": 0.29296875,
+              "lo_pp": 0.08481938031642813,
+              "hi_pp": 0.5011181196835719
+            },
+            "oracle": {
+              "mean_pp": 0.29296875,
+              "lo_pp": 0.08481938031642813,
+              "hi_pp": 0.5011181196835719
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 3.02734375,
+              "lo_pp": 2.1426069007237083,
+              "hi_pp": 3.912080599276292,
+              "a_only": 64,
+              "b_only": 2
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 3.02734375,
+              "lo_pp": 2.1426069007237083,
+              "hi_pp": 3.912080599276292,
+              "a_only": 64,
+              "b_only": 2
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 3.22265625,
+              "lo_pp": 2.3510760717714847,
+              "hi_pp": 4.094236428228514,
+              "a_only": 69,
+              "b_only": 3
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            }
+          }
+        }
+      }
+    },
+    "lag3_shared_x": {
+      "spec": {
+        "kind": "lag_k",
+        "lag": 3,
+        "v": 0.75,
+        "p": 0.03,
+        "theta": 0.6,
+        "p_base": 0.002,
+        "basis": "x",
+        "shared": true,
+        "distances": [
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "include_markov3": true
+      },
+      "true_hazards": [
+        0.0,
+        0.0,
+        0.75,
+        0.008241758241758242
+      ],
+      "arms": [
+        "independent",
+        "spatial_only",
+        "markov_1",
+        "markov_2",
+        "markov_3",
+        "renewal_fit",
+        "hmm_fit",
+        "oracle"
+      ],
+      "calibration_mean_ren_hazards": [
+        0.0013140177441193415,
+        0.0010344528665403965,
+        0.7511163685042013,
+        0.008161781994656702
+      ],
+      "calibration_std_ren_hazards": [
+        0.0021233392533682436,
+        0.002144083650894353,
+        0.0029121959353091815,
+        0.0001126548632956647
+      ],
+      "calibration_mean_ren_theta": 0.5958835871408261,
+      "calibration_mean_hmm_theta": 0.6174587396239265,
+      "distances": {
+        "3": {
+          "distance": 3,
+          "rounds": 5,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 243,
+            "spatial_only": 250,
+            "markov_1": 248,
+            "markov_2": 246,
+            "markov_3": 211,
+            "renewal_fit": 210,
+            "hmm_fit": 211,
+            "oracle": 211
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 11.865234375,
+              "lo_pp": 10.725470057115938,
+              "hi_pp": 13.004998692884062
+            },
+            "spatial_only": {
+              "mean_pp": 12.20703125,
+              "lo_pp": 10.963930405248657,
+              "hi_pp": 13.450132094751343
+            },
+            "markov_1": {
+              "mean_pp": 12.109375,
+              "lo_pp": 10.716172942699934,
+              "hi_pp": 13.502577057300066
+            },
+            "markov_2": {
+              "mean_pp": 12.01171875,
+              "lo_pp": 10.670271826162574,
+              "hi_pp": 13.353165673837426
+            },
+            "markov_3": {
+              "mean_pp": 10.302734375,
+              "lo_pp": 8.891252436781727,
+              "hi_pp": 11.714216313218273
+            },
+            "renewal_fit": {
+              "mean_pp": 10.25390625,
+              "lo_pp": 8.837062780187157,
+              "hi_pp": 11.670749719812843
+            },
+            "hmm_fit": {
+              "mean_pp": 10.302734375,
+              "lo_pp": 8.891252436781727,
+              "hi_pp": 11.714216313218273
+            },
+            "oracle": {
+              "mean_pp": 10.302734375,
+              "lo_pp": 8.891252436781727,
+              "hi_pp": 11.714216313218273
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 1.806640625,
+              "lo_pp": 1.0982188900935785,
+              "hi_pp": 2.5150623599064215,
+              "a_only": 57,
+              "b_only": 20
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 1.85546875,
+              "lo_pp": 1.1445033022956386,
+              "hi_pp": 2.5664341977043614,
+              "a_only": 57,
+              "b_only": 19
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 1.708984375,
+              "lo_pp": 0.9924545450689154,
+              "hi_pp": 2.4255142049310847,
+              "a_only": 55,
+              "b_only": 20
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 1.5625,
+              "lo_pp": 0.7726286779258136,
+              "hi_pp": 2.352371322074186,
+              "a_only": 62,
+              "b_only": 30
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.048828125,
+              "lo_pp": -0.05524655984178593,
+              "hi_pp": 0.15290280984178595,
+              "a_only": 1,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 0.09765625,
+              "lo_pp": -0.30091944799489406,
+              "hi_pp": 0.49623194799489406,
+              "a_only": 7,
+              "b_only": 5
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 1.904296875,
+              "lo_pp": 1.14471802327102,
+              "hi_pp": 2.66387572672898,
+              "a_only": 56,
+              "b_only": 17
+            },
+            "markov2_minus_markov3": {
+              "mean_pp": 1.708984375,
+              "lo_pp": 0.9924545450689154,
+              "hi_pp": 2.4255142049310847,
+              "a_only": 55,
+              "b_only": 20
+            },
+            "markov3_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            }
+          }
+        },
+        "5": {
+          "distance": 5,
+          "rounds": 5,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 274,
+            "spatial_only": 225,
+            "markov_1": 225,
+            "markov_2": 220,
+            "markov_3": 133,
+            "renewal_fit": 132,
+            "hmm_fit": 133,
+            "oracle": 133
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 13.37890625,
+              "lo_pp": 12.183179156015319,
+              "hi_pp": 14.574633343984683
+            },
+            "spatial_only": {
+              "mean_pp": 10.986328125,
+              "lo_pp": 9.648384735022447,
+              "hi_pp": 12.324271514977553
+            },
+            "markov_1": {
+              "mean_pp": 10.986328125,
+              "lo_pp": 9.665768416387152,
+              "hi_pp": 12.306887833612848
+            },
+            "markov_2": {
+              "mean_pp": 10.7421875,
+              "lo_pp": 9.48407421059616,
+              "hi_pp": 12.00030078940384
+            },
+            "markov_3": {
+              "mean_pp": 6.494140625,
+              "lo_pp": 5.2158142431922005,
+              "hi_pp": 7.7724670068077995
+            },
+            "renewal_fit": {
+              "mean_pp": 6.4453125,
+              "lo_pp": 5.215057569989526,
+              "hi_pp": 7.675567430010474
+            },
+            "hmm_fit": {
+              "mean_pp": 6.494140625,
+              "lo_pp": 5.2432223693708195,
+              "hi_pp": 7.745058880629181
+            },
+            "oracle": {
+              "mean_pp": 6.494140625,
+              "lo_pp": 5.2158142431922005,
+              "hi_pp": 7.7724670068077995
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 4.4921875,
+              "lo_pp": 3.2713599497585304,
+              "hi_pp": 5.71301505024147,
+              "a_only": 111,
+              "b_only": 19
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 4.541015625,
+              "lo_pp": 3.3228526706241754,
+              "hi_pp": 5.759178579375825,
+              "a_only": 111,
+              "b_only": 18
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 4.248046875,
+              "lo_pp": 3.0227912088415017,
+              "hi_pp": 5.473302541158498,
+              "a_only": 109,
+              "b_only": 22
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 6.884765625,
+              "lo_pp": 5.274464199190178,
+              "hi_pp": 8.495067050809823,
+              "a_only": 181,
+              "b_only": 40
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.048828125,
+              "lo_pp": -0.05524655984178593,
+              "hi_pp": 0.15290280984178595,
+              "a_only": 1,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 0.0,
+              "lo_pp": -0.26329044069139546,
+              "hi_pp": 0.26329044069139546,
+              "a_only": 4,
+              "b_only": 4
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 4.4921875,
+              "lo_pp": 3.2713599497585304,
+              "hi_pp": 5.71301505024147,
+              "a_only": 112,
+              "b_only": 20
+            },
+            "markov2_minus_markov3": {
+              "mean_pp": 4.248046875,
+              "lo_pp": 3.0227912088415017,
+              "hi_pp": 5.473302541158498,
+              "a_only": 109,
+              "b_only": 22
+            },
+            "markov3_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            }
+          }
+        },
+        "7": {
+          "distance": 7,
+          "rounds": 7,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 305,
+            "spatial_only": 229,
+            "markov_1": 230,
+            "markov_2": 232,
+            "markov_3": 84,
+            "renewal_fit": 86,
+            "hmm_fit": 85,
+            "oracle": 84
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 14.892578125,
+              "lo_pp": 13.13641739874854,
+              "hi_pp": 16.64873885125146
+            },
+            "spatial_only": {
+              "mean_pp": 11.181640625,
+              "lo_pp": 9.656079449556513,
+              "hi_pp": 12.707201800443487
+            },
+            "markov_1": {
+              "mean_pp": 11.23046875,
+              "lo_pp": 9.658975471083068,
+              "hi_pp": 12.801962028916932
+            },
+            "markov_2": {
+              "mean_pp": 11.328125,
+              "lo_pp": 9.77791285961568,
+              "hi_pp": 12.87833714038432
+            },
+            "markov_3": {
+              "mean_pp": 4.1015625,
+              "lo_pp": 3.364662773726127,
+              "hi_pp": 4.838462226273873
+            },
+            "renewal_fit": {
+              "mean_pp": 4.19921875,
+              "lo_pp": 3.411177954887265,
+              "hi_pp": 4.987259545112735
+            },
+            "hmm_fit": {
+              "mean_pp": 4.150390625,
+              "lo_pp": 3.3646439855415338,
+              "hi_pp": 4.936137264458466
+            },
+            "oracle": {
+              "mean_pp": 4.1015625,
+              "lo_pp": 3.364662773726127,
+              "hi_pp": 4.838462226273873
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 7.12890625,
+              "lo_pp": 5.625036057063561,
+              "hi_pp": 8.63277644293644,
+              "a_only": 165,
+              "b_only": 19
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 7.03125,
+              "lo_pp": 5.541854351724158,
+              "hi_pp": 8.520645648275842,
+              "a_only": 163,
+              "b_only": 19
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 7.2265625,
+              "lo_pp": 5.78046107635181,
+              "hi_pp": 8.672663923648189,
+              "a_only": 166,
+              "b_only": 18
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 10.791015625,
+              "lo_pp": 8.761692704054822,
+              "hi_pp": 12.820338545945178,
+              "a_only": 255,
+              "b_only": 34
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": -0.048828125,
+              "lo_pp": -0.15290280984178595,
+              "hi_pp": 0.05524655984178593,
+              "a_only": 0,
+              "b_only": 1
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": -0.048828125,
+              "lo_pp": -0.3319418763162974,
+              "hi_pp": 0.2342856263162974,
+              "a_only": 6,
+              "b_only": 7
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 7.080078125,
+              "lo_pp": 5.618331978919233,
+              "hi_pp": 8.541824271080767,
+              "a_only": 164,
+              "b_only": 19
+            },
+            "markov2_minus_markov3": {
+              "mean_pp": 7.2265625,
+              "lo_pp": 5.78046107635181,
+              "hi_pp": 8.672663923648189,
+              "a_only": 166,
+              "b_only": 18
+            },
+            "markov3_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            }
+          }
+        },
+        "9": {
+          "distance": 9,
+          "rounds": 9,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 306,
+            "spatial_only": 246,
+            "markov_1": 240,
+            "markov_2": 238,
+            "markov_3": 66,
+            "renewal_fit": 66,
+            "hmm_fit": 68,
+            "oracle": 66
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 14.94140625,
+              "lo_pp": 13.626051547528679,
+              "hi_pp": 16.25676095247132
+            },
+            "spatial_only": {
+              "mean_pp": 12.01171875,
+              "lo_pp": 10.030469117815821,
+              "hi_pp": 13.992968382184179
+            },
+            "markov_1": {
+              "mean_pp": 11.71875,
+              "lo_pp": 9.64003348078109,
+              "hi_pp": 13.79746651921891
+            },
+            "markov_2": {
+              "mean_pp": 11.62109375,
+              "lo_pp": 9.723240196740663,
+              "hi_pp": 13.518947303259338
+            },
+            "markov_3": {
+              "mean_pp": 3.22265625,
+              "lo_pp": 2.616992848835191,
+              "hi_pp": 3.828319651164809
+            },
+            "renewal_fit": {
+              "mean_pp": 3.22265625,
+              "lo_pp": 2.616992848835191,
+              "hi_pp": 3.828319651164809
+            },
+            "hmm_fit": {
+              "mean_pp": 3.3203125,
+              "lo_pp": 2.6664892978650037,
+              "hi_pp": 3.9741357021349963
+            },
+            "oracle": {
+              "mean_pp": 3.22265625,
+              "lo_pp": 2.616992848835191,
+              "hi_pp": 3.828319651164809
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 8.49609375,
+              "lo_pp": 6.592162187415468,
+              "hi_pp": 10.400025312584532,
+              "a_only": 191,
+              "b_only": 17
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 8.49609375,
+              "lo_pp": 6.592162187415468,
+              "hi_pp": 10.400025312584532,
+              "a_only": 191,
+              "b_only": 17
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 8.3984375,
+              "lo_pp": 6.590211606426882,
+              "hi_pp": 10.206663393573118,
+              "a_only": 190,
+              "b_only": 18
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 11.71875,
+              "lo_pp": 10.384860583759018,
+              "hi_pp": 13.052639416240982,
+              "a_only": 267,
+              "b_only": 27
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.09765625,
+              "lo_pp": -0.04453683954087227,
+              "hi_pp": 0.2398493395408723,
+              "a_only": 2,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 0.29296875,
+              "lo_pp": -0.4340657424526985,
+              "hi_pp": 1.0200032424526984,
+              "a_only": 18,
+              "b_only": 12
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 8.7890625,
+              "lo_pp": 6.955456756189664,
+              "hi_pp": 10.622668243810336,
+              "a_only": 196,
+              "b_only": 16
+            },
+            "markov2_minus_markov3": {
+              "mean_pp": 8.3984375,
+              "lo_pp": 6.590211606426882,
+              "hi_pp": 10.206663393573118,
+              "a_only": 190,
+              "b_only": 18
+            },
+            "markov3_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            }
+          }
+        },
+        "11": {
+          "distance": 11,
+          "rounds": 11,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 331,
+            "spatial_only": 239,
+            "markov_1": 234,
+            "markov_2": 234,
+            "markov_3": 42,
+            "renewal_fit": 39,
+            "hmm_fit": 41,
+            "oracle": 42
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 16.162109375,
+              "lo_pp": 14.11295661926748,
+              "hi_pp": 18.21126213073252
+            },
+            "spatial_only": {
+              "mean_pp": 11.669921875,
+              "lo_pp": 10.384834795279062,
+              "hi_pp": 12.955008954720936
+            },
+            "markov_1": {
+              "mean_pp": 11.42578125,
+              "lo_pp": 10.201409925830522,
+              "hi_pp": 12.650152574169478
+            },
+            "markov_2": {
+              "mean_pp": 11.42578125,
+              "lo_pp": 10.0672178837024,
+              "hi_pp": 12.784344616297599
+            },
+            "markov_3": {
+              "mean_pp": 2.05078125,
+              "lo_pp": 1.356256533058282,
+              "hi_pp": 2.745305966941718
+            },
+            "renewal_fit": {
+              "mean_pp": 1.904296875,
+              "lo_pp": 1.3161751374923492,
+              "hi_pp": 2.492418612507651
+            },
+            "hmm_fit": {
+              "mean_pp": 2.001953125,
+              "lo_pp": 1.476058342776836,
+              "hi_pp": 2.527847907223164
+            },
+            "oracle": {
+              "mean_pp": 2.05078125,
+              "lo_pp": 1.356256533058282,
+              "hi_pp": 2.745305966941718
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 9.375,
+              "lo_pp": 8.300121276922606,
+              "hi_pp": 10.449878723077394,
+              "a_only": 204,
+              "b_only": 12
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 9.521484375,
+              "lo_pp": 8.381720057115938,
+              "hi_pp": 10.661248692884062,
+              "a_only": 207,
+              "b_only": 12
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 9.375,
+              "lo_pp": 8.032476905172132,
+              "hi_pp": 10.717523094827868,
+              "a_only": 205,
+              "b_only": 13
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 14.111328125,
+              "lo_pp": 11.932377679428713,
+              "hi_pp": 16.29027857057129,
+              "a_only": 304,
+              "b_only": 15
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.09765625,
+              "lo_pp": -0.04453683954087227,
+              "hi_pp": 0.2398493395408723,
+              "a_only": 2,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 0.244140625,
+              "lo_pp": -0.17818550381157108,
+              "hi_pp": 0.666466753811571,
+              "a_only": 16,
+              "b_only": 11
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 9.619140625,
+              "lo_pp": 8.515425443683277,
+              "hi_pp": 10.722855806316723,
+              "a_only": 209,
+              "b_only": 12
+            },
+            "markov2_minus_markov3": {
+              "mean_pp": 9.375,
+              "lo_pp": 8.032476905172132,
+              "hi_pp": 10.717523094827868,
+              "a_only": 205,
+              "b_only": 13
+            },
+            "markov3_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            }
+          }
+        }
+      }
+    },
+    "nominal_shared_x": {
+      "spec": {
+        "kind": "burst",
+        "lag": 2,
+        "h0": 0.4,
+        "h1": 0.1,
+        "p": 0.03,
+        "theta": 0.6,
+        "p_base": 0.003,
+        "basis": "x",
+        "shared": true,
+        "distances": [
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "include_markov3": false
+      },
+      "true_hazards": [
+        0.4,
+        0.1,
+        0.017016806722689078
+      ],
+      "arms": [
+        "independent",
+        "spatial_only",
+        "markov_1",
+        "markov_2",
+        "renewal_fit",
+        "hmm_fit",
+        "oracle"
+      ],
+      "calibration_mean_ren_hazards": [
+        0.40043747571999877,
+        0.10126955877875644,
+        0.016937028380230597
+      ],
+      "calibration_std_ren_hazards": [
+        0.00244938048091525,
+        0.004588348412903578,
+        0.00012652251686252623
+      ],
+      "calibration_mean_ren_theta": 0.5997751556947193,
+      "calibration_mean_hmm_theta": 0.6142488980544341,
+      "distances": {
+        "3": {
+          "distance": 3,
+          "rounds": 3,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 251,
+            "spatial_only": 243,
+            "markov_1": 247,
+            "markov_2": 245,
+            "renewal_fit": 245,
+            "hmm_fit": 242,
+            "oracle": 245
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 12.255859375,
+              "lo_pp": 10.715225910871204,
+              "hi_pp": 13.796492839128796
+            },
+            "spatial_only": {
+              "mean_pp": 11.865234375,
+              "lo_pp": 10.421381749742709,
+              "hi_pp": 13.309087000257291
+            },
+            "markov_1": {
+              "mean_pp": 12.060546875,
+              "lo_pp": 10.495730544468016,
+              "hi_pp": 13.625363205531984
+            },
+            "markov_2": {
+              "mean_pp": 11.962890625,
+              "lo_pp": 10.39992123088092,
+              "hi_pp": 13.52586001911908
+            },
+            "renewal_fit": {
+              "mean_pp": 11.962890625,
+              "lo_pp": 10.39992123088092,
+              "hi_pp": 13.52586001911908
+            },
+            "hmm_fit": {
+              "mean_pp": 11.81640625,
+              "lo_pp": 10.223009569370673,
+              "hi_pp": 13.409802930629327
+            },
+            "oracle": {
+              "mean_pp": 11.962890625,
+              "lo_pp": 10.39992123088092,
+              "hi_pp": 13.52586001911908
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 0.09765625,
+              "lo_pp": -0.04453683954087227,
+              "hi_pp": 0.2398493395408723,
+              "a_only": 2,
+              "b_only": 0
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 0.09765625,
+              "lo_pp": -0.04453683954087227,
+              "hi_pp": 0.2398493395408723,
+              "a_only": 2,
+              "b_only": 0
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 0.29296875,
+              "lo_pp": -0.23086234297231079,
+              "hi_pp": 0.8167998429723107,
+              "a_only": 16,
+              "b_only": 10
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": -0.146484375,
+              "lo_pp": -0.3142997618534837,
+              "hi_pp": 0.021331011853483666,
+              "a_only": 0,
+              "b_only": 3
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": -0.1953125,
+              "lo_pp": -0.6878838111399631,
+              "hi_pp": 0.2972588111399631,
+              "a_only": 7,
+              "b_only": 11
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": -0.09765625,
+              "lo_pp": -0.5753428032873897,
+              "hi_pp": 0.3800303032873897,
+              "a_only": 7,
+              "b_only": 9
+            }
+          }
+        },
+        "5": {
+          "distance": 5,
+          "rounds": 5,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 256,
+            "spatial_only": 228,
+            "markov_1": 185,
+            "markov_2": 187,
+            "renewal_fit": 185,
+            "hmm_fit": 186,
+            "oracle": 187
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 12.5,
+              "lo_pp": 10.827881125109444,
+              "hi_pp": 14.172118874890554
+            },
+            "spatial_only": {
+              "mean_pp": 11.1328125,
+              "lo_pp": 9.811979411877214,
+              "hi_pp": 12.453645588122786
+            },
+            "markov_1": {
+              "mean_pp": 9.033203125,
+              "lo_pp": 7.761673387091383,
+              "hi_pp": 10.304732862908617
+            },
+            "markov_2": {
+              "mean_pp": 9.130859375,
+              "lo_pp": 7.790758880211923,
+              "hi_pp": 10.470959869788077
+            },
+            "renewal_fit": {
+              "mean_pp": 9.033203125,
+              "lo_pp": 7.6319903805592055,
+              "hi_pp": 10.434415869440794
+            },
+            "hmm_fit": {
+              "mean_pp": 9.08203125,
+              "lo_pp": 7.706564423421167,
+              "hi_pp": 10.457498076578833
+            },
+            "oracle": {
+              "mean_pp": 9.130859375,
+              "lo_pp": 7.790758880211923,
+              "hi_pp": 10.470959869788077
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": -0.09765625,
+              "lo_pp": -0.35540311319363427,
+              "hi_pp": 0.16009061319363424,
+              "a_only": 4,
+              "b_only": 6
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 0.0,
+              "lo_pp": -0.3040216136164647,
+              "hi_pp": 0.3040216136164647,
+              "a_only": 6,
+              "b_only": 6
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 3.369140625,
+              "lo_pp": 1.436039151047743,
+              "hi_pp": 5.302242098952257,
+              "a_only": 142,
+              "b_only": 73
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.048828125,
+              "lo_pp": -0.05524655984178593,
+              "hi_pp": 0.15290280984178595,
+              "a_only": 1,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 2.099609375,
+              "lo_pp": 1.117770761877854,
+              "hi_pp": 3.0814479881221457,
+              "a_only": 61,
+              "b_only": 18
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 2.001953125,
+              "lo_pp": 0.9491342441457573,
+              "hi_pp": 3.0547720058542427,
+              "a_only": 63,
+              "b_only": 22
+            }
+          }
+        },
+        "7": {
+          "distance": 7,
+          "rounds": 7,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 308,
+            "spatial_only": 260,
+            "markov_1": 192,
+            "markov_2": 186,
+            "renewal_fit": 185,
+            "hmm_fit": 186,
+            "oracle": 186
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 15.0390625,
+              "lo_pp": 13.192897665943399,
+              "hi_pp": 16.8852273340566
+            },
+            "spatial_only": {
+              "mean_pp": 12.6953125,
+              "lo_pp": 10.972150820944918,
+              "hi_pp": 14.418474179055082
+            },
+            "markov_1": {
+              "mean_pp": 9.375,
+              "lo_pp": 8.023898395555431,
+              "hi_pp": 10.726101604444569
+            },
+            "markov_2": {
+              "mean_pp": 9.08203125,
+              "lo_pp": 7.7319989782155885,
+              "hi_pp": 10.43206352178441
+            },
+            "renewal_fit": {
+              "mean_pp": 9.033203125,
+              "lo_pp": 7.699584411839683,
+              "hi_pp": 10.366821838160318
+            },
+            "hmm_fit": {
+              "mean_pp": 9.08203125,
+              "lo_pp": 7.766676547528678,
+              "hi_pp": 10.397385952471321
+            },
+            "oracle": {
+              "mean_pp": 9.08203125,
+              "lo_pp": 7.7319989782155885,
+              "hi_pp": 10.43206352178441
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 0.29296875,
+              "lo_pp": -0.10560694799489406,
+              "hi_pp": 0.691544447994894,
+              "a_only": 14,
+              "b_only": 8
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 0.341796875,
+              "lo_pp": -0.029581112568744614,
+              "hi_pp": 0.7131748625687446,
+              "a_only": 15,
+              "b_only": 8
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 5.95703125,
+              "lo_pp": 4.407751007590118,
+              "hi_pp": 7.506311492409881,
+              "a_only": 196,
+              "b_only": 74
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": 0.048828125,
+              "lo_pp": -0.05524655984178593,
+              "hi_pp": 0.15290280984178595,
+              "a_only": 1,
+              "b_only": 0
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 3.3203125,
+              "lo_pp": 2.0082558086586975,
+              "hi_pp": 4.6323691913413025,
+              "a_only": 102,
+              "b_only": 34
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 3.61328125,
+              "lo_pp": 2.117113387821363,
+              "hi_pp": 5.109449112178637,
+              "a_only": 109,
+              "b_only": 35
+            }
+          }
+        },
+        "9": {
+          "distance": 9,
+          "rounds": 9,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 280,
+            "spatial_only": 225,
+            "markov_1": 138,
+            "markov_2": 133,
+            "renewal_fit": 134,
+            "hmm_fit": 133,
+            "oracle": 133
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 13.671875,
+              "lo_pp": 12.382020532307129,
+              "hi_pp": 14.961729467692871
+            },
+            "spatial_only": {
+              "mean_pp": 10.986328125,
+              "lo_pp": 9.833962381386094,
+              "hi_pp": 12.138693868613906
+            },
+            "markov_1": {
+              "mean_pp": 6.73828125,
+              "lo_pp": 5.431739743607291,
+              "hi_pp": 8.04482275639271
+            },
+            "markov_2": {
+              "mean_pp": 6.494140625,
+              "lo_pp": 5.271244625289934,
+              "hi_pp": 7.717036624710066
+            },
+            "renewal_fit": {
+              "mean_pp": 6.54296875,
+              "lo_pp": 5.281416420132356,
+              "hi_pp": 7.804521079867643
+            },
+            "hmm_fit": {
+              "mean_pp": 6.494140625,
+              "lo_pp": 5.2524928501137955,
+              "hi_pp": 7.735788399886205
+            },
+            "oracle": {
+              "mean_pp": 6.494140625,
+              "lo_pp": 5.271244625289934,
+              "hi_pp": 7.717036624710066
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 0.244140625,
+              "lo_pp": -0.2979809351776196,
+              "hi_pp": 0.7862621851776195,
+              "a_only": 13,
+              "b_only": 8
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 0.1953125,
+              "lo_pp": -0.34212686153869654,
+              "hi_pp": 0.7327518615386965,
+              "a_only": 13,
+              "b_only": 9
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 7.177734375,
+              "lo_pp": 5.524944492926636,
+              "hi_pp": 8.830524257073364,
+              "a_only": 215,
+              "b_only": 68
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": -0.048828125,
+              "lo_pp": -0.15290280984178595,
+              "hi_pp": 0.05524655984178593,
+              "a_only": 0,
+              "b_only": 1
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 4.248046875,
+              "lo_pp": 3.004075003040475,
+              "hi_pp": 5.492018746959524,
+              "a_only": 118,
+              "b_only": 31
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 4.4921875,
+              "lo_pp": 3.4668185492874857,
+              "hi_pp": 5.517556450712514,
+              "a_only": 124,
+              "b_only": 32
+            }
+          }
+        },
+        "11": {
+          "distance": 11,
+          "rounds": 11,
+          "shots": 2048,
+          "error_counts": {
+            "independent": 300,
+            "spatial_only": 223,
+            "markov_1": 124,
+            "markov_2": 120,
+            "renewal_fit": 123,
+            "hmm_fit": 122,
+            "oracle": 120
+          },
+          "error_rate_pct": {
+            "independent": {
+              "mean_pp": 14.6484375,
+              "lo_pp": 13.170723566580111,
+              "hi_pp": 16.12615143341989
+            },
+            "spatial_only": {
+              "mean_pp": 10.888671875,
+              "lo_pp": 9.49988239235565,
+              "hi_pp": 12.27746135764435
+            },
+            "markov_1": {
+              "mean_pp": 6.0546875,
+              "lo_pp": 5.0521073713757065,
+              "hi_pp": 7.0572676286242935
+            },
+            "markov_2": {
+              "mean_pp": 5.859375,
+              "lo_pp": 4.886030918574485,
+              "hi_pp": 6.832719081425514
+            },
+            "renewal_fit": {
+              "mean_pp": 6.005859375,
+              "lo_pp": 4.989331501118969,
+              "hi_pp": 7.022387248881031
+            },
+            "hmm_fit": {
+              "mean_pp": 5.95703125,
+              "lo_pp": 4.973355706154745,
+              "hi_pp": 6.940706793845256
+            },
+            "oracle": {
+              "mean_pp": 5.859375,
+              "lo_pp": 4.886030918574485,
+              "hi_pp": 6.832719081425514
+            }
+          },
+          "contrasts": {
+            "markov1_minus_oracle": {
+              "mean_pp": 0.1953125,
+              "lo_pp": -0.19224053509607988,
+              "hi_pp": 0.5828655350960799,
+              "a_only": 13,
+              "b_only": 9
+            },
+            "markov1_minus_renewal_fit": {
+              "mean_pp": 0.048828125,
+              "lo_pp": -0.33779216979045135,
+              "hi_pp": 0.43544841979045135,
+              "a_only": 11,
+              "b_only": 10
+            },
+            "markov2_minus_oracle": {
+              "mean_pp": 0.0,
+              "lo_pp": 0.0,
+              "hi_pp": 0.0,
+              "a_only": 0,
+              "b_only": 0
+            },
+            "indep_minus_oracle": {
+              "mean_pp": 8.7890625,
+              "lo_pp": 7.367131604591277,
+              "hi_pp": 10.210993395408723,
+              "a_only": 236,
+              "b_only": 56
+            },
+            "hmm_fit_minus_renewal_fit": {
+              "mean_pp": -0.048828125,
+              "lo_pp": -0.15290280984178595,
+              "hi_pp": 0.05524655984178593,
+              "a_only": 0,
+              "b_only": 1
+            },
+            "spatial_minus_markov1": {
+              "mean_pp": 4.833984375,
+              "lo_pp": 3.767536203443458,
+              "hi_pp": 5.900432546556543,
+              "a_only": 127,
+              "b_only": 28
+            },
+            "spatial_minus_oracle": {
+              "mean_pp": 5.029296875,
+              "lo_pp": 3.892069598254011,
+              "hi_pp": 6.166524151745989,
+              "a_only": 131,
+              "b_only": 28
+            }
+          }
+        }
+      }
+    }
+  }
+}

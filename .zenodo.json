@@ -1,0 +1,47 @@
+{
+  "title": "Data and Reproducible Results for: Temporal fault memory and the limits of local noise calibration in quantum error correction",
+  "upload_type": "dataset",
+  "description": "Complete processed simulation archives, exact rational theory outputs, 199-sector single- and multi-logical CSS/qLDPC non-identifiability verifications, exact distance-three MacWilliams Walsh-Hadamard Bayesian logical-coset decoding benchmarks, controlled 7/8-arm memory-length hierarchy batches (40,960 circuits, d = 3..11), dense near-crossing finite-size scaling and 36-cell paired bootstrap regime-map sweeps (375,808 circuits, d = 5..15), 19-condition matched four-arm surface-code replays (48,640 circuits), phenomenologically hardware-informed burst simulations, and strictly causal 72-qubit repetition-code and 2024/2026 105-qubit Willow superconducting hardware evaluation summaries (1.57 billion held-out detector decisions) accompanying 'Temporal fault memory and the limits of local noise calibration in quantum error correction' (Pelissier, 2026). Companion Python library (pip install renewal-qec) and full source code are maintained at https://github.com/AI-SysBio/renewal-qec.",
+  "creators": [
+    {
+      "name": "Pelissier, Aurelien",
+      "orcid": "0000-0001-6638-5829"
+    }
+  ],
+  "keywords": [
+    "quantum error correction",
+    "surface code",
+    "quantum LDPC",
+    "CSS stabilizer codes",
+    "non-Markovian noise",
+    "renewal processes",
+    "hidden Markov models",
+    "noise calibration",
+    "Bayesian decoding",
+    "superconducting qubits"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AI-SysBio/renewal-qec",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://pypi.org/project/renewal-qec/",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.13273331",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.18896801",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    }
+  ]
+}

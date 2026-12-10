@@ -1,0 +1,7 @@
+{
+  "verified_shots": 32,
+  "detector_bits": 897792,
+  "observable_bits": 32,
+  "valid_sweep_bits": 29,
+  "method": "Stim raw measurement+sweep conversion"
+}
