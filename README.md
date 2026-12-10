@@ -2,15 +2,16 @@
 
 **Temporal fault memory and the limits of local noise calibration in quantum error correction**
 
+[![PyPI version](https://img.shields.io/pypi/v/renewal-qec.svg)](https://pypi.org/project/renewal-qec/)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070105.svg)](https://doi.org/10.5281/zenodo.25070105)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![PyPI](https://img.shields.io/badge/PyPI-renewal--qec%20v1.0.0-orange.svg)](https://pypi.org/project/renewal-qec/)
-[![Manuscript](https://img.shields.io/badge/manuscript-PDF-1B365D.svg)](manuscript/renewal_qec_manuscript.pdf)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/AI-SysBio/renewal-qec/blob/main/LICENSE)
+[![Manuscript](https://img.shields.io/badge/manuscript-PDF-1B365D.svg)](https://github.com/AI-SysBio/renewal-qec/blob/main/manuscript/renewal_qec_manuscript.pdf)
 
 `renewal-qec` is a Python library and reproducible research suite accompanying the paper *"Temporal fault memory and the limits of local noise calibration in quantum error correction"* (Aurélien Pélissier, 2026). It provides exact algebraic tools for finite-horizon calibration non-identifiability across arbitrary-rate CSS and quantum LDPC codes, syndrome-only renewal and hidden-Markov calibration, exact MacWilliams Walsh-Hadamard Bayesian decoding on small rotated surface codes, matched two-pass density-ratio belief propagation + PyMatching decoding, finite-size scaling (FSS) threshold estimation, and superconducting hardware temporal-memory diagnostics.
 
 <p align="center">
-  <img src="figures/fig1_witness.png" alt="Exact three-round logical decision reversal under identical adjacent-round statistics" width="92%">
+  <img src="https://raw.githubusercontent.com/AI-SysBio/renewal-qec/main/figures/fig1_witness.png" alt="Exact three-round logical decision reversal under identical adjacent-round statistics" width="92%">
 </p>
 
 ---
@@ -28,7 +29,7 @@ Conventional quantum error-correction (QEC) pipelines calibrate short-range dete
 | **5. Superconducting Hardware Taxonomy** | Across **1.57B+ held-out detector decisions** from Google Quantum AI Willow (2024 $d=29$ repetition code, 2024 $d=5/7$ surface codes, and 2026 RL surface codes), lag-1 explains $99.6\%$ of elapsed-age forecasting gain, static parity-canceling lag-2–3 edges hurt decoding ($-0.039$ pp across 300k shots), and causal cross-shot drift tracking improves SI1000-prior decoding ($+0.071$ pp across 200k shots), while a matched $2\times 2$ factorial isolates $+0.592$ pp from BP hyperedge inference vs. $+0.003$ pp from TLS tracking on RL-optimized priors. | Block-bootstrap ($B=10{,}000$), $2\times 2$ factorial & burst sweep ([`experiments/08`](experiments/08_hardware_transfer_and_bursts.py)) |
 
 <p align="center">
-  <img src="figures/fig4_scaling_phase_diagram.png" alt="Effective surface-code decoding threshold shifts and suppression regimes under temporal fault memory" width="92%">
+  <img src="https://raw.githubusercontent.com/AI-SysBio/renewal-qec/main/figures/fig4_scaling_phase_diagram.png" alt="Effective surface-code decoding threshold shifts and suppression regimes under temporal fault memory" width="92%">
 </p>
 
 ---
@@ -178,13 +179,17 @@ renewal-qec/
 
 ## Zenodo Archival Data & Raw Hardware Provenance
 
-To build the checksummed archival data release locally:
+The complete checksummed data and results archive for v1.0.0 is permanently archived on Zenodo:
+
+- **Renewal-QEC Paper Dataset & Results Archive (v1.0.0):** [10.5281/zenodo.25070105](https://doi.org/10.5281/zenodo.25070105) (all versions concept DOI: [10.5281/zenodo.25070104](https://doi.org/10.5281/zenodo.25070104))
+
+You can fetch and unpack the Zenodo archive directly via the CLI, or rebuild it locally from source:
 
 ```bash
+renewal-qec fetch-zenodo --record-id 25070105 --dest ./renewal-qec-data
+# Or rebuild the checksummed archive locally:
 python experiments/10_build_zenodo_release.py
 ```
-
-This creates `zenodo_release/renewal-qec-data-v1.0.0.zip` alongside `SHA256SUMS.txt`, `ZENODO_README.md`, and `zenodo_metadata.json`, packaging all processed simulation batches, structured JSON summaries, vector figures, configuration files, and the manuscript PDF.
 
 Raw superconducting hardware `.b8`/`.01` binary records are **not** duplicated here; they are publicly archived by Google Quantum AI on Zenodo:
 
@@ -203,6 +208,16 @@ If you use `renewal-qec` or any results from this work, please cite:
   author  = {P{\'e}lissier, Aur{\'e}lien},
   year    = {2026},
   url     = {https://github.com/AI-SysBio/renewal-qec}
+}
+
+@dataset{pelissier2026renewalqec_data,
+  title     = {Data and Reproducible Results for: Temporal fault memory and the limits of local noise calibration in quantum error correction},
+  author    = {P{\'e}lissier, Aur{\'e}lien},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.25070105},
+  url       = {https://doi.org/10.5281/zenodo.25070105}
 }
 ```
 

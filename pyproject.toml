@@ -67,6 +67,7 @@ renewal-qec = "renewal_qec.cli:main"
 [project.urls]
 Homepage = "https://github.com/AI-SysBio/renewal-qec"
 Repository = "https://github.com/AI-SysBio/renewal-qec"
+Dataset = "https://doi.org/10.5281/zenodo.25070105"
 Issues = "https://github.com/AI-SysBio/renewal-qec/issues"
 
 [tool.setuptools.packages.find]

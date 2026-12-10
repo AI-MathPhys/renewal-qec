@@ -105,10 +105,10 @@ def build_zenodo_archive(
     readme_dst = out_dir / "ZENODO_README.md"
     readme_dst.write_text(readme_txt, encoding="utf-8")
 
-    # Generate SHA256SUMS.txt
+    # Generate SHA256SUMS.txt covering every uploaded artifact
     checksums = {}
     lines = []
-    for target in (zip_path, zmeta_dst, readme_dst):
+    for target in (zip_path, readme_dst):
         if target.is_file():
             dg = sha256_file(target)
             checksums[target.name] = dg
