@@ -106,6 +106,7 @@ renewal-qec fetch-zenodo --record-id 25070105 --dest .
 | [`experiments/06_scaling_and_fss_thresholds.py`](experiments/06_scaling_and_fss_thresholds.py) | Surface-code scaling ($d=3\text{–}15$), FSS crossovers & regime map (Fig. 4) | `python experiments/06_scaling_and_fss_thresholds.py --summarize-only --quick` |
 | [`experiments/07_matched_replay_and_mismatch.py`](experiments/07_matched_replay_and_mismatch.py) | Matched four-arm renewal vs. HMM replays (Supplementary) | `python experiments/07_matched_replay_and_mismatch.py --summarize-only` |
 | [`experiments/08_hardware_transfer_and_bursts.py`](experiments/08_hardware_transfer_and_bursts.py) | Willow hardware evaluations, $2\times 2$ factorial & burst sweep (Fig. 5) | `python experiments/08_hardware_transfer_and_bursts.py --summarize-only --quick` |
+| [`experiments/09_hardware_raw_willow.py`](experiments/09_hardware_raw_willow.py) | From-scratch raw Willow `.b8` decoding (Spitz, causal TLS, BeliefMatching & forecasting) | `python experiments/09_hardware_raw_willow.py --help` |
 
 Raw superconducting hardware `.b8`/`.01` binaries are hosted directly by Google Quantum AI on Zenodo ([2024 Willow & $d=29$ repetition code](https://doi.org/10.5281/zenodo.13273331); [2026 RL-control Willow](https://doi.org/10.5281/zenodo.18896801)).
 
@@ -116,7 +117,7 @@ Raw superconducting hardware `.b8`/`.01` binaries are hosted directly by Google 
 ```text
 renewal-qec/
 ├── src/renewal_qec/   # Installable Python library & CLI
-├── experiments/       # Reproducible paper experiment scripts (01–08)
+├── experiments/       # Reproducible paper experiment scripts (01–09)
 ├── tests/             # Library API and paper-invariant test suite
 ├── results/           # Compact structured JSON summaries (<1 MB)
 ├── figures/           # All 5 main & 9 supplementary vector PDFs (+ Figure 1 PNG)

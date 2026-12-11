@@ -118,3 +118,10 @@ def test_hardware_and_replay_archives() -> None:
     assert mr["11"]["arms"]["renewal"]["errors"] == 172
     er = json.loads((RESULTS / "expanded_replay_summary.json").read_text())
     assert er["total_paired_circuits"] == 48640
+
+    # Verify extended Willow forecasting / sliding-window & geometry summary JSONs
+    eh = json.loads((RESULTS / "extended_hardware_summary.json").read_text())
+    assert eh["repetition_d29"]["sliding_25_d5_windows_2048"]["n_windows"] == 25
+    assert eh["willow_surface_code"]["d7_at_q6_7_X_r70"]["forecast"]["lag1_share_pct"] > 99.0
+    et = json.loads((RESULTS / "extended_theory_summary.json").read_text())
+    assert len(et["surface_code_geometry"]) == 6
