@@ -1,0 +1,3170 @@
+{
+  "metadata": {
+    "script": "experiments/13_adaptive_robustness.py",
+    "replicates": 200,
+    "coverage_replicates": 1000,
+    "seed": 20261215,
+    "quick": false,
+    "elapsed_sec": 1330.7566139698029
+  },
+  "check1_model_misspecification": {
+    "nonrenewal_regime_hmm": {
+      "unguarded": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 190,
+          "certified_rate": 0.95,
+          "stop_reasons": {
+            "empty_confidence_set": 10,
+            "certified": 190
+          },
+          "median_cost": 320.0,
+          "mean_cost": 368.16,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.16983398152683432,
+          "mean_rel_excess_pct": 18.411404157541174,
+          "median_rel_excess_pct": 17.43568711180872,
+          "true_bayes_risk_pct": 0.9224390495891188,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 190,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9807721052466721,
+            1.0
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 195,
+          "certified_rate": 0.975,
+          "stop_reasons": {
+            "certified": 195,
+            "empty_confidence_set": 5
+          },
+          "median_cost": 288.0,
+          "mean_cost": 345.92,
+          "mean_max_horizon": 5.47,
+          "mean_excess_risk_pp": 0.19509470747031576,
+          "mean_rel_excess_pct": 21.149875165976184,
+          "median_rel_excess_pct": 17.43568711180872,
+          "true_bayes_risk_pct": 0.9224390495891188,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 195,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.981260479169714,
+            1.0
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 193,
+          "certified_rate": 0.965,
+          "stop_reasons": {
+            "certified": 193,
+            "empty_confidence_set": 7
+          },
+          "median_cost": 384.0,
+          "mean_cost": 413.76,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.17621927495940337,
+          "mean_rel_excess_pct": 19.103622622860183,
+          "median_rel_excess_pct": 17.43568711180872,
+          "true_bayes_risk_pct": 0.9224390495891188,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 193,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9810681371027123,
+            1.0
+          ]
+        }
+      },
+      "kt_adequacy_001": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 197,
+          "certified_rate": 0.985,
+          "stop_reasons": {
+            "certified": 197,
+            "empty_confidence_set": 3
+          },
+          "median_cost": 320.0,
+          "mean_cost": 374.56,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.16540727961899326,
+          "mean_rel_excess_pct": 17.931513165305663,
+          "median_rel_excess_pct": 17.43568711180872,
+          "true_bayes_risk_pct": 0.9224390495891188,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 197,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9814489523826306,
+            1.0
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 198,
+          "certified_rate": 0.99,
+          "stop_reasons": {
+            "certified": 198,
+            "empty_confidence_set": 2
+          },
+          "median_cost": 320.0,
+          "mean_cost": 353.28,
+          "mean_max_horizon": 5.52,
+          "mean_excess_risk_pp": 0.16448131092721202,
+          "mean_rel_excess_pct": 17.83113052298434,
+          "median_rel_excess_pct": 17.43568711180872,
+          "true_bayes_risk_pct": 0.9224390495891188,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 198,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9815417744632783,
+            1.0
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 193,
+          "certified_rate": 0.965,
+          "stop_reasons": {
+            "certified": 193,
+            "empty_confidence_set": 7
+          },
+          "median_cost": 384.0,
+          "mean_cost": 436.8,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.16451582136033377,
+          "mean_rel_excess_pct": 17.83487173852992,
+          "median_rel_excess_pct": 17.43568711180872,
+          "true_bayes_risk_pct": 0.9224390495891188,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 193,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9810681371027123,
+            1.0
+          ]
+        }
+      }
+    },
+    "persistent_burst_hmm": {
+      "unguarded": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 196,
+          "certified_rate": 0.98,
+          "stop_reasons": {
+            "certified": 196,
+            "empty_confidence_set": 4
+          },
+          "median_cost": 320.0,
+          "mean_cost": 414.24,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.22221227039436312,
+          "mean_rel_excess_pct": 28.302504667181026,
+          "median_rel_excess_pct": 18.365917454343425,
+          "true_bayes_risk_pct": 0.7851328813736957,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 196,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9813551920506699,
+            1.0
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 196,
+          "certified_rate": 0.98,
+          "stop_reasons": {
+            "certified": 196,
+            "empty_confidence_set": 4
+          },
+          "median_cost": 352.0,
+          "mean_cost": 411.04,
+          "mean_max_horizon": 5.5,
+          "mean_excess_risk_pp": 0.15242075177741,
+          "mean_rel_excess_pct": 19.413370066826054,
+          "median_rel_excess_pct": 18.361532378267846,
+          "true_bayes_risk_pct": 0.7851328813736957,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 196,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9813551920506699,
+            1.0
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 199,
+          "certified_rate": 0.995,
+          "stop_reasons": {
+            "certified": 199,
+            "empty_confidence_set": 1
+          },
+          "median_cost": 384.0,
+          "mean_cost": 516.48,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.15387046011255848,
+          "mean_rel_excess_pct": 19.598015031970306,
+          "median_rel_excess_pct": 18.357147302192274,
+          "true_bayes_risk_pct": 0.7851328813736957,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 199,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9816336723055847,
+            1.0
+          ]
+        }
+      },
+      "kt_adequacy_001": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 192,
+          "certified_rate": 0.96,
+          "stop_reasons": {
+            "certified": 192,
+            "empty_confidence_set": 8
+          },
+          "median_cost": 352.0,
+          "mean_cost": 456.64,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.18329215694330697,
+          "mean_rel_excess_pct": 23.34536755391172,
+          "median_rel_excess_pct": 18.273892996683873,
+          "true_bayes_risk_pct": 0.7851328813736957,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 192,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9809704778312202,
+            1.0
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 196,
+          "certified_rate": 0.98,
+          "stop_reasons": {
+            "certified": 196,
+            "empty_confidence_set": 4
+          },
+          "median_cost": 352.0,
+          "mean_cost": 455.84,
+          "mean_max_horizon": 5.54,
+          "mean_excess_risk_pp": 0.1507811842986353,
+          "mean_rel_excess_pct": 19.204543316899848,
+          "median_rel_excess_pct": 18.273892996683873,
+          "true_bayes_risk_pct": 0.7851328813736957,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 196,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9813551920506699,
+            1.0
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 193,
+          "certified_rate": 0.965,
+          "stop_reasons": {
+            "certified": 193,
+            "empty_confidence_set": 7
+          },
+          "median_cost": 384.0,
+          "mean_cost": 486.72,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.15338349924671674,
+          "mean_rel_excess_pct": 19.53599229959031,
+          "median_rel_excess_pct": 18.32121576004419,
+          "true_bayes_risk_pct": 0.7851328813736957,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 193,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9810681371027123,
+            1.0
+          ]
+        }
+      }
+    },
+    "mixture_mem_lag3": {
+      "unguarded": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 156,
+          "certified_rate": 0.78,
+          "stop_reasons": {
+            "certified": 156,
+            "empty_confidence_set": 44
+          },
+          "median_cost": 1584.0,
+          "mean_cost": 2091.52,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.6915526862149781,
+          "mean_rel_excess_pct": 62.202625339844396,
+          "median_rel_excess_pct": 78.1756207906808,
+          "true_bayes_risk_pct": 1.1117741131289494,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 156,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9766307284086198,
+            1.0
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 147,
+          "certified_rate": 0.735,
+          "stop_reasons": {
+            "certified": 147,
+            "empty_confidence_set": 53
+          },
+          "median_cost": 1472.0,
+          "mean_cost": 1893.76,
+          "mean_max_horizon": 5.965,
+          "mean_excess_risk_pp": 0.6712350291297148,
+          "mean_rel_excess_pct": 60.37512667394348,
+          "median_rel_excess_pct": 78.1756207906808,
+          "true_bayes_risk_pct": 1.1117741131289494,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 147,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9752178295104192,
+            1.0
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 150,
+          "certified_rate": 0.75,
+          "stop_reasons": {
+            "empty_confidence_set": 50,
+            "certified": 150
+          },
+          "median_cost": 1536.0,
+          "mean_cost": 1926.72,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.695224630444049,
+          "mean_rel_excess_pct": 62.532903243036145,
+          "median_rel_excess_pct": 78.1756207906808,
+          "true_bayes_risk_pct": 1.1117741131289494,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 150,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9757074028338915,
+            1.0
+          ]
+        }
+      },
+      "kt_adequacy_001": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 144,
+          "certified_rate": 0.72,
+          "stop_reasons": {
+            "certified": 144,
+            "empty_confidence_set": 56
+          },
+          "median_cost": 1312.0,
+          "mean_cost": 1814.88,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.665568824492585,
+          "mean_rel_excess_pct": 59.865472368251574,
+          "median_rel_excess_pct": 78.1756207906808,
+          "true_bayes_risk_pct": 1.1117741131289494,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 144,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9747081185124834,
+            1.0
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 155,
+          "certified_rate": 0.775,
+          "stop_reasons": {
+            "certified": 155,
+            "empty_confidence_set": 45
+          },
+          "median_cost": 1424.0,
+          "mean_cost": 1891.2,
+          "mean_max_horizon": 5.965,
+          "mean_excess_risk_pp": 0.6762814047946728,
+          "mean_rel_excess_pct": 60.829029639066114,
+          "median_rel_excess_pct": 78.1756207906808,
+          "true_bayes_risk_pct": 1.1117741131289494,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 155,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9764817458514672,
+            1.0
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 150,
+          "certified_rate": 0.75,
+          "stop_reasons": {
+            "certified": 150,
+            "empty_confidence_set": 50
+          },
+          "median_cost": 1344.0,
+          "mean_cost": 1769.28,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.7114524098818568,
+          "mean_rel_excess_pct": 63.99253242905279,
+          "median_rel_excess_pct": 78.1756207906808,
+          "true_bayes_risk_pct": 1.1117741131289494,
+          "coverage_rate": null,
+          "coverage_ci95": null,
+          "cert_valid_rate": 0.0,
+          "cert_error_count": 150,
+          "cert_error_rate": 1.0,
+          "cert_error_ci95": [
+            0.9757074028338915,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "check2_offgrid_parameters": {
+    "offgrid_lag2_p028_v62": {
+      "decision_oriented": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 352.0,
+        "mean_cost": 365.28,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.00014274583669610574,
+        "mean_rel_excess_pct": 0.025561455115726738,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.558441747740257,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "info_gain": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 352.0,
+        "mean_cost": 357.76,
+        "mean_max_horizon": 5.695,
+        "mean_excess_risk_pp": 0.00013891649100532862,
+        "mean_rel_excess_pct": 0.024875735305867855,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.558441747740257,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "fixed_full": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 384.0,
+        "mean_cost": 360.0,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.0001555899207411576,
+        "mean_rel_excess_pct": 0.02786144147903601,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.558441747740257,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      }
+    },
+    "offgrid_lag3_p032_v63": {
+      "decision_oriented": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 384.0,
+        "mean_cost": 456.96,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.0009158658821794719,
+        "mean_rel_excess_pct": 0.19429435548148918,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.4713805915307345,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "info_gain": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 384.0,
+        "mean_cost": 431.36,
+        "mean_max_horizon": 5.925,
+        "mean_excess_risk_pp": 0.0006936491628717076,
+        "mean_rel_excess_pct": 0.1471526777585795,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.4713805915307345,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "fixed_full": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 384.0,
+        "mean_cost": 434.88,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.0006750517534096566,
+        "mean_rel_excess_pct": 0.14320737118546434,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.4713805915307345,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      }
+    },
+    "offgrid_lag5_p030_v60": {
+      "decision_oriented": {
+        "replicates": 200,
+        "certified_count": 199,
+        "certified_rate": 0.995,
+        "stop_reasons": {
+          "certified": 199,
+          "empty_confidence_set": 1
+        },
+        "median_cost": 384.0,
+        "mean_cost": 348.0,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.004433615999999565,
+        "mean_rel_excess_pct": 0.411738746690159,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 1.0768032000000094,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 0.9698492462311558,
+        "cert_error_count": 6,
+        "cert_error_rate": 0.03015075376884422,
+        "cert_error_ci95": [
+          0.011143570383548407,
+          0.06446722862963306
+        ]
+      },
+      "info_gain": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 352.0,
+        "mean_cost": 400.8,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.0016593119999997108,
+        "mean_rel_excess_pct": 0.15409612452857646,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 1.0768032000000094,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 0.99,
+        "cert_error_count": 2,
+        "cert_error_rate": 0.01,
+        "cert_error_ci95": [
+          0.0012133490137360304,
+          0.035654668397239776
+        ]
+      },
+      "fixed_full": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 288.0,
+        "mean_cost": 338.88,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.003671999999999662,
+        "mean_rel_excess_pct": 0.34100938778781764,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 1.0768032000000094,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 0.975,
+        "cert_error_count": 5,
+        "cert_error_rate": 0.025,
+        "cert_error_ci95": [
+          0.008166166190842513,
+          0.05737435112684586
+        ]
+      }
+    }
+  },
+  "check3_unknown_readout": {
+    "noisy_002_004": {
+      "readout_rates": [
+        0.02,
+        0.04
+      ],
+      "readout_aware_decision_oriented": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 201.92,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.0005258637013552891,
+        "mean_rel_excess_pct": 0.07241286482838176,
+        "median_rel_excess_pct": 0.013398672246416827,
+        "true_bayes_risk_pct": 0.7262020396535673,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "misspecified_ideal_lib_guarded": {
+        "replicates": 200,
+        "certified_count": 193,
+        "certified_rate": 0.965,
+        "stop_reasons": {
+          "certified": 193,
+          "empty_confidence_set": 7
+        },
+        "median_cost": 192.0,
+        "mean_cost": 282.08,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 1.6385013686556857,
+        "mean_rel_excess_pct": 225.62610391967888,
+        "median_rel_excess_pct": 211.82729007939284,
+        "true_bayes_risk_pct": 0.7262020396536117,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 0.0,
+        "cert_error_count": 193,
+        "cert_error_rate": 1.0,
+        "cert_error_ci95": [
+          0.9810681371027123,
+          1.0
+        ]
+      }
+    },
+    "noisy_005_010": {
+      "readout_rates": [
+        0.05,
+        0.1
+      ],
+      "readout_aware_decision_oriented": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 226.88,
+        "mean_max_horizon": 5.945,
+        "mean_excess_risk_pp": 0.0010177791931252232,
+        "mean_rel_excess_pct": 0.11628333906815821,
+        "median_rel_excess_pct": 0.06061122741890205,
+        "true_bayes_risk_pct": 0.8752579701281737,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "misspecified_ideal_lib_guarded": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 269.92,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 3.1321960632843955,
+        "mean_rel_excess_pct": 357.85975908632645,
+        "median_rel_excess_pct": 362.0517184329051,
+        "true_bayes_risk_pct": 0.8752579701281293,
+        "coverage_rate": null,
+        "coverage_ci95": null,
+        "cert_valid_rate": 0.0,
+        "cert_error_count": 200,
+        "cert_error_rate": 1.0,
+        "cert_error_ci95": [
+          0.9817246596448638,
+          1.0
+        ]
+      }
+    }
+  },
+  "check4_prior_sensitivity": {
+    "memoryless": {
+      "uniform": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 544.0,
+        "mean_cost": 595.36,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.005574471542924144,
+        "mean_rel_excess_pct": 0.3557998448405352,
+        "median_rel_excess_pct": 0.00012834186455674068,
+        "true_bayes_risk_pct": 1.5667436688800551,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "adversarial_85pct_wrong": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 576.0,
+        "mean_cost": 732.48,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 0.02882544578561773,
+        "mean_rel_excess_pct": 1.8398316430551036,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 1.5667436688800551,
+        "coverage_rate": 0.99,
+        "coverage_ci95": [
+          0.9643453316027603,
+          0.998786650986264
+        ],
+        "cert_valid_rate": 0.99,
+        "cert_error_count": 2,
+        "cert_error_rate": 0.01,
+        "cert_error_ci95": [
+          0.0012133490137360304,
+          0.035654668397239776
+        ]
+      }
+    },
+    "lag2_v75": {
+      "uniform": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 233.44,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 7.145350255261928e-06,
+        "mean_rel_excess_pct": 0.001319738106249408,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 0.995,
+        "coverage_ci95": [
+          0.9724581015427943,
+          0.999873418972133
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "adversarial_85pct_wrong": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 279.04,
+        "mean_max_horizon": 5.995,
+        "mean_excess_risk_pp": 2.2069308359962125e-10,
+        "mean_rel_excess_pct": 4.0761762797788796e-08,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      }
+    },
+    "lag3_v75": {
+      "uniform": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 263.84,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 2.0860533468582826e-08,
+        "mean_rel_excess_pct": 1.0858639835394494e-05,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.19211000442787007,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "adversarial_85pct_wrong": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 336.0,
+        "mean_cost": 331.36,
+        "mean_max_horizon": 5.995,
+        "mean_excess_risk_pp": 0.0,
+        "mean_rel_excess_pct": 0.0,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.19211000442787007,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      }
+    }
+  },
+  "check5_cost_overhead": {
+    "c0_0": {
+      "memoryless": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 576.0,
+          "mean_cost": 640.16,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.004452346180029584,
+          "mean_rel_excess_pct": 0.2841783418989161,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 576.0,
+          "mean_cost": 639.68,
+          "mean_max_horizon": 5.945,
+          "mean_excess_risk_pp": 0.0066880113583469205,
+          "mean_rel_excess_pct": 0.42687336104748175,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 576.0,
+          "mean_cost": 620.16,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.003747982012021291,
+          "mean_rel_excess_pct": 0.23922113658199337,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag2_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 238.56,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 3.2921958470185156e-07,
+          "mean_rel_excess_pct": 6.0806484739453994e-05,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 247.84,
+          "mean_max_horizon": 5.645,
+          "mean_excess_risk_pp": 2.139003877154981e-05,
+          "mean_rel_excess_pct": 0.003950715955481422,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 240.0,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 3.1443215563545235e-07,
+          "mean_rel_excess_pct": 5.807526332479825e-05,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag3_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 280.32,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 1.0515527770261525e-08,
+          "mean_rel_excess_pct": 5.4737012794196784e-06,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 352.0,
+          "mean_cost": 310.24,
+          "mean_max_horizon": 5.875,
+          "mean_excess_risk_pp": 0.0,
+          "mean_rel_excess_pct": 0.0,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 286.08,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 1.0515527770261525e-08,
+          "mean_rel_excess_pct": 5.4737012794196784e-06,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      }
+    },
+    "c0_1": {
+      "memoryless": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 672.0,
+          "mean_cost": 785.6,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.01510455457093439,
+          "mean_rel_excess_pct": 0.9640731199974449,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 0.995,
+          "cert_error_count": 1,
+          "cert_error_rate": 0.005,
+          "cert_error_ci95": [
+            0.00012658102786701825,
+            0.02754189845720562
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 672.0,
+          "mean_cost": 763.84,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.014765889756142729,
+          "mean_rel_excess_pct": 0.9424572793517481,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 0.995,
+          "cert_error_count": 1,
+          "cert_error_rate": 0.005,
+          "cert_error_ci95": [
+            0.00012658102786701825,
+            0.02754189845720562
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 672.0,
+          "mean_cost": 777.28,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.0024869850820854605,
+          "mean_rel_excess_pct": 0.15873592671756034,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag2_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 224.0,
+          "mean_cost": 271.36,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 9.122798290848651e-07,
+          "mean_rel_excess_pct": 0.00016849705206814375,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 224.0,
+          "mean_cost": 277.44,
+          "mean_max_horizon": 5.99,
+          "mean_excess_risk_pp": 2.5580010668251746e-08,
+          "mean_rel_excess_pct": 4.72459902330158e-06,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 224.0,
+          "mean_cost": 277.76,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 9.023250794690935e-07,
+          "mean_rel_excess_pct": 0.00016665842107921062,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag3_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 384.0,
+          "mean_cost": 353.28,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.0,
+          "mean_rel_excess_pct": 0.0,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 416.0,
+          "mean_cost": 350.88,
+          "mean_max_horizon": 5.99,
+          "mean_excess_risk_pp": 0.0,
+          "mean_rel_excess_pct": 0.0,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 448.0,
+          "mean_cost": 349.44,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 1.0345005698321301e-08,
+          "mean_rel_excess_pct": 5.384938555974816e-06,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      }
+    },
+    "c0_5": {
+      "memoryless": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 1056.0,
+          "mean_cost": 1197.12,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.005700677594879487,
+          "mean_rel_excess_pct": 0.36385515436321914,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 1056.0,
+          "mean_cost": 1164.64,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.005454140932526127,
+          "mean_rel_excess_pct": 0.34811954507050114,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 1056.0,
+          "mean_cost": 1158.08,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.006338202376044524,
+          "mean_rel_excess_pct": 0.4045462255210655,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag2_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 352.0,
+          "mean_cost": 426.24,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 9.073282158885732e-07,
+          "mean_rel_excess_pct": 0.00016758249471418595,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 352.0,
+          "mean_cost": 427.36,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 8.973509960986428e-07,
+          "mean_rel_excess_pct": 0.00016573971350951366,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 352.0,
+          "mean_cost": 434.72,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 6.326550292109698e-07,
+          "mean_rel_excess_pct": 0.00011685066796343387,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag3_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 352.0,
+          "mean_cost": 512.0,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.0,
+          "mean_rel_excess_pct": 0.0,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 352.0,
+          "mean_cost": 499.84,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.0,
+          "mean_rel_excess_pct": 0.0,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 352.0,
+          "mean_cost": 499.84,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.0,
+          "mean_rel_excess_pct": 0.0,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      }
+    }
+  },
+  "check6_batch_size": {
+    "batch_16": {
+      "decision_oriented": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 184.0,
+        "mean_cost": 190.4,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 6.640202587062174e-07,
+        "mean_rel_excess_pct": 0.00012264379035735055,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "info_gain": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 194.24,
+        "mean_max_horizon": 5.995,
+        "mean_excess_risk_pp": 1.332421265659231e-06,
+        "mean_rel_excess_pct": 0.00024609669995849525,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "fixed_full": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 194.4,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 5.2178554571747846e-06,
+        "mean_rel_excess_pct": 0.0009637319982549348,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      }
+    },
+    "batch_32": {
+      "decision_oriented": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 226.24,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 1.5192759200630124e-06,
+        "mean_rel_excess_pct": 0.00028060854317641667,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 0.995,
+        "coverage_ci95": [
+          0.9724581015427943,
+          0.999873418972133
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "info_gain": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 234.24,
+        "mean_max_horizon": 5.59,
+        "mean_excess_risk_pp": 5.858280779967931e-08,
+        "mean_rel_excess_pct": 1.0820178306498943e-05,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "fixed_full": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 192.0,
+        "mean_cost": 228.48,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 4.576163161096672e-06,
+        "mean_rel_excess_pct": 0.000845212157327988,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      }
+    },
+    "batch_64": {
+      "decision_oriented": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 384.0,
+        "mean_cost": 388.8,
+        "mean_max_horizon": 5.98,
+        "mean_excess_risk_pp": 6.219417367728935e-07,
+        "mean_rel_excess_pct": 0.00011487193497361142,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "info_gain": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 320.0,
+        "mean_cost": 335.04,
+        "mean_max_horizon": 5.0,
+        "mean_excess_risk_pp": 6.172729314162483e-07,
+        "mean_rel_excess_pct": 0.00011400961190760236,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "fixed_full": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 384.0,
+        "mean_cost": 389.76,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 1.0197912873530224e-08,
+        "mean_rel_excess_pct": 1.8835429674700922e-06,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      }
+    },
+    "batch_128": {
+      "decision_oriented": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 640.0,
+        "mean_cost": 640.0,
+        "mean_max_horizon": 5.0,
+        "mean_excess_risk_pp": 1.0165035269435723e-05,
+        "mean_rel_excess_pct": 0.001877470511199143,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 0.995,
+        "coverage_ci95": [
+          0.9724581015427943,
+          0.999873418972133
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "info_gain": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 640.0,
+        "mean_cost": 639.36,
+        "mean_max_horizon": 4.995,
+        "mean_excess_risk_pp": 1.0165035269435723e-05,
+        "mean_rel_excess_pct": 0.001877470511199143,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 0.995,
+        "coverage_ci95": [
+          0.9724581015427943,
+          0.999873418972133
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      },
+      "fixed_full": {
+        "replicates": 200,
+        "certified_count": 200,
+        "certified_rate": 1.0,
+        "stop_reasons": {
+          "certified": 200
+        },
+        "median_cost": 768.0,
+        "mean_cost": 768.0,
+        "mean_max_horizon": 6.0,
+        "mean_excess_risk_pp": 1.8104850171146714e-10,
+        "mean_rel_excess_pct": 3.343945338607135e-08,
+        "median_rel_excess_pct": 0.0,
+        "true_bayes_risk_pct": 0.5414218337279397,
+        "coverage_rate": 1.0,
+        "coverage_ci95": [
+          0.9817246596448638,
+          1.0
+        ],
+        "cert_valid_rate": 1.0,
+        "cert_error_count": 0,
+        "cert_error_rate": 0.0,
+        "cert_error_ci95": [
+          0.0,
+          0.01827534035513624
+        ]
+      }
+    }
+  },
+  "check7_tolerance_tradeoff": {
+    "tol_5pct": {
+      "memoryless": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 198,
+          "certified_rate": 0.99,
+          "stop_reasons": {
+            "certified": 198,
+            "empty_confidence_set": 2
+          },
+          "median_cost": 768.0,
+          "mean_cost": 848.0,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.0076078487078548775,
+          "mean_rel_excess_pct": 0.4855834977327941,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 0.99,
+          "coverage_ci95": [
+            0.9643453316027603,
+            0.998786650986264
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01845822553672171
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 768.0,
+          "mean_cost": 853.12,
+          "mean_max_horizon": 5.965,
+          "mean_excess_risk_pp": 0.00704327429398121,
+          "mean_rel_excess_pct": 0.4495486041450486,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 0.995,
+          "cert_error_count": 1,
+          "cert_error_rate": 0.005,
+          "cert_error_ci95": [
+            0.00012658102786701825,
+            0.02754189845720562
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 199,
+          "certified_rate": 0.995,
+          "stop_reasons": {
+            "certified": 199,
+            "empty_confidence_set": 1
+          },
+          "median_cost": 768.0,
+          "mean_cost": 816.96,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.007702412048633237,
+          "mean_rel_excess_pct": 0.49161915899995945,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.018366327694415267
+          ]
+        }
+      },
+      "lag2_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 235.52,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 2.3734044823980546e-06,
+          "mean_rel_excess_pct": 0.00043836512208162483,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 239.68,
+          "mean_max_horizon": 5.54,
+          "mean_excess_risk_pp": 3.336880523621515e-06,
+          "mean_rel_excess_pct": 0.0006163180565965634,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 237.12,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 2.6656853817563428e-06,
+          "mean_rel_excess_pct": 0.0004923490734390718,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag3_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 276.32,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.0,
+          "mean_rel_excess_pct": 0.0,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 352.0,
+          "mean_cost": 303.68,
+          "mean_max_horizon": 5.835,
+          "mean_excess_risk_pp": 0.0,
+          "mean_rel_excess_pct": 0.0,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 275.52,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 7.080980217325297e-08,
+          "mean_rel_excess_pct": 3.68589873203815e-05,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      }
+    },
+    "tol_10pct": {
+      "memoryless": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 199,
+          "certified_rate": 0.995,
+          "stop_reasons": {
+            "certified": 199,
+            "empty_confidence_set": 1
+          },
+          "median_cost": 576.0,
+          "mean_cost": 654.56,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.005182592222156833,
+          "mean_rel_excess_pct": 0.3307875005399875,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.018366327694415267
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 199,
+          "certified_rate": 0.995,
+          "stop_reasons": {
+            "certified": 199,
+            "empty_confidence_set": 1
+          },
+          "median_cost": 544.0,
+          "mean_cost": 655.52,
+          "mean_max_horizon": 5.95,
+          "mean_excess_risk_pp": 0.01595524691852518,
+          "mean_rel_excess_pct": 1.0183699628370197,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 0.99,
+          "coverage_ci95": [
+            0.9643453316027603,
+            0.998786650986264
+          ],
+          "cert_valid_rate": 0.9949748743718593,
+          "cert_error_count": 1,
+          "cert_error_rate": 0.005025125628140704,
+          "cert_error_ci95": [
+            0.00012721707297200563,
+            0.0276787129163816
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 199,
+          "certified_rate": 0.995,
+          "stop_reasons": {
+            "certified": 199,
+            "empty_confidence_set": 1
+          },
+          "median_cost": 576.0,
+          "mean_cost": 647.04,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.004203618835195424,
+          "mean_rel_excess_pct": 0.26830290868194595,
+          "median_rel_excess_pct": 0.00012834186455674068,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.018366327694415267
+          ]
+        }
+      },
+      "lag2_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 241.12,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 5.1878273342330535e-06,
+          "mean_rel_excess_pct": 0.0009581858379283419,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 237.12,
+          "mean_max_horizon": 5.58,
+          "mean_excess_risk_pp": 6.274259039418945e-07,
+          "mean_rel_excess_pct": 0.00011588485444367417,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 244.8,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 6.084727509922481e-06,
+          "mean_rel_excess_pct": 0.0011238422854184357,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag3_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 284.48,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 9.242296299680555e-08,
+          "mean_rel_excess_pct": 4.8109396109824584e-05,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 352.0,
+          "mean_cost": 298.88,
+          "mean_max_horizon": 5.82,
+          "mean_excess_risk_pp": 1.0345005698321301e-08,
+          "mean_rel_excess_pct": 5.384938555974816e-06,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 275.52,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 1.0345005698321301e-08,
+          "mean_rel_excess_pct": 5.384938555974816e-06,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      }
+    },
+    "tol_20pct": {
+      "memoryless": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 384.0,
+          "mean_cost": 451.04,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.011502959716109762,
+          "mean_rel_excess_pct": 0.7341953852816488,
+          "median_rel_excess_pct": 0.005158193501872287,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 384.0,
+          "mean_cost": 482.4,
+          "mean_max_horizon": 5.925,
+          "mean_excess_risk_pp": 0.011650437418141991,
+          "mean_rel_excess_pct": 0.7436083929715187,
+          "median_rel_excess_pct": 0.004699142547929532,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 384.0,
+          "mean_cost": 443.52,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.01226620514667163,
+          "mean_rel_excess_pct": 0.7829107843429041,
+          "median_rel_excess_pct": 0.004651014348720754,
+          "true_bayes_risk_pct": 1.5667436688800551,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag2_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 220.8,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 4.591926613102624e-06,
+          "mean_rel_excess_pct": 0.0008481236490750818,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 229.12,
+          "mean_max_horizon": 5.57,
+          "mean_excess_risk_pp": 4.592124836012065e-06,
+          "mean_rel_excess_pct": 0.0008481602606221401,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 0.995,
+          "coverage_ci95": [
+            0.9724581015427943,
+            0.999873418972133
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 229.44,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 9.081288476920496e-07,
+          "mean_rel_excess_pct": 0.00016773037050226856,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.5414218337279397,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      },
+      "lag3_v75": {
+        "decision_oriented": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 244.48,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.0006063073403576735,
+          "mean_rel_excess_pct": 0.31560425088914024,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "info_gain": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 267.52,
+          "mean_max_horizon": 5.77,
+          "mean_excess_risk_pp": 0.0008975128693225314,
+          "mean_rel_excess_pct": 0.46718694947483236,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        },
+        "fixed_full": {
+          "replicates": 200,
+          "certified_count": 200,
+          "certified_rate": 1.0,
+          "stop_reasons": {
+            "certified": 200
+          },
+          "median_cost": 192.0,
+          "mean_cost": 254.4,
+          "mean_max_horizon": 6.0,
+          "mean_excess_risk_pp": 0.0004597486140622136,
+          "mean_rel_excess_pct": 0.2393152899201725,
+          "median_rel_excess_pct": 0.0,
+          "true_bayes_risk_pct": 0.19211000442787007,
+          "coverage_rate": 1.0,
+          "coverage_ci95": [
+            0.9817246596448638,
+            1.0
+          ],
+          "cert_valid_rate": 1.0,
+          "cert_error_count": 0,
+          "cert_error_rate": 0.0,
+          "cert_error_ci95": [
+            0.0,
+            0.01827534035513624
+          ]
+        }
+      }
+    }
+  },
+  "check8_optional_stopping_coverage": {
+    "alpha_10__fixed_full": {
+      "replicates": 1000,
+      "certified_count": 1000,
+      "certified_rate": 1.0,
+      "stop_reasons": {
+        "certified": 1000
+      },
+      "median_cost": 192.0,
+      "mean_cost": 360.768,
+      "mean_max_horizon": 6.0,
+      "mean_excess_risk_pp": 0.009069156139693734,
+      "mean_rel_excess_pct": 0.8854786334526308,
+      "median_rel_excess_pct": 1.0432858072330996e-13,
+      "true_bayes_risk_pct": 1.5667436688800551,
+      "coverage_rate": 0.996,
+      "coverage_ci95": [
+        0.9897903353160701,
+        0.9989090920122741
+      ],
+      "cert_valid_rate": 0.998,
+      "cert_error_count": 2,
+      "cert_error_rate": 0.002,
+      "cert_error_ci95": [
+        0.00024230111687723185,
+        0.007205838911457497
+      ]
+    },
+    "alpha_05__fixed_full": {
+      "replicates": 1000,
+      "certified_count": 1000,
+      "certified_rate": 1.0,
+      "stop_reasons": {
+        "certified": 1000
+      },
+      "median_cost": 384.0,
+      "mean_cost": 385.92,
+      "mean_max_horizon": 6.0,
+      "mean_excess_risk_pp": 0.008665421197628182,
+      "mean_rel_excess_pct": 0.8317993856245381,
+      "median_rel_excess_pct": 1.0432858072330996e-13,
+      "true_bayes_risk_pct": 1.5667436688800551,
+      "coverage_rate": 0.997,
+      "coverage_ci95": [
+        0.9912579767615217,
+        0.9993809000683505
+      ],
+      "cert_valid_rate": 0.998,
+      "cert_error_count": 2,
+      "cert_error_rate": 0.002,
+      "cert_error_ci95": [
+        0.00024230111687723185,
+        0.007205838911457497
+      ]
+    },
+    "alpha_01__fixed_full": {
+      "replicates": 1000,
+      "certified_count": 1000,
+      "certified_rate": 1.0,
+      "stop_reasons": {
+        "certified": 1000
+      },
+      "median_cost": 384.0,
+      "mean_cost": 465.216,
+      "mean_max_horizon": 6.0,
+      "mean_excess_risk_pp": 0.005244069480876906,
+      "mean_rel_excess_pct": 0.5474946802786281,
+      "median_rel_excess_pct": 1.0432858072330996e-13,
+      "true_bayes_risk_pct": 1.5667436688800551,
+      "coverage_rate": 0.999,
+      "coverage_ci95": [
+        0.9944410757201734,
+        0.9999746825125088
+      ],
+      "cert_valid_rate": 0.999,
+      "cert_error_count": 1,
+      "cert_error_rate": 0.001,
+      "cert_error_ci95": [
+        2.531748749129404e-05,
+        0.005558924279826672
+      ]
+    },
+    "alpha_10__info_gain": {
+      "replicates": 1000,
+      "certified_count": 998,
+      "certified_rate": 0.998,
+      "stop_reasons": {
+        "certified": 998,
+        "empty_confidence_set": 2
+      },
+      "median_cost": 352.0,
+      "mean_cost": 372.64,
+      "mean_max_horizon": 5.76,
+      "mean_excess_risk_pp": 0.0054880136607264535,
+      "mean_rel_excess_pct": 0.6782529687611373,
+      "median_rel_excess_pct": 1.0432858072330996e-13,
+      "true_bayes_risk_pct": 1.5667436688800551,
+      "coverage_rate": 0.991,
+      "coverage_ci95": [
+        0.9829842169301054,
+        0.9958766043396575
+      ],
+      "cert_valid_rate": 1.0,
+      "cert_error_count": 0,
+      "cert_error_rate": 0.0,
+      "cert_error_ci95": [
+        0.0,
+        0.0036894491936705124
+      ]
+    },
+    "alpha_05__info_gain": {
+      "replicates": 1000,
+      "certified_count": 1000,
+      "certified_rate": 1.0,
+      "stop_reasons": {
+        "certified": 1000
+      },
+      "median_cost": 352.0,
+      "mean_cost": 418.24,
+      "mean_max_horizon": 5.793,
+      "mean_excess_risk_pp": 0.004789734577643756,
+      "mean_rel_excess_pct": 0.6455385657050973,
+      "median_rel_excess_pct": 1.0432858072330996e-13,
+      "true_bayes_risk_pct": 1.5667436688800551,
+      "coverage_rate": 0.999,
+      "coverage_ci95": [
+        0.9944410757201734,
+        0.9999746825125088
+      ],
+      "cert_valid_rate": 1.0,
+      "cert_error_count": 0,
+      "cert_error_rate": 0.0,
+      "cert_error_ci95": [
+        0.0,
+        0.003682083896865671
+      ]
+    },
+    "alpha_01__info_gain": {
+      "replicates": 1000,
+      "certified_count": 1000,
+      "certified_rate": 1.0,
+      "stop_reasons": {
+        "certified": 1000
+      },
+      "median_cost": 384.0,
+      "mean_cost": 493.92,
+      "mean_max_horizon": 5.824,
+      "mean_excess_risk_pp": 0.003226364458562931,
+      "mean_rel_excess_pct": 0.4365257268796917,
+      "median_rel_excess_pct": 1.0432858072330996e-13,
+      "true_bayes_risk_pct": 1.5667436688800551,
+      "coverage_rate": 1.0,
+      "coverage_ci95": [
+        0.9963179161031344,
+        1.0
+      ],
+      "cert_valid_rate": 1.0,
+      "cert_error_count": 0,
+      "cert_error_rate": 0.0,
+      "cert_error_ci95": [
+        0.0,
+        0.003682083896865671
+      ]
+    },
+    "alpha_10__decision_oriented": {
+      "replicates": 1000,
+      "certified_count": 1000,
+      "certified_rate": 1.0,
+      "stop_reasons": {
+        "certified": 1000
+      },
+      "median_cost": 192.0,
+      "mean_cost": 366.784,
+      "mean_max_horizon": 6.0,
+      "mean_excess_risk_pp": 0.00841624724307041,
+      "mean_rel_excess_pct": 0.8838473325456253,
+      "median_rel_excess_pct": 1.0432858072330996e-13,
+      "true_bayes_risk_pct": 1.5667436688800551,
+      "coverage_rate": 0.998,
+      "coverage_ci95": [
+        0.9927941610885425,
+        0.9997576988831227
+      ],
+      "cert_valid_rate": 0.998,
+      "cert_error_count": 2,
+      "cert_error_rate": 0.002,
+      "cert_error_ci95": [
+        0.00024230111687723185,
+        0.007205838911457497
+      ]
+    },
+    "alpha_05__decision_oriented": {
+      "replicates": 1000,
+      "certified_count": 998,
+      "certified_rate": 0.998,
+      "stop_reasons": {
+        "certified": 998,
+        "empty_confidence_set": 2
+      },
+      "median_cost": 192.0,
+      "mean_cost": 383.488,
+      "mean_max_horizon": 6.0,
+      "mean_excess_risk_pp": 0.00780078389904692,
+      "mean_rel_excess_pct": 0.8738506276978284,
+      "median_rel_excess_pct": 1.0432858072330996e-13,
+      "true_bayes_risk_pct": 1.5667436688800551,
+      "coverage_rate": 0.995,
+      "coverage_ci95": [
+        0.9883705294401879,
+        0.9983745804824372
+      ],
+      "cert_valid_rate": 0.998997995991984,
+      "cert_error_count": 1,
+      "cert_error_rate": 0.001002004008016032,
+      "cert_error_ci95": [
+        2.5368223295620186e-05,
+        0.005570038901875975
+      ]
+    },
+    "alpha_01__decision_oriented": {
+      "replicates": 1000,
+      "certified_count": 1000,
+      "certified_rate": 1.0,
+      "stop_reasons": {
+        "certified": 1000
+      },
+      "median_cost": 384.0,
+      "mean_cost": 466.976,
+      "mean_max_horizon": 6.0,
+      "mean_excess_risk_pp": 0.004534527610785162,
+      "mean_rel_excess_pct": 0.583543210585762,
+      "median_rel_excess_pct": 1.0432858072330996e-13,
+      "true_bayes_risk_pct": 1.5667436688800551,
+      "coverage_rate": 1.0,
+      "coverage_ci95": [
+        0.9963179161031344,
+        1.0
+      ],
+      "cert_valid_rate": 1.0,
+      "cert_error_count": 0,
+      "cert_error_rate": 0.0,
+      "cert_error_ci95": [
+        0.0,
+        0.003682083896865671
+      ]
+    }
+  },
+  "check9_max_horizon_abstention": {
+    "witness_T2_only": {
+      "replicates": 200,
+      "certified_count": 0,
+      "certified_rate": 0.0,
+      "stop_reasons": {
+        "no_informative_action": 200
+      },
+      "median_cost": 0.0,
+      "mean_cost": 0.0,
+      "mean_max_horizon": 0.0,
+      "mean_excess_risk_pp": 0.7442971091805112,
+      "mean_rel_excess_pct": 3.3409350057012563,
+      "median_rel_excess_pct": 3.340935005701255,
+      "true_bayes_risk_pct": 19.478737997256523,
+      "coverage_rate": 1.0,
+      "coverage_ci95": [
+        0.9817246596448638,
+        1.0
+      ],
+      "cert_valid_rate": null,
+      "cert_error_count": 0,
+      "cert_error_rate": null,
+      "cert_error_ci95": null
+    },
+    "lag3_capped_Tmax2": {
+      "replicates": 200,
+      "certified_count": 1,
+      "certified_rate": 0.005,
+      "stop_reasons": {
+        "budget_exhausted": 199,
+        "certified": 1
+      },
+      "median_cost": 11968.0,
+      "mean_cost": 11929.28,
+      "mean_max_horizon": 2.0,
+      "mean_excess_risk_pp": 0.4653089438310998,
+      "mean_rel_excess_pct": 242.20963672186335,
+      "median_rel_excess_pct": 242.1758614813755,
+      "true_bayes_risk_pct": 0.19211000442787007,
+      "coverage_rate": 0.995,
+      "coverage_ci95": [
+        0.9724581015427943,
+        0.999873418972133
+      ],
+      "cert_valid_rate": 0.0,
+      "cert_error_count": 1,
+      "cert_error_rate": 1.0,
+      "cert_error_ci95": [
+        0.025,
+        1.0
+      ]
+    },
+    "lag3_capped_Tmax3": {
+      "replicates": 200,
+      "certified_count": 1,
+      "certified_rate": 0.005,
+      "stop_reasons": {
+        "budget_exhausted": 199,
+        "certified": 1
+      },
+      "median_cost": 11968.0,
+      "mean_cost": 11927.84,
+      "mean_max_horizon": 3.0,
+      "mean_excess_risk_pp": 0.4532053381989437,
+      "mean_rel_excess_pct": 235.90928517681914,
+      "median_rel_excess_pct": 235.87608689125003,
+      "true_bayes_risk_pct": 0.19211000442787007,
+      "coverage_rate": 0.995,
+      "coverage_ci95": [
+        0.9724581015427943,
+        0.999873418972133
+      ],
+      "cert_valid_rate": 0.0,
+      "cert_error_count": 1,
+      "cert_error_rate": 1.0,
+      "cert_error_ci95": [
+        0.025,
+        1.0
+      ]
+    }
+  }
+}

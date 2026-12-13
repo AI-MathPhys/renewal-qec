@@ -454,3 +454,157 @@ def fit_64bin_mle(
         "success": bool(res.success),
     }
 
+
+# =============================================================================
+# Variable-Horizon Exact Repetition-Code Likelihoods & Logical-Coset Weights
+# =============================================================================
+
+
+def single_site_word_probs_from_hmm(local: EdgeHMM, rounds: int) -> np.ndarray:
+    """Exact single-site fault-word probabilities ``P(z_0, ..., z_{T-1})`` of length ``2^T``.
+
+    Bit convention: MSB (bit ``T - 1``) is round ``0``, LSB (bit ``0``) is round ``T - 1``.
+    Matches ``exact_64bin_probs`` and ``stationary_words``.
+    """
+    if rounds < 1:
+        raise ValueError(f"rounds must be >= 1, got {rounds}")
+    # alpha has shape (2^t, k)
+    alpha = local.initial[None, :].astype(np.float64)
+    t0 = local.transitions[0].astype(np.float64)
+    t1 = local.transitions[1].astype(np.float64)
+    for _ in range(rounds):
+        a0 = alpha @ t0
+        a1 = alpha @ t1
+        # Interleave so appending bit 0/1 places earlier rounds in more-significant bits
+        alpha = np.stack([a0, a1], axis=1).reshape(-1, local.k)
+    probs = alpha.sum(axis=1)
+    probs = np.clip(probs, 0.0, None)
+    return probs / probs.sum()
+
+
+def single_site_word_probs_from_gap_law(gap_law: dict[int, Any], rounds: int) -> np.ndarray:
+    """Convert exact rational ``stationary_words(gap_law, rounds)`` to a float64 length-``2^T`` array."""
+    from renewal_qec.exact import stationary_words
+
+    words = stationary_words(gap_law, rounds)
+    out = np.zeros(1 << rounds, dtype=np.float64)
+    for bits_tuple, mass in words.items():
+        idx = 0
+        for b in bits_tuple:
+            idx = (idx << 1) | int(b)
+        out[idx] = float(mass)
+    return out / out.sum()
+
+
+def _bit_flip_kernel(rounds: int, q: float, noisy_terminal: bool = False) -> np.ndarray:
+    """Exact ``2^T x 2^T`` channel matrix ``K[obs, ideal]`` for independent bit flips of rate ``q``."""
+    n = 1 << rounds
+    if q <= 0.0:
+        return np.eye(n, dtype=np.float64)
+    obs = np.arange(n, dtype=np.int32)[:, None]
+    idl = np.arange(n, dtype=np.int32)[None, :]
+    diff = obs ^ idl
+    if not noisy_terminal:
+        # Terminal bit (LSB, bit 0) must match exactly
+        same_term = (diff & 1) == 0
+        # Popcount on intermediate bits (bits 1 .. T-1)
+        flips = np.zeros_like(diff)
+        for bit in range(1, rounds):
+            flips += (diff >> bit) & 1
+        n_noisy = rounds - 1
+        pows = np.array([(q ** k) * ((1.0 - q) ** (n_noisy - k)) for k in range(n_noisy + 1)], dtype=np.float64)
+        return np.where(same_term, pows[flips], 0.0)
+    flips = np.zeros_like(diff)
+    for bit in range(rounds):
+        flips += (diff >> bit) & 1
+    pows = np.array([(q ** k) * ((1.0 - q) ** (rounds - k)) for k in range(rounds + 1)], dtype=np.float64)
+    return pows[flips]
+
+
+def _interleave_lr_indices(rounds: int) -> np.ndarray:
+    """Map ``(L, R)`` grid indices to round-interleaved index ``(L_0, R_0, ..., L_{T-1}, R_{T-1})``."""
+    n = 1 << rounds
+    l_idx = np.arange(n, dtype=np.int32)[:, None]
+    r_idx = np.arange(n, dtype=np.int32)[None, :]
+    out = np.zeros((n, n), dtype=np.int32)
+    for t in range(rounds):
+        shift_in = rounds - 1 - t
+        shift_out = 2 * shift_in
+        out |= (((l_idx >> shift_in) & 1) << (shift_out + 1)) | (((r_idx >> shift_in) & 1) << shift_out)
+    return out
+
+
+def exact_repetition3_cosets(
+    word_probs: np.ndarray,
+    rounds: int,
+    q_l: float = 0.0,
+    q_r: float = 0.0,
+    noisy_terminal: bool = False,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Exact ``(W_0(y), W_1(y))`` over all ``4^T`` syndromes of the 3-qubit repetition code.
+
+    Uses exact cumulative-frame convolution and separable Kronecker readout noise.
+    Syndrome index ``y`` follows the exact round-interleaved convention
+    ``(L_0, R_0, ..., L_{T-1}, R_{T-1})`` matching ``exact_64bin_probs`` at ``T = 3``.
+    Logical class ``ell = maj(F_{T-1}^{(1)}, F_{T-1}^{(2)}, F_{T-1}^{(3)}) in {0, 1}``.
+    """
+    n = 1 << rounds
+    pw = np.asarray(word_probs, dtype=np.float64)
+    if pw.shape != (n,):
+        raise ValueError(f"Expected word_probs of shape ({n},), got {pw.shape}")
+
+    # Convert fault-word probabilities to cumulative-frame probabilities via Gray/prefix inverse:
+    # word(f) = f ^ (f >> 1) since MSB is round 0 (z_0 = F_0, z_t = F_t ^ F_{t-1})
+    f_idx = np.arange(n, dtype=np.int32)
+    w_of_f = f_idx ^ (f_idx >> 1)
+    p_cum = pw[w_of_f]  # shape (2^T,)
+
+    # Group by middle qubit's terminal bit b2 = g & 1
+    g_even = f_idx[(f_idx & 1) == 0]
+    g_odd = f_idx[(f_idx & 1) == 1]
+
+    # For each g, accumulate p_cum[g] * p_cum[g ^ L] * p_cum[g ^ R] over (L, R) in (2^T, 2^T)
+    lr = f_idx[None, :]  # (1, n)
+    p_even_lr = p_cum[g_even[:, None] ^ lr]  # (n/2, n)
+    p_odd_lr = p_cum[g_odd[:, None] ^ lr]  # (n/2, n)
+    w_g_even = p_cum[g_even]  # (n/2,)
+    w_g_odd = p_cum[g_odd]  # (n/2,)
+
+    p0_mat = (p_even_lr * w_g_even[:, None]).T @ p_even_lr  # (n, n) indexed by (L, R)
+    p1_mat = (p_odd_lr * w_g_odd[:, None]).T @ p_odd_lr  # (n, n) indexed by (L, R)
+
+    # Majority bit flips iff (L & 1) == 1 and (R & 1) == 1
+    both_odd = ((f_idx[:, None] & 1) == 1) & ((f_idx[None, :] & 1) == 1)
+    w0_mat = np.where(both_odd, p1_mat, p0_mat)
+    w1_mat = np.where(both_odd, p0_mat, p1_mat)
+
+    if q_l > 0.0 or q_r > 0.0:
+        kl = _bit_flip_kernel(rounds, q_l, noisy_terminal=noisy_terminal)
+        kr = _bit_flip_kernel(rounds, q_r, noisy_terminal=noisy_terminal)
+        w0_mat = kl @ w0_mat @ kr.T
+        w1_mat = kl @ w1_mat @ kr.T
+
+    # Reorder (L, R) -> round-interleaved flat syndrome index 0 .. 4^T - 1
+    inter = _interleave_lr_indices(rounds).ravel()
+    w0 = np.empty(n * n, dtype=np.float64)
+    w1 = np.empty(n * n, dtype=np.float64)
+    w0[inter] = w0_mat.ravel()
+    w1[inter] = w1_mat.ravel()
+    return np.clip(w0, 0.0, 1.0), np.clip(w1, 0.0, 1.0)
+
+
+def exact_repetition3_syndrome_probs(
+    word_probs: np.ndarray,
+    rounds: int,
+    q_l: float = 0.0,
+    q_r: float = 0.0,
+    noisy_terminal: bool = False,
+) -> np.ndarray:
+    """Exact marginal syndrome probability distribution over ``4^T`` records."""
+    w0, w1 = exact_repetition3_cosets(
+        word_probs, rounds=rounds, q_l=q_l, q_r=q_r, noisy_terminal=noisy_terminal
+    )
+    p = w0 + w1
+    return p / p.sum()
+
+

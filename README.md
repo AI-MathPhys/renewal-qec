@@ -17,7 +17,7 @@ The library provides exact rational verification of analytical results, machine-
   <img src="https://raw.githubusercontent.com/AI-MathPhys/renewal-qec/main/figures/fig1_witness.png" width="94%" alt="Figure 1: Identical local noise statistics can conceal opposite optimal logical recoveries"/>
 </p>
 
-*Figure 1 — Two stationary renewal fault laws on a three-qubit repetition code (**a**) share the exact same fault rate and adjacent-round joint distribution while differing in lag-two recurrence (**b**). Because identical syndrome records can arise from competing parity histories (**c**), the Bayes-optimal logical recovery reverses between the two laws (**d**). All 5 main figures (`fig1`–`fig5`) and 9 supplementary figures (`figS1`–`figS9`) are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/figures) and can be regenerated directly from `results/*.json` via [`scripts/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/scripts).*
+*Figure 1 — Two stationary renewal fault laws on a three-qubit repetition code (**a**) share the exact same fault rate and adjacent-round joint distribution while differing in lag-two recurrence (**b**). Because identical syndrome records can arise from competing parity histories (**c**), the Bayes-optimal logical recovery reverses between the two laws (**d**). All 5 main figures (`fig1`–`fig5`) and 12 supplementary figures (`figS1`–`figS12`) are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/figures) and can be regenerated directly from `results/*.json` via [`scripts/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/scripts).*
 
 > **Accompanying Paper, Formalization & Archival Data**  
 > **Temporal fault memory and the limits of local noise calibration in quantum error correction** — Aurélien Pélissier  
@@ -31,6 +31,7 @@ The library provides exact rational verification of analytical results, machine-
 - **Temporal Models & Syndrome Calibration (`models.py`, `calibration.py`):** Stationary renewal and hidden-Markov fault models, exact stationary Markov-$k$ surrogates that preserve $(k+1)$-round joint distributions while removing longer conditional memory, and 64-bin full-likelihood / overlap calibration under unknown readout noise.
 - **Exact & History-Aware Surface-Code Decoding (`exact_bayes.py`, `fast_exchange.py`):** Zero-variance exact Bayesian logical-coset decoding on small rotated surface codes via MacWilliams Walsh-Hadamard duality, alongside a vectorized two-pass density-ratio belief-propagation + PyMatching engine for controlled distance-scaling studies.
 - **Threshold Scaling & Hardware Diagnostics (`scaling.py`, `hardware.py`, `stats.py`):** Binomial-MLE finite-size scaling (FSS) collapse with paired joint-shot bootstrap ratios, error-suppression factor ($\Lambda$) estimation, stratified block-bootstrap inference, elapsed-age detector forecasting, Spitz lag inversion, and sequential rate tracking using preceding records in file order (noting that physical acquisition chronology is not independently established in the public superconducting hardware archives).
+- **Decision-Oriented Adaptive Calibration & Anytime Certification (`decision_risk.py`, `sequential_certification.py`, `adaptive_calibration.py`):** Expected logical-regret acquisition ($\Delta\mathcal G(\pi)/c(a)$) for exact coset and scalable cross-decoding risk matrices, anytime-valid mixture likelihood-ratio e-process stopping certificates (**Theorem S3**), explicit abstention under insufficient horizons or model misspecification, and cross-vendor hardware predictive-indicator benchmarks across IBM Heron, Rigetti Ankaa-2, and Google Willow.
 
 ---
 
@@ -93,7 +94,7 @@ renewal-qec check-css --code toric --param 3     # Theorem 2 & Corollary S2 on c
 
 ## Reproducing the Paper
 
-See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for a complete mapping of every manuscript theorem, main figure (`Fig. 1`–`Fig. 5`), supplementary figure (`Fig. S1`–`Fig. S9`), and supplementary table (`Table S1`–`Table S18`) to its script, result archive, and reproduction command.
+See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for a complete mapping of every manuscript theorem, main figure (`Fig. 1`–`Fig. 5`), supplementary figure (`Fig. S1`–`Fig. S12`), and supplementary table (`Table S1`–`Table S30`) to its script, result archive, and reproduction command.
 
 Compact JSON summaries for every experiment are tracked in `results/`, so `pytest -v` and the figure/table generators run immediately after cloning. To re-aggregate the full per-batch simulation and processed hardware archives (`data/`), safely download and verify the archival dataset from [Zenodo (`10.5281/zenodo.25070104`)](https://doi.org/10.5281/zenodo.25070104) into a dedicated archival directory (which checks checksums and never overwrites tracked manuscript, figure, or result files):
 
@@ -114,6 +115,11 @@ renewal-qec fetch-zenodo --record-id 25070105 --dest data/zenodo --import-data-d
 | [`experiments/07_matched_replay_and_mismatch.py`](experiments/07_matched_replay_and_mismatch.py) | Matched four-arm renewal vs. HMM replays (48,640 circuits with Bonferroni-3 CIs) & 276,480-circuit archived audit (Figs. S6–S7, Tables S8–S11) | `python experiments/07_matched_replay_and_mismatch.py --summarize-only` |
 | [`experiments/08_hardware_transfer_and_bursts.py`](experiments/08_hardware_transfer_and_bursts.py) | Willow hardware subgroups, bootstrap block-length sensitivity ($b=500,1000$), $2\times 2$ factorial & burst sweep (Fig. 5, Figs. S8–S9, Tables S16–S18) | `python experiments/08_hardware_transfer_and_bursts.py --summarize-only --quick` |
 | [`experiments/09_hardware_raw_willow.py`](experiments/09_hardware_raw_willow.py) | From-scratch raw Willow `.b8` decoding (Spitz, sequential file-order rate tracking, BeliefMatching & detector forecasting) | `python experiments/09_hardware_raw_willow.py --help` |
+| [`experiments/10_adaptive_repetition.py`](experiments/10_adaptive_repetition.py) | Decision-oriented adaptive calibration on exact 3-qubit repetition codes: witness Laws A/B, multi-lag $T=6$, & unknown-readout nuisance (Section F.4, Fig. S10a,b, Table S25) | `python experiments/10_adaptive_repetition.py --quick` |
+| [`experiments/11_adaptive_surface_code.py`](experiments/11_adaptive_surface_code.py) | Adaptive calibration on rotated surface codes: Stage A exact $d=3$ FWHT & Stage B scalable $d=5$–$11$ `FastExchange` (Section F.5, Fig. S10c, Table S26) | `python experiments/11_adaptive_surface_code.py --distances 3 --quick` |
+| [`experiments/12_adaptive_hardware.py`](experiments/12_adaptive_hardware.py) | Retrospective sequential adaptive calibration on 2024 & 2026 Google Willow memories and 72Q $d=29$ repetition code (Section F.6, Fig. S10d, Table S27) | `python experiments/12_adaptive_hardware.py --help` |
+| [`experiments/13_adaptive_robustness.py`](experiments/13_adaptive_robustness.py) | Nine adaptive-calibration stress tests: non-renewal misspecification, off-grid laws, unknown readout, adversarial priors, $c_0$/$N_a$/$\varepsilon$ sweeps, 9,000-run optional-stopping coverage & horizon-capped abstention (Section F.7, Fig. S11, Table S28) | `python experiments/13_adaptive_robustness.py --quick` |
+| [`experiments/14_cross_hardware_benchmark.py`](experiments/14_cross_hardware_benchmark.py) | Standardized 46-condition cross-hardware benchmark (2.51M held-out shots across IBM Heron, Rigetti Ankaa-2 reset intervention, & Google Willow static/dynamic/stability; Section G, Fig. S12, Tables S29–S30) | `python experiments/14_cross_hardware_benchmark.py --help` |
 
 ### Figure & Table Generation Pipeline
 
@@ -122,10 +128,11 @@ All quantitative figures and supplementary tables can be regenerated directly fr
 ```bash
 python scripts/make_main_figures.py --out-dir figures_reproduced
 python scripts/make_supplementary_figures.py --out-dir figures_reproduced
+python scripts/make_fig6_adaptive_calibration.py --out-dir figures_reproduced
 python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 ```
 
-Raw superconducting hardware `.b8`/`.01` binaries are hosted directly by Google Quantum AI on Zenodo ([2024 Willow & $d=29$ repetition code](https://doi.org/10.5281/zenodo.13273331); [2026 RL-control Willow](https://doi.org/10.5281/zenodo.18896801)).
+Raw superconducting hardware datasets are hosted publicly on Zenodo: Google Quantum AI ([2024 Willow & $d=29$ repetition code](https://doi.org/10.5281/zenodo.13273331), [2025 dynamic surface codes](https://doi.org/10.5281/zenodo.14238907), [2026 RL-control Willow](https://doi.org/10.5281/zenodo.18896801), [2026 paired stability & memory](https://doi.org/10.5281/zenodo.24142014)), IBM Quantum Heron repetition codes ([`10.5281/zenodo.20768087`](https://doi.org/10.5281/zenodo.20768087)), and Rigetti Ankaa-2 stability experiments ([`10.5281/zenodo.15364358`](https://doi.org/10.5281/zenodo.15364358)).
 
 ---
 
@@ -133,13 +140,14 @@ Raw superconducting hardware `.b8`/`.01` binaries are hosted directly by Google 
 
 ```text
 renewal-qec/
-├── src/renewal_qec/        # Installable Python library & CLI
-├── experiments/            # Reproducible paper experiment scripts (01–09)
+├── src/renewal_qec/        # Installable Python library & CLI (including adaptive calibration)
+├── configs/                # Experiment YAML configurations (adaptive_calibration.yaml)
+├── experiments/            # Reproducible paper experiment scripts (01–14)
 ├── scripts/                # Direct JSON-to-figure and JSON-to-table generators
-├── lean/                   # Machine-checked Lean 4 formalization of all theorems
-├── tests/                  # API, archived-result validation, and live regeneration tests
-├── results/                # Compact structured JSON summaries (<1 MB)
-├── figures/                # All 5 main & 9 supplementary vector PDFs (+ Figure 1 PNG)
+├── lean/                   # Machine-checked Lean 4 formalization of analytical theorems
+├── tests/                  # API, adaptive invariants, archived-result & live regeneration tests
+├── results/                # Compact structured JSON summaries
+├── figures/                # All 5 main & 12 supplementary vector PDFs (+ Figure 1 PNG)
 ├── manuscript/             # Compiled manuscript PDF
 ├── REPRODUCIBILITY.md      # Complete figure/table/theorem provenance map
 └── requirements-lock.txt   # Exact pinned environment versions

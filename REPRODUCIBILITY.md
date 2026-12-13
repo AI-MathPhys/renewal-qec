@@ -27,7 +27,11 @@ to its exact verification script, Lean 4 formalization, archived JSON summary (`
   ```bash
   renewal-qec fetch-zenodo --record-id 25070105 --dest data/zenodo --import-data-dir data
   ```
-- **Raw superconducting hardware binaries (`.b8`/`.01`):** Hosted directly by Google Quantum AI on Zenodo ([2024 Willow & $d=29$ repetition code, `10.5281/zenodo.13273331`](https://doi.org/10.5281/zenodo.13273331); [2026 RL-control Willow, `10.5281/zenodo.18896801`](https://doi.org/10.5281/zenodo.18896801)). Note that physical acquisition chronology is not independently established in those public archives; all cross-shot evaluations track rates sequentially using preceding records in file order.
+- **Raw superconducting hardware binaries:** Hosted publicly on Zenodo:
+  - Google Quantum AI: [2024 Willow & $d=29$ repetition code (`10.5281/zenodo.13273331`)](https://doi.org/10.5281/zenodo.13273331), [2025 dynamic surface codes (`10.5281/zenodo.14238907`)](https://doi.org/10.5281/zenodo.14238907), [2026 RL-control Willow (`10.5281/zenodo.18896801`)](https://doi.org/10.5281/zenodo.18896801), and [2026 paired Willow stability & memory (`10.5281/zenodo.24142014`)](https://doi.org/10.5281/zenodo.24142014).
+  - IBM Quantum Heron repetition codes (`ibm_kingston`, `ibm_pittsburgh`, `ibm_fez`): [Stein et al. 2026 (`10.5281/zenodo.20768087`)](https://doi.org/10.5281/zenodo.20768087).
+  - Rigetti Ankaa-2 stability experiments (with and without physical resets + complex IQ readout): [Caune et al. 2026 (`10.5281/zenodo.15364358`)](https://doi.org/10.5281/zenodo.15364358).
+  Note that physical acquisition chronology is not independently established in the Google public archives; all cross-shot evaluations track rates sequentially using preceding records in file order.
 
 ---
 
@@ -44,6 +48,7 @@ All analytical claims are verified both by exact rational arithmetic in Python (
 | **Propositions S1–S2** | Overlapping-check renewal identification (noiseless & unknown unequal readout rates $q_L, q_R$) | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/Identification.lean` |
 | **Theorem S1** | Two-round switching boundary ($2b^d > a^{d-w}c^w + a^w c^{d-w}$) & excess risk $1/24$ | `experiments/01_exact_theory_and_witness.py`, `experiments/02_general_theory_and_mle.py` | `lean/RenewalQEC/TwoRoundSwitch.lean` |
 | **Theorem S2** | Finite-sample certified decision margins via outward interval arithmetic | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/FiniteSampleInterval.lean` |
+| **Theorem S3** | Anytime-valid sequential logical-risk certificate via mixture likelihood-ratio e-process | `src/renewal_qec/sequential_certification.py`, `experiments/13_adaptive_robustness.py` → `results/adaptive_robustness.json` | Verified empirically across 9,000 adaptive-stopping replicates (`tests/test_sequential_certification.py`) |
 
 To verify all Lean 4 proofs from scratch:
 ```bash
@@ -69,11 +74,12 @@ python scripts/make_main_figures.py --out-dir figures_reproduced
 
 ---
 
-## 4. Supplementary Figures (`figures/figS1`–`figS9`)
+## 4. Supplementary Figures (`figures/figS1`–`figS12`)
 
-Regenerate all 9 supplementary figures directly from `results/*.json`:
+Regenerate supplementary figures `figS1`–`figS9` and `figS10`–`figS12` directly from `results/*.json`:
 ```bash
 python scripts/make_supplementary_figures.py --out-dir figures_reproduced
+python scripts/make_fig6_adaptive_calibration.py --out-dir figures_reproduced
 ```
 
 | Supplementary Figure | Result JSON(s) | Upstream Experiment Script |
@@ -87,6 +93,9 @@ python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 | **Fig. S7** (`figS7_geometry_and_inference_schedule.pdf`) | `results/scaling_summary.json`, `results/expanded_replay_summary.json` | `experiments/07_matched_replay_and_mismatch.py` |
 | **Fig. S8** (`figS8_latent_memory_and_detector_correlations.pdf`) | `results/exact_bayes_d3_validation.json`, `results/validation_css_burst_bootstrap.json` | `experiments/04_exact_bayes_d3_surface.py`, `experiments/08_hardware_transfer_and_bursts.py` |
 | **Fig. S9** (`figS9_experimental_robustness.pdf`) | `results/extended_hardware_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
+| **Fig. S10** (`figS10_adaptive_calibration.pdf`) | `results/adaptive_repetition.json`, `results/adaptive_surface_code.json`, `results/adaptive_hardware.json` | `experiments/10_adaptive_repetition.py`, `experiments/11_adaptive_surface_code.py`, `experiments/12_adaptive_hardware.py` |
+| **Fig. S11** (`figS11_adaptive_robustness.pdf`) | `results/adaptive_robustness.json` | `experiments/13_adaptive_robustness.py` |
+| **Fig. S12** (`figS12_cross_hardware_validation.pdf`) | `results/cross_hardware_validation.json` | `experiments/14_cross_hardware_benchmark.py` |
 
 ---
 
@@ -110,6 +119,11 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 | **Table S12** | 4-layout/basis distance scaling at $p=0.04, v=0.75$ | `results/scaling_phase_diagram.json` | `python experiments/06_scaling_and_fss_thresholds.py --summarize-only` |
 | **Table S13** | Fault-to-detector $L_2$ attenuation & hardware-informed burst sweep | `results/exact_bayes_d3_validation.json`, `results/validation_css_burst_bootstrap.json` | `python experiments/04_exact_bayes_d3_surface.py`, `experiments/08_hardware_transfer_and_bursts.py --summarize-only` |
 | **Tables S14–S18** | Experimental Willow repetition-code ablations, 12-memory 2024 & 4-memory 2026 subgroup/block-length ($b=500, 1000$) sensitivity & 32,768-shot $2\times 2$ factorial | `results/extended_hardware_summary.json`, `results/hardware_joint_temporal.json`, `results/validation_css_burst_bootstrap.json` | `python experiments/08_hardware_transfer_and_bursts.py --summarize-only` |
+| **Table S25** | Exact 3-qubit repetition-code adaptive calibration ($T=6$, 300 reps) & 45-law unknown-readout nuisance | `results/adaptive_repetition.json` | `python experiments/10_adaptive_repetition.py --config configs/adaptive_calibration.yaml --replicates 300 --seed 20261212` |
+| **Table S26** | Surface-code adaptive calibration: exact $d=3$ FWHT & scalable $d=5$–$11$ `FastExchange` | `results/adaptive_surface_code.json` | `python experiments/11_adaptive_surface_code.py --config configs/adaptive_calibration.yaml --distances 3 5 7 9 11 --replicates 40 --seed 20261213` |
+| **Table S27** | Retrospective adaptive calibration on 2024/2026 Google Willow & 72Q $d=29$ repetition code | `results/adaptive_hardware.json` | `python experiments/12_adaptive_hardware.py --datasets willow2024 willow2026 rep_d29 --seed 20261214` |
+| **Table S28** | Nine adaptive-calibration robustness checks (including 9,000-run optional-stopping coverage & misspecification boundary) | `results/adaptive_robustness.json` | `python experiments/13_adaptive_robustness.py --config configs/adaptive_calibration.yaml --seed 20261215` |
+| **Tables S29–S30** | Independent 46-condition cross-hardware decoding contrasts (IBM, Rigetti, Google; 2.51M held-out shots) & 5-indicator predictive ranking | `results/cross_hardware_validation.json` | `python experiments/14_cross_hardware_benchmark.py --seed 20261216` |
 
 ---
 

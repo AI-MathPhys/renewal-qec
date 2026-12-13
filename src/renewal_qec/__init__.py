@@ -8,7 +8,10 @@ Core pure-NumPy/SciPy modules (always available):
   - ``renewal_qec.exact``: exact rational verification of analytical results (Theorem 1, Corollary S1, Propositions S1-S2, Theorems S1-S2).
   - ``renewal_qec.css``: arbitrary-rate CSS & quantum LDPC code verification (Theorem 2, Corollary S2).
   - ``renewal_qec.models``: stationary renewal laws, EdgeHMM, BlockHMM, exact Markov-k surrogates.
-  - ``renewal_qec.calibration``: syndrome-only overlap estimation & 64-bin multinomial MLE.
+  - ``renewal_qec.calibration``: syndrome-only overlap estimation, variable-horizon repetition likelihoods & 64-bin MLE.
+  - ``renewal_qec.decision_risk``: posterior-optimal recovery, exact Bayes regret, risk matrices & worst-case bounds.
+  - ``renewal_qec.sequential_certification``: anytime-valid likelihood-ratio e-processes & confidence sequences.
+  - ``renewal_qec.adaptive_calibration``: decision-oriented adaptive acquisition & baseline policies.
   - ``renewal_qec.scaling``: binomial-MLE finite-size scaling (FSS), paired bootstrap & suppression factors.
   - ``renewal_qec.stats``: stratified block bootstrap, cluster Student-t, Clopper-Pearson, McNemar.
   - ``renewal_qec.hardware``: causal elapsed-age hazards, Spitz edge inversion, sequential rate tracking.
@@ -24,11 +27,34 @@ from __future__ import annotations
 
 __version__ = "1.0.3"
 
+from .adaptive_calibration import (
+    CalibrationAction,
+    DiscreteObservationModel,
+    EpisodeTrajectory,
+    posterior_entropy,
+    run_calibration_episode,
+    score_action_exact,
+    score_action_mc,
+    select_acquisition,
+)
 from .calibration import (
     all_zero_logical_margin,
     exact_64bin_probs,
+    exact_repetition3_cosets,
+    exact_repetition3_syndrome_probs,
     fisher_information_64bin,
     fit_64bin_mle,
+    single_site_word_probs_from_gap_law,
+    single_site_word_probs_from_hmm,
+)
+from .decision_risk import (
+    CrossDecodingRiskProblem,
+    ExactCosetDecisionProblem,
+)
+from .sequential_certification import (
+    CertificateStatus,
+    SequentialCertifier,
+    krichevsky_trofimov_log_prob,
 )
 from .css import (
     CSSCode,
@@ -136,7 +162,14 @@ __all__ = [
     "Band",
     "BlockHMM",
     "CSSCode",
+    "CalibrationAction",
+    "CertificateStatus",
+    "CrossDecodingRiskProblem",
+    "DiscreteObservationModel",
     "EdgeHMM",
+    "EpisodeTrajectory",
+    "ExactCosetDecisionProblem",
+    "SequentialCertifier",
     "all_zero_logical_margin",
     "audit_noisy_law",
     "batch_intervals",
@@ -157,6 +190,8 @@ __all__ = [
     "exact_64bin_probs",
     "exact_horizon_k_minimax",
     "exact_mcnemar_z",
+    "exact_repetition3_cosets",
+    "exact_repetition3_syndrome_probs",
     "expand_states",
     "features",
     "fisher_information_64bin",
@@ -171,6 +206,7 @@ __all__ = [
     "implied_word",
     "interp_crossing",
     "is_renewal_admissible_3round",
+    "krichevsky_trofimov_log_prob",
     "lag_k_renewal_hazards",
     "local_from_record",
     "log_lambda_at_rates",
@@ -185,6 +221,7 @@ __all__ = [
     "paired_signflip_pvalue",
     "pairwise_crossing_bootstrap",
     "partition_probabilities",
+    "posterior_entropy",
     "power",
     "projected_renewal",
     "quantum_bch_31_11_5",
@@ -194,10 +231,16 @@ __all__ = [
     "render_proof_table",
     "repetition_code",
     "rotated_surface_d3_code",
+    "run_calibration_episode",
     "safe_extract_zenodo_archive",
     "sample_random_css_codes",
+    "score_action_exact",
+    "score_action_mc",
+    "select_acquisition",
     "shor_code",
     "shor_hamming_code",
+    "single_site_word_probs_from_gap_law",
+    "single_site_word_probs_from_hmm",
     "spitz_lag_edge_prob",
     "stationary_age",
     "stationary_distribution",

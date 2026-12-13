@@ -1,0 +1,67 @@
+# Configuration for Decision-Oriented Adaptive QEC Calibration Experiments
+seed_base: 20261212
+
+certification:
+  alpha: 0.05
+  tolerances: [0.05, 0.10, 0.20]
+  default_tolerance: 0.10
+  zero_risk_abs_tol: 1.0e-4
+  adequacy_alpha_default: 0.0
+  adequacy_alpha_misspecified: 0.01
+
+cost_model:
+  default_overhead: 0.0
+  overhead_sweep: [0.0, 1.0, 5.0]
+
+repetition_code:
+  deployment_horizon: 6
+  calibration_horizons: [2, 3, 4, 5, 6]
+  fault_rates: [0.005, 0.01, 0.03, 0.05]
+  dominant_lags: [1, 2, 3, 4, 5]
+  return_probs: [0.25, 0.50, 0.75]
+  noisy_readout: [0.05, 0.08]
+  batch_size: 32
+  budget_cost: 60000.0
+  replicates: 300
+  n_mc_per_model: 32
+  policies:
+    - decision_oriented
+    - info_gain
+    - fixed_short
+    - fixed_full
+    - uniform
+    - random
+    - progressive
+    - oracle_horizon
+    - oracle_decoder
+
+surface_code:
+  stage_a_exact_d3:
+    distance: 3
+    deployment_rounds: 4
+    calibration_horizons: [2, 3, 4]
+    fault_rates: [0.01, 0.03, 0.06]
+    readout_errors: [0.0, 0.002]
+    batch_size: 32
+    budget_cost: 40000.0
+    replicates: 150
+    tolerance: 0.10
+  stage_b_scalable:
+    distances: [5, 7, 9, 11]
+    p_base: 0.002
+    basis: x
+    bp_iters: 20
+    msg_damping: 0.8
+    risk_matrix_shots: 2048
+    heldout_shots: 2048
+    cal_batch_size: 64
+    budget_cost: 60000.0
+    replicates: 40
+    tolerance: 0.10
+
+robustness:
+  replicates: 200
+  coverage_replicates: 1000
+  batch_sizes: [16, 32, 64, 128]
+  cost_overheads: [0.0, 1.0, 5.0]
+  tolerances: [0.05, 0.10, 0.20]

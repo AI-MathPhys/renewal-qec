@@ -142,3 +142,122 @@ def test_hardware_and_replay_archives() -> None:
     assert len(et["surface_code_geometry"]) == 6
     sc = json.loads((RESULTS / "scaling_summary.json").read_text())
     assert sc["total_test_circuits"] == 276480 and len(sc["cells"]) == 36
+
+
+def test_adaptive_repetition_and_robustness_results() -> None:
+    rep = json.loads((RESULTS / "adaptive_repetition.json").read_text())
+    # Witness Laws A & B sanity check: T=2 uninformative, T=3 resolves immediately
+    wit_id = rep["witness_sanity_check"]["ideal"]
+    assert wit_id["max_abs_diff_T2_syndrome"] == 0.0
+    assert wit_id["exact_1shot_utility_T2"]["utility_per_cost"] < 1e-12
+    assert wit_id["exact_1shot_utility_T3"]["utility_per_cost"] > 1e-4
+    for law in ("Law_A", "Law_B"):
+        assert wit_id["laws"][law]["decision_oriented"]["certified_rate"] == 1.0
+        assert wit_id["laws"][law]["fixed_short"]["certified_rate"] == 0.0
+        assert wit_id["laws"][law]["decision_oriented"]["coverage_rate"] >= 0.95
+
+    # Primary multi-lag T=6: decision-oriented stopping beats statistical param-stop by >= 3x on lag2/3/5
+    p3 = rep["primary_multilag_p003"]
+    for lk, min_speedup in [("lag2_v75", 3.0), ("lag3_v75", 3.5), ("lag5_v75", 9.0)]:
+        pols = p3[lk]["policies"]
+        assert pols["decision_oriented"]["certified_rate"] == 1.0
+        assert pols["decision_oriented"]["mean_rel_excess_pct"] < 1.0
+        assert pols["fixed_short"]["certified_rate"] < 0.02
+        speedup = pols["info_gain_param_stop"]["median_cost"] / pols["decision_oriented"]["median_cost"]
+        assert speedup >= min_speedup
+
+    # Robustness: optional-stopping empirical coverage exceeds nominal 1-alpha across all 9 cells
+    rob = json.loads((RESULTS / "adaptive_robustness.json").read_text())
+    c8 = rob["check8_optional_stopping_coverage"]
+    for akey, nom in [("alpha_10", 0.90), ("alpha_05", 0.95), ("alpha_01", 0.99)]:
+        for pol in ("decision_oriented", "info_gain", "fixed_full"):
+            m = c8[f"{akey}__{pol}"]
+            assert m["replicates"] == 1000
+            assert m["coverage_rate"] >= nom
+            assert m["cert_error_rate"] <= 0.01
+
+    # Check 9: horizon-capped abstention never produces high false certification
+    c9 = rob["check9_max_horizon_abstention"]
+    assert c9["witness_T2_only"]["certified_rate"] == 0.0
+    assert c9["witness_T2_only"]["stop_reasons"]["no_informative_action"] == 200
+    assert c9["lag3_capped_Tmax2"]["certified_rate"] <= 0.02
+    assert c9["lag3_capped_Tmax3"]["certified_rate"] <= 0.02
+
+
+def test_cross_hardware_validation_results() -> None:
+    xhw = json.loads((RESULTS / "cross_hardware_validation.json").read_text())
+    meta = xhw["metadata"]
+    assert meta["n_conditions"] == 46
+    assert set(meta["manufacturers"]) == {"IBM", "Rigetti", "Google"}
+    assert meta["total_heldout_shots"] == 2506528
+
+    # Rigetti reset intervention collapses lag-2 gain by >5x
+    rig = xhw["interventions"]["rigetti_reset_intervention"]
+    assert rig["without_resets_mean_lag2_gain_pp"] > 1.0
+    assert rig["with_resets_mean_lag2_gain_pp"] < 0.25
+    assert rig["without_resets_mean_r2"] > 1.8 * rig["with_resets_mean_r2"]
+
+    # Renewal outperforms MLE 2-state HMM on >= 44/46 conditions
+    wins = sum(
+        1 for c in xhw["conditions"]
+        if c["temporal_stats"]["ll_renewal"] < c["temporal_stats"]["ll_hmm"]
+    )
+    assert wins >= 44
+
+    # Predictive indicator ranking: predictive_logloss_gain leads across 46 conditions
+    inds = xhw["predictive_indicator_analysis"]["indicators"]
+    assert inds["predictive_logloss_gain"]["spearman_rho_abs_pp"] > 0.75
+    assert inds["predictive_logloss_gain"]["pearson_r_abs_pp"] > 0.75
+    assert inds["lag2_autocorr"]["spearman_rho_abs_pp"] > 0.70
+    assert inds["estimated_logical_regret_pp"]["spearman_rho_abs_pp"] > 0.55
+
+
+def test_adaptive_hardware_results() -> None:
+    hw = json.loads((RESULTS / "adaptive_hardware.json").read_text())
+    w24 = hw["willow2024"]
+    assert w24["n_memories"] == 12
+    assert w24["total_heldout_shots"] == 300000
+    assert w24["pooled_data_saving_ratio"] > 8.0
+    assert abs(w24["pooled_adaptive_vs_static"]["delta_pp"]) < 0.02
+    assert w24["selected_model_counts"]["static"] == 8
+
+    w26 = hw["willow2026"]
+    assert w26["SI1000"]["total_heldout_shots"] == 200000
+    assert w26["Freq"]["total_heldout_shots"] == 200000
+    assert w26["Freq"]["pooled_data_saving_ratio"] > 10.0
+
+    rep = hw["rep_d29"]
+    assert rep["n_test"] == 8192
+    assert rep["trajectory"][0]["n_cal_shots"] == 256
+    assert rep["trajectory"][0]["chosen_temporal_order"] == "lag1"
+    assert rep["trajectory"][0]["val_lag1_share_of_age_gain"] > 0.94
+
+
+def test_adaptive_surface_code_results() -> None:
+    surf = json.loads((RESULTS / "adaptive_surface_code.json").read_text())
+    sa = surf["stage_a_exact_d3"]
+    assert len(sa) == 6
+    # Exact d=3 p=0.01, q=0.002: >= 6x savings on lag2_v75_coupled over stat param stop
+    p10q2 = sa["p10_q02"]["targets"]["lag2_v75_coupled"]["policies"]
+    assert p10q2["decision_oriented"]["certified_rate"] == 1.0
+    assert p10q2["decision_oriented"]["coverage_rate"] >= 0.95
+    assert p10q2["info_gain_param_stop"]["median_cost"] / p10q2["decision_oriented"]["median_cost"] > 7.5
+    assert sa["p30_q02"]["targets"]["lag2_v75_indep"]["policies"]["fixed_short"]["certified_rate"] <= 0.05
+
+    sb = surf["stage_b_scalable"]
+    assert set(sb.keys()) == {"5", "7", "9", "11"}
+    for d_str in ("5", "7", "9", "11"):
+        targs = sb[d_str]["targets"]
+        # Decision-equivalent nominal_shared achieves >= 3.5x savings over stat param stop
+        nom = targs["nominal_shared"]["policies"]
+        assert nom["decision_oriented"]["certified_rate"] == 1.0
+        assert nom["info_gain_param_stop"]["median_cost"] / nom["decision_oriented"]["median_cost"] > 3.5
+        # Delayed lag2_indep achieves 100% cert and matches best-in-library held-out error
+        l2 = targs["lag2_indep"]["policies"]["decision_oriented"]
+        assert l2["certified_rate"] == 1.0
+        assert l2["mean_rel_excess_pct"] < 1.0
+    # Distance-11 lag2_indep held-out error drops below 0.5% under matched calibration vs >5% under fixed-short
+    d11_l2 = sb["11"]["targets"]["lag2_indep"]
+    assert d11_l2["heldout_best_in_library_pct"] < 0.5
+    assert d11_l2["policies"]["decision_oriented"]["mean_deployed_risk_pct"] < 0.5
+    assert d11_l2["policies"]["fixed_short"]["mean_deployed_risk_pct"] > 5.0
