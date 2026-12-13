@@ -26,8 +26,13 @@ from typing import Any
 
 import numpy as np
 from scipy.special import gammaln, logsumexp
+from scipy.stats import binomtest
 
-from renewal_qec.decision_risk import CrossDecodingRiskProblem, ExactCosetDecisionProblem
+from renewal_qec.decision_risk import (
+    CrossDecodingRiskProblem,
+    ExactCosetDecisionProblem,
+    clopper_pearson_upper,
+)
 
 
 @dataclass
@@ -285,3 +290,274 @@ class SequentialCertifier:
             adequacy_e_values=adeq_vals,
             worst_model=wc["worst_model"],
         )
+
+
+# =============================================================================
+# Low-Dimensional Sequential Model-Adequacy Guard (Experiment 15B)
+# =============================================================================
+
+
+def repetition3_lowdim_feature_matrix(horizon: int) -> tuple[np.ndarray, tuple[str, ...]]:
+    """Build bounded ``[0, 1]`` low-dimensional syndrome diagnostic feature matrix ``(4^T, K)``.
+
+    Bit layout matches ``exact_repetition3_syndrome_probs``:
+    for round ``r in 0..T-1``, bits ``(2*r)`` and ``(2*r+1)`` hold ``(y_{L,r}, y_{R,r})``
+    at bit shifts ``2*(T-1-r)+1`` (left) and ``2*(T-1-r)`` (right).
+
+    Features capture:
+      - Left and right marginal defect rates (readout asymmetry & marginal calibration)
+      - Simultaneous overlapping-check firing ``y_{L,r} y_{R,r}`` (middle-qubit / correlated fault)
+      - Cross-check lag-1 co-firing ``0.5*(y_{L,r} y_{R,r-1} + y_{R,r} y_{L,r-1})``
+      - Same-check lagged co-firing at lags ``k = 1 .. min(4, T-1)``
+      - Same-check triple-run indicator ``y_r y_{r-1} y_{r-2}`` (separates non-renewal / bursty
+        regimes from refractory renewal dynamics)
+      - Total active defect count squared normalized ``(sum y / (2T))^2`` (dispersion / mixture
+        overdispersion across shots, directly separating mixtures & persistent bursts!)
+    """
+    n_syn = 1 << (2 * horizon)
+    idx = np.arange(n_syn, dtype=np.int32)
+    y_l = np.zeros((n_syn, horizon), dtype=np.float64)
+    y_r = np.zeros((n_syn, horizon), dtype=np.float64)
+    for r in range(horizon):
+        shift = 2 * (horizon - 1 - r)
+        y_l[:, r] = (idx >> (shift + 1)) & 1
+        y_r[:, r] = (idx >> shift) & 1
+
+    feats: list[np.ndarray] = []
+    names: list[str] = []
+
+    # Check-change (detector) bits: d_0 = y_0, d_r = y_r XOR y_{r-1}
+    d_l = y_l.copy()
+    d_r = y_r.copy()
+    if horizon >= 2:
+        d_l[:, 1:] = np.abs(y_l[:, 1:] - y_l[:, :-1])
+        d_r[:, 1:] = np.abs(y_r[:, 1:] - y_r[:, :-1])
+
+    feats.append(d_l.mean(axis=1))
+    names.append("det_marg_L")
+    feats.append(d_r.mean(axis=1))
+    names.append("det_marg_R")
+    feats.append((d_l * d_r).mean(axis=1))
+    names.append("det_overlap_LR")
+    feats.append((y_l * y_r).mean(axis=1))
+    names.append("syn_overlap_LR")
+
+    if horizon >= 2:
+        cross1 = 0.5 * ((d_l[:, 1:] * d_r[:, :-1]).mean(axis=1) + (d_r[:, 1:] * d_l[:, :-1]).mean(axis=1))
+        feats.append(cross1)
+        names.append("det_cross_LR_lag1")
+
+    for k in range(1, min(5, horizon)):
+        lag_k = 0.5 * ((d_l[:, k:] * d_l[:, :-k]).mean(axis=1) + (d_r[:, k:] * d_r[:, :-k]).mean(axis=1))
+        feats.append(lag_k)
+        names.append(f"det_same_lag{k}")
+
+    if horizon >= 3:
+        trip = 0.5 * (
+            (d_l[:, 2:] * d_l[:, 1:-1] * d_l[:, :-2]).mean(axis=1)
+            + (d_r[:, 2:] * d_r[:, 1:-1] * d_r[:, :-2]).mean(axis=1)
+        )
+        feats.append(trip)
+        names.append("det_triple_run")
+
+    # Shot-level dispersion: detects overdispersion from mixtures & persistent bursts
+    shot_rate = 0.5 * (d_l.mean(axis=1) + d_r.mean(axis=1))
+    feats.append(shot_rate * shot_rate)
+    names.append("det_shot_rate_sq")
+
+    return np.column_stack(feats), tuple(names)
+
+
+@dataclass
+class LowDimAdequacyGuard:
+    """Anytime-valid low-dimensional model-adequacy check using exact Bernstein bounds.
+
+    For each candidate noise law ``m`` and each horizon ``T_a``, precomputes exact null
+    expectations ``mu[m, k]`` and exact null variances ``var[m, k]`` of bounded ``[0, 1]``
+    diagnostic syndrome statistics. At each sequential check ``t >= 1`` on cumulative
+    validation counts (ideally drawn from a validation split disjoint from fitting), spends
+    ``alpha_t = alpha_adequacy * 6 / (pi^2 * t^2)`` (Bonferroni across ``K`` features) and
+    applies the exact finite-sample two-sided Bernstein inequality for bounded ``[0, 1]``
+    random variables:
+
+        |bar_phi_k - mu_{m,k}| <= sqrt(2 * var_{m,k} * log(2/delta) / N) + log(2/delta) / (3 N).
+
+    Guarantees false-rejection probability ``<= alpha_adequacy`` uniformly over all ``t >= 1``
+    whenever the true law is ``theta_m``. Passing adequacy is necessary for safety, NOT proof
+    that the candidate family is correctly specified.
+    """
+
+    obs_probs_by_action: dict[str, np.ndarray]
+    horizons_by_action: dict[str, int]
+    alpha_adequacy: float = 0.01
+    feature_matrices: dict[str, np.ndarray] = field(init=False)
+    feature_names: dict[str, tuple[str, ...]] = field(init=False)
+    model_means: dict[str, np.ndarray] = field(init=False)
+    model_vars: dict[str, np.ndarray] = field(init=False)
+    cum_counts: dict[str, np.ndarray] = field(init=False)
+    rejected_models: np.ndarray = field(init=False)
+    n_checks: int = field(init=False, default=0)
+
+    def __post_init__(self) -> None:
+        if not (0.0 < self.alpha_adequacy < 1.0):
+            raise ValueError(f"alpha_adequacy must lie in (0, 1), got {self.alpha_adequacy}")
+        self.feature_matrices = {}
+        self.feature_names = {}
+        self.model_means = {}
+        self.model_vars = {}
+        n_models = None
+        for akey, mat in self.obs_probs_by_action.items():
+            p = np.asarray(mat, dtype=np.float64)
+            n_models = p.shape[0]
+            h = int(self.horizons_by_action[akey])
+            fmat, fnames = repetition3_lowdim_feature_matrix(h)
+            if fmat.shape[0] != p.shape[1]:
+                raise ValueError(f"Action {akey}: feature matrix rows {fmat.shape[0]} != alphabet {p.shape[1]}")
+            means = p @ fmat  # (M, K)
+            means_sq = p @ (fmat * fmat)  # (M, K)
+            variances = np.maximum(means_sq - means * means, 0.0)
+            self.feature_matrices[akey] = fmat
+            self.feature_names[akey] = fnames
+            self.model_means[akey] = means
+            self.model_vars[akey] = variances
+        assert n_models is not None
+        self.n_models = n_models
+        self.reset()
+
+    def reset(self) -> None:
+        self.cum_counts = {}
+        self.rejected_models = np.zeros(self.n_models, dtype=bool)
+        self.n_checks = 0
+
+    def update_and_check(self, action_key: str, bin_counts: np.ndarray) -> dict[str, Any]:
+        """Update cumulative counts for ``action_key`` and run an alpha-spent adequacy check."""
+        c = np.asarray(bin_counts, dtype=np.float64)
+        if action_key not in self.cum_counts:
+            self.cum_counts[action_key] = c.copy()
+        else:
+            self.cum_counts[action_key] = self.cum_counts[action_key] + c
+
+        self.n_checks += 1
+        # Alpha-spending across sequential checks t = 1, 2, ... (sum 6/(pi^2 t^2) = 1)
+        alpha_t = self.alpha_adequacy * (6.0 / (np.pi * np.pi * float(self.n_checks * self.n_checks)))
+        # Allocate equally across active horizons currently observed
+        n_active_h = len(self.cum_counts)
+        max_z_ratios = np.zeros(self.n_models, dtype=np.float64)
+
+        for akey, cnt in self.cum_counts.items():
+            n_obs = float(cnt.sum())
+            if n_obs <= 0.0:
+                continue
+            fmat = self.feature_matrices[akey]
+            k_dim = fmat.shape[1]
+            emp_mean = (cnt @ fmat) / n_obs  # (K,)
+            delta = alpha_t / float(n_active_h * k_dim)
+            log_term = float(np.log(2.0 / max(delta, 1e-300)))
+            mu = self.model_means[akey]  # (M, K)
+            var = self.model_vars[akey]  # (M, K)
+            # Exact two-sided Bernstein radius for bounded [0, 1] variables
+            rad = np.sqrt(2.0 * var * log_term / n_obs) + (log_term / (3.0 * n_obs))
+            diff = np.abs(emp_mean[None, :] - mu)
+            viol = diff > rad
+            self.rejected_models |= np.any(viol, axis=1)
+            ratios = np.max(diff / np.maximum(rad, 1e-15), axis=1)
+            max_z_ratios = np.maximum(max_z_ratios, ratios)
+
+        adequate_indices = np.where(~self.rejected_models)[0].astype(int)
+        return {
+            "adequacy_passed": bool(adequate_indices.size > 0),
+            "adequate_models": adequate_indices,
+            "rejected_models": np.where(self.rejected_models)[0].astype(int),
+            "max_ratio_to_radius": max_z_ratios,
+            "n_checks": self.n_checks,
+        }
+
+
+# =============================================================================
+# Model-Free Reference-Decoder Disagreement Safety Guard (Proposition S3)
+# =============================================================================
+
+
+@dataclass
+class ReferenceDecoderSafetyGuard:
+    """Model-free reference-decoder safety bound (Proposition S3).
+
+    For logical block-error loss and ANY physical noise distribution P,
+        R_P(delta_1) - R_P(delta_0) <= P(delta_1(Y) != delta_0(Y)).
+
+    Given an independent unlabeled calibration-validation batch of disagreement bits
+    ``dis = (pred_cand != pred_ref)``, computes an exact Clopper-Pearson upper confidence
+    bound ``U_dis`` (with optional alpha-spending for repeated sequential checks) and
+    approves deployment of ``delta_1`` only when ``U_dis <= eps_safe``.
+    """
+
+    eps_safe: float = 0.01
+    alpha_safe: float = 0.05
+    sequential: bool = False
+    n_checks: int = field(init=False, default=0)
+
+    def reset(self) -> None:
+        self.n_checks = 0
+
+    def evaluate(
+        self,
+        disagreement_count: int,
+        n_val: int,
+        step: int | None = None,
+    ) -> dict[str, Any]:
+        """Evaluate whether ``U_dis <= eps_safe`` on ``n_val`` independent unlabeled shots."""
+        self.n_checks = int(step) if step is not None else (self.n_checks + 1)
+        if self.sequential:
+            alpha_t = self.alpha_safe * (6.0 / (np.pi * np.pi * float(self.n_checks * self.n_checks)))
+        else:
+            alpha_t = self.alpha_safe
+
+        p_hat = float(disagreement_count) / float(max(n_val, 1))
+        u_dis = clopper_pearson_upper(int(disagreement_count), int(n_val), alpha_t)
+        deploy = bool(u_dis <= self.eps_safe)
+        return {
+            "deploy_candidate": deploy,
+            "fallback_to_reference": not deploy,
+            "disagreement_count": int(disagreement_count),
+            "n_val": int(n_val),
+            "p_hat_dis": p_hat,
+            "u_dis": u_dis,
+            "eps_safe": self.eps_safe,
+            "alpha_used": alpha_t,
+            "reason": "safe_within_disagreement_bound" if deploy else "disagreement_exceeds_safe_tolerance",
+        }
+
+
+def labeled_calibration_gate(
+    err_ref: np.ndarray,
+    err_cand: np.ndarray,
+    alpha: float = 0.05,
+    min_gain: float = 0.0,
+) -> dict[str, Any]:
+    """Optional separate small-budget labeled calibration gate (never touches held-out test labels!).
+
+    Tests whether candidate decoder ``cand`` significantly outperforms reference ``ref``
+    on paired labeled calibration validation shots using an exact one-sided McNemar
+    binomial test on discordant outcomes ``(rescued, spoiled)``.
+    """
+    er = (np.asarray(err_ref) != 0).astype(np.uint8)
+    ec = (np.asarray(err_cand) != 0).astype(np.uint8)
+    n = len(er)
+    rescued = int(np.sum((er == 1) & (ec == 0)))
+    spoiled = int(np.sum((er == 0) & (ec == 1)))
+    n_disc = rescued + spoiled
+    gain = float(er.mean() - ec.mean())
+    if n_disc == 0:
+        p_val = 1.0
+    else:
+        p_val = float(binomtest(rescued, n_disc, p=0.5, alternative="greater").pvalue)
+    deploy = bool(gain > min_gain and p_val <= alpha)
+    return {
+        "deploy_candidate": deploy,
+        "n_labeled_cal": n,
+        "rescued": rescued,
+        "spoiled": spoiled,
+        "cal_gain_pp": 100.0 * gain,
+        "one_sided_mcnemar_p": p_val,
+        "alpha": alpha,
+    }

@@ -119,7 +119,12 @@ renewal-qec fetch-zenodo --record-id 25070105 --dest data/zenodo --import-data-d
 | [`experiments/11_adaptive_surface_code.py`](experiments/11_adaptive_surface_code.py) | Adaptive calibration on rotated surface codes: Stage A exact $d=3$ FWHT & Stage B scalable $d=5$–$11$ `FastExchange` (Section F.5, Fig. S10c, Table S26) | `python experiments/11_adaptive_surface_code.py --distances 3 --quick` |
 | [`experiments/12_adaptive_hardware.py`](experiments/12_adaptive_hardware.py) | Retrospective sequential adaptive calibration on 2024 & 2026 Google Willow memories and 72Q $d=29$ repetition code (Section F.6, Fig. S10d, Table S27) | `python experiments/12_adaptive_hardware.py --help` |
 | [`experiments/13_adaptive_robustness.py`](experiments/13_adaptive_robustness.py) | Nine adaptive-calibration stress tests: non-renewal misspecification, off-grid laws, unknown readout, adversarial priors, $c_0$/$N_a$/$\varepsilon$ sweeps, 9,000-run optional-stopping coverage & horizon-capped abstention (Section F.7, Fig. S11, Table S28) | `python experiments/13_adaptive_robustness.py --quick` |
-| [`experiments/14_cross_hardware_benchmark.py`](experiments/14_cross_hardware_benchmark.py) | Standardized 46-condition cross-hardware benchmark (2.51M held-out shots across IBM Heron, Rigetti Ankaa-2 reset intervention, & Google Willow static/dynamic/stability; Section G, Fig. S12, Tables S29–S30) | `python experiments/14_cross_hardware_benchmark.py --help` |
+| [`experiments/14_cross_hardware_benchmark.py`](experiments/14_cross_hardware_benchmark.py) | Standardized 46-condition cross-hardware benchmark (2.51M held-out shots across IBM Heron, Rigetti Ankaa-2 reset intervention, & Google Willow static/dynamic/stability; Section G.1–G.4, Fig. S13, Tables S30–S31) | `python experiments/14_cross_hardware_benchmark.py --help` |
+| [`experiments/15_robust_adaptive_calibration.py`](experiments/15_robust_adaptive_calibration.py) | Misspecification-robust adaptive calibration (heterogeneous library, low-dim Bernstein adequacy guard, Proposition S3 disagreement safety guard, withheld OOF generators, conventional TV/KL/param-tol stopping baselines & 38-condition hardware safety suite; Section F.8, Fig. S12, Table S29) | `python experiments/15_robust_adaptive_calibration.py --quick` |
+| [`experiments/16_risk_matrix_and_info_lower_bound.py`](experiments/16_risk_matrix_and_info_lower_bound.py) | Theorem S4 uncertainty-aware marginal vs. paired cross-decoding risk certification ($d=5,7$ across $N=2\text{k},8\text{k},32\text{k}$ + $d=11$ sample-complexity audit) & Theorem S5 sequential KL calibration cost lower bounds (Section F.9, Fig. S12, Table S29) | `python experiments/16_risk_matrix_and_info_lower_bound.py --quick` |
+| [`experiments/17_nested_cross_hardware.py`](experiments/17_nested_cross_hardware.py) | Chronological 40/20/40 nested cross-hardware evaluation, IBM snapshot-level cluster bootstrap, & 9 strictly untouched confirmatory IBM configurations (54 snapshots, 967k test shots; Section G.5, Fig. S14a, Table S32) | `python experiments/17_nested_cross_hardware.py --help` |
+| [`experiments/18_rigetti_reset_intervention.py`](experiments/18_rigetti_reset_intervention.py) | Rigetti Ankaa-2 unpaired-between-arms difference-in-differences reset interaction $\Delta_{\mathrm{reset}}(r)$, circuit-native `M(p)` lag-2 readout decomposition, IQ stratification, & true per-shot soft-IQ MWPM control (Section G.6, Fig. S14b) | `python experiments/18_rigetti_reset_intervention.py --help` |
+| [`experiments/19_conditional_hardware_prediction.py`](experiments/19_conditional_hardware_prediction.py) | Within-vendor, LOPO (8 devices), LOCFO (5 families), & incremental $\Delta R^2$ prediction; Google dynamic phase decomposition; capacity-matched $K\in\{2,4,8\}$ Baum–Welch EM HMM vs. renewal forecasting (Section G.7, Fig. S14c,d, Table S33) | `python experiments/19_conditional_hardware_prediction.py --help` |
 
 ### Figure & Table Generation Pipeline
 
@@ -129,6 +134,7 @@ All quantitative figures and supplementary tables can be regenerated directly fr
 python scripts/make_main_figures.py --out-dir figures_reproduced
 python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 python scripts/make_fig6_adaptive_calibration.py --out-dir figures_reproduced
+python scripts/make_supplementary_consolidation_figures.py --out-dir figures_reproduced
 python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 ```
 
@@ -142,12 +148,12 @@ Raw superconducting hardware datasets are hosted publicly on Zenodo: Google Quan
 renewal-qec/
 ├── src/renewal_qec/        # Installable Python library & CLI (including adaptive calibration)
 ├── configs/                # Experiment YAML configurations (adaptive_calibration.yaml)
-├── experiments/            # Reproducible paper experiment scripts (01–14)
+├── experiments/            # Reproducible paper experiment scripts (01–19)
 ├── scripts/                # Direct JSON-to-figure and JSON-to-table generators
 ├── lean/                   # Machine-checked Lean 4 formalization of analytical theorems
 ├── tests/                  # API, adaptive invariants, archived-result & live regeneration tests
 ├── results/                # Compact structured JSON summaries
-├── figures/                # All 5 main & 12 supplementary vector PDFs (+ Figure 1 PNG)
+├── figures/                # All 5 main & 14 supplementary vector PDFs (+ Figure 1 PNG)
 ├── manuscript/             # Compiled manuscript PDF
 ├── REPRODUCIBILITY.md      # Complete figure/table/theorem provenance map
 └── requirements-lock.txt   # Exact pinned environment versions

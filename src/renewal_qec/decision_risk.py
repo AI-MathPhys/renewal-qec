@@ -28,6 +28,8 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+from scipy.optimize import minimize_scalar
+from scipy.stats import beta as beta_dist
 
 
 def _normalize_posterior(posterior: np.ndarray) -> np.ndarray:
@@ -434,3 +436,385 @@ class CrossDecodingRiskProblem:
             "worst_model": int(idx[worst_local]),
             "selected_decoder": self.select_decoder(posterior),
         }
+
+
+def clopper_pearson_bounds(k: int, n: int, alpha_two_sided: float) -> tuple[float, float]:
+    """Exact two-sided Clopper-Pearson confidence interval ``[L, H]`` for ``Binomial(n, p)``."""
+    if n <= 0:
+        return 0.0, 1.0
+    a2 = 0.5 * alpha_two_sided
+    lo = 0.0 if k <= 0 else float(beta_dist.ppf(a2, k, n - k + 1))
+    hi = 1.0 if k >= n else float(beta_dist.ppf(1.0 - a2, k + 1, n - k))
+    return lo, hi
+
+
+def clopper_pearson_upper(k: int, n: int, alpha_one_sided: float) -> float:
+    """Exact one-sided Clopper-Pearson upper confidence bound at miscoverage ``alpha_one_sided``."""
+    if n <= 0 or k >= n:
+        return 1.0
+    return float(beta_dist.ppf(1.0 - alpha_one_sided, k + 1, n - k))
+
+
+def clopper_pearson_lower(k: int, n: int, alpha_one_sided: float) -> float:
+    """Exact one-sided Clopper-Pearson lower confidence bound at miscoverage ``alpha_one_sided``."""
+    if n <= 0 or k <= 0:
+        return 0.0
+    return float(beta_dist.ppf(alpha_one_sided, k, n - k + 1))
+
+
+@dataclass
+class UncertainCrossDecodingRiskProblem(CrossDecodingRiskProblem):
+    """Cross-decoding risk problem incorporating finite-sample risk-estimation uncertainty.
+
+    Constructed from an independent risk-estimation split of ``n_shots`` paired simulated
+    shots per generating law ``i`` (evaluated identically across all candidate decoders ``j``).
+
+    Provides two simultaneous ``(1 - alpha_risk)`` non-asymptotic bounds:
+      1. ``marginal``: simultaneous Clopper-Pearson intervals ``L[i, j] <= R[i, j] <= H[i, j]``.
+      2. ``paired``: sharper simultaneous paired-difference upper bounds
+         ``U_pair[i, j, k] >= R[i, j] - R[i, k]`` computed from discordant shot counts
+         ``(n_10, n_01)`` on identical shots, combined with simultaneous lower bounds
+         ``L[i, k] <= R[i, k]``.
+
+    Also supports the combined absolute+relative criterion
+        ``R[i, j] - min_k R[i, k] <= eps_abs + eps_rel * min_k R[i, k]``,
+    which removes zero-risk ambiguity cleanly.
+    """
+
+    n_shots: int = 0
+    error_counts: np.ndarray | None = None
+    discordant_10: np.ndarray | None = None  # shape (M, J, J): j wrong & k right
+    discordant_01: np.ndarray | None = None  # shape (M, J, J): j right & k wrong
+    alpha_risk: float = 0.025
+    bound_mode: str = "paired"  # "paired" | "marginal" | "plugin"
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        if not (0.0 < self.alpha_risk < 1.0):
+            raise ValueError(f"alpha_risk must lie in (0, 1), got {self.alpha_risk}")
+        if self.n_shots <= 0:
+            raise ValueError("n_shots must be positive for UncertainCrossDecodingRiskProblem")
+        m, j = self.n_models, self.n_decoders
+        if self.error_counts is None:
+            self.error_counts = np.rint(self.risk_matrix * self.n_shots).astype(int)
+        else:
+            self.error_counts = np.asarray(self.error_counts, dtype=int)
+
+        # 1. Marginal simultaneous bounds [L_marg, H_marg] at total level alpha_risk
+        alpha_cell_marg = self.alpha_risk / float(m * j)
+        self.L_marg = np.zeros((m, j), dtype=np.float64)
+        self.H_marg = np.ones((m, j), dtype=np.float64)
+        for ii in range(m):
+            for jj in range(j):
+                lo, hi = clopper_pearson_bounds(int(self.error_counts[ii, jj]), self.n_shots, alpha_cell_marg)
+                self.L_marg[ii, jj] = lo
+                self.H_marg[ii, jj] = hi
+        self.min_L_marg = self.L_marg.min(axis=1)
+
+        # 2. Paired simultaneous bounds: allocate alpha_risk/2 to lower bounds L_pair[i,k]
+        #    and alpha_risk/2 to all M*J*(J-1) paired differences U_pair[i,j,k] >= R[i,j] - R[i,k].
+        alpha_lo_pair = (0.5 * self.alpha_risk) / float(m * j)
+        self.L_pair = np.zeros((m, j), dtype=np.float64)
+        for ii in range(m):
+            for jj in range(j):
+                self.L_pair[ii, jj] = clopper_pearson_lower(int(self.error_counts[ii, jj]), self.n_shots, alpha_lo_pair)
+        self.min_L_pair = self.L_pair.min(axis=1)
+
+        self.U_diff_pair = np.zeros((m, j, j), dtype=np.float64)
+        if self.discordant_10 is not None and self.discordant_01 is not None and j > 1:
+            d10 = np.asarray(self.discordant_10, dtype=int)
+            d01 = np.asarray(self.discordant_01, dtype=int)
+            self.discordant_10 = d10
+            self.discordant_01 = d01
+            # For each ordered pair (j != k), bound p_+ - p_- <= U_CP(n_10; delta/2) - L_CP(n_01; delta/2)
+            # where delta = (alpha_risk / 2) / (M * J * (J - 1)).
+            delta_pair = (0.5 * self.alpha_risk) / float(m * j * (j - 1))
+            for ii in range(m):
+                for jj in range(j):
+                    for kk in range(j):
+                        if jj == kk:
+                            self.U_diff_pair[ii, jj, kk] = 0.0
+                        else:
+                            u_pos = clopper_pearson_upper(int(d10[ii, jj, kk]), self.n_shots, 0.5 * delta_pair)
+                            l_neg = clopper_pearson_lower(int(d01[ii, jj, kk]), self.n_shots, 0.5 * delta_pair)
+                            self.U_diff_pair[ii, jj, kk] = max(0.0, u_pos - l_neg)
+        else:
+            # Fallback if paired counts were not provided: H_marg[i,j] - L_marg[i,k]
+            for ii in range(m):
+                for jj in range(j):
+                    for kk in range(j):
+                        self.U_diff_pair[ii, jj, kk] = 0.0 if jj == kk else max(0.0, self.H_marg[ii, jj] - self.L_marg[ii, kk])
+
+    @classmethod
+    def from_error_outcomes(
+        cls,
+        error_outcomes: np.ndarray,
+        model_names: tuple[str, ...] | None = None,
+        decoder_names: tuple[str, ...] | None = None,
+        alpha_risk: float = 0.025,
+        bound_mode: str = "paired",
+    ) -> "UncertainCrossDecodingRiskProblem":
+        """Build directly from boolean/uint8 shot error tensor ``(M, J, N_shots)``."""
+        e = (np.asarray(error_outcomes) != 0).astype(np.uint8)
+        if e.ndim != 3:
+            raise ValueError(f"Expected 3D tensor (M, J, N_shots), got shape {e.shape}")
+        m, j, n = e.shape
+        counts = e.sum(axis=2, dtype=int)
+        rmat = counts.astype(np.float64) / float(n)
+        d10 = np.zeros((m, j, j), dtype=int)
+        d01 = np.zeros((m, j, j), dtype=int)
+        for ii in range(m):
+            ei = e[ii]  # (J, N)
+            for jj in range(j):
+                for kk in range(j):
+                    if jj != kk:
+                        d10[ii, jj, kk] = int(np.sum((ei[jj] == 1) & (ei[kk] == 0)))
+                        d01[ii, jj, kk] = int(np.sum((ei[jj] == 0) & (ei[kk] == 1)))
+        return cls(
+            risk_matrix=rmat,
+            model_names=model_names,
+            decoder_names=decoder_names,
+            n_shots=n,
+            error_counts=counts,
+            discordant_10=d10,
+            discordant_01=d01,
+            alpha_risk=alpha_risk,
+            bound_mode=bound_mode,
+        )
+
+    def worst_case_regret_uncertain(
+        self,
+        posterior: np.ndarray,
+        confidence_set: np.ndarray | list[int],
+        eps_rel: float = 0.10,
+        eps_abs: float = 0.0,
+        mode: str | None = None,
+    ) -> dict[str, Any]:
+        """Evaluate uncertainty-aware worst-case excess risk over ``confidence_set``.
+
+        Checks both the pure relative bound ``U_rel`` and the combined criterion
+            ``U_abs_i <= eps_abs + eps_rel * L_star_i`` for all ``i in C_t``.
+        """
+        idx = np.asarray(confidence_set, dtype=int)
+        j_sel = self.select_decoder(posterior)
+        use_mode = self.bound_mode if mode is None else mode
+        if idx.size == 0:
+            return {
+                "valid_set": False,
+                "mode": use_mode,
+                "selected_decoder": j_sel,
+                "worst_abs": float("inf"),
+                "worst_rel": float("inf"),
+                "combined_certified": False,
+                "combined_max_violation": float("inf"),
+                "worst_model": None,
+            }
+
+        if use_mode == "plugin":
+            wc = super().worst_case_regret(posterior, idx, relative=True)
+            abs_sub = self.excess_risks(posterior)[idx]
+            l_star = self.bayes_risk[idx]
+            viol = abs_sub - (eps_abs + eps_rel * l_star)
+            return {
+                "valid_set": True,
+                "mode": "plugin",
+                "selected_decoder": j_sel,
+                "worst_abs": float(wc["worst_abs"]),
+                "worst_rel": float(wc["worst_rel"]),
+                "combined_certified": bool(np.all(viol <= 1e-15)),
+                "combined_max_violation": float(np.max(viol)),
+                "worst_model": wc["worst_model"],
+            }
+
+        if use_mode == "marginal":
+            l_star = self.min_L_marg[idx]
+            abs_ub = np.maximum(self.H_marg[idx, j_sel] - l_star, 0.0)
+        elif use_mode == "paired":
+            l_star = self.min_L_pair[idx]
+            # R[i, j_sel] - min_k R[i, k] = max_k (R[i, j_sel] - R[i, k]) <= max_k U_diff_pair[i, j_sel, k]
+            abs_ub = np.max(self.U_diff_pair[idx, j_sel, :], axis=1)
+        else:
+            raise ValueError(f"Unknown bound_mode: {use_mode}")
+
+        rel_ub = np.where(l_star > self.zero_risk_tol, abs_ub / np.maximum(l_star, 1e-30), np.where(abs_ub <= self.zero_risk_tol, 0.0, np.inf))
+        viol = abs_ub - (eps_abs + eps_rel * l_star)
+        worst_local = int(np.argmax(viol))
+        return {
+            "valid_set": True,
+            "mode": use_mode,
+            "selected_decoder": j_sel,
+            "worst_abs": float(np.max(abs_ub)),
+            "worst_rel": float(np.max(rel_ub)),
+            "min_oracle_lb": float(np.min(l_star)),
+            "combined_certified": bool(np.all(viol <= 1e-15)),
+            "combined_max_violation": float(np.max(viol)),
+            "worst_model": int(idx[worst_local]),
+        }
+
+    def worst_case_regret(
+        self,
+        posterior: np.ndarray,
+        confidence_set: np.ndarray | list[int],
+        relative: bool = True,
+        zero_risk_abs_tol: float | None = None,
+    ) -> dict[str, Any]:
+        """Drop-in override for ``SequentialCertifier`` respecting ``self.bound_mode``."""
+        if self.bound_mode == "plugin":
+            return super().worst_case_regret(posterior, confidence_set, relative=relative, zero_risk_abs_tol=zero_risk_abs_tol)
+        u = self.worst_case_regret_uncertain(posterior, confidence_set, mode=self.bound_mode)
+        if not u["valid_set"]:
+            return {
+                "valid_set": False,
+                "worst_abs": float("inf"),
+                "worst_rel": float("inf"),
+                "has_zero_bayes_risk": False,
+                "worst_zero_risk_abs": float("inf"),
+                "bound": float("inf"),
+                "worst_model": None,
+                "selected_decoder": u["selected_decoder"],
+            }
+        has_zero = bool(u["min_oracle_lb"] <= self.zero_risk_tol)
+        bound = float(u["worst_rel"]) if relative else float(u["worst_abs"])
+        return {
+            "valid_set": True,
+            "worst_abs": float(u["worst_abs"]),
+            "worst_rel": float(u["worst_rel"]),
+            "has_zero_bayes_risk": has_zero,
+            "worst_zero_risk_abs": float(u["worst_abs"]) if has_zero else 0.0,
+            "bound": bound,
+            "worst_model": u["worst_model"],
+            "selected_decoder": u["selected_decoder"],
+        }
+
+
+# =============================================================================
+# Information-Theoretic Calibration Cost Lower Bound (Theorem S5)
+# =============================================================================
+
+
+def binary_kl(p: float, q: float) -> float:
+    """Exact binary KL divergence ``kl(p, q) = p log(p/q) + (1-p) log((1-p)/(1-q))``."""
+    p = float(np.clip(p, 0.0, 1.0))
+    q = float(np.clip(q, 0.0, 1.0))
+    if p == q:
+        return 0.0
+    if (p > 0.0 and q == 0.0) or (p < 1.0 and q == 1.0):
+        return float("inf")
+    t1 = 0.0 if p == 0.0 else p * float(np.log(p / q))
+    t2 = 0.0 if p == 1.0 else (1.0 - p) * float(np.log((1.0 - p) / (1.0 - q)))
+    return max(0.0, t1 + t2)
+
+
+def kl_divergence(p: np.ndarray, q: np.ndarray) -> float:
+    """Exact discrete KL divergence ``D_KL(P || Q)`` in nats."""
+    pa = np.asarray(p, dtype=np.float64)
+    qa = np.asarray(q, dtype=np.float64)
+    pa = pa / pa.sum()
+    qa = qa / qa.sum()
+    pos = pa > 0.0
+    if np.any(qa[pos] <= 0.0):
+        return float("inf")
+    return float(max(0.0, np.sum(pa[pos] * np.log(pa[pos] / qa[pos]))))
+
+
+def pairwise_minimax_excess_risk(
+    decision_problem: ExactCosetDecisionProblem | CrossDecodingRiskProblem,
+    idx_a: int,
+    idx_b: int,
+    relative: bool = True,
+) -> float:
+    """Exact minimax (relative or absolute) excess risk between two models over all randomized rules.
+
+    By von Neumann's minimax theorem, for two models ``A, B`` with weights
+    ``w_A = 1 / R_A^*`` (relative) or ``1`` (absolute), the minimax excess risk equals
+    ``max_{lam in [0, 1]} G_weighted(lam * e_A + (1 - lam) * e_B)``.
+    If this value exceeds ``tolerance``, the sets of ``tolerance``-acceptable recovery rules
+    under ``A`` and ``B`` are strictly disjoint (even allowing randomized decoders!).
+    """
+    if isinstance(decision_problem, ExactCosetDecisionProblem):
+        wa = decision_problem.weights[idx_a]  # (S, L)
+        wb = decision_problem.weights[idx_b]  # (S, L)
+        sa = (1.0 / decision_problem.bayes_risk[idx_a]) if (relative and decision_problem.bayes_risk[idx_a] > 1e-15) else 1.0
+        sb = (1.0 / decision_problem.bayes_risk[idx_b]) if (relative and decision_problem.bayes_risk[idx_b] > 1e-15) else 1.0
+        max_a = wa.max(axis=1)
+        max_b = wb.max(axis=1)
+
+        def _dual(lam: float) -> float:
+            mix = lam * sa * wa + (1.0 - lam) * sb * wb
+            return float(np.sum(lam * sa * max_a + (1.0 - lam) * sb * max_b - mix.max(axis=1)))
+
+        res = minimize_scalar(lambda x: -_dual(x), bounds=(0.0, 1.0), method="bounded", options={"xatol": 1e-12})
+        return float(max(0.0, -res.fun))
+
+    # CrossDecodingRiskProblem: exact minimax over randomized library decoders
+    ra = decision_problem.risk_matrix[idx_a] - decision_problem.bayes_risk[idx_a]
+    rb = decision_problem.risk_matrix[idx_b] - decision_problem.bayes_risk[idx_b]
+    if relative:
+        ra = ra / max(float(decision_problem.bayes_risk[idx_a]), 1e-15)
+        rb = rb / max(float(decision_problem.bayes_risk[idx_b]), 1e-15)
+
+    def _dual_lib(lam: float) -> float:
+        return float(np.min(lam * ra + (1.0 - lam) * rb))
+
+    res = minimize_scalar(lambda x: -_dual_lib(x), bounds=(0.0, 1.0), method="bounded", options={"xatol": 1e-12})
+    return float(max(0.0, -res.fun))
+
+
+def calibration_cost_lower_bound(
+    obs_probs_by_action: dict[str, np.ndarray],
+    action_costs: dict[str, float],
+    action_batch_sizes: dict[str, int],
+    idx_a: int,
+    idx_b: int,
+    alpha: float = 0.05,
+    beta: float = 0.0,
+) -> dict[str, Any]:
+    """Sequential KL change-of-measure lower bound on expected calibration cost (Theorem S5).
+
+    For two laws ``A, B`` with disjoint ``tolerance``-acceptable recovery sets, any
+    ``(alpha, beta)``-sound adaptive calibration rule satisfies:
+        ``E_A[C] >= kl(1 - alpha - beta, alpha) / max_a [I_a(A, B) / c(a)]``,
+    where ``I_a(A, B) = N_a * D_KL(P_A^{(T_a)} || P_B^{(T_a)})`` and ``c(a) = N_a * (T_a + c_0)``.
+    Note ``N_a`` cancels in the information rate ``I_a / c(a) = D_KL(P_A^{(T_a)} || P_B^{(T_a)}) / (T_a + c_0)``.
+    """
+    p_succ = 1.0 - alpha - beta
+    if p_succ <= alpha:
+        kl_num = 0.0
+    else:
+        kl_num = binary_kl(p_succ, alpha)
+
+    per_action: dict[str, dict[str, float]] = {}
+    best_rate = 0.0
+    best_action = None
+    for akey, mat in obs_probs_by_action.items():
+        d_kl_1shot = kl_divergence(mat[idx_a], mat[idx_b])
+        n_a = float(action_batch_sizes[akey])
+        c_a = float(action_costs[akey])
+        info_batch = n_a * d_kl_1shot
+        rate = info_batch / c_a if c_a > 0.0 else 0.0
+        per_action[akey] = {
+            "kl_1shot_nats": d_kl_1shot,
+            "kl_batch_nats": info_batch,
+            "cost": c_a,
+            "info_per_cost_nats_per_round": rate,
+        }
+        if rate > best_rate:
+            best_rate = rate
+            best_action = akey
+
+    if best_rate <= 0.0:
+        lb = float("inf") if kl_num > 0.0 else 0.0
+    elif not np.isfinite(best_rate):
+        lb = 0.0
+    else:
+        lb = float(kl_num / best_rate)
+
+    return {
+        "alpha": alpha,
+        "beta": beta,
+        "kl_numerator": kl_num,
+        "max_info_per_cost": best_rate,
+        "best_action": best_action,
+        "expected_cost_lower_bound": lb,
+        "per_action": per_action,
+    }

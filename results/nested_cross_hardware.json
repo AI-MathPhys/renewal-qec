@@ -1,0 +1,2733 @@
+{
+  "metadata": {
+    "script": "experiments/17_nested_cross_hardware.py",
+    "partition_scheme": "chronological_40_fit_20_select_40_final_test",
+    "seed": 20261219,
+    "elapsed_sec": 388.3570535182953
+  },
+  "summary": {
+    "ibm_nested_retrospective_12c": {
+      "n_conditions": 12,
+      "total_final_test_shots": 1823966,
+      "mean_fixed_order2_gain_pp": 0.25464691451139915,
+      "mean_fixed_order3_gain_pp": 0.3399261787631911,
+      "mean_frozen_unlabeled_gain_pp": 0.21989919619272016,
+      "mean_frozen_val_labeled_gain_pp": 0.30873760401775924,
+      "mean_retrospective_oracle_gain_pp": 0.36872021670357064,
+      "cluster_ci_positive_count_unlabeled": 8,
+      "cluster_ci_positive_count_val_labeled": 8
+    },
+    "ibm_untouched_confirmatory_9c": {
+      "n_conditions": 9,
+      "total_final_test_shots": 966868,
+      "mean_fixed_order2_gain_pp": 0.21367379646671436,
+      "mean_fixed_order3_gain_pp": 0.2602042499061795,
+      "mean_frozen_unlabeled_gain_pp": 0.20714965087752202,
+      "mean_frozen_val_labeled_gain_pp": 0.27963146577136305,
+      "mean_retrospective_oracle_gain_pp": 0.30856215141448756,
+      "cluster_ci_positive_count_unlabeled": 6,
+      "cluster_ci_positive_count_val_labeled": 5
+    },
+    "rigetti_nested_10c": {
+      "without_resets_mean_unlabeled_pp": 1.147499999999999,
+      "without_resets_mean_val_labeled_pp": 1.116499999999999,
+      "with_resets_mean_unlabeled_pp": 0.0,
+      "with_resets_mean_val_labeled_pp": 0.09000000000000008
+    },
+    "google_nested": {
+      "n_conditions": 16,
+      "mean_fixed_spitz_gain_pp": -0.13000000000000034,
+      "mean_frozen_unlabeled_gain_pp": 0.0006249999999999312,
+      "mean_frozen_val_labeled_gain_pp": -0.0003124999999999656
+    }
+  },
+  "ibm_conditions": [
+    {
+      "condition_id": "ibm_kingston_d5_r5",
+      "manufacturer": "IBM",
+      "device": "ibm_kingston",
+      "config": "d5_r5",
+      "distance": 5,
+      "rounds": 5,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 8,
+      "n_chains": 76,
+      "n_final_test_shots": 331006,
+      "selection_counts_unlabeled": {
+        "1": 16,
+        "2": 25,
+        "3": 35
+      },
+      "selection_counts_val_labeled": {
+        "1": 57,
+        "2": 4,
+        "3": 15
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 331006,
+        "ref_err_pct": 1.9368228974701367,
+        "cand_err_pct": 1.602387872123164,
+        "gain_pp": 0.3344350253469728,
+        "rel_gain_pct": 17.267197005147413,
+        "cluster_ci95_pp": [
+          0.14928795616427887,
+          0.6352164075133802
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.22597432024169184,
+          0.456797583081571
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 331006,
+        "ref_err_pct": 1.9368228974701367,
+        "cand_err_pct": 1.4742935173380542,
+        "gain_pp": 0.46252938013208245,
+        "rel_gain_pct": 23.880829823740456,
+        "cluster_ci95_pp": [
+          0.24740886198131704,
+          0.8604713710795202
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.32174471299093654,
+          0.6253851963746223
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 331006,
+        "ref_err_pct": 1.9368228974701367,
+        "cand_err_pct": 1.5857718591203784,
+        "gain_pp": 0.35105103834975826,
+        "rel_gain_pct": 18.125097488691324,
+        "cluster_ci95_pp": [
+          0.15796474891918855,
+          0.6326531663272739
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.24108006042296076,
+          0.47493202416918423
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 331006,
+        "ref_err_pct": 1.9368228974701367,
+        "cand_err_pct": 1.509036089980242,
+        "gain_pp": 0.4277868074898947,
+        "rel_gain_pct": 22.087037903603193,
+        "cluster_ci95_pp": [
+          0.2207549686541283,
+          0.8017581085177327
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.2888066465256797,
+          0.5957779456193354
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.46252938013208245,
+      "retrospective_oracle_rel_gain_pct": 23.880829823740456
+    },
+    {
+      "condition_id": "ibm_kingston_d7_r7",
+      "manufacturer": "IBM",
+      "device": "ibm_kingston",
+      "config": "d7_r7",
+      "distance": 7,
+      "rounds": 7,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 8,
+      "n_chains": 46,
+      "n_final_test_shots": 231050,
+      "selection_counts_unlabeled": {
+        "1": 7,
+        "2": 15,
+        "3": 24
+      },
+      "selection_counts_val_labeled": {
+        "1": 36,
+        "2": 1,
+        "3": 9
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 231050,
+        "ref_err_pct": 2.0969487123999135,
+        "cand_err_pct": 1.8978576065786628,
+        "gain_pp": 0.19909110582125078,
+        "rel_gain_pct": 9.494324045407634,
+        "cluster_ci95_pp": [
+          0.056380270392801926,
+          0.38318706103353783
+        ],
+        "cluster_p_two": 0.002,
+        "block_ci95_pp": [
+          0.1346212121212121,
+          0.27403679653679636
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 7
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 231050,
+        "ref_err_pct": 2.0969487123999135,
+        "cand_err_pct": 1.6399047825146074,
+        "gain_pp": 0.4570439298853062,
+        "rel_gain_pct": 21.79566563467492,
+        "cluster_ci95_pp": [
+          0.1991730297955283,
+          0.7703619799114176
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.3142857142857143,
+          0.6138528138528138
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 7
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 231050,
+        "ref_err_pct": 2.0969487123999135,
+        "cand_err_pct": 1.848517636875135,
+        "gain_pp": 0.2484310755247785,
+        "rel_gain_pct": 11.847265221878239,
+        "cluster_ci95_pp": [
+          0.07423694347274087,
+          0.4224075825381359
+        ],
+        "cluster_p_two": 0.0028,
+        "block_ci95_pp": [
+          0.17792207792207793,
+          0.3311796536796535
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 7
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 231050,
+        "ref_err_pct": 2.0969487123999135,
+        "cand_err_pct": 1.6602466998485177,
+        "gain_pp": 0.43670201255139585,
+        "rel_gain_pct": 20.82559339525284,
+        "cluster_ci95_pp": [
+          0.18026160920448062,
+          0.7394291474348772
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.30043290043290044,
+          0.5956926406926405
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.4570439298853062,
+      "retrospective_oracle_rel_gain_pct": 21.79566563467492
+    },
+    {
+      "condition_id": "ibm_kingston_d9_r9",
+      "manufacturer": "IBM",
+      "device": "ibm_kingston",
+      "config": "d9_r9",
+      "distance": 9,
+      "rounds": 9,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 8,
+      "n_chains": 40,
+      "n_final_test_shots": 213020,
+      "selection_counts_unlabeled": {
+        "1": 9,
+        "2": 6,
+        "3": 25
+      },
+      "selection_counts_val_labeled": {
+        "1": 26,
+        "2": 0,
+        "3": 14
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 213020,
+        "ref_err_pct": 2.7870622476762743,
+        "cand_err_pct": 2.280537038775702,
+        "gain_pp": 0.5065252089005723,
+        "rel_gain_pct": 18.174162034697645,
+        "cluster_ci95_pp": [
+          0.25250079600933983,
+          0.816944263957782
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.3812089201877934,
+          0.6427230046948356
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 213020,
+        "ref_err_pct": 2.7870622476762743,
+        "cand_err_pct": 1.9120270397145807,
+        "gain_pp": 0.8750352079616937,
+        "rel_gain_pct": 31.396328111840997,
+        "cluster_ci95_pp": [
+          0.44586631007727834,
+          1.5220014145252325
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.6338028169014085,
+          1.1342840375586853
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 213020,
+        "ref_err_pct": 2.7870622476762743,
+        "cand_err_pct": 2.434513191249648,
+        "gain_pp": 0.35254905642662626,
+        "rel_gain_pct": 12.649486272528202,
+        "cluster_ci95_pp": [
+          0.18698196945667397,
+          0.6286309955125027
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.2549295774647887,
+          0.46572769953051646
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 213020,
+        "ref_err_pct": 2.7870622476762743,
+        "cand_err_pct": 1.9613181860858135,
+        "gain_pp": 0.8257440615904608,
+        "rel_gain_pct": 29.627758127000163,
+        "cluster_ci95_pp": [
+          0.39072706767689513,
+          1.4528691862356433
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.5849295774647887,
+          1.0910798122065728
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 7
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.8750352079616937,
+      "retrospective_oracle_rel_gain_pct": 31.396328111840997
+    },
+    {
+      "condition_id": "ibm_kingston_d11_r11",
+      "manufacturer": "IBM",
+      "device": "ibm_kingston",
+      "config": "d11_r11",
+      "distance": 11,
+      "rounds": 11,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 10,
+      "n_chains": 33,
+      "n_final_test_shots": 162228,
+      "selection_counts_unlabeled": {
+        "1": 3,
+        "2": 9,
+        "3": 21
+      },
+      "selection_counts_val_labeled": {
+        "1": 20,
+        "2": 1,
+        "3": 12
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 10,
+        "n_shots": 162228,
+        "ref_err_pct": 2.968661390142269,
+        "cand_err_pct": 2.50326700692852,
+        "gain_pp": 0.46539438321374904,
+        "rel_gain_pct": 15.676910299003337,
+        "cluster_ci95_pp": [
+          0.2181590109014691,
+          0.7429690116791692
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.335787037037037,
+          0.6179012345679012
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 10
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 10,
+        "n_shots": 162228,
+        "ref_err_pct": 2.968661390142269,
+        "cand_err_pct": 2.1451290775944964,
+        "gain_pp": 0.8235323125477727,
+        "rel_gain_pct": 27.740863787375428,
+        "cluster_ci95_pp": [
+          0.25758669183341076,
+          1.4424398550319957
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.553672839506173,
+          1.1358024691358024
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 10,
+        "n_shots": 162228,
+        "ref_err_pct": 2.968661390142269,
+        "cand_err_pct": 2.548881820647484,
+        "gain_pp": 0.41977956949478523,
+        "rel_gain_pct": 14.140365448504987,
+        "cluster_ci95_pp": [
+          0.13870725245882345,
+          0.7614474227088629
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.28024691358024695,
+          0.5820987654320987
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 10,
+        "n_shots": 162228,
+        "ref_err_pct": 2.968661390142269,
+        "cand_err_pct": 2.141430579184851,
+        "gain_pp": 0.8272308109574182,
+        "rel_gain_pct": 27.865448504983394,
+        "cluster_ci95_pp": [
+          0.27736980562782954,
+          1.4061277796811276
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.5654320987654321,
+          1.123472222222222
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.8235323125477727,
+      "retrospective_oracle_rel_gain_pct": 27.740863787375428
+    },
+    {
+      "condition_id": "ibm_kingston_d9_r7",
+      "manufacturer": "IBM",
+      "device": "ibm_kingston",
+      "config": "d9_r7",
+      "distance": 9,
+      "rounds": 7,
+      "split_role": "untouched_confirmatory",
+      "n_snapshots": 6,
+      "n_chains": 30,
+      "n_final_test_shots": 147480,
+      "selection_counts_unlabeled": {
+        "1": 8,
+        "2": 9,
+        "3": 13
+      },
+      "selection_counts_val_labeled": {
+        "1": 19,
+        "2": 3,
+        "3": 8
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 6,
+        "n_shots": 147480,
+        "ref_err_pct": 1.5852997016544617,
+        "cand_err_pct": 1.1215080010848928,
+        "gain_pp": 0.46379170056956887,
+        "rel_gain_pct": 29.255774165953813,
+        "cluster_ci95_pp": [
+          0.09218743913681396,
+          1.0794684024952534
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.20406462585034016,
+          0.6782482993197277
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 6,
+        "n_shots": 147480,
+        "ref_err_pct": 1.5852997016544617,
+        "cand_err_pct": 0.8326552752915649,
+        "gain_pp": 0.7526444263628967,
+        "rel_gain_pct": 47.4764756201882,
+        "cluster_ci95_pp": [
+          0.1410036513632107,
+          1.726585301140886
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.3421768707482993,
+          1.0782482993197275
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 6,
+        "n_shots": 147480,
+        "ref_err_pct": 1.5852997016544617,
+        "cand_err_pct": 1.0733658801193382,
+        "gain_pp": 0.5119338215351235,
+        "rel_gain_pct": 32.29255774165954,
+        "cluster_ci95_pp": [
+          0.11770347443218973,
+          1.1182311731573662
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.2639455782312925,
+          0.7353911564625848
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 6,
+        "n_shots": 147480,
+        "ref_err_pct": 1.5852997016544617,
+        "cand_err_pct": 0.8618117710876051,
+        "gain_pp": 0.7234879305668566,
+        "rel_gain_pct": 45.637296834901626,
+        "cluster_ci95_pp": [
+          0.12036346375534007,
+          1.7073501491727692
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.3299149659863945,
+          1.068724489795918
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 5
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.7526444263628967,
+      "retrospective_oracle_rel_gain_pct": 47.4764756201882
+    },
+    {
+      "condition_id": "ibm_kingston_d11_r7",
+      "manufacturer": "IBM",
+      "device": "ibm_kingston",
+      "config": "d11_r7",
+      "distance": 11,
+      "rounds": 7,
+      "split_role": "untouched_confirmatory",
+      "n_snapshots": 9,
+      "n_chains": 32,
+      "n_final_test_shots": 155674,
+      "selection_counts_unlabeled": {
+        "1": 4,
+        "2": 10,
+        "3": 18
+      },
+      "selection_counts_val_labeled": {
+        "1": 23,
+        "2": 0,
+        "3": 9
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 155674,
+        "ref_err_pct": 1.207651887919627,
+        "cand_err_pct": 0.9340031090612433,
+        "gain_pp": 0.2736487788583837,
+        "rel_gain_pct": 22.659574468085115,
+        "cluster_ci95_pp": [
+          0.07382834417789677,
+          0.7010413932134791
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.15884244372990355,
+          0.3954983922829582
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 155674,
+        "ref_err_pct": 1.207651887919627,
+        "cand_err_pct": 0.8312242249829772,
+        "gain_pp": 0.37642766293664975,
+        "rel_gain_pct": 31.170212765957455,
+        "cluster_ci95_pp": [
+          0.10262697621280296,
+          0.9458174194394899
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.21864951768488747,
+          0.5286173633440515
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 155674,
+        "ref_err_pct": 1.207651887919627,
+        "cand_err_pct": 0.9205133805259709,
+        "gain_pp": 0.2871385073936561,
+        "rel_gain_pct": 23.77659574468086,
+        "cluster_ci95_pp": [
+          0.07831498120776129,
+          0.7237584508259515
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.1697749196141479,
+          0.4102893890675241
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 155674,
+        "ref_err_pct": 1.207651887919627,
+        "cand_err_pct": 0.8312242249829772,
+        "gain_pp": 0.37642766293664975,
+        "rel_gain_pct": 31.170212765957455,
+        "cluster_ci95_pp": [
+          0.10109228986364868,
+          0.9687143553055357
+        ],
+        "cluster_p_two": 0.0012,
+        "block_ci95_pp": [
+          0.219935691318328,
+          0.5279903536977489
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 5
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.37642766293664975,
+      "retrospective_oracle_rel_gain_pct": 31.170212765957455
+    },
+    {
+      "condition_id": "ibm_kingston_d11_r9",
+      "manufacturer": "IBM",
+      "device": "ibm_kingston",
+      "config": "d11_r9",
+      "distance": 11,
+      "rounds": 9,
+      "split_role": "untouched_confirmatory",
+      "n_snapshots": 9,
+      "n_chains": 32,
+      "n_final_test_shots": 155674,
+      "selection_counts_unlabeled": {
+        "1": 5,
+        "2": 9,
+        "3": 18
+      },
+      "selection_counts_val_labeled": {
+        "1": 21,
+        "2": 0,
+        "3": 11
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 155674,
+        "ref_err_pct": 1.727969988565849,
+        "cand_err_pct": 1.0650461862610328,
+        "gain_pp": 0.6629238023048163,
+        "rel_gain_pct": 38.36431226765798,
+        "cluster_ci95_pp": [
+          0.27136363657926643,
+          1.0633438220932787
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.4636655948553055,
+          0.8778456591639867
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 155674,
+        "ref_err_pct": 1.727969988565849,
+        "cand_err_pct": 0.8318665930084665,
+        "gain_pp": 0.8961033955573825,
+        "rel_gain_pct": 51.85873605947954,
+        "cluster_ci95_pp": [
+          0.2835245716173394,
+          1.4809551243085122
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.602556270096463,
+          1.240530546623794
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 155674,
+        "ref_err_pct": 1.727969988565849,
+        "cand_err_pct": 1.0926680113570666,
+        "gain_pp": 0.6353019772087825,
+        "rel_gain_pct": 36.76579925650558,
+        "cluster_ci95_pp": [
+          0.23168563613387447,
+          1.0363548941052425
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.4295659163987139,
+          0.8643086816720258
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 155674,
+        "ref_err_pct": 1.727969988565849,
+        "cand_err_pct": 0.881328930971132,
+        "gain_pp": 0.8466410575947171,
+        "rel_gain_pct": 48.99628252788104,
+        "cluster_ci95_pp": [
+          0.22775542492084128,
+          1.443902289798325
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.5427491961414791,
+          1.1897749196141472
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.8961033955573825,
+      "retrospective_oracle_rel_gain_pct": 51.85873605947954
+    },
+    {
+      "condition_id": "ibm_pittsburgh_d5_r5",
+      "manufacturer": "IBM",
+      "device": "ibm_pittsburgh",
+      "config": "d5_r5",
+      "distance": 5,
+      "rounds": 5,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 6,
+      "n_chains": 59,
+      "n_final_test_shots": 209782,
+      "selection_counts_unlabeled": {
+        "1": 10,
+        "2": 9,
+        "3": 40
+      },
+      "selection_counts_val_labeled": {
+        "1": 51,
+        "2": 0,
+        "3": 8
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 6,
+        "n_shots": 209782,
+        "ref_err_pct": 1.5449371252061666,
+        "cand_err_pct": 1.3366256399500434,
+        "gain_pp": 0.2083114852561232,
+        "rel_gain_pct": 13.483492749151507,
+        "cluster_ci95_pp": [
+          0.0740708465862054,
+          0.3044598075098259
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.14509546539379473,
+          0.27637231503579957
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 6,
+        "n_shots": 209782,
+        "ref_err_pct": 1.5449371252061666,
+        "cand_err_pct": 1.285143625287203,
+        "gain_pp": 0.2597934999189635,
+        "rel_gain_pct": 16.81579759333539,
+        "cluster_ci95_pp": [
+          0.113960769868312,
+          0.36132747328178777
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.18997613365155133,
+          0.3384248210023867
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 6,
+        "n_shots": 209782,
+        "ref_err_pct": 1.5449371252061666,
+        "cand_err_pct": 1.3814340601195527,
+        "gain_pp": 0.16350306508661383,
+        "rel_gain_pct": 10.583153347732187,
+        "cluster_ci95_pp": [
+          0.04546919605856893,
+          0.2556007963982709
+        ],
+        "cluster_p_two": 0.016,
+        "block_ci95_pp": [
+          0.10644391408114559,
+          0.22911694510739858
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 5
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 6,
+        "n_shots": 209782,
+        "ref_err_pct": 1.5449371252061666,
+        "cand_err_pct": 1.3285219894938556,
+        "gain_pp": 0.21641513571231097,
+        "rel_gain_pct": 14.008022215365633,
+        "cluster_ci95_pp": [
+          0.08667458508555102,
+          0.31042429171750036
+        ],
+        "cluster_p_two": 0.0024,
+        "block_ci95_pp": [
+          0.15178997613365153,
+          0.2916467780429594
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 4
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.2597934999189635,
+      "retrospective_oracle_rel_gain_pct": 16.81579759333539
+    },
+    {
+      "condition_id": "ibm_pittsburgh_d7_r7",
+      "manufacturer": "IBM",
+      "device": "ibm_pittsburgh",
+      "config": "d7_r7",
+      "distance": 7,
+      "rounds": 7,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 9,
+      "n_chains": 60,
+      "n_final_test_shots": 222888,
+      "selection_counts_unlabeled": {
+        "1": 4,
+        "2": 7,
+        "3": 49
+      },
+      "selection_counts_val_labeled": {
+        "1": 51,
+        "2": 1,
+        "3": 8
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 222888,
+        "ref_err_pct": 1.2746312049100894,
+        "cand_err_pct": 0.777969204264025,
+        "gain_pp": 0.49666200064606436,
+        "rel_gain_pct": 38.965153115100314,
+        "cluster_ci95_pp": [
+          0.1753995257102584,
+          0.9682856516061189
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.348752808988764,
+          0.6642808988764043
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 222888,
+        "ref_err_pct": 1.2746312049100894,
+        "cand_err_pct": 0.70528696026704,
+        "gain_pp": 0.5693442446430494,
+        "rel_gain_pct": 44.66737064413939,
+        "cluster_ci95_pp": [
+          0.19740388270744047,
+          1.065958874855086
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.40043820224719096,
+          0.7609101123595504
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 222888,
+        "ref_err_pct": 1.2746312049100894,
+        "cand_err_pct": 0.7640608736226265,
+        "gain_pp": 0.5105703312874629,
+        "rel_gain_pct": 40.05631819781768,
+        "cluster_ci95_pp": [
+          0.1830535622670764,
+          1.0016718675518905
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.35550561797752805,
+          0.6899101123595502
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 222888,
+        "ref_err_pct": 1.2746312049100894,
+        "cand_err_pct": 0.7600229711783497,
+        "gain_pp": 0.5146082337317397,
+        "rel_gain_pct": 40.37310806054206,
+        "cluster_ci95_pp": [
+          0.1413270760566895,
+          1.0257666430708718
+        ],
+        "cluster_p_two": 0.0008,
+        "block_ci95_pp": [
+          0.34831460674157305,
+          0.7114606741573034
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.5693442446430494,
+      "retrospective_oracle_rel_gain_pct": 44.66737064413939
+    },
+    {
+      "condition_id": "ibm_pittsburgh_d9_r9",
+      "manufacturer": "IBM",
+      "device": "ibm_pittsburgh",
+      "config": "d9_r9",
+      "distance": 9,
+      "rounds": 9,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 9,
+      "n_chains": 45,
+      "n_final_test_shots": 211392,
+      "selection_counts_unlabeled": {
+        "1": 3,
+        "2": 7,
+        "3": 35
+      },
+      "selection_counts_val_labeled": {
+        "1": 34,
+        "2": 4,
+        "3": 7
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 211392,
+        "ref_err_pct": 1.0539660914320315,
+        "cand_err_pct": 0.8496064184075083,
+        "gain_pp": 0.20435967302452318,
+        "rel_gain_pct": 19.38958707360862,
+        "cluster_ci95_pp": [
+          0.07830578507864469,
+          0.4156993016618795
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.15213270142180096,
+          0.262085308056872
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 211392,
+        "ref_err_pct": 1.0539660914320315,
+        "cand_err_pct": 0.7672948834392976,
+        "gain_pp": 0.2866712079927338,
+        "rel_gain_pct": 27.19928186714542,
+        "cluster_ci95_pp": [
+          0.09955661336382059,
+          0.6159173478655767
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.2156398104265403,
+          0.3639810426540285
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 211392,
+        "ref_err_pct": 1.0539660914320315,
+        "cand_err_pct": 0.8358878292461399,
+        "gain_pp": 0.21807826218589155,
+        "rel_gain_pct": 20.691202872531413,
+        "cluster_ci95_pp": [
+          0.09915221983632876,
+          0.4147643547368157
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.16587677725118483,
+          0.275841232227488
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 211392,
+        "ref_err_pct": 1.0539660914320315,
+        "cand_err_pct": 0.8496064184075083,
+        "gain_pp": 0.20435967302452318,
+        "rel_gain_pct": 19.38958707360862,
+        "cluster_ci95_pp": [
+          0.02268825296254065,
+          0.5394583087961357
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.13648104265402844,
+          0.2824644549763033
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.2866712079927338,
+      "retrospective_oracle_rel_gain_pct": 27.19928186714542
+    },
+    {
+      "condition_id": "ibm_pittsburgh_d11_r11",
+      "manufacturer": "IBM",
+      "device": "ibm_pittsburgh",
+      "config": "d11_r11",
+      "distance": 11,
+      "rounds": 11,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 9,
+      "n_chains": 33,
+      "n_final_test_shots": 152400,
+      "selection_counts_unlabeled": {
+        "1": 3,
+        "2": 2,
+        "3": 28
+      },
+      "selection_counts_val_labeled": {
+        "1": 29,
+        "2": 1,
+        "3": 3
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 152400,
+        "ref_err_pct": 0.868766404199475,
+        "cand_err_pct": 0.6154855643044619,
+        "gain_pp": 0.25328083989501315,
+        "rel_gain_pct": 29.154078549848947,
+        "cluster_ci95_pp": [
+          0.0803591024308431,
+          0.648585182546678
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.17500000000000002,
+          0.3361842105263158
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 152400,
+        "ref_err_pct": 0.868766404199475,
+        "cand_err_pct": 0.6023622047244094,
+        "gain_pp": 0.26640419947506566,
+        "rel_gain_pct": 30.664652567975835,
+        "cluster_ci95_pp": [
+          0.06801354131951168,
+          0.7069038650310083
+        ],
+        "cluster_p_two": 0.0004,
+        "block_ci95_pp": [
+          0.17500000000000002,
+          0.3618421052631579
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 152400,
+        "ref_err_pct": 0.868766404199475,
+        "cand_err_pct": 0.6082677165354331,
+        "gain_pp": 0.26049868766404194,
+        "rel_gain_pct": 29.984894259818727,
+        "cluster_ci95_pp": [
+          0.07424757520484006,
+          0.692884090448658
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.17171052631578948,
+          0.3519736842105263
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 8
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 152400,
+        "ref_err_pct": 0.868766404199475,
+        "cand_err_pct": 0.6751968503937008,
+        "gain_pp": 0.19356955380577423,
+        "rel_gain_pct": 22.2809667673716,
+        "cluster_ci95_pp": [
+          0.026691806939160734,
+          0.5796436739146197
+        ],
+        "cluster_p_two": 0.0072,
+        "block_ci95_pp": [
+          0.11973684210526316,
+          0.27368421052631575
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 4
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.26640419947506566,
+      "retrospective_oracle_rel_gain_pct": 30.664652567975835
+    },
+    {
+      "condition_id": "ibm_pittsburgh_d9_r7",
+      "manufacturer": "IBM",
+      "device": "ibm_pittsburgh",
+      "config": "d9_r7",
+      "distance": 9,
+      "rounds": 7,
+      "split_role": "untouched_confirmatory",
+      "n_snapshots": 7,
+      "n_chains": 37,
+      "n_final_test_shots": 158960,
+      "selection_counts_unlabeled": {
+        "1": 3,
+        "2": 5,
+        "3": 29
+      },
+      "selection_counts_val_labeled": {
+        "1": 31,
+        "2": 2,
+        "3": 4
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 7,
+        "n_shots": 158960,
+        "ref_err_pct": 0.936713638651233,
+        "cand_err_pct": 0.786990437845999,
+        "gain_pp": 0.14972320080523405,
+        "rel_gain_pct": 15.983881799865685,
+        "cluster_ci95_pp": [
+          0.05200676781405154,
+          0.22744771775057834
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.10031545741324922,
+          0.20189274447949526
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 7,
+        "n_shots": 158960,
+        "ref_err_pct": 0.936713638651233,
+        "cand_err_pct": 0.7479869149471565,
+        "gain_pp": 0.1887267237040765,
+        "rel_gain_pct": 20.147750167897918,
+        "cluster_ci95_pp": [
+          0.057886667292468476,
+          0.29493760245043493
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.12933753943217666,
+          0.2511041009463722
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 7,
+        "n_shots": 158960,
+        "ref_err_pct": 0.936713638651233,
+        "cand_err_pct": 0.8002013085052844,
+        "gain_pp": 0.13651233014594866,
+        "rel_gain_pct": 14.573539288112826,
+        "cluster_ci95_pp": [
+          0.056704591665031195,
+          0.2060123784261715
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.08958990536277603,
+          0.1886435331230284
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 7,
+        "n_shots": 158960,
+        "ref_err_pct": 0.936713638651233,
+        "cand_err_pct": 0.7888777050830397,
+        "gain_pp": 0.14783593356819336,
+        "rel_gain_pct": 15.782404298186712,
+        "cluster_ci95_pp": [
+          0.03015118666456087,
+          0.23571754614944104
+        ],
+        "cluster_p_two": 0.0008,
+        "block_ci95_pp": [
+          0.0971608832807571,
+          0.2075709779179811
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 5
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.1887267237040765,
+      "retrospective_oracle_rel_gain_pct": 20.147750167897918
+    },
+    {
+      "condition_id": "ibm_pittsburgh_d11_r7",
+      "manufacturer": "IBM",
+      "device": "ibm_pittsburgh",
+      "config": "d11_r7",
+      "distance": 11,
+      "rounds": 7,
+      "split_role": "untouched_confirmatory",
+      "n_snapshots": 8,
+      "n_chains": 32,
+      "n_final_test_shots": 150760,
+      "selection_counts_unlabeled": {
+        "1": 2,
+        "2": 6,
+        "3": 24
+      },
+      "selection_counts_val_labeled": {
+        "1": 27,
+        "2": 0,
+        "3": 5
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 150760,
+        "ref_err_pct": 0.55850358185195,
+        "cand_err_pct": 0.4172194215972406,
+        "gain_pp": 0.1412841602547094,
+        "rel_gain_pct": 25.296912114014244,
+        "cluster_ci95_pp": [
+          0.02574170676301703,
+          0.3038511866672575
+        ],
+        "cluster_p_two": 0.0028,
+        "block_ci95_pp": [
+          0.09966777408637875,
+          0.18803986710963452
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 150760,
+        "ref_err_pct": 0.55850358185195,
+        "cand_err_pct": 0.4026266914300875,
+        "gain_pp": 0.15587689042186254,
+        "rel_gain_pct": 27.909738717339668,
+        "cluster_ci95_pp": [
+          0.028605209962241127,
+          0.33752216776949334
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.10762458471760797,
+          0.21262458471760798
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 150760,
+        "ref_err_pct": 0.55850358185195,
+        "cand_err_pct": 0.41257628018041925,
+        "gain_pp": 0.14592730167153078,
+        "rel_gain_pct": 26.12826603325414,
+        "cluster_ci95_pp": [
+          0.02846637651577078,
+          0.31339948288967
+        ],
+        "cluster_p_two": 0.002,
+        "block_ci95_pp": [
+          0.10232558139534882,
+          0.19534883720930232
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 8,
+        "n_shots": 150760,
+        "ref_err_pct": 0.55850358185195,
+        "cand_err_pct": 0.4417617405147254,
+        "gain_pp": 0.11674184133722465,
+        "rel_gain_pct": 20.902612826603313,
+        "cluster_ci95_pp": [
+          0.0,
+          0.31660627443501443
+        ],
+        "cluster_p_two": 0.0516,
+        "block_ci95_pp": [
+          0.07109634551495016,
+          0.16877076411960132
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 3
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.15587689042186254,
+      "retrospective_oracle_rel_gain_pct": 27.909738717339668
+    },
+    {
+      "condition_id": "ibm_pittsburgh_d11_r9",
+      "manufacturer": "IBM",
+      "device": "ibm_pittsburgh",
+      "config": "d11_r9",
+      "distance": 11,
+      "rounds": 9,
+      "split_role": "untouched_confirmatory",
+      "n_snapshots": 9,
+      "n_chains": 33,
+      "n_final_test_shots": 152400,
+      "selection_counts_unlabeled": {
+        "1": 0,
+        "2": 2,
+        "3": 31
+      },
+      "selection_counts_val_labeled": {
+        "1": 21,
+        "2": 4,
+        "3": 8
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 152400,
+        "ref_err_pct": 1.0767716535433072,
+        "cand_err_pct": 0.8064304461942257,
+        "gain_pp": 0.2703412073490815,
+        "rel_gain_pct": 25.106642291285812,
+        "cluster_ci95_pp": [
+          0.1067535536006641,
+          0.4621209739602369
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.2019736842105263,
+          0.3447368421052632
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 152400,
+        "ref_err_pct": 1.0767716535433072,
+        "cand_err_pct": 0.7152230971128609,
+        "gain_pp": 0.36154855643044626,
+        "rel_gain_pct": 33.577087141986595,
+        "cluster_ci95_pp": [
+          0.13676657649318483,
+          0.6518104854796658
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.27499999999999997,
+          0.455921052631579
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 152400,
+        "ref_err_pct": 1.0767716535433072,
+        "cand_err_pct": 0.781496062992126,
+        "gain_pp": 0.29527559055118113,
+        "rel_gain_pct": 27.422303473491777,
+        "cluster_ci95_pp": [
+          0.13457237215275664,
+          0.46891460057413054
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.2236842105263158,
+          0.37368421052631584
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 9
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 9,
+        "n_shots": 152400,
+        "ref_err_pct": 1.0767716535433072,
+        "cand_err_pct": 0.7545931758530183,
+        "gain_pp": 0.32217847769028884,
+        "rel_gain_pct": 29.920780012187702,
+        "cluster_ci95_pp": [
+          0.06581261667136906,
+          0.6350748667189999
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          0.23552631578947367,
+          0.4171052631578947
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": 6
+      },
+      "retrospective_oracle_best_order": 3,
+      "retrospective_oracle_gain_pp": 0.36154855643044626,
+      "retrospective_oracle_rel_gain_pct": 33.577087141986595
+    },
+    {
+      "condition_id": "ibm_fez_d5_r5",
+      "manufacturer": "IBM",
+      "device": "ibm_fez",
+      "config": "d5_r5",
+      "distance": 5,
+      "rounds": 5,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 2,
+      "n_chains": 20,
+      "n_final_test_shots": 32800,
+      "selection_counts_unlabeled": {
+        "1": 6,
+        "2": 4,
+        "3": 10
+      },
+      "selection_counts_val_labeled": {
+        "1": 20,
+        "2": 0,
+        "3": 0
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 32800,
+        "ref_err_pct": 3.1402439024390243,
+        "cand_err_pct": 3.176829268292683,
+        "gain_pp": -0.03658536585365857,
+        "rel_gain_pct": -1.1650485436893214,
+        "cluster_ci95_pp": [
+          -0.11692307692307692,
+          0.04
+        ],
+        "cluster_p_two": 0.3668,
+        "block_ci95_pp": [
+          -0.11692307692307692,
+          0.04
+        ],
+        "block_p_two": 0.3668,
+        "snapshots_positive": null
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 32800,
+        "ref_err_pct": 3.1402439024390243,
+        "cand_err_pct": 3.2378048780487805,
+        "gain_pp": -0.09756097560975618,
+        "rel_gain_pct": -3.1067961165048574,
+        "cluster_ci95_pp": [
+          -0.19692307692307692,
+          -0.0030769230769230695
+        ],
+        "cluster_p_two": 0.0448,
+        "block_ci95_pp": [
+          -0.19692307692307692,
+          -0.0030769230769230695
+        ],
+        "block_p_two": 0.0448,
+        "snapshots_positive": null
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 32800,
+        "ref_err_pct": 3.1402439024390243,
+        "cand_err_pct": 3.2347560975609757,
+        "gain_pp": -0.09451219512195141,
+        "rel_gain_pct": -3.009708737864084,
+        "cluster_ci95_pp": [
+          -0.1815384615384615,
+          -0.006153846153846149
+        ],
+        "cluster_p_two": 0.0396,
+        "block_ci95_pp": [
+          -0.1815384615384615,
+          -0.006153846153846149
+        ],
+        "block_p_two": 0.0396,
+        "snapshots_positive": null
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 32800,
+        "ref_err_pct": 3.1402439024390243,
+        "cand_err_pct": 3.1402439024390243,
+        "gain_pp": 0.0,
+        "rel_gain_pct": 0.0,
+        "cluster_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "cluster_p_two": 1.0,
+        "block_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "block_p_two": 1.0,
+        "snapshots_positive": null
+      },
+      "retrospective_oracle_best_order": 1,
+      "retrospective_oracle_gain_pp": 0.0,
+      "retrospective_oracle_rel_gain_pct": 0.0
+    },
+    {
+      "condition_id": "ibm_fez_d7_r7",
+      "manufacturer": "IBM",
+      "device": "ibm_fez",
+      "config": "d7_r7",
+      "distance": 7,
+      "rounds": 7,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 2,
+      "n_chains": 15,
+      "n_final_test_shots": 24600,
+      "selection_counts_unlabeled": {
+        "1": 1,
+        "2": 3,
+        "3": 11
+      },
+      "selection_counts_val_labeled": {
+        "1": 15,
+        "2": 0,
+        "3": 0
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 24600,
+        "ref_err_pct": 2.2113821138211383,
+        "cand_err_pct": 2.130081300813008,
+        "gain_pp": 0.0813008130081303,
+        "rel_gain_pct": 3.676470588235304,
+        "cluster_ci95_pp": [
+          4.5315225494904345e-18,
+          0.16326530612244897
+        ],
+        "cluster_p_two": 0.0472,
+        "block_ci95_pp": [
+          4.5315225494904345e-18,
+          0.16326530612244897
+        ],
+        "block_p_two": 0.0472,
+        "snapshots_positive": null
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 24600,
+        "ref_err_pct": 2.2113821138211383,
+        "cand_err_pct": 2.195121951219512,
+        "gain_pp": 0.016260162601626327,
+        "rel_gain_pct": 0.7352941176470729,
+        "cluster_ci95_pp": [
+          -0.08571428571428572,
+          0.12244897959183673
+        ],
+        "cluster_p_two": 0.7724,
+        "block_ci95_pp": [
+          -0.08571428571428572,
+          0.12244897959183673
+        ],
+        "block_p_two": 0.7724,
+        "snapshots_positive": null
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 24600,
+        "ref_err_pct": 2.2113821138211383,
+        "cand_err_pct": 2.203252032520325,
+        "gain_pp": 0.008130081300813163,
+        "rel_gain_pct": 0.36764705882353643,
+        "cluster_ci95_pp": [
+          -0.08571428571428572,
+          0.10612244897959185
+        ],
+        "cluster_p_two": 0.8616,
+        "block_ci95_pp": [
+          -0.08571428571428572,
+          0.10612244897959185
+        ],
+        "block_p_two": 0.8616,
+        "snapshots_positive": null
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 24600,
+        "ref_err_pct": 2.2113821138211383,
+        "cand_err_pct": 2.2113821138211383,
+        "gain_pp": 0.0,
+        "rel_gain_pct": 0.0,
+        "cluster_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "cluster_p_two": 1.0,
+        "block_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "block_p_two": 1.0,
+        "snapshots_positive": null
+      },
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 0.0813008130081303,
+      "retrospective_oracle_rel_gain_pct": 3.676470588235304
+    },
+    {
+      "condition_id": "ibm_fez_d9_r9",
+      "manufacturer": "IBM",
+      "device": "ibm_fez",
+      "config": "d9_r9",
+      "distance": 9,
+      "rounds": 9,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 2,
+      "n_chains": 12,
+      "n_final_test_shots": 19680,
+      "selection_counts_unlabeled": {
+        "1": 0,
+        "2": 2,
+        "3": 10
+      },
+      "selection_counts_val_labeled": {
+        "1": 11,
+        "2": 1,
+        "3": 0
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 19680,
+        "ref_err_pct": 2.2459349593495936,
+        "cand_err_pct": 2.063008130081301,
+        "gain_pp": 0.18292682926829285,
+        "rel_gain_pct": 8.144796380090506,
+        "cluster_ci95_pp": [
+          0.035897435897435895,
+          0.3435897435897436
+        ],
+        "cluster_p_two": 0.0116,
+        "block_ci95_pp": [
+          0.035897435897435895,
+          0.3435897435897436
+        ],
+        "block_p_two": 0.0116,
+        "snapshots_positive": null
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 19680,
+        "ref_err_pct": 2.2459349593495936,
+        "cand_err_pct": 2.063008130081301,
+        "gain_pp": 0.18292682926829285,
+        "rel_gain_pct": 8.144796380090506,
+        "cluster_ci95_pp": [
+          -0.005128205128205139,
+          0.39999999999999997
+        ],
+        "cluster_p_two": 0.0636,
+        "block_ci95_pp": [
+          -0.005128205128205139,
+          0.39999999999999997
+        ],
+        "block_p_two": 0.0636,
+        "snapshots_positive": null
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 19680,
+        "ref_err_pct": 2.2459349593495936,
+        "cand_err_pct": 2.083333333333333,
+        "gain_pp": 0.1626016260162606,
+        "rel_gain_pct": 7.2398190045249065,
+        "cluster_ci95_pp": [
+          -0.005128205128205139,
+          0.3589743589743589
+        ],
+        "cluster_p_two": 0.0612,
+        "block_ci95_pp": [
+          -0.005128205128205139,
+          0.3589743589743589
+        ],
+        "block_p_two": 0.0612,
+        "snapshots_positive": null
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 19680,
+        "ref_err_pct": 2.2459349593495936,
+        "cand_err_pct": 2.225609756097561,
+        "gain_pp": 0.020325203252032686,
+        "rel_gain_pct": 0.9049773755656182,
+        "cluster_ci95_pp": [
+          0.0,
+          0.04615384615384616
+        ],
+        "cluster_p_two": 0.0816,
+        "block_ci95_pp": [
+          0.0,
+          0.04615384615384616
+        ],
+        "block_p_two": 0.0816,
+        "snapshots_positive": null
+      },
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 0.18292682926829285,
+      "retrospective_oracle_rel_gain_pct": 8.144796380090506
+    },
+    {
+      "condition_id": "ibm_fez_d11_r11",
+      "manufacturer": "IBM",
+      "device": "ibm_fez",
+      "config": "d11_r11",
+      "distance": 11,
+      "rounds": 11,
+      "split_role": "nested_retrospective",
+      "n_snapshots": 2,
+      "n_chains": 8,
+      "n_final_test_shots": 13120,
+      "selection_counts_unlabeled": {
+        "1": 1,
+        "2": 1,
+        "3": 6
+      },
+      "selection_counts_val_labeled": {
+        "1": 7,
+        "2": 0,
+        "3": 1
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 13120,
+        "ref_err_pct": 1.8597560975609755,
+        "cand_err_pct": 1.6996951219512195,
+        "gain_pp": 0.16006097560975596,
+        "rel_gain_pct": 8.606557377049175,
+        "cluster_ci95_pp": [
+          0.030769230769230778,
+          0.30000000000000004
+        ],
+        "cluster_p_two": 0.0156,
+        "block_ci95_pp": [
+          0.030769230769230778,
+          0.30000000000000004
+        ],
+        "block_p_two": 0.0156,
+        "snapshots_positive": null
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 13120,
+        "ref_err_pct": 1.8597560975609755,
+        "cand_err_pct": 1.8826219512195121,
+        "gain_pp": -0.02286585365853666,
+        "rel_gain_pct": -1.2295081967213157,
+        "cluster_ci95_pp": [
+          -0.20788461538461536,
+          0.16153846153846155
+        ],
+        "cluster_p_two": 0.882,
+        "block_ci95_pp": [
+          -0.20788461538461536,
+          0.16153846153846155
+        ],
+        "block_p_two": 0.882,
+        "snapshots_positive": null
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 13120,
+        "ref_err_pct": 1.8597560975609755,
+        "cand_err_pct": 1.8216463414634145,
+        "gain_pp": 0.038109756097560954,
+        "rel_gain_pct": 2.0491803278688514,
+        "cluster_ci95_pp": [
+          -0.1230769230769231,
+          0.19999999999999998
+        ],
+        "cluster_p_two": 0.5692,
+        "block_ci95_pp": [
+          -0.1230769230769231,
+          0.19999999999999998
+        ],
+        "block_p_two": 0.5692,
+        "snapshots_positive": null
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 13120,
+        "ref_err_pct": 1.8597560975609755,
+        "cand_err_pct": 1.8216463414634145,
+        "gain_pp": 0.038109756097560954,
+        "rel_gain_pct": 2.0491803278688514,
+        "cluster_ci95_pp": [
+          0.0,
+          0.1
+        ],
+        "cluster_p_two": 0.2512,
+        "block_ci95_pp": [
+          0.0,
+          0.1
+        ],
+        "block_p_two": 0.2512,
+        "snapshots_positive": null
+      },
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 0.16006097560975596,
+      "retrospective_oracle_rel_gain_pct": 8.606557377049175
+    },
+    {
+      "condition_id": "ibm_fez_d9_r7",
+      "manufacturer": "IBM",
+      "device": "ibm_fez",
+      "config": "d9_r7",
+      "distance": 9,
+      "rounds": 7,
+      "split_role": "untouched_confirmatory",
+      "n_snapshots": 2,
+      "n_chains": 11,
+      "n_final_test_shots": 18040,
+      "selection_counts_unlabeled": {
+        "1": 1,
+        "2": 3,
+        "3": 7
+      },
+      "selection_counts_val_labeled": {
+        "1": 10,
+        "2": 0,
+        "3": 1
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 18040,
+        "ref_err_pct": 1.7516629711751663,
+        "cand_err_pct": 1.8292682926829267,
+        "gain_pp": -0.07760532150776034,
+        "rel_gain_pct": -4.430379746835432,
+        "cluster_ci95_pp": [
+          -0.16666666666666666,
+          0.005555555555555546
+        ],
+        "cluster_p_two": 0.0608,
+        "block_ci95_pp": [
+          -0.16666666666666666,
+          0.005555555555555546
+        ],
+        "block_p_two": 0.0608,
+        "snapshots_positive": null
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 18040,
+        "ref_err_pct": 1.7516629711751663,
+        "cand_err_pct": 2.0454545454545454,
+        "gain_pp": -0.2937915742793791,
+        "rel_gain_pct": -16.772151898734172,
+        "cluster_ci95_pp": [
+          -0.6,
+          -0.08888888888888888
+        ],
+        "cluster_p_two": 0.0,
+        "block_ci95_pp": [
+          -0.6,
+          -0.08888888888888888
+        ],
+        "block_p_two": 0.0,
+        "snapshots_positive": null
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 18040,
+        "ref_err_pct": 1.7516629711751663,
+        "cand_err_pct": 1.8680709534368072,
+        "gain_pp": -0.11640798226164084,
+        "rel_gain_pct": -6.645569620253166,
+        "cluster_ci95_pp": [
+          -0.2222222222222222,
+          -0.01666666666666667
+        ],
+        "cluster_p_two": 0.0224,
+        "block_ci95_pp": [
+          -0.2222222222222222,
+          -0.01666666666666667
+        ],
+        "block_p_two": 0.0224,
+        "snapshots_positive": null
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 18040,
+        "ref_err_pct": 1.7516629711751663,
+        "cand_err_pct": 1.768292682926829,
+        "gain_pp": -0.016629711751662724,
+        "rel_gain_pct": -0.9493670886075808,
+        "cluster_ci95_pp": [
+          -0.06666666666666667,
+          0.022222222222222223
+        ],
+        "cluster_p_two": 0.5736,
+        "block_ci95_pp": [
+          -0.06666666666666667,
+          0.022222222222222223
+        ],
+        "block_p_two": 0.5736,
+        "snapshots_positive": null
+      },
+      "retrospective_oracle_best_order": 1,
+      "retrospective_oracle_gain_pp": 0.0,
+      "retrospective_oracle_rel_gain_pct": 0.0
+    },
+    {
+      "condition_id": "ibm_fez_d11_r7",
+      "manufacturer": "IBM",
+      "device": "ibm_fez",
+      "config": "d11_r7",
+      "distance": 11,
+      "rounds": 7,
+      "split_role": "untouched_confirmatory",
+      "n_snapshots": 2,
+      "n_chains": 8,
+      "n_final_test_shots": 13120,
+      "selection_counts_unlabeled": {
+        "1": 0,
+        "2": 4,
+        "3": 4
+      },
+      "selection_counts_val_labeled": {
+        "1": 8,
+        "2": 0,
+        "3": 0
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 13120,
+        "ref_err_pct": 0.6326219512195123,
+        "cand_err_pct": 0.586890243902439,
+        "gain_pp": 0.04573170731707321,
+        "rel_gain_pct": 7.228915662650609,
+        "cluster_ci95_pp": [
+          -0.015384615384615385,
+          0.11557692307692032
+        ],
+        "cluster_p_two": 0.1292,
+        "block_ci95_pp": [
+          -0.015384615384615385,
+          0.11557692307692032
+        ],
+        "block_p_two": 0.1292,
+        "snapshots_positive": null
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 13120,
+        "ref_err_pct": 0.6326219512195123,
+        "cand_err_pct": 0.6402439024390244,
+        "gain_pp": -0.007621951219512146,
+        "rel_gain_pct": -1.2048192771084258,
+        "cluster_ci95_pp": [
+          -0.06923076923076923,
+          0.0923076923076923
+        ],
+        "cluster_p_two": 0.8848,
+        "block_ci95_pp": [
+          -0.06923076923076923,
+          0.0923076923076923
+        ],
+        "block_p_two": 0.8848,
+        "snapshots_positive": null
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 13120,
+        "ref_err_pct": 0.6326219512195123,
+        "cand_err_pct": 0.6097560975609756,
+        "gain_pp": 0.02286585365853666,
+        "rel_gain_pct": 3.614457831325313,
+        "cluster_ci95_pp": [
+          -0.038461538461538464,
+          0.1
+        ],
+        "cluster_p_two": 0.426,
+        "block_ci95_pp": [
+          -0.038461538461538464,
+          0.1
+        ],
+        "block_p_two": 0.426,
+        "snapshots_positive": null
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 13120,
+        "ref_err_pct": 0.6326219512195123,
+        "cand_err_pct": 0.6326219512195123,
+        "gain_pp": 0.0,
+        "rel_gain_pct": 0.0,
+        "cluster_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "cluster_p_two": 1.0,
+        "block_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "block_p_two": 1.0,
+        "snapshots_positive": null
+      },
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 0.04573170731707321,
+      "retrospective_oracle_rel_gain_pct": 7.228915662650609
+    },
+    {
+      "condition_id": "ibm_fez_d11_r9",
+      "manufacturer": "IBM",
+      "device": "ibm_fez",
+      "config": "d11_r9",
+      "distance": 11,
+      "rounds": 9,
+      "split_role": "untouched_confirmatory",
+      "n_snapshots": 2,
+      "n_chains": 9,
+      "n_final_test_shots": 14760,
+      "selection_counts_unlabeled": {
+        "1": 0,
+        "2": 2,
+        "3": 7
+      },
+      "selection_counts_val_labeled": {
+        "1": 9,
+        "2": 0,
+        "3": 0
+      },
+      "fixed_order2_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 14760,
+        "ref_err_pct": 1.1382113821138211,
+        "cand_err_pct": 1.1449864498644986,
+        "gain_pp": -0.006775067750677488,
+        "rel_gain_pct": -0.5952380952380936,
+        "cluster_ci95_pp": [
+          -0.12413793103448277,
+          0.10344827586206896
+        ],
+        "cluster_p_two": 0.9724,
+        "block_ci95_pp": [
+          -0.12413793103448277,
+          0.10344827586206896
+        ],
+        "block_p_two": 0.9724,
+        "snapshots_positive": null
+      },
+      "fixed_order3_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 14760,
+        "ref_err_pct": 1.1382113821138211,
+        "cand_err_pct": 1.2262872628726287,
+        "gain_pp": -0.08807588075880757,
+        "rel_gain_pct": -7.738095238095236,
+        "cluster_ci95_pp": [
+          -0.2551724137931034,
+          0.08275862068965516
+        ],
+        "cluster_p_two": 0.3584,
+        "block_ci95_pp": [
+          -0.2551724137931034,
+          0.08275862068965516
+        ],
+        "block_p_two": 0.3584,
+        "snapshots_positive": null
+      },
+      "frozen_unlabeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 14760,
+        "ref_err_pct": 1.1382113821138211,
+        "cand_err_pct": 1.1924119241192412,
+        "gain_pp": -0.05420054200542013,
+        "rel_gain_pct": -4.761904761904768,
+        "cluster_ci95_pp": [
+          -0.1862068965517241,
+          0.08965517241379306
+        ],
+        "cluster_p_two": 0.5092,
+        "block_ci95_pp": [
+          -0.1862068965517241,
+          0.08965517241379306
+        ],
+        "block_p_two": 0.5092,
+        "snapshots_positive": null
+      },
+      "frozen_val_labeled_vs_order1": {
+        "n_snapshots": 2,
+        "n_shots": 14760,
+        "ref_err_pct": 1.1382113821138211,
+        "cand_err_pct": 1.1382113821138211,
+        "gain_pp": 0.0,
+        "rel_gain_pct": 0.0,
+        "cluster_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "cluster_p_two": 1.0,
+        "block_ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "block_p_two": 1.0,
+        "snapshots_positive": null
+      },
+      "retrospective_oracle_best_order": 1,
+      "retrospective_oracle_gain_pp": 0.0,
+      "retrospective_oracle_rel_gain_pct": 0.0
+    }
+  ],
+  "rigetti_conditions": [
+    {
+      "condition_id": "rigetti_with_resets_r08",
+      "manufacturer": "Rigetti",
+      "arm": "with_resets",
+      "rounds": 8,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 25.362499999999997,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_order2_gain_pp": -0.10249999999999981,
+      "fixed_order2_ci95_pp": [
+        -0.27,
+        0.08249999999999998
+      ],
+      "fixed_order3_gain_pp": -0.46499999999999875,
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_unlabeled_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "frozen_val_labeled_gain_pp": 0.0,
+      "frozen_val_labeled_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "retrospective_oracle_best_order": 1,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "rigetti_with_resets_r12",
+      "manufacturer": "Rigetti",
+      "arm": "with_resets",
+      "rounds": 12,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 21.560000000000002,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_order2_gain_pp": -0.07249999999999757,
+      "fixed_order2_ci95_pp": [
+        -0.24499999999999997,
+        0.095
+      ],
+      "fixed_order3_gain_pp": -0.47999999999999987,
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_unlabeled_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "frozen_val_labeled_gain_pp": 0.0,
+      "frozen_val_labeled_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "retrospective_oracle_best_order": 1,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "rigetti_with_resets_r16",
+      "manufacturer": "Rigetti",
+      "arm": "with_resets",
+      "rounds": 16,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 20.0275,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 2,
+      "fixed_order2_gain_pp": 0.10249999999999981,
+      "fixed_order2_ci95_pp": [
+        -0.07000000000000002,
+        0.27249999999999996
+      ],
+      "fixed_order3_gain_pp": -0.15249999999999986,
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_unlabeled_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "frozen_val_labeled_gain_pp": 0.10249999999999981,
+      "frozen_val_labeled_ci95_pp": [
+        -0.06749999999999999,
+        0.27749999999999997
+      ],
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 0.10249999999999981
+    },
+    {
+      "condition_id": "rigetti_with_resets_r20",
+      "manufacturer": "Rigetti",
+      "arm": "with_resets",
+      "rounds": 20,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 18.5475,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 2,
+      "fixed_order2_gain_pp": 0.3475000000000006,
+      "fixed_order2_ci95_pp": [
+        0.16493750000000001,
+        0.535
+      ],
+      "fixed_order3_gain_pp": 0.23749999999999882,
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_unlabeled_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "frozen_val_labeled_gain_pp": 0.3475000000000006,
+      "frozen_val_labeled_ci95_pp": [
+        0.15993750000000004,
+        0.55
+      ],
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 0.3475000000000006
+    },
+    {
+      "condition_id": "rigetti_with_resets_r24",
+      "manufacturer": "Rigetti",
+      "arm": "with_resets",
+      "rounds": 24,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 16.520000000000003,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_order2_gain_pp": 0.2600000000000019,
+      "fixed_order2_ci95_pp": [
+        0.057499999999999996,
+        0.4725
+      ],
+      "fixed_order3_gain_pp": -0.1574999999999993,
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_unlabeled_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "frozen_val_labeled_gain_pp": 0.0,
+      "frozen_val_labeled_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 0.2600000000000019
+    },
+    {
+      "condition_id": "rigetti_without_resets_r08",
+      "manufacturer": "Rigetti",
+      "arm": "without_resets",
+      "rounds": 8,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 27.534999999999997,
+      "selected_order_unlabeled": 2,
+      "selected_order_val_labeled": 2,
+      "fixed_order2_gain_pp": 0.7624999999999993,
+      "fixed_order2_ci95_pp": [
+        0.40243750000000006,
+        1.1125625000000003
+      ],
+      "fixed_order3_gain_pp": 0.3249999999999975,
+      "frozen_unlabeled_gain_pp": 0.7624999999999993,
+      "frozen_unlabeled_ci95_pp": [
+        0.39743750000000005,
+        1.1175000000000002
+      ],
+      "frozen_val_labeled_gain_pp": 0.7624999999999993,
+      "frozen_val_labeled_ci95_pp": [
+        0.4025,
+        1.125
+      ],
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 0.7624999999999993
+    },
+    {
+      "condition_id": "rigetti_without_resets_r12",
+      "manufacturer": "Rigetti",
+      "arm": "without_resets",
+      "rounds": 12,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 25.5625,
+      "selected_order_unlabeled": 2,
+      "selected_order_val_labeled": 2,
+      "fixed_order2_gain_pp": 0.9449999999999986,
+      "fixed_order2_ci95_pp": [
+        0.6224375,
+        1.2625
+      ],
+      "fixed_order3_gain_pp": 0.4724999999999979,
+      "frozen_unlabeled_gain_pp": 0.9449999999999986,
+      "frozen_unlabeled_ci95_pp": [
+        0.645,
+        1.2325
+      ],
+      "frozen_val_labeled_gain_pp": 0.9449999999999986,
+      "frozen_val_labeled_ci95_pp": [
+        0.625,
+        1.2525
+      ],
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 0.9449999999999986
+    },
+    {
+      "condition_id": "rigetti_without_resets_r16",
+      "manufacturer": "Rigetti",
+      "arm": "without_resets",
+      "rounds": 16,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 23.0125,
+      "selected_order_unlabeled": 2,
+      "selected_order_val_labeled": 2,
+      "fixed_order2_gain_pp": 1.0224999999999984,
+      "fixed_order2_ci95_pp": [
+        0.6875,
+        1.3675625000000005
+      ],
+      "fixed_order3_gain_pp": 0.5225000000000007,
+      "frozen_unlabeled_gain_pp": 1.0224999999999984,
+      "frozen_unlabeled_ci95_pp": [
+        0.6849999999999999,
+        1.3475625000000004
+      ],
+      "frozen_val_labeled_gain_pp": 1.0224999999999984,
+      "frozen_val_labeled_ci95_pp": [
+        0.6950000000000001,
+        1.355
+      ],
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 1.0224999999999984
+    },
+    {
+      "condition_id": "rigetti_without_resets_r20",
+      "manufacturer": "Rigetti",
+      "arm": "without_resets",
+      "rounds": 20,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 21.7375,
+      "selected_order_unlabeled": 2,
+      "selected_order_val_labeled": 2,
+      "fixed_order2_gain_pp": 1.335,
+      "fixed_order2_ci95_pp": [
+        1.0100000000000002,
+        1.65
+      ],
+      "fixed_order3_gain_pp": 0.9775000000000006,
+      "frozen_unlabeled_gain_pp": 1.335,
+      "frozen_unlabeled_ci95_pp": [
+        1.0,
+        1.6649999999999998
+      ],
+      "frozen_val_labeled_gain_pp": 1.335,
+      "frozen_val_labeled_ci95_pp": [
+        1.0074999999999998,
+        1.6649999999999998
+      ],
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 1.335
+    },
+    {
+      "condition_id": "rigetti_without_resets_r24",
+      "manufacturer": "Rigetti",
+      "arm": "without_resets",
+      "rounds": 24,
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 40000,
+      "lag1_err_pct": 22.29,
+      "selected_order_unlabeled": 2,
+      "selected_order_val_labeled": 3,
+      "fixed_order2_gain_pp": 1.672499999999999,
+      "fixed_order2_ci95_pp": [
+        1.3650000000000002,
+        1.97
+      ],
+      "fixed_order3_gain_pp": 1.5174999999999994,
+      "frozen_unlabeled_gain_pp": 1.672499999999999,
+      "frozen_unlabeled_ci95_pp": [
+        1.3599999999999999,
+        1.9674999999999998
+      ],
+      "frozen_val_labeled_gain_pp": 1.5174999999999994,
+      "frozen_val_labeled_ci95_pp": [
+        1.1949999999999998,
+        1.8475625000000004
+      ],
+      "retrospective_oracle_best_order": 2,
+      "retrospective_oracle_gain_pp": 1.672499999999999
+    }
+  ],
+  "google_conditions": [
+    {
+      "condition_id": "g24_d5_at_q6_5_Z_r50",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 13.025,
+      "selected_order_unlabeled": 2,
+      "selected_order_val_labeled": 2,
+      "fixed_spitz_gain_pp": -0.004999999999999449,
+      "fixed_spitz_ci95_pp": [
+        -0.04,
+        0.030000000000000006
+      ],
+      "frozen_unlabeled_gain_pp": -0.004999999999999449,
+      "frozen_val_labeled_gain_pp": -0.004999999999999449,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g24_d5_at_q6_5_X_r50",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 16.49,
+      "selected_order_unlabeled": 2,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": 0.004999999999999449,
+      "fixed_spitz_ci95_pp": [
+        -0.025,
+        0.035
+      ],
+      "frozen_unlabeled_gain_pp": 0.004999999999999449,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.004999999999999449
+    },
+    {
+      "condition_id": "g24_d7_at_q6_7_Z_r70",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 12.3,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.014999999999999736,
+      "fixed_spitz_ci95_pp": [
+        -0.155,
+        0.12000000000000002
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g24_d7_at_q6_7_X_r70",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 14.180000000000001,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.09499999999999786,
+      "fixed_spitz_ci95_pp": [
+        -0.20512499999999995,
+        0.029999999999999992
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g26_SI1000_rl_Z",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 8.1,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.29,
+      "fixed_spitz_ci95_pp": [
+        -0.53,
+        -0.04987499999999953
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g26_SI1000_rl_X",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 10.65,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.7550000000000001,
+      "fixed_spitz_ci95_pp": [
+        -1.0050000000000001,
+        -0.52
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g26_Freq_rl_Z",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 7.739999999999999,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": 0.03500000000000031,
+      "fixed_spitz_ci95_pp": [
+        -0.10999999999999999,
+        0.17512500000000047
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.03500000000000031
+    },
+    {
+      "condition_id": "g26_Freq_rl_X",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 10.225,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.045000000000000595,
+      "fixed_spitz_ci95_pp": [
+        -0.24500000000000002,
+        0.155
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g25_google_dynamic_circuits_d3_d5_hexagonal_d5_X_r48",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 12.615000000000002,
+      "selected_order_unlabeled": 2,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.004999999999999449,
+      "fixed_spitz_ci95_pp": [
+        -0.09000000000000001,
+        0.08
+      ],
+      "frozen_unlabeled_gain_pp": -0.004999999999999449,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g25_google_dynamic_circuits_d3_d5_hexagonal_d5_Z_r48",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 13.389999999999999,
+      "selected_order_unlabeled": 2,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": 0.014999999999998348,
+      "fixed_spitz_ci95_pp": [
+        -0.06500000000000002,
+        0.10500000000000001
+      ],
+      "frozen_unlabeled_gain_pp": 0.014999999999998348,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.014999999999998348
+    },
+    {
+      "condition_id": "g25_google_dynamic_circuits_d3_d5_iswap_d5_X_r48",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 8000,
+      "ref_err_pct": 27.575,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.275000000000003,
+      "fixed_spitz_ci95_pp": [
+        -0.6,
+        0.05
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g25_google_dynamic_circuits_d3_d5_iswap_d5_Z_r48",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 8000,
+      "ref_err_pct": 23.325000000000003,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": 0.5250000000000005,
+      "fixed_spitz_ci95_pp": [
+        0.07500000000000001,
+        1.0499999999999998
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.5250000000000005
+    },
+    {
+      "condition_id": "g25_google_dynamic_circuits_d3_d5_walking_d3_east_X_r48",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 38.335,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.40999999999999925,
+      "fixed_spitz_ci95_pp": [
+        -1.000125,
+        0.14999999999999997
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g25_google_dynamic_circuits_d3_d5_walking_d3_east_Z_r48",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 37.96,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": 0.07999999999999674,
+      "fixed_spitz_ci95_pp": [
+        -0.17999999999999988,
+        0.34500000000000003
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.07999999999999674
+    },
+    {
+      "condition_id": "g25_google_dynamic_circuits_d3_d5_walking_d5_X_r48",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 26.63,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.5850000000000022,
+      "fixed_spitz_ci95_pp": [
+        -0.885,
+        -0.32
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    },
+    {
+      "condition_id": "g25_google_dynamic_circuits_d3_d5_walking_d5_Z_r48",
+      "manufacturer": "Google",
+      "split_role": "nested_retrospective",
+      "n_final_test_shots": 20000,
+      "ref_err_pct": 26.919999999999998,
+      "selected_order_unlabeled": 1,
+      "selected_order_val_labeled": 1,
+      "fixed_spitz_gain_pp": -0.2599999999999991,
+      "fixed_spitz_ci95_pp": [
+        -0.55,
+        0.03500000000000001
+      ],
+      "frozen_unlabeled_gain_pp": 0.0,
+      "frozen_val_labeled_gain_pp": 0.0,
+      "retrospective_oracle_gain_pp": 0.0
+    }
+  ]
+}

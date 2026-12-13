@@ -261,3 +261,66 @@ def test_adaptive_surface_code_results() -> None:
     assert d11_l2["heldout_best_in_library_pct"] < 0.5
     assert d11_l2["policies"]["decision_oriented"]["mean_deployed_risk_pct"] < 0.5
     assert d11_l2["policies"]["fixed_short"]["mean_deployed_risk_pct"] > 5.0
+
+
+def test_consolidation_experiments_15_to_19_results() -> None:
+    """Verify key quantitative claims across consolidation Experiments 15-19."""
+    # Experiment 15: misspecification rescue, conventional stopping baselines, & hardware safety guards
+    r15 = json.loads((RESULTS / "robust_adaptive_calibration.json").read_text())
+    syn = r15["part_a_b_synthetic_robustness"]
+    for gname in ("nonrenewal_regime_hmm", "persistent_burst_hmm", "mixture_mem_lag3", "noisy_readout_005_010"):
+        assert syn[gname]["v0_renewal_unguarded"]["spurious_cert_rate"] >= 0.70
+        assert syn[gname]["v2_heterogeneous_lowdim_guard"]["spurious_cert_rate"] <= 0.02
+    assert syn["withheld_extreme_noisy_readout"]["v2_heterogeneous_lowdim_guard"]["spurious_cert_rate"] == 0.0
+    assert syn["withheld_extreme_noisy_readout"]["v2_heterogeneous_lowdim_guard"]["inadequate_rate"] >= 0.95
+    assert syn["withheld_3state_cyclic_hmm"]["v2_heterogeneous_lowdim_guard"]["certified_rate"] >= 0.95
+    assert syn["infamily_lag3_v75"]["v2_heterogeneous_lowdim_guard"]["certified_rate"] == 1.0
+    conv_l5 = r15["part_d_conventional_stopping_baselines"]["lag5_v75"]
+    assert conv_l5["info_gain_tv_001"]["median_cost"] / conv_l5["decision_oriented"]["median_cost"] >= 9.0
+    assert conv_l5["info_gain_kl_5e4"]["median_cost"] / conv_l5["decision_oriented"]["median_cost"] >= 9.0
+    assert conv_l5["info_gain_param_tol_15"]["median_cost"] / conv_l5["decision_oriented"]["median_cost"] >= 9.0
+    hw15 = r15["part_c_hardware_safety_guards"]["vendor_summary"]
+    assert hw15["Google_Willow2026"]["mean_unlabeled_eps10_gain_pp"] == 0.0
+    assert hw15["Google_Willow2026"]["mean_unprotected_gain_pp"] < -0.25
+
+    # Experiment 16: Theorem S4 paired vs marginal risk-matrix audit & Theorem S5 KL lower bounds
+    r16 = json.loads((RESULTS / "risk_matrix_and_info_bounds.json").read_text())
+    pa = r16["part_a_risk_matrix_certification_audit"]
+    d5_8k = pa["d5"]["ladder"]["8192"]["adaptive_episodes"]
+    d5_32k = pa["d5"]["ladder"]["32768"]["adaptive_episodes"]
+    for reg in ("lag2_indep", "lag2_shared", "lag3_shared"):
+        assert d5_8k[reg]["marginal_rel10"]["certified_rate"] == 0.0
+        assert d5_8k[reg]["paired_rel10"]["certified_rate"] == 1.0
+    assert d5_32k["nominal_shared"]["marginal_rel10"]["certified_rate"] == 0.0
+    assert d5_32k["nominal_shared"]["paired_rel10"]["certified_rate"] == 1.0
+    pb = r16["part_b_information_lower_bounds"]
+    assert pb["witness_laws_AB"]["ideal"]["T2_only_kl_nats"] == 0.0
+    assert pb["witness_laws_AB"]["noisy_005_010"]["Law_B"]["ratio_mean_to_lb"] < 2.5
+    assert pb["multilag_T6_hardest_rival"]["0.030"]["lag3_v75"]["ratio_do_mean_to_lb"] < 4.0
+
+    # Experiment 17: Nested 40/20/40 cross-hardware evaluation & untouched confirmatory IBM configs
+    r17 = json.loads((RESULTS / "nested_cross_hardware.json").read_text())
+    s17 = r17["summary"]
+    assert s17["ibm_untouched_confirmatory_9c"]["n_conditions"] == 9
+    assert s17["ibm_untouched_confirmatory_9c"]["cluster_ci_positive_count_unlabeled"] == 6
+    assert s17["ibm_untouched_confirmatory_9c"]["mean_frozen_val_labeled_gain_pp"] > 0.25
+    assert s17["rigetti_nested_10c"]["without_resets_mean_unlabeled_pp"] > 1.0
+    assert s17["rigetti_nested_10c"]["with_resets_mean_unlabeled_pp"] == 0.0
+    assert abs(s17["google_nested"]["mean_frozen_unlabeled_gain_pp"]) < 0.01
+
+    # Experiment 18: Rigetti Ankaa-2 unpaired-between-arms reset interaction & soft-IQ control
+    r18 = json.loads((RESULTS / "rigetti_reset_intervention.json").read_text())
+    p18 = r18["hard_interaction_50k"]["pooled"]
+    assert 0.95 <= p18["delta_reset_pp"] <= 1.10
+    assert p18["delta_reset_ci95_pp"][0] > 0.80
+    assert r18["hard_interaction_50k"]["duration_trend_slope_pp_per_round"]["delta_reset_slope_pp_per_r"] > 0.02
+    assert r18["soft_controlled_interaction"]["pooled"]["no_reset_mean_gain_pp"] < 0.0
+
+    # Experiment 19: Within-vendor, LOPO/LOCFO transfer, dynamic phase & capacity-matched HMMs
+    r19 = json.loads((RESULTS / "conditional_hardware_prediction.json").read_text())
+    cp = r19["conditional_prediction"]
+    assert cp["vendor_demeaned_pooled"]["lag2_autocorr"]["spearman_rho_best_ext"] < 0.45
+    assert cp["lopo_device_best_ext"]["models"]["univariate_predictive_logloss_gain"]["oof_auroc_gt_0p1pp"] > 0.98
+    assert cp["locfo_family_best_ext"]["models"]["univariate_predictive_logloss_gain"]["oof_auroc_gt_0p1pp"] > 0.98
+    hmm_wins = sum(1 for row in r19["capacity_matched_hmm_comparison"] if not row["renewal_beats_best_hmm"])
+    assert hmm_wins == 4

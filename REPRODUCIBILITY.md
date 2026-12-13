@@ -74,12 +74,13 @@ python scripts/make_main_figures.py --out-dir figures_reproduced
 
 ---
 
-## 4. Supplementary Figures (`figures/figS1`–`figS12`)
+## 4. Supplementary Figures (`figures/figS1`–`figS14`)
 
-Regenerate supplementary figures `figS1`–`figS9` and `figS10`–`figS12` directly from `results/*.json`:
+Regenerate supplementary figures `figS1`–`figS9`, `figS10`–`figS12`, and consolidation figures `figS13`–`figS14` directly from `results/*.json`:
 ```bash
 python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 python scripts/make_fig6_adaptive_calibration.py --out-dir figures_reproduced
+python scripts/make_supplementary_consolidation_figures.py --out-dir figures_reproduced
 ```
 
 | Supplementary Figure | Result JSON(s) | Upstream Experiment Script |
@@ -95,7 +96,9 @@ python scripts/make_fig6_adaptive_calibration.py --out-dir figures_reproduced
 | **Fig. S9** (`figS9_experimental_robustness.pdf`) | `results/extended_hardware_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
 | **Fig. S10** (`figS10_adaptive_calibration.pdf`) | `results/adaptive_repetition.json`, `results/adaptive_surface_code.json`, `results/adaptive_hardware.json` | `experiments/10_adaptive_repetition.py`, `experiments/11_adaptive_surface_code.py`, `experiments/12_adaptive_hardware.py` |
 | **Fig. S11** (`figS11_adaptive_robustness.pdf`) | `results/adaptive_robustness.json` | `experiments/13_adaptive_robustness.py` |
-| **Fig. S12** (`figS12_cross_hardware_validation.pdf`) | `results/cross_hardware_validation.json` | `experiments/14_cross_hardware_benchmark.py` |
+| **Fig. S12** (`figS13_robust_and_bounds.pdf`) | `results/robust_adaptive_calibration.json`, `results/risk_matrix_and_info_bounds.json` | `experiments/15_robust_adaptive_calibration.py`, `experiments/16_risk_matrix_and_info_lower_bound.py` |
+| **Fig. S13** (`figS12_cross_hardware_validation.pdf`) | `results/cross_hardware_validation.json` | `experiments/14_cross_hardware_benchmark.py` |
+| **Fig. S14** (`figS14_nested_rigetti_conditional.pdf`) | `results/nested_cross_hardware.json`, `results/rigetti_reset_intervention.json`, `results/conditional_hardware_prediction.json` | `experiments/17_nested_cross_hardware.py`, `experiments/18_rigetti_reset_intervention.py`, `experiments/19_conditional_hardware_prediction.py` |
 
 ---
 
@@ -123,7 +126,10 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 | **Table S26** | Surface-code adaptive calibration: exact $d=3$ FWHT & scalable $d=5$–$11$ `FastExchange` | `results/adaptive_surface_code.json` | `python experiments/11_adaptive_surface_code.py --config configs/adaptive_calibration.yaml --distances 3 5 7 9 11 --replicates 40 --seed 20261213` |
 | **Table S27** | Retrospective adaptive calibration on 2024/2026 Google Willow & 72Q $d=29$ repetition code | `results/adaptive_hardware.json` | `python experiments/12_adaptive_hardware.py --datasets willow2024 willow2026 rep_d29 --seed 20261214` |
 | **Table S28** | Nine adaptive-calibration robustness checks (including 9,000-run optional-stopping coverage & misspecification boundary) | `results/adaptive_robustness.json` | `python experiments/13_adaptive_robustness.py --config configs/adaptive_calibration.yaml --seed 20261215` |
-| **Tables S29–S30** | Independent 46-condition cross-hardware decoding contrasts (IBM, Rigetti, Google; 2.51M held-out shots) & 5-indicator predictive ranking | `results/cross_hardware_validation.json` | `python experiments/14_cross_hardware_benchmark.py --seed 20261216` |
+| **Table S29** | Misspecification rescue (`v0`–`v3`, withheld OOF, conventional TV/KL/param-tol stopping), Theorem S4 paired risk-matrix audit, & Theorem S5 KL cost lower bounds | `results/robust_adaptive_calibration.json`, `results/risk_matrix_and_info_bounds.json` | `python experiments/15_robust_adaptive_calibration.py --replicates 200`, `python experiments/16_risk_matrix_and_info_lower_bound.py --replicates 40` |
+| **Tables S30–S31** | Independent 46-condition cross-hardware decoding contrasts (IBM, Rigetti, Google; 2.51M held-out shots) & 5-indicator predictive ranking | `results/cross_hardware_validation.json` | `python experiments/14_cross_hardware_benchmark.py --seed 20261216` |
+| **Table S32** | Nested 40/20/40 cross-hardware evaluation, IBM snapshot-clustered CIs, & 9 strictly untouched confirmatory IBM configurations (967k test shots) | `results/nested_cross_hardware.json` | `python experiments/17_nested_cross_hardware.py --seed 20261219` |
+| **Table S33** | Within-vendor / LOPO / LOCFO conditional prediction transfer (46 conditions), Google dynamic phase analysis, & capacity-matched $K\in\{2,4,8\}$ Baum–Welch HMM vs. renewal NLL | `results/conditional_hardware_prediction.json` | `python experiments/19_conditional_hardware_prediction.py --seed 20261220` |
 
 ---
 

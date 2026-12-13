@@ -25,8 +25,16 @@ from typing import Any, Callable
 
 import numpy as np
 
-from renewal_qec.decision_risk import CrossDecodingRiskProblem, ExactCosetDecisionProblem
-from renewal_qec.sequential_certification import CertificateStatus, SequentialCertifier
+from renewal_qec.decision_risk import (
+    CrossDecodingRiskProblem,
+    ExactCosetDecisionProblem,
+    kl_divergence,
+)
+from renewal_qec.sequential_certification import (
+    CertificateStatus,
+    LowDimAdequacyGuard,
+    SequentialCertifier,
+)
 
 
 def posterior_entropy(posterior: np.ndarray) -> float | np.ndarray:
@@ -496,6 +504,12 @@ def run_calibration_episode(
     stop_on_zero_utility: bool = False,
     stop_mode: str = "decision",
     param_entropy_tol: float = 0.05,
+    tv_tol: float = 0.01,
+    kl_tol: float = 1e-3,
+    param_vectors: np.ndarray | None = None,
+    param_tol: float = 0.05,
+    lowdim_adequacy_guard: LowDimAdequacyGuard | None = None,
+    adequacy_split_fraction: float = 0.0,
 ) -> EpisodeTrajectory:
     """Execute one complete sequential calibration episode under ``policy``.
 
@@ -564,6 +578,28 @@ def run_calibration_episode(
         monotone=True,
         adequacy_alpha=adequacy_alpha,
     )
+    if lowdim_adequacy_guard is not None:
+        lowdim_adequacy_guard.reset()
+
+    # Precompute pairwise TV / KL matrices on the longest action if needed for conventional stop modes
+    max_act_name = max(actions, key=lambda a: a.horizon).name
+    p_ref_mat = obs_model.likelihoods[max_act_name]
+    tv_mat: np.ndarray | None = None
+    kl_mat: np.ndarray | None = None
+    if stop_mode == "tv_tol":
+        m_n = p_ref_mat.shape[0]
+        tv_mat = np.zeros((m_n, m_n), dtype=np.float64)
+        for ii in range(m_n):
+            for jj in range(ii + 1, m_n):
+                tv = 0.5 * float(np.sum(np.abs(p_ref_mat[ii] - p_ref_mat[jj])))
+                tv_mat[ii, jj] = tv_mat[jj, ii] = tv
+    elif stop_mode == "kl_tol":
+        m_n = p_ref_mat.shape[0]
+        kl_mat = np.zeros((m_n, m_n), dtype=np.float64)
+        for ii in range(m_n):
+            for jj in range(m_n):
+                if ii != jj:
+                    kl_mat[ii, jj] = kl_divergence(p_ref_mat[ii], p_ref_mat[jj])
 
     spent_cost = 0.0
     total_shots = 0
@@ -573,22 +609,47 @@ def run_calibration_episode(
     step_log: list[dict[str, Any]] = []
     stop_reason = "budget_exhausted"
     status: CertificateStatus
+    lowdim_adeq_passed = True
+    lowdim_adeq_models = np.arange(decision_problem.n_models, dtype=int)
 
     def _acquire(act: CalibrationAction) -> None:
         nonlocal spent_cost, total_shots, total_rounds, max_horizon_used
-        if true_obs_probs is None and adequacy_alpha == 0.0:
+        nonlocal lowdim_adeq_passed, lowdim_adeq_models
+        if true_obs_probs is None and adequacy_alpha == 0.0 and lowdim_adequacy_guard is None:
             assert true_model_idx is not None
             dll = obs_model.sample_model_log_likelihood(act.name, true_model_idx, act.batch_size, rng)
             certifier.update(dll)
         else:
-            if true_obs_probs is not None:
-                p_true = true_obs_probs[act.name]
-                counts = obs_model.sample_counts(act.name, p_true, act.batch_size, rng)
+            if lowdim_adequacy_guard is not None and adequacy_split_fraction > 0.0 and act.batch_size >= 4:
+                # Strict disjoint fit / validation split inside each paid batch!
+                n_val = max(1, int(round(act.batch_size * adequacy_split_fraction)))
+                n_fit = act.batch_size - n_val
+                if true_obs_probs is not None:
+                    p_true = true_obs_probs[act.name]
+                    counts_fit = obs_model.sample_counts(act.name, p_true, n_fit, rng)
+                    counts_val = obs_model.sample_counts(act.name, p_true, n_val, rng)
+                else:
+                    assert true_model_idx is not None
+                    counts_fit = obs_model.sample_model_counts(act.name, true_model_idx, n_fit, rng)
+                    counts_val = obs_model.sample_model_counts(act.name, true_model_idx, n_val, rng)
+                dll = obs_model.batch_log_likelihood(act.name, counts_fit)
+                certifier.update(dll, action_key=act.name, bin_counts=counts_fit)
+                ld_res = lowdim_adequacy_guard.update_and_check(act.name, counts_val)
+                lowdim_adeq_passed = bool(ld_res["adequacy_passed"])
+                lowdim_adeq_models = ld_res["adequate_models"]
             else:
-                assert true_model_idx is not None
-                counts = obs_model.sample_model_counts(act.name, true_model_idx, act.batch_size, rng)
-            dll = obs_model.batch_log_likelihood(act.name, counts)
-            certifier.update(dll, action_key=act.name, bin_counts=counts)
+                if true_obs_probs is not None:
+                    p_true = true_obs_probs[act.name]
+                    counts = obs_model.sample_counts(act.name, p_true, act.batch_size, rng)
+                else:
+                    assert true_model_idx is not None
+                    counts = obs_model.sample_model_counts(act.name, true_model_idx, act.batch_size, rng)
+                dll = obs_model.batch_log_likelihood(act.name, counts)
+                certifier.update(dll, action_key=act.name, bin_counts=counts)
+                if lowdim_adequacy_guard is not None:
+                    ld_res = lowdim_adequacy_guard.update_and_check(act.name, counts)
+                    lowdim_adeq_passed = bool(ld_res["adequacy_passed"])
+                    lowdim_adeq_models = ld_res["adequate_models"]
         spent_cost += act.cost
         total_shots += act.batch_size
         total_rounds += act.batch_size * act.horizon
@@ -601,12 +662,38 @@ def run_calibration_episode(
 
     while True:
         post = certifier.posterior()
+        override_cset = None
+        lowdim_rejected_cset = False
+        if lowdim_adequacy_guard is not None:
+            c_raw = certifier.confidence_set(include_adequacy=True)
+            if not lowdim_adeq_passed:
+                override_cset = np.array([], dtype=int)
+                lowdim_rejected_cset = True
+            else:
+                override_cset = np.intersect1d(c_raw, lowdim_adeq_models)
+                if c_raw.size > 0 and override_cset.size == 0:
+                    lowdim_rejected_cset = True
         status = certifier.check_certificate(
             decision_problem,
             tolerance=tolerance,
             relative=relative,
             zero_risk_abs_tol=zero_risk_abs_tol,
+            override_confidence_set=override_cset,
         )
+        if lowdim_adequacy_guard is not None and lowdim_rejected_cset:
+            status = CertificateStatus(
+                certified=False,
+                reason="model_inadequate",
+                confidence_set=np.array([], dtype=int),
+                risk_bound=float("inf"),
+                worst_abs_risk=float("inf"),
+                worst_rel_risk=float("inf"),
+                max_e_values=status.max_e_values,
+                current_e_values=status.current_e_values,
+                adequacy_passed=False,
+                adequacy_e_values=status.adequacy_e_values,
+                worst_model=None,
+            )
 
         if record_steps:
             r_dep, r_opt, ex, rel = _eval_truth(post)
@@ -639,6 +726,36 @@ def run_calibration_episode(
             # full parameter identification (|C_t| == 1 and posterior entropy <= tol)
             # AND decision certificate.
             if status.certified and status.confidence_set.size == 1 and float(posterior_entropy(post)) <= param_entropy_tol:
+                stop_reason = "certified"
+                break
+        elif stop_mode == "tv_tol":
+            # Conventional predictive-distribution accuracy: max pairwise TV within C_t <= tv_tol
+            assert tv_mat is not None
+            c_idx = status.confidence_set
+            max_tv = float(np.max(tv_mat[np.ix_(c_idx, c_idx)])) if c_idx.size > 1 else 0.0
+            if status.certified and max_tv <= tv_tol:
+                stop_reason = "certified"
+                break
+        elif stop_mode == "kl_tol":
+            # Conventional predictive log-loss accuracy: max KL(P_theta || P_map) within C_t <= kl_tol
+            assert kl_mat is not None
+            c_idx = status.confidence_set
+            j_map = int(np.argmax(post))
+            max_kl = float(np.max(kl_mat[c_idx, j_map])) if c_idx.size > 0 else float("inf")
+            if status.certified and max_kl <= kl_tol:
+                stop_reason = "certified"
+                break
+        elif stop_mode == "param_tol":
+            # Conventional fixed parameter-estimation tolerance: L_inf diameter of C_t <= param_tol
+            if param_vectors is None:
+                raise ValueError("param_vectors must be provided when stop_mode='param_tol'")
+            c_idx = status.confidence_set
+            if c_idx.size <= 1:
+                diam = 0.0
+            else:
+                pv = param_vectors[c_idx]
+                diam = float(np.max(pv.max(axis=0) - pv.min(axis=0)))
+            if status.certified and diam <= param_tol:
                 stop_reason = "certified"
                 break
         else:
