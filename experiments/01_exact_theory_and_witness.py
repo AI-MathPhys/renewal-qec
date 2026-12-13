@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Experiment 01: Exact rational verification of Theorems 1–2, Propositions 1–2,
-Corollary 1, Table S1, and the complete 8x8 adjacent-round transition matrix.
+"""Experiment 01: Exact rational verification of Corollary S1 (three-round witness
+and minimax excess-risk floor 3809/469476), Theorem S1 (two-round switching),
+Propositions S1-S2 (noiseless and noisy-readout identification), Theorem S2
+(finite-sample interval bounds), and the complete 8x8 two-round transition matrix.
 
 Reproduces ``results/exact_theory_verification.json`` using ``renewal_qec.exact``.
 """

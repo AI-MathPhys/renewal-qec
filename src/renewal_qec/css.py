@@ -1,9 +1,9 @@
-"""Arbitrary-rate CSS stabilizer and quantum LDPC code analysis (Theorem 3).
+"""Arbitrary-rate CSS stabilizer and quantum LDPC code analysis (Theorem 2 & Corollary S2).
 
 Provides GF(2) linear-algebra primitives, canonical single-logical and
 multi-logical CSS/qLDPC code constructors, random admissible CSS code sampling,
 and exact verification of the universal arbitrary-rate finite-horizon
-non-identifiability theorem (Theorem 3):
+non-identifiability theorem (Theorem 2 & Corollary S2):
 
     lim_{p -> 0^+} v_burst(p; C, L_bar) = N_0 / (N_0 + N_max) = N_0 / (N_0 + N_{ell(L_bar)})
 
@@ -274,7 +274,7 @@ def find_min_x_distance_and_stab(
 
 
 # =============================================================================
-# CSSCode Dataclass & Theorem 3 Verification
+# CSSCode Dataclass & Theorem 2 Verification
 # =============================================================================
 
 
@@ -318,7 +318,7 @@ class CSSCode:
         check_k3: bool = False,
         scan_partitions: bool = False,
     ) -> dict[str, Any] | None:
-        """Verify Theorem 3 for this CSS code across all ``2^k`` logical classes."""
+        """Verify Theorem 2 for this CSS code across all ``2^k`` logical classes."""
         return verify_css_non_identifiability(
             self.hx,
             self.hz,
@@ -341,7 +341,7 @@ def verify_css_non_identifiability(
     check_k3: bool = False,
     scan_partitions: bool = False,
 ) -> dict[str, Any] | None:
-    """Verify Theorem 3 on any admissible ``[[n, k, d_X]]`` CSS code (``k >= 1``).
+    """Verify Theorem 2 on any admissible ``[[n, k, d_X]]`` CSS code (``k >= 1``).
 
     Returns ``None`` if the code fails CSS orthogonality, has ``k < 1``, even or
     ``< 3`` X-distance, or contains a weight-1 X-stabilizer. Otherwise computes

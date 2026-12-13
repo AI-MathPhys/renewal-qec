@@ -5,14 +5,14 @@ Modular Python library accompanying:
 (Aurélien Pélissier, 2026).
 
 Core pure-NumPy/SciPy modules (always available):
-  - ``renewal_qec.exact``: exact rational proofs, horizon-K minimax risk, renewal cone.
-  - ``renewal_qec.css``: arbitrary-rate CSS & quantum LDPC code verification (Theorem 3).
+  - ``renewal_qec.exact``: exact rational verification of analytical results (Theorem 1, Corollary S1, Propositions S1-S2, Theorems S1-S2).
+  - ``renewal_qec.css``: arbitrary-rate CSS & quantum LDPC code verification (Theorem 2, Corollary S2).
   - ``renewal_qec.models``: stationary renewal laws, EdgeHMM, BlockHMM, exact Markov-k surrogates.
   - ``renewal_qec.calibration``: syndrome-only overlap estimation & 64-bin multinomial MLE.
-  - ``renewal_qec.scaling``: binomial-MLE finite-size scaling (FSS) & suppression factors.
+  - ``renewal_qec.scaling``: binomial-MLE finite-size scaling (FSS), paired bootstrap & suppression factors.
   - ``renewal_qec.stats``: stratified block bootstrap, cluster Student-t, Clopper-Pearson, McNemar.
-  - ``renewal_qec.hardware``: causal elapsed-age hazards, Spitz edge inversion, causal TLS tracking.
-  - ``renewal_qec.zenodo``: Zenodo archival dataset bundler and SHA-256 verifier.
+  - ``renewal_qec.hardware``: causal elapsed-age hazards, Spitz edge inversion, sequential rate tracking.
+  - ``renewal_qec.zenodo``: Zenodo archival dataset bundler and safe SHA-256 verifier.
 
 Optional circuit-decoding modules (``pip install "renewal-qec[circuit]"``):
   - ``renewal_qec.exact_bayes``: exact MacWilliams FWHT Bayesian logical-coset solver.
@@ -22,7 +22,7 @@ Optional circuit-decoding modules (``pip install "renewal-qec[circuit]"``):
 
 from __future__ import annotations
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 
 from .calibration import (
     all_zero_logical_margin,
@@ -105,6 +105,9 @@ from .scaling import (
     fit_per_round_error,
     interp_crossing,
     log_lambda_at_rates,
+    paired_bootstrap_fss,
+    paired_bootstrap_lambda_crossing,
+    pairwise_crossing_bootstrap,
 )
 from .stats import (
     batch_intervals,
@@ -121,6 +124,7 @@ from .stats import (
 from .zenodo import (
     build_zenodo_archive,
     download_zenodo_archive,
+    safe_extract_zenodo_archive,
     upload_zenodo_archive,
     verify_sha256sums,
 )
@@ -175,8 +179,11 @@ __all__ = [
     "outer_margin",
     "pair_discordance",
     "pair_law",
+    "paired_bootstrap_fss",
+    "paired_bootstrap_lambda_crossing",
     "paired_cluster_ci",
     "paired_signflip_pvalue",
+    "pairwise_crossing_bootstrap",
     "partition_probabilities",
     "power",
     "projected_renewal",
@@ -187,6 +194,7 @@ __all__ = [
     "render_proof_table",
     "repetition_code",
     "rotated_surface_d3_code",
+    "safe_extract_zenodo_archive",
     "sample_random_css_codes",
     "shor_code",
     "shor_hamming_code",

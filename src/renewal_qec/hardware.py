@@ -4,7 +4,7 @@ Implements:
 - ``ZenodoRemoteZip``: HTTP Range client that streams specific `.01` syndrome files
   directly from Google Quantum AI's Zenodo archive (`10.5281/zenodo.13273331`) without
   downloading the full multi-gigabyte archive.
-- ``features`` and ``read_y``: Strictly causal elapsed-time (age since last detector
+- ``features`` and ``read_y``: Causal elapsed-time (age since last detector
   event) feature extraction and bit-packed `.01` parsing.
 - ``fit_hardware_hazards`` and ``compute_lag_control_logloss``: Out-of-sample detector
   hazard calibration on `sample_00` and log-loss evaluation on `sample_01` across
@@ -119,7 +119,7 @@ def read_y(
 
 
 def features(y: np.ndarray, max_age: int = 16) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Compute strictly causal elapsed-time features on interior detector rounds ``y[:, :-1, :]``.
+    """Compute causal elapsed-time features on interior detector rounds ``y[:, :-1, :]``.
 
     For each shot, interior round ``t in {0, ..., T-2}``, and check ``c in {0, ..., C-1}``:
     - ``age[s, t, c] in {0, 1, ..., max_age}`` is the elapsed rounds since the most recent
@@ -298,7 +298,7 @@ def summarize_hardware_archive(hardware_dir: Path) -> dict[str, Any]:
 
 
 # =============================================================================
-# Spitz Multi-Round Edge Inversion & Strictly Causal Cross-Shot TLS Tracking
+# Spitz Multi-Round Edge Inversion & Sequential File-Order Rate Tracking
 # =============================================================================
 
 
@@ -318,7 +318,7 @@ def causal_tls_multipliers(
     shrunk: bool = True,
     clip_bounds: tuple[float, float] = (0.4, 2.5),
 ) -> np.ndarray:
-    """Compute strictly causal per-site DEM probability multipliers from trailing unlabeled rates."""
+    """Compute sequential per-site DEM probability multipliers from preceding records in file order."""
     r_cur = np.asarray(trailing_rates, dtype=np.float64)
     r_bar = np.maximum(np.asarray(baseline_rates, dtype=np.float64), 1e-9)
     if shrunk and ac1_train is not None:

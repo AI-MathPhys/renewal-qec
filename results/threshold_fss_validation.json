@@ -5211,5 +5211,182 @@
       }
     }
   },
-  "summarize_elapsed_s": 95.43165016174316
+  "summarize_elapsed_s": 95.43165016174316,
+  "paired_joint_bootstrap_audit": {
+    "description": "Verification of paired joint-shot multinomial bootstrap (resampling matched (e1, ef) outcomes jointly on every shared Sweep-A (d, p) point and independent binomials on arm-specific dense near-crossing points). For shared_x the FSS windows [0.025, 0.045] and [0.055, 0.080] are disjoint; for indep_z only the boundary point p=0.060 overlaps.",
+    "regimes": {
+      "shared_x": {
+        "fss_logistic_quad": {
+          "d5_15": {
+            "pt": 2.039066741366359,
+            "overlap_p": [],
+            "paired_joint_points": 0,
+            "ci95": [
+              1.9147868297795305,
+              2.1573182061994096
+            ]
+          },
+          "d7_15": {
+            "pt": 1.9870862875218274,
+            "overlap_p": [],
+            "paired_joint_points": 0,
+            "ci95": [
+              1.8065086275325353,
+              2.1661407308593756
+            ]
+          },
+          "d9_15": {
+            "pt": 1.7004394126765763,
+            "overlap_p": [],
+            "paired_joint_points": 0,
+            "ci95": [
+              1.4432540600002817,
+              1.9548497537499754
+            ]
+          }
+        },
+        "lambda_unweighted": {
+          "d5_15": {
+            "pt": 2.2053759871773413,
+            "ci95": [
+              1.7287576869764232,
+              2.3124054616077983
+            ],
+            "n_valid_paired_boot": 2000
+          },
+          "d7_15": {
+            "pt": 1.9463457647695903,
+            "ci95": [
+              1.6288818108536183,
+              2.3264514505418914
+            ],
+            "n_valid_paired_boot": 1737
+          },
+          "d9_15": {
+            "pt": 1.7851461448036348,
+            "ci95": [
+              1.4366917131090728,
+              2.98543719049516
+            ],
+            "n_valid_paired_boot": 1739
+          }
+        },
+        "lambda_weighted": {
+          "d5_15": {
+            "pt": 2.2077833494665944,
+            "ci95": [
+              1.7115238651765066,
+              2.3514948428095948
+            ],
+            "n_valid_paired_boot": 1999
+          },
+          "d7_15": {
+            "pt": 1.954761288088588,
+            "ci95": [
+              1.6328660344155417,
+              2.352490920176163
+            ],
+            "n_valid_paired_boot": 1690
+          },
+          "d9_15": {
+            "pt": 1.7888395685350194,
+            "ci95": [
+              1.4402697077496571,
+              2.9847729092173876
+            ],
+            "n_valid_paired_boot": 1679
+          }
+        }
+      },
+      "indep_z": {
+        "fss_logistic_quad": {
+          "d5_15": {
+            "pt": 1.974754005144601,
+            "overlap_p": [
+              0.06
+            ],
+            "paired_joint_points": 6,
+            "ci95": [
+              1.8922255772645407,
+              2.061115093948749
+            ]
+          },
+          "d7_15": {
+            "pt": 1.9138356867573503,
+            "overlap_p": [
+              0.06
+            ],
+            "paired_joint_points": 5,
+            "ci95": [
+              1.796913861761516,
+              2.0074708832013646
+            ]
+          },
+          "d9_15": {
+            "pt": 1.9676190087676173,
+            "overlap_p": [
+              0.06
+            ],
+            "paired_joint_points": 4,
+            "ci95": [
+              1.7906911658798608,
+              2.146056287588987
+            ]
+          }
+        },
+        "lambda_unweighted": {
+          "d5_15": {
+            "pt": 1.913727272545897,
+            "ci95": [
+              1.7640276691676464,
+              2.3261558815230674
+            ],
+            "n_valid_paired_boot": 2000
+          },
+          "d7_15": {
+            "pt": 1.977826787343848,
+            "ci95": [
+              1.7129980290391251,
+              2.3481609244378747
+            ],
+            "n_valid_paired_boot": 2000
+          },
+          "d9_15": {
+            "pt": 1.8747849507292391,
+            "ci95": [
+              1.7020137241108197,
+              2.542989680002727
+            ],
+            "n_valid_paired_boot": 1999
+          }
+        },
+        "lambda_weighted": {
+          "d5_15": {
+            "pt": 1.9096289518167902,
+            "ci95": [
+              1.7558237954647657,
+              2.3522017547858076
+            ],
+            "n_valid_paired_boot": 2000
+          },
+          "d7_15": {
+            "pt": 1.9825905547568592,
+            "ci95": [
+              1.7444088411887637,
+              2.3769381748107006
+            ],
+            "n_valid_paired_boot": 2000
+          },
+          "d9_15": {
+            "pt": 1.8761174869746335,
+            "ci95": [
+              1.7376816338206142,
+              2.8494373380934213
+            ],
+            "n_valid_paired_boot": 2000
+          }
+        }
+      }
+    }
+  }
 }

@@ -50,14 +50,26 @@ def test_exact_bayes_d3_results() -> None:
     paired = pa["paired_16384_shots"]
     assert len(paired) == 11
     for key, entry in paired.items():
-        assert entry["decomposition"]["fe_approx_gap_full"]["delta_pp"] > 0.0
+        dec = entry["decomposition"]
+        assert dec["fe_approx_gap_full"]["delta_pp"] > 0.0
+        assert dec["paired_inference_gap_full_pp"] == dec["fe_approx_gap_full"]["delta_pp"]
+        assert 0.0 < dec["fe_share_intrinsic_pct"] < 100.0
+        expected_share = round(
+            100.0 * dec["fe_trunc_m1_minus_full_samp"]["delta_pp"] / dec["intrinsic_trunc_m1_minus_full_exact_pp"],
+            2,
+        )
+        assert dec["fe_share_intrinsic_pct"] == expected_share
         if key.startswith(("lag2_", "lag3_")):
             assert (
-                entry["decomposition"]["intrinsic_trunc_m1_minus_full_exact_pp"]
-                > entry["decomposition"]["fe_trunc_m1_minus_full_samp"]["delta_pp"]
+                dec["intrinsic_trunc_m1_minus_full_exact_pp"]
+                > dec["fe_trunc_m1_minus_full_samp"]["delta_pp"]
                 > 0.0
             )
-    assert paired["lag2_indep_z_t4_q002"]["decomposition"]["intrinsic_trunc_m1_over_full_exact"] > 3.0
+    d_iz4 = paired["lag2_indep_z_t4_q002"]["decomposition"]
+    assert d_iz4["intrinsic_trunc_m1_over_full_exact"] > 3.0
+    assert d_iz4["fe_share_intrinsic_pct"] == 22.26
+    assert d_iz4["fe_minus_bayes_full_pop_table_s5_pp"] == 1.58
+    assert d_iz4["paired_inference_gap_full_pp"] == 1.5503
     for lname in ("law_a", "law_b"):
         for row in d["part_c_renewal_cone_mle_audit"][lname]:
             assert row["frac_exact_renewal_cone"] == 1.0
@@ -82,6 +94,9 @@ def test_memory_hierarchy_and_fss_thresholds() -> None:
     assert sum(cats.values()) == 36
     assert cats["memory_stabilized_confirmed"] == 5
     assert cats["memory_stabilized_confirmed"] + cats["memory_stabilized_uncertain"] == 11
+    assert "paired_joint_bootstrap_audit" in fss
+    assert fss["paired_joint_bootstrap_audit"]["regimes"]["shared_x"]["fss_logistic_quad"]["d5_15"]["paired_joint_points"] == 0
+    assert fss["paired_joint_bootstrap_audit"]["regimes"]["indep_z"]["fss_logistic_quad"]["d5_15"]["paired_joint_points"] == 6
 
     spd = json.loads((RESULTS / "scaling_phase_diagram.json").read_text())
     eps = spd["sweep_c_fixed_d7_duration"]["eps_per_round"]
@@ -125,3 +140,5 @@ def test_hardware_and_replay_archives() -> None:
     assert eh["willow_surface_code"]["d7_at_q6_7_X_r70"]["forecast"]["lag1_share_pct"] > 99.0
     et = json.loads((RESULTS / "extended_theory_summary.json").read_text())
     assert len(et["surface_code_geometry"]) == 6
+    sc = json.loads((RESULTS / "scaling_summary.json").read_text())
+    assert sc["total_test_circuits"] == 276480 and len(sc["cells"]) == 36

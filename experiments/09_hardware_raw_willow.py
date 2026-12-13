@@ -3,14 +3,15 @@
 public Google Quantum AI `.b8` archives (Zenodo 10.5281/zenodo.13273331 and
 10.5281/zenodo.18896801).
 
-Evaluates strictly sequential out-of-sample splits (first half train -> second half
-test; zero access to held-out logical labels during calibration or adaptation):
+Evaluates sequential file-order out-of-sample splits (first half train -> second half
+test; zero access to held-out logical labels during calibration or adaptation; physical
+acquisition chronology is not independently established in the public archives):
 
   - Part A: All 12 full-code 2024 Willow surface-code memories (300,000 held-out shots):
       static uncorrelated/correlated MWPM, Spitz lag-2..3 augmented DEMs, and
-      causal cross-shot TLS/drift tracking (shrunk and unshrunk).
+      sequential rate tracking using preceding records in file order (shrunk and unshrunk).
   - Part B: All 4 2026 RL-control Willow d=7 memories (200,000 held-out shots):
-      causal cross-shot TLS/drift tracking on SI1000 and frequency-calibrated priors.
+      sequential rate tracking on SI1000 and frequency-calibrated priors.
   - Part C: Matched 2x2 factorial & joint within-shot 2-state HMM + BeliefMatching
       on the 4 core 2024 Willow memories (32,768 paired shots).
   - Optional ``--forecast``: Held-out interior detector Bernoulli log-loss

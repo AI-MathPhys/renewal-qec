@@ -46,7 +46,7 @@ def test_general_d_weight_w_and_horizon_k_minimax() -> None:
         assert abs(res["minimax_rel_excess"] - 10.0 / (21 * K - 7)) < 0.002
 
 
-def test_css_and_qldpc_library_theorem3() -> None:
+def test_css_and_qldpc_library_theorem2() -> None:
     # Single-logical codes
     rep3 = rq.repetition_code(3).verify_non_identifiability(max_d_search=3, run_exact_interior=True, check_k3=True)
     assert rep3 is not None and abs(rep3["v_star"] - 1.0 / 3.0) < 1e-12
@@ -147,21 +147,106 @@ def test_scaling_stats_and_hardware_helpers() -> None:
 
 
 def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    # Synthetic miniature repo for archive build + SHA-256 verification
+    import zipfile
+
+    # Synthetic miniature repo for archive build + SHA-256 verification + safe extraction
     fake_repo = tmp_path / "repo"
     (fake_repo / "results").mkdir(parents=True)
+    (fake_repo / "data" / "sub").mkdir(parents=True)
+    (fake_repo / "manuscript").mkdir(parents=True)
     (fake_repo / "results" / "sample.json").write_text('{"ok": true}\n', encoding="utf-8")
+    (fake_repo / "data" / "sub" / "batch.txt").write_text("payload\n", encoding="utf-8")
+    (fake_repo / "manuscript" / "paper.pdf").write_text("OLD_PDF", encoding="utf-8")
     (fake_repo / "LICENSE").write_text("MIT\n", encoding="utf-8")
+    (fake_repo / "pyproject.toml").write_text('[project]\nname = "demo"\n', encoding="utf-8")
+
     out_dir = tmp_path / "zenodo_out"
-    summary = rq.build_zenodo_archive(fake_repo, out_dir, version="1.0.0")
-    assert summary["n_files"] == 2
+    summary = rq.build_zenodo_archive(fake_repo, out_dir, version="1.0.3")
+    assert summary["n_files"] == 5
     assert rq.verify_sha256sums(out_dir)
+
+    # Modify tracked manuscript in fake_repo to simulate a newer repo version
+    (fake_repo / "manuscript" / "paper.pdf").write_text("NEWER_FINAL_PDF", encoding="utf-8")
+    zip_path = Path(summary["zip_path"])
+
+    # Extracting into repo root with data_only=True isolates under data/zenodo and preserves newer PDF
+    ext = rq.safe_extract_zenodo_archive(
+        zip_path,
+        fake_repo,
+        data_only=True,
+        import_data_to=tmp_path / "imported_data",
+        checksums_file=out_dir / "SHA256SUMS.txt",
+    )
+    assert (fake_repo / "manuscript" / "paper.pdf").read_text(encoding="utf-8") == "NEWER_FINAL_PDF"
+    assert ext["n_extracted"] == 1 and ext["n_skipped_non_data"] == 4
+    assert (tmp_path / "imported_data" / "sub" / "batch.txt").read_text(encoding="utf-8") == "payload\n"
+
+    # Full extraction directly into a repo root is refused
+    with pytest.raises(ValueError, match="Refusing to extract full Zenodo archive"):
+        rq.safe_extract_zenodo_archive(zip_path, fake_repo, data_only=False)
+
+    # Checksum mismatch is rejected
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        rq.safe_extract_zenodo_archive(zip_path, tmp_path / "isolated", expected_sha256="0" * 64)
+
+    # Path traversal (zip-slip) is rejected
+    bad_zip = tmp_path / "evil.zip"
+    with zipfile.ZipFile(bad_zip, "w") as zf:
+        zf.writestr("../escape.txt", "bad")
+    with pytest.raises(ValueError, match="Unsafe ZIP member path"):
+        rq.safe_extract_zenodo_archive(bad_zip, tmp_path / "isolated2", data_only=False)
 
     assert cli_main(["info"]) == 0
     out = capsys.readouterr().out
     assert f"renewal-qec v{rq.__version__}" in out
     assert cli_main(["check-css", "--code", "gb", "--param", "21"]) == 0
     assert '"v_star": 0.5' in capsys.readouterr().out
+
+
+def test_paired_fss_and_lambda_bootstrap() -> None:
+    from scipy.special import expit
+
+    ds = [5, 7, 9]
+    ps_m1 = [0.02, 0.03, 0.04, 0.05, 0.06]
+    ps_fu = [0.05, 0.06, 0.07, 0.08, 0.09]
+    n_shots = 1000
+    c_m1: dict[int, dict[float, tuple[int, int]]] = {d: {} for d in ds}
+    c_fu: dict[int, dict[float, tuple[int, int]]] = {d: {} for d in ds}
+    joint: dict[int, dict[float, tuple[int, int, int, int]]] = {d: {} for d in ds}
+
+    for d in ds:
+        for p in ps_m1:
+            r1 = float(expit(-1.5 + 18.0 * (p - 0.04) * (d ** 0.75)))
+            c_m1[d][p] = (int(round(r1 * n_shots)), n_shots)
+        for p in ps_fu:
+            rf = float(expit(-1.5 + 18.0 * (p - 0.08) * (d ** 0.75)))
+            c_fu[d][p] = (int(round(rf * n_shots)), n_shots)
+        for p in (0.05, 0.06):
+            k1, _ = c_m1[d][p]
+            kf, _ = c_fu[d][p]
+            c11 = min(k1, kf)
+            c10 = k1 - c11
+            c01 = kf - c11
+            c00 = n_shots - c11 - c10 - c01
+            joint[d][p] = (c00, c10, c01, c11)
+
+    res_fss = rq.paired_bootstrap_fss(
+        ps_m1, c_m1, (0.02, 0.06, 0.04),
+        ps_fu, c_fu, (0.05, 0.09, 0.08),
+        ds, joint_counts=joint, model="logistic_quad", n_boot=30, seed=123,
+    )
+    assert res_fss["ratio"]["paired_joint_points"] == 6
+    assert 1.85 < res_fss["ratio"]["pt"] < 2.15
+    assert res_fss["ratio"]["ci95"][0] < res_fss["ratio"]["pt"] < res_fss["ratio"]["ci95"][1]
+
+    res_lam = rq.paired_bootstrap_lambda_crossing(
+        ps_m1, c_m1, ps_fu, c_fu, ds, joint_counts=joint, n_boot=100, seed=456
+    )
+    assert 1.7 < res_lam["ratio_pt"] < 2.3
+    assert res_lam["n_valid_paired_boot"] > 80
+
+    pw = rq.pairwise_crossing_bootstrap(ps_m1, c_m1, ds, n_boot=50, seed=71)
+    assert len(pw) == 2 and all(0.03 < row["p_cross"] < 0.05 for row in pw)
 
 
 @pytest.mark.circuit

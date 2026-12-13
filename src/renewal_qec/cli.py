@@ -111,8 +111,15 @@ def _cmd_build_zenodo(args: argparse.Namespace) -> int:
 
 
 def _cmd_fetch_zenodo(args: argparse.Namespace) -> int:
-    out = download_zenodo_archive(args.record_id, Path(args.dest), filename=args.filename)
-    print(f"Downloaded and unpacked Zenodo archive to {out}")
+    out = download_zenodo_archive(
+        args.record_id,
+        Path(args.dest),
+        filename=args.filename,
+        data_only=not args.include_all,
+        import_data_to=Path(args.import_data_dir) if args.import_data_dir else None,
+        expected_sha256=args.expected_sha256,
+    )
+    print(f"Downloaded, verified, and safely unpacked Zenodo archive at {out}")
     return 0
 
 
@@ -141,12 +148,12 @@ def main(argv: list[str] | None = None) -> int:
     p_info = sub.add_parser("info", help="Print library version and installed backends")
     p_info.set_defaults(func=_cmd_info)
 
-    p_th = sub.add_parser("verify-theory", help="Verify Theorems 1-2, Props 1-2 & Corollary 1")
+    p_th = sub.add_parser("verify-theory", help="Verify Theorem 1, Corollary S1, Propositions S1-S2 & Theorems S1-S2")
     p_th.add_argument("--p", type=float, default=1e-3, help="Fault rate for horizon-K check")
     p_th.add_argument("--max-k", type=int, default=4, help="Maximum calibration horizon K")
     p_th.set_defaults(func=_cmd_verify_theory)
 
-    p_css = sub.add_parser("check-css", help="Verify Theorem 3 on a canonical CSS/qLDPC code")
+    p_css = sub.add_parser("check-css", help="Verify Theorem 2 & Corollary S2 on a canonical CSS/qLDPC code")
     p_css.add_argument(
         "--code",
         default="toric",
@@ -161,10 +168,13 @@ def main(argv: list[str] | None = None) -> int:
     p_zb.add_argument("--out-dir", default="zenodo_release", help="Output directory for Zenodo files")
     p_zb.set_defaults(func=_cmd_build_zenodo)
 
-    p_zf = sub.add_parser("fetch-zenodo", help="Download a published Zenodo record into dest")
+    p_zf = sub.add_parser("fetch-zenodo", help="Safely download, verify, and unpack a Zenodo data archive")
     p_zf.add_argument("--record-id", required=True, help="Numeric Zenodo record ID")
-    p_zf.add_argument("--dest", default=".", help="Destination directory")
+    p_zf.add_argument("--dest", default="data/zenodo", help="Dedicated archival destination directory (default: data/zenodo)")
     p_zf.add_argument("--filename", default=None, help="Specific filename inside record")
+    p_zf.add_argument("--import-data-dir", default=None, help="Optional directory (e.g. data) to import only data/ subdirectories")
+    p_zf.add_argument("--expected-sha256", default=None, help="Optional expected SHA-256 hex digest for the archive")
+    p_zf.add_argument("--include-all", action="store_true", help="Extract non-data archival files into dest (refuses repo root)")
     p_zf.set_defaults(func=_cmd_fetch_zenodo)
 
     p_zu = sub.add_parser("upload-zenodo", help="Upload staged Zenodo archive via REST API")

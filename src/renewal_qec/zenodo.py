@@ -1,13 +1,32 @@
-"""Zenodo archival data packaging, SHA-256 verification, and download utilities."""
+"""Zenodo archival data packaging, SHA-256 verification, and safe download utilities."""
 
 from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import shutil
 from typing import Any
 import urllib.request
 import zipfile
+
+PROTECTED_REPO_ENTRIES = frozenset({
+    "manuscript",
+    "figures",
+    "results",
+    "src",
+    "experiments",
+    "scripts",
+    "tests",
+    "lean",
+    "README.md",
+    "REPRODUCIBILITY.md",
+    "LICENSE",
+    "CITATION.cff",
+    ".zenodo.json",
+    "pyproject.toml",
+    "requirements-lock.txt",
+})
 
 
 def sha256_file(path: Path) -> str:
@@ -19,10 +38,172 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _md5_file(path: Path) -> str:
+    h = hashlib.md5()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _parse_checksums_file(path: Path) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        digest, fname = line.split(None, 1)
+        mapping[fname.strip().lstrip("*")] = digest.lower()
+    return mapping
+
+
+def _is_repo_root(path: Path) -> bool:
+    return (path / "pyproject.toml").is_file() or (path / ".git").exists()
+
+
+def _validate_zip_member(member_name: str) -> PurePosixPath:
+    """Validate that a ZIP member path is strictly relative without traversal."""
+    posix = PurePosixPath(member_name)
+    if posix.is_absolute() or "\\" in member_name or any(part in ("..", "") for part in posix.parts):
+        raise ValueError(f"Unsafe ZIP member path rejected: {member_name!r}")
+    return posix
+
+
+def safe_extract_zenodo_archive(
+    zip_path: Path,
+    dest_dir: Path,
+    *,
+    data_only: bool = True,
+    import_data_to: Path | None = None,
+    expected_sha256: str | None = None,
+    checksums_file: Path | None = None,
+) -> dict[str, Any]:
+    """Verify checksums and safely extract a Zenodo archive without overwriting tracked repo files.
+
+    Parameters
+    ----------
+    zip_path:
+        Local path to the downloaded ``.zip`` archive.
+    dest_dir:
+        Dedicated archival extraction directory (for example ``data/zenodo``).
+        If a repository root (containing ``pyproject.toml`` or ``.git``) is passed,
+        extraction is automatically isolated under ``dest_dir / "data" / "zenodo"``
+        when ``data_only=True``, or rejected when ``data_only=False``, so an older
+        archival snapshot can never overwrite tracked manuscript, figure, result,
+        or package files.
+    data_only:
+        If ``True`` (default), extract only ``data/...`` members from the archive.
+    import_data_to:
+        Optional path to a local ``data/`` directory into which extracted
+        ``data/<subdir>/...`` files are copied after safe extraction.
+    expected_sha256:
+        Optional expected hex SHA-256 digest for ``zip_path``.
+    checksums_file:
+        Optional path to a ``SHA256SUMS.txt`` manifest used to verify ``zip_path``.
+    """
+    zip_path = Path(zip_path)
+    dest_dir = Path(dest_dir)
+    if not zip_path.is_file():
+        raise FileNotFoundError(f"Archive not found: {zip_path}")
+
+    actual_sha256 = sha256_file(zip_path)
+    verified_against: list[str] = []
+    if expected_sha256 is not None:
+        if actual_sha256 != expected_sha256.strip().lower():
+            raise ValueError(
+                f"SHA-256 mismatch for {zip_path.name}: expected {expected_sha256}, got {actual_sha256}"
+            )
+        verified_against.append("expected_sha256")
+
+    sums_path = checksums_file or (zip_path.parent / "SHA256SUMS.txt")
+    if sums_path.is_file():
+        manifest = _parse_checksums_file(sums_path)
+        if zip_path.name in manifest:
+            if actual_sha256 != manifest[zip_path.name]:
+                raise ValueError(
+                    f"SHA256SUMS.txt mismatch for {zip_path.name}: "
+                    f"expected {manifest[zip_path.name]}, got {actual_sha256}"
+                )
+            verified_against.append(str(sums_path.name))
+
+    if _is_repo_root(dest_dir):
+        if not data_only:
+            raise ValueError(
+                f"Refusing to extract full Zenodo archive directly into repository root {dest_dir}. "
+                "Specify a dedicated archival directory such as 'data/zenodo' to avoid overwriting "
+                "tracked manuscript, figure, result, or package files."
+            )
+        extract_root = dest_dir / "data" / "zenodo"
+    else:
+        extract_root = dest_dir
+
+    extract_root.mkdir(parents=True, exist_ok=True)
+    extract_root_resolved = extract_root.resolve()
+
+    extracted: list[str] = []
+    skipped_protected: list[str] = []
+
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        for info in zf.infolist():
+            if info.is_dir():
+                continue
+            rel = _validate_zip_member(info.filename)
+            top = rel.parts[0]
+            if data_only and top != "data":
+                skipped_protected.append(info.filename)
+                continue
+            if not data_only and _is_repo_root(extract_root_resolved) and top in PROTECTED_REPO_ENTRIES:
+                raise ValueError(f"Refusing to overwrite protected repository entry: {info.filename!r}")
+
+            # When extracting data-only into .../data/zenodo, strip redundant leading 'data/'?
+            # Preserve exact archive-relative layout inside extract_root so provenance is unambiguous.
+            target = (extract_root_resolved / Path(*rel.parts)).resolve()
+            try:
+                target.relative_to(extract_root_resolved)
+            except ValueError as exc:
+                raise ValueError(f"ZIP member escapes destination directory: {info.filename!r}") from exc
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with zf.open(info, "r") as src, target.open("wb") as dst:
+                shutil.copyfileobj(src, dst, length=1 << 20)
+            extracted.append(info.filename)
+
+    imported: list[str] = []
+    if import_data_to is not None:
+        import_root = Path(import_data_to).resolve()
+        if _is_repo_root(import_root):
+            raise ValueError(
+                f"import_data_to ({import_root}) points to a repository root; pass '<repo>/data' instead."
+            )
+        import_root.mkdir(parents=True, exist_ok=True)
+        extracted_data = extract_root_resolved / "data"
+        if extracted_data.is_dir():
+            for src_file in sorted(extracted_data.rglob("*")):
+                if not src_file.is_file():
+                    continue
+                rel_data = src_file.relative_to(extracted_data)
+                dst_file = (import_root / rel_data).resolve()
+                dst_file.relative_to(import_root)
+                dst_file.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_file, dst_file)
+                imported.append(str(rel_data))
+
+    return {
+        "zip_path": str(zip_path),
+        "extract_dir": str(extract_root_resolved),
+        "sha256": actual_sha256,
+        "verified_against": verified_against,
+        "data_only": data_only,
+        "n_extracted": len(extracted),
+        "n_skipped_non_data": len(skipped_protected),
+        "imported_data_dir": str(Path(import_data_to).resolve()) if import_data_to is not None else None,
+        "n_imported": len(imported),
+    }
+
+
 def build_zenodo_archive(
     repo_root: Path,
     out_dir: Path,
-    version: str = "1.0.0",
+    version: str = "1.0.3",
 ) -> dict[str, Any]:
     """Build ready-to-upload Zenodo release package with SHA-256 checksums and metadata.
 
@@ -49,11 +230,11 @@ def build_zenodo_archive(
             if p.is_file() and p.suffix in (".json", ".md"):
                 add_file(p, f"results/{p.name}")
 
-        # 2. All 9 processed simulation & hardware data/ subdirectories (skipping raw/)
+        # 2. All processed simulation & hardware data/ subdirectories (skipping raw/ and zenodo/)
         data_root = repo_root / "data"
         if data_root.is_dir():
             for sub in sorted(data_root.iterdir()):
-                if not sub.is_dir() or sub.name == "raw":
+                if not sub.is_dir() or sub.name in ("raw", "zenodo"):
                     continue
                 for p in sorted(sub.rglob("*")):
                     if p.is_file() and p.suffix not in (".b8", ".part"):
@@ -66,7 +247,7 @@ def build_zenodo_archive(
                 for p in sorted(fdir.rglob("*")):
                     if p.is_file():
                         add_file(p, str(p.relative_to(repo_root)))
-        for meta_fn in ("README.md", "LICENSE", "CITATION.cff", ".zenodo.json", "pyproject.toml"):
+        for meta_fn in ("README.md", "REPRODUCIBILITY.md", "LICENSE", "CITATION.cff", ".zenodo.json", "pyproject.toml"):
             mp = repo_root / meta_fn
             if mp.is_file():
                 add_file(mp, meta_fn)
@@ -86,7 +267,7 @@ def build_zenodo_archive(
         "audits (199 sectors), exact d=3 MacWilliams FWHT Bayesian decoding benchmarks, "
         "d=3..15 scaling and finite-size scaling sweeps (375,808 circuits), controlled "
         "memory-length hierarchy batches (40,960 circuits), matched 19-condition replays "
-        "(48,640 circuits), and strictly causal 72-qubit repetition and 105-qubit Willow "
+        "(48,640 circuits), and sequential file-order 72-qubit repetition and 105-qubit Willow "
         "hardware evaluation summaries accompanying:\n\n"
         "> **Temporal fault memory and the limits of local noise calibration in quantum error correction**\n"
         "> Aurélien Pélissier (2026)\n\n"
@@ -96,10 +277,10 @@ def build_zenodo_archive(
         "https://doi.org/10.5281/zenodo.13273331\n"
         "- Raw Google Quantum AI 2026 RL-control Willow data (CC-BY-4.0): "
         "https://doi.org/10.5281/zenodo.18896801\n\n"
-        "## Integrity Verification\n"
+        "## Integrity Verification & Safe Extraction\n"
         "```bash\n"
         "sha256sum -c SHA256SUMS.txt\n"
-        f"unzip renewal-qec-data-v{version}.zip -d renewal-qec-data\n"
+        f"unzip renewal-qec-data-v{version}.zip -d data/zenodo\n"
         "```\n"
     )
     readme_dst = out_dir / "ZENODO_README.md"
@@ -134,34 +315,84 @@ def verify_sha256sums(release_dir: Path) -> bool:
     return True
 
 
-def download_zenodo_archive(record_id: str, dest_dir: Path, filename: str | None = None) -> Path:
-    """Download and extract a published Zenodo record into ``dest_dir`` via Zenodo REST API."""
+def download_zenodo_archive(
+    record_id: str,
+    dest_dir: Path = Path("data/zenodo"),
+    filename: str | None = None,
+    *,
+    data_only: bool = True,
+    import_data_to: Path | None = None,
+    expected_sha256: str | None = None,
+) -> Path:
+    """Download, checksum-verify, and safely extract a published Zenodo record.
+
+    Extracts into a dedicated archival directory (never overwriting tracked
+    manuscript, figure, result, or package files in a repository checkout).
+    """
+    dest_dir = Path(dest_dir)
+    if _is_repo_root(dest_dir):
+        if not data_only:
+            raise ValueError(
+                f"Refusing to download/extract full Zenodo archive into repository root {dest_dir}. "
+                "Pass a dedicated directory such as 'data/zenodo'."
+            )
+        dest_dir = dest_dir / "data" / "zenodo"
+
     api_url = f"https://zenodo.org/api/records/{record_id}"
     with urllib.request.urlopen(api_url, timeout=30) as resp:
         meta = json.loads(resp.read().decode("utf-8"))
     files = meta.get("files", [])
     if not files:
         raise RuntimeError(f"No files found in Zenodo record {record_id}")
+
     chosen = None
-    if filename:
-        for f in files:
-            if f.get("key") == filename:
-                chosen = f
-                break
-    else:
-        for f in files:
-            if str(f.get("key", "")).endswith(".zip"):
-                chosen = f
-                break
+    sums_entry = None
+    for f in files:
+        key = str(f.get("key", ""))
+        if key == "SHA256SUMS.txt":
+            sums_entry = f
+        if filename and key == filename:
+            chosen = f
+        elif not filename and chosen is None and key.endswith(".zip"):
+            chosen = f
     if chosen is None:
         chosen = files[0]
-    url = chosen["links"]["self"]
+
     dest_dir.mkdir(parents=True, exist_ok=True)
+    sums_path: Path | None = None
+    if sums_entry is not None:
+        sums_path = dest_dir / "SHA256SUMS.txt"
+        urllib.request.urlretrieve(sums_entry["links"]["self"], sums_path)
+
     out_path = dest_dir / chosen["key"]
-    urllib.request.urlretrieve(url, out_path)
+    urllib.request.urlretrieve(chosen["links"]["self"], out_path)
+
+    # Verify Zenodo API-reported checksum (md5 or sha256) immediately after download
+    api_checksum = str(chosen.get("checksum", "")).strip()
+    if api_checksum.startswith("md5:"):
+        want_md5 = api_checksum.split(":", 1)[1].lower()
+        got_md5 = _md5_file(out_path)
+        if got_md5 != want_md5:
+            raise ValueError(f"Zenodo MD5 mismatch for {out_path.name}: expected {want_md5}, got {got_md5}")
+    elif api_checksum.startswith("sha256:"):
+        want_sha = api_checksum.split(":", 1)[1].lower()
+        got_sha = sha256_file(out_path)
+        if got_sha != want_sha:
+            raise ValueError(f"Zenodo SHA-256 mismatch for {out_path.name}: expected {want_sha}, got {got_sha}")
+
     if out_path.suffix == ".zip":
-        with zipfile.ZipFile(out_path) as zf:
-            zf.extractall(dest_dir)
+        safe_extract_zenodo_archive(
+            out_path,
+            dest_dir,
+            data_only=data_only,
+            import_data_to=import_data_to,
+            expected_sha256=expected_sha256,
+            checksums_file=sums_path,
+        )
+    elif expected_sha256 is not None:
+        got_sha = sha256_file(out_path)
+        if got_sha != expected_sha256.strip().lower():
+            raise ValueError(f"SHA-256 mismatch for {out_path.name}: expected {expected_sha256}, got {got_sha}")
     return out_path
 
 
@@ -211,11 +442,7 @@ def upload_zenodo_archive(
 
     uploaded = []
     for fpath in upload_files:
-        h_md5 = hashlib.md5()
-        with fpath.open("rb") as fp:
-            for chunk in iter(lambda: fp.read(4 << 20), b""):
-                h_md5.update(chunk)
-        local_md5 = h_md5.hexdigest()
+        local_md5 = _md5_file(fpath)
         if existing.get(fpath.name) == local_md5:
             uploaded.append({"file": fpath.name, "status": "cached", "md5": local_md5})
             continue

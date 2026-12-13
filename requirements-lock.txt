@@ -1,0 +1,13 @@
+# Exact pinned experimental environment for renewal-qec v1.0.3
+# Verified with Python 3.12.14 on Linux x86_64
+numpy==2.2.6
+scipy==1.18.1
+PyYAML==6.0.4
+stim==1.16.0
+pymatching==2.4.0
+ldpc==2.4.1
+beliefmatching==0.2.0
+matplotlib==3.11.2
+requests==2.34.2
+psutil==7.2.2
+pytest==9.2.0

@@ -224,19 +224,36 @@ def run_part_a_exact_bayes(n_shots: int = 16384, quick: bool = False) -> dict[st
                 "approx_gap_fe_minus_bayes": paired_ci_pp(efe, eb),
             }
 
+        intrinsic_exact_pp = round(
+            arm_out["markov_1"]["exact_bayes_pop_pct"] - arm_out["full"]["exact_bayes_pop_pct"], 5
+        )
+        fe_trunc_samp = paired_ci_pp(err_fe["markov_1"], err_fe["full"])
+        fe_approx_full = paired_ci_pp(err_fe["full"], err_bayes["full"])
         decomp: dict[str, Any] = {
-            "intrinsic_trunc_m1_minus_full_exact_pp": round(
-                arm_out["markov_1"]["exact_bayes_pop_pct"] - arm_out["full"]["exact_bayes_pop_pct"], 5
-            ),
+            "intrinsic_trunc_m1_minus_full_exact_pp": intrinsic_exact_pp,
             "intrinsic_trunc_m1_over_full_exact": round(
                 arm_out["markov_1"]["exact_bayes_pop_pct"]
                 / max(arm_out["full"]["exact_bayes_pop_pct"], 1e-12),
                 4,
             ),
             "intrinsic_trunc_m1_minus_full_samp": paired_ci_pp(err_bayes["markov_1"], err_bayes["full"]),
-            "fe_trunc_m1_minus_full_samp": paired_ci_pp(err_fe["markov_1"], err_fe["full"]),
-            "fe_approx_gap_full": paired_ci_pp(err_fe["full"], err_bayes["full"]),
+            "fe_trunc_m1_minus_full_samp": fe_trunc_samp,
+            "fe_approx_gap_full": fe_approx_full,
             "fe_approx_gap_m1": paired_ci_pp(err_fe["markov_1"], err_bayes["markov_1"]),
+            "fe_share_intrinsic_pct": (
+                round(100.0 * float(fe_trunc_samp["delta_pp"]) / intrinsic_exact_pp, 2)
+                if intrinsic_exact_pp > 0.05
+                else None
+            ),
+            "paired_inference_gap_full_pp": float(fe_approx_full["delta_pp"]),
+            "fe_minus_bayes_full_pop_pp": round(
+                arm_out["full"]["fast_exchange_pct"] - arm_out["full"]["exact_bayes_pop_pct"], 4
+            ),
+            "fe_minus_bayes_full_pop_table_s5_pp": round(
+                round(arm_out["full"]["fast_exchange_pct"], 2)
+                - round(arm_out["full"]["exact_bayes_pop_pct"], 2),
+                2,
+            ),
         }
         if lag == 3:
             decomp["intrinsic_trunc_m2_minus_full_exact_pp"] = round(

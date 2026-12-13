@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Experiment 06: Rotated surface-code distance scaling (d = 3..15), dense
-near-crossing threshold sweeps, binomial-MLE finite-size scaling (FSS) collapse,
-2D (p, v) suppression regime map, and fixed-distance duration decay.
+near-crossing threshold sweeps, paired-bootstrap binomial-MLE finite-size scaling
+(FSS) collapse across all Table S7 model families (logistic-quadratic,
+polynomial-quadratic, 7-parameter irrelevant-scaling correction, unweighted and
+inverse-variance-weighted Lambda=1 crossings, and consecutive-distance pairwise
+crossings), 2D (p, v) suppression regime map, and fixed-distance duration decay.
 
 Uses ``renewal_qec.scaling``, ``renewal_qec.models``, and ``renewal_qec.fast_exchange``.
 
-Pass ``--summarize-only`` to re-run all bootstrap Lambda=1 crossings, FSS fits,
-per-round decay fits, and 5-category phase-diagram classifications directly from
-``data/scaling_phase/`` and ``data/dense_thresholds/``.
+Pass ``--summarize-only`` to re-run all paired-bootstrap Lambda=1 crossings,
+FSS fits, pairwise crossings, per-round decay fits, and 5-category phase-diagram
+classifications directly from ``data/scaling_phase/`` and ``data/dense_thresholds/``.
 """
 
 from __future__ import annotations
@@ -94,7 +97,12 @@ def _load_err_vec(cache_root: Path, tag: str, field: str) -> np.ndarray:
     return np.concatenate([np.load(f)[field].astype(np.uint8) for f in files])
 
 
-def _collect_series(regime: str, arm: str) -> tuple[list[float], dict[int, dict[float, tuple[int, int]]]]:
+def _collect_series(
+    regime: str,
+    arm: str,
+    scaling_cache: Path = SCALING_CACHE,
+    dense_cache: Path = DENSE_CACHE,
+) -> tuple[list[float], dict[int, dict[float, tuple[int, int]]]]:
     if regime == "shared_x":
         old_pref, old_ps = "A_shx", OLD_SH_P
         new_ps = NEW_SH_M1_P if arm in ("spatial_only", "markov_1") else NEW_SH_FU_P
@@ -112,15 +120,41 @@ def _collect_series(regime: str, arm: str) -> tuple[list[float], dict[int, dict[
             pcode = f"{int(round(p * 1000)):03d}"
             vecs = []
             if p in old_ps:
-                vecs.append(_load_err_vec(SCALING_CACHE, f"{old_pref}_d{d:02d}_p{pcode}", field))
+                vecs.append(_load_err_vec(scaling_cache, f"{old_pref}_d{d:02d}_p{pcode}", field))
             if p in new_ps:
-                vecs.append(_load_err_vec(DENSE_CACHE, f"{new_pref}_d{d:02d}_p{pcode}", field))
+                vecs.append(_load_err_vec(dense_cache, f"{new_pref}_d{d:02d}_p{pcode}", field))
             v = np.concatenate(vecs)
             counts[d][p] = (int(v.sum()), int(len(v)))
     return all_ps, counts
 
 
-def _classify_phase_diagram(n_boot: int = 2000, seed: int = 2026) -> dict:
+def _collect_joint_counts(
+    regime: str,
+    scaling_cache: Path = SCALING_CACHE,
+) -> dict[int, dict[float, tuple[int, int, int, int]]]:
+    """Collect 4-outcome ``(c00, c10, c01, c11)`` counts on every shared Sweep-A ``(d, p)``."""
+    old_pref, old_ps = ("A_shx", OLD_SH_P) if regime == "shared_x" else ("A_inz", OLD_IN_P)
+    joint: dict[int, dict[float, tuple[int, int, int, int]]] = {d: {} for d in DISTANCES}
+    for d in DISTANCES:
+        for p in old_ps:
+            pcode = f"{int(round(p * 1000)):03d}"
+            tag = f"{old_pref}_d{d:02d}_p{pcode}"
+            e1 = _load_err_vec(scaling_cache, tag, "e1").astype(bool)
+            ef = _load_err_vec(scaling_cache, tag, "ef").astype(bool)
+            joint[d][p] = (
+                int((~e1 & ~ef).sum()),
+                int((e1 & ~ef).sum()),
+                int((~e1 & ef).sum()),
+                int((e1 & ef).sum()),
+            )
+    return joint
+
+
+def _classify_phase_diagram(
+    n_boot: int = 2000,
+    seed: int = 2026,
+    scaling_cache: Path = SCALING_CACHE,
+) -> dict:
     rng = np.random.default_rng(seed)
     xs = np.array([(d + 1.0) / 2.0 for d in SWEEP_B_D], dtype=float)
     xc = xs - xs.mean()
@@ -130,8 +164,8 @@ def _classify_phase_diagram(n_boot: int = 2000, seed: int = 2026) -> dict:
     for p in SWEEP_B_P:
         for v in SWEEP_B_V:
             key = f"p{int(round(p * 1000)):03d}_v{int(round(v * 100)):02d}"
-            e1_by_d = [_load_err_vec(SCALING_CACHE, f"B_{key}_d{d:02d}", "e1") for d in SWEEP_B_D]
-            ef_by_d = [_load_err_vec(SCALING_CACHE, f"B_{key}_d{d:02d}", "ef") for d in SWEEP_B_D]
+            e1_by_d = [_load_err_vec(scaling_cache, f"B_{key}_d{d:02d}", "e1") for d in SWEEP_B_D]
+            ef_by_d = [_load_err_vec(scaling_cache, f"B_{key}_d{d:02d}", "ef") for d in SWEEP_B_D]
             n = len(e1_by_d[0])
             r1 = np.array([max(a.mean(), 0.5 / n) for a in e1_by_d])
             rf = np.array([max(a.mean(), 0.5 / n) for a in ef_by_d])
@@ -167,71 +201,131 @@ def _classify_phase_diagram(n_boot: int = 2000, seed: int = 2026) -> dict:
                 cat = "boundary_uncertain"
             cat_counts[cat] = cat_counts.get(cat, 0) + 1
             cells_out[key] = {
-                "p": p, "v": v, "lambda_m1": lam1, "lambda_m1_ci95": [l1_lo, l1_hi],
-                "lambda_full": lamf, "lambda_full_ci95": [lf_lo, lf_hi], "category": cat,
+                "p": p,
+                "v": v,
+                "lambda_m1": lam1,
+                "lambda_m1_ci95": [l1_lo, l1_hi],
+                "lambda_full": lamf,
+                "lambda_full_ci95": [lf_lo, lf_hi],
+                "category": cat,
             }
     return {"n_boot": n_boot, "category_counts": cat_counts, "cells": cells_out}
 
 
-def summarize_fss(n_boot_lam: int = 2000, n_boot_fss: int = 500, write_json: bool = False) -> dict:
+def summarize_fss(
+    n_boot_lam: int = 2000,
+    n_boot_fss: int = 500,
+    n_boot_poly: int = 250,
+    n_boot_pair: int = 1000,
+    write_json: bool = False,
+    data_dir: Path | None = None,
+) -> dict:
+    """Recompute all Table S7 FSS models, paired Lambda=1 ratios, and pairwise crossings."""
     t0 = time.time()
-    out: dict = {"regimes": {}}
+    scaling_cache = (data_dir / "scaling_phase") if data_dir else SCALING_CACHE
+    dense_cache = (data_dir / "dense_thresholds") if data_dir else DENSE_CACHE
+
+    out: dict = {"bootstrap_method": "paired_joint_multinomial_where_shared", "regimes": {}}
     configs = [
         ("shared_x", (0.025, 0.045, 0.036), (0.055, 0.080, 0.072)),
         ("indep_z", (0.020, 0.060, 0.042), (0.060, 0.100, 0.081)),
     ]
-    for reg, (m1_lo, m1_hi, m1_0), (fu_lo, fu_hi, fu_0) in configs:
-        ps_m1, c_m1 = _collect_series(reg, "markov_1")
-        ps_fu, c_fu = _collect_series(reg, "full_renewal")
+    for reg, m1_win, fu_win in configs:
+        ps_m0, c_m0 = _collect_series(reg, "spatial_only", scaling_cache, dense_cache)
+        ps_m1, c_m1 = _collect_series(reg, "markov_1", scaling_cache, dense_cache)
+        ps_fu, c_fu = _collect_series(reg, "full_renewal", scaling_cache, dense_cache)
+        joint = _collect_joint_counts(reg, scaling_cache)
 
-        lam_x: dict[str, dict] = {"markov_1": {}, "full_renewal": {}}
+        lam_x: dict[str, dict] = {"spatial_only": {}, "markov_1": {}, "full_renewal": {}}
         ratio_lam: dict[str, dict] = {}
         fss_out: dict[str, dict] = {"markov_1": {}, "full_renewal": {}, "ratio": {}}
 
         for dmin in (5, 7, 9):
             ds_sub = [d for d in DISTANCES if d >= dmin]
             tag = f"d{dmin}_15"
-            r1 = rq.bootstrap_lambda_crossing(
-                ps_m1, c_m1, ds_sub, n_boot=n_boot_lam, seed=10 + dmin, return_samples=True
+
+            # Unweighted & inverse-variance weighted Lambda = 1 crossings (paired joint bootstrap)
+            r_un = rq.paired_bootstrap_lambda_crossing(
+                ps_m1, c_m1, ps_fu, c_fu, ds_sub,
+                joint_counts=joint, n_boot=n_boot_lam, seed=10 + dmin, weighted=False,
             )
-            rf = rq.bootstrap_lambda_crossing(
-                ps_fu, c_fu, ds_sub, n_boot=n_boot_lam, seed=10 + dmin, return_samples=True
+            r_wt = rq.paired_bootstrap_lambda_crossing(
+                ps_m1, c_m1, ps_fu, c_fu, ds_sub,
+                joint_counts=joint, n_boot=n_boot_lam, seed=20 + dmin, weighted=True,
             )
-            ml = min(len(r1["samples"]), len(rf["samples"]))
-            rat_l = rf["samples"][:ml] / r1["samples"][:ml]
-            lam_x["markov_1"][tag] = {k: v for k, v in r1.items() if k != "samples"}
-            lam_x["full_renewal"][tag] = {k: v for k, v in rf.items() if k != "samples"}
+            r_m0_un = rq.bootstrap_lambda_crossing(ps_m0, c_m0, ds_sub, n_boot=n_boot_lam, seed=30 + dmin, weighted=False)
+            r_m0_wt = rq.bootstrap_lambda_crossing(ps_m0, c_m0, ds_sub, n_boot=n_boot_lam, seed=40 + dmin, weighted=True)
+            lam_x["spatial_only"][tag] = {"unweighted": r_m0_un, "weighted": r_m0_wt}
+            lam_x["markov_1"][tag] = {"unweighted": r_un["markov_1"], "weighted": r_wt["markov_1"]}
+            lam_x["full_renewal"][tag] = {"unweighted": r_un["full_renewal"], "weighted": r_wt["full_renewal"]}
             ratio_lam[tag] = {
-                "pt": rf["p_th"] / r1["p_th"],
-                "ci95": [float(np.percentile(rat_l, 2.5)), float(np.percentile(rat_l, 97.5))],
+                "unweighted_pt": r_un["ratio_pt"],
+                "unweighted_ci95": r_un["ratio_ci95"],
+                "weighted_pt": r_wt["ratio_pt"],
+                "weighted_ci95": r_wt["ratio_ci95"],
             }
 
-            fm1 = rq.bootstrap_fss(
-                ps_m1, c_m1, ds_sub, m1_lo, m1_hi, m1_0, "logistic_quad",
-                n_boot=n_boot_fss, seed=300 + dmin, return_samples=True,
+            # All three Table S7 FSS model families with paired joint bootstrap
+            f_log = rq.paired_bootstrap_fss(
+                ps_m1, c_m1, m1_win, ps_fu, c_fu, fu_win, ds_sub,
+                joint_counts=joint, model="logistic_quad", n_boot=n_boot_fss, seed=300 + dmin,
             )
-            ffu = rq.bootstrap_fss(
-                ps_fu, c_fu, ds_sub, fu_lo, fu_hi, fu_0, "logistic_quad",
-                n_boot=n_boot_fss, seed=400 + dmin, return_samples=True,
+            f_poly = rq.paired_bootstrap_fss(
+                ps_m1, c_m1, m1_win, ps_fu, c_fu, fu_win, ds_sub,
+                joint_counts=joint, model="poly_quad", n_boot=n_boot_poly, seed=500 + dmin,
             )
-            rat_f = ffu["pc_samples"] / fm1["pc_samples"]
-            fss_out["markov_1"][tag] = {k: v for k, v in fm1.items() if k != "pc_samples"}
-            fss_out["full_renewal"][tag] = {k: v for k, v in ffu.items() if k != "pc_samples"}
+            f_irr = rq.paired_bootstrap_fss(
+                ps_m1, c_m1, m1_win, ps_fu, c_fu, fu_win, ds_sub,
+                joint_counts=joint, model="logistic_quad_irrel", n_boot=0, seed=700 + dmin,
+            )
+            fss_out["markov_1"][tag] = {
+                "logistic_quad": f_log["markov_1"],
+                "poly_quad": f_poly["markov_1"],
+                "logistic_quad_irrel": f_irr["markov_1"],
+            }
+            fss_out["full_renewal"][tag] = {
+                "logistic_quad": f_log["full_renewal"],
+                "poly_quad": f_poly["full_renewal"],
+                "logistic_quad_irrel": f_irr["full_renewal"],
+            }
             fss_out["ratio"][tag] = {
-                "pt": ffu["p_c"] / fm1["p_c"],
-                "ci95": [float(np.percentile(rat_f, 2.5)), float(np.percentile(rat_f, 97.5))],
+                "pt": f_log["ratio"]["pt"],
+                "ci95": f_log["ratio"].get("ci95"),
+                "poly_quad_pt": f_poly["ratio"]["pt"],
+                "poly_quad_ci95": f_poly["ratio"].get("ci95"),
+                "logistic_quad_irrel_pt": f_irr["ratio"]["pt"],
+                "overlap_p": f_log["ratio"]["overlap_p"],
+                "paired_joint_points": f_log["ratio"]["paired_joint_points"],
             }
 
-        out["regimes"][reg] = {"lambda_crossings": lam_x, "lambda_ratios": ratio_lam, "fss": fss_out}
+        raw_counts = {
+            "markov_1": {str(d): {f"{p:.3f}": list(c_m1[d][p]) for p in ps_m1} for d in DISTANCES},
+            "spatial_only": {str(d): {f"{p:.3f}": list(c_m0[d][p]) for p in ps_m0} for d in DISTANCES},
+            "full_renewal": {str(d): {f"{p:.3f}": list(c_fu[d][p]) for p in ps_fu} for d in DISTANCES},
+        }
+        out["regimes"][reg] = {
+            "p_grid_m1": ps_m1,
+            "p_grid_full": ps_fu,
+            "counts": raw_counts,
+            "lambda_crossings": lam_x,
+            "lambda_ratios": ratio_lam,
+            "pairwise_crossings": {
+                "markov_1": rq.pairwise_crossing_bootstrap(ps_m1, c_m1, DISTANCES, n_boot=n_boot_pair, seed=71),
+                "full_renewal": rq.pairwise_crossing_bootstrap(ps_fu, c_fu, DISTANCES, n_boot=n_boot_pair, seed=72),
+            },
+            "fss": fss_out,
+        }
 
     # Duration decay fit at fixed d=7
-    r_m1 = [_load_err_vec(SCALING_CACHE, f"C_d07_T{T:02d}", "e1").mean() for T in SWEEP_C_T]
-    r_fu = [_load_err_vec(SCALING_CACHE, f"C_d07_T{T:02d}", "ef").mean() for T in SWEEP_C_T]
+    r_m1 = [_load_err_vec(scaling_cache, f"C_d07_T{T:02d}", "e1").mean() for T in SWEEP_C_T]
+    r_fu = [_load_err_vec(scaling_cache, f"C_d07_T{T:02d}", "ef").mean() for T in SWEEP_C_T]
     out["duration_d7"] = {
         "markov_1": rq.fit_per_round_error(np.array(SWEEP_C_T), np.array(r_m1)),
         "full_renewal": rq.fit_per_round_error(np.array(SWEEP_C_T), np.array(r_fu)),
     }
-    out["phase_diagram_bootstrap"] = _classify_phase_diagram(n_boot=n_boot_lam, seed=2026)
+    out["phase_diagram_bootstrap"] = _classify_phase_diagram(
+        n_boot=n_boot_lam, seed=2026, scaling_cache=scaling_cache
+    )
     out["elapsed_s"] = round(time.time() - t0, 2)
     if write_json:
         OUT_FSS_JSON.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
@@ -240,10 +334,15 @@ def summarize_fss(n_boot_lam: int = 2000, n_boot_fss: int = 500, write_json: boo
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--summarize-only", action="store_true", help="Re-run FSS & bootstrap from cached NPZs")
-    parser.add_argument("--quick", action="store_true", help="Fast bootstrap (200 Lambda / 50 FSS resamples)")
+    parser.add_argument("--summarize-only", action="store_true", help="Re-run FSS & paired bootstrap from cached NPZs")
+    parser.add_argument("--quick", action="store_true", help="Fast bootstrap (200 Lambda / 50 FSS / 50 Poly / 100 Pairwise)")
     parser.add_argument("--workers", type=int, default=min(16, os.cpu_count() or 4))
+    parser.add_argument("--data-dir", type=Path, default=None, help="Override data/ directory containing scaling_phase/ and dense_thresholds/")
+    parser.add_argument("--out", type=Path, default=None, help="Optional JSON output path")
     args = parser.parse_args()
+
+    scaling_cache = (args.data_dir / "scaling_phase") if args.data_dir else SCALING_CACHE
+    dense_cache = (args.data_dir / "dense_thresholds") if args.data_dir else DENSE_CACHE
 
     if not args.summarize_only:
         jobs = []
@@ -251,32 +350,32 @@ def main() -> None:
             for d in [3] + DISTANCES:
                 csz = 256 if d >= 11 else 512
                 for ci in range(1024 // csz):
-                    jobs.append((str(SCALING_CACHE), f"A_shx_d{d:02d}_p{int(round(p*1000)):03d}", "all", d, d, "x", True, 0.60, p, V_FIXED, ci, csz, 100000 + d * 1000 + pi * 50 + ci * 997))
+                    jobs.append((str(scaling_cache), f"A_shx_d{d:02d}_p{int(round(p*1000)):03d}", "all", d, d, "x", True, 0.60, p, V_FIXED, ci, csz, 100000 + d * 1000 + pi * 50 + ci * 997))
         for pi, p in enumerate(OLD_IN_P):
             for d in [3] + DISTANCES:
                 csz = 256 if d >= 11 else 512
                 for ci in range(1024 // csz):
-                    jobs.append((str(SCALING_CACHE), f"A_inz_d{d:02d}_p{int(round(p*1000)):03d}", "all", d, d, "z", False, 0.0, p, V_FIXED, ci, csz, 200000 + d * 1000 + pi * 50 + ci * 997))
+                    jobs.append((str(scaling_cache), f"A_inz_d{d:02d}_p{int(round(p*1000)):03d}", "all", d, d, "z", False, 0.0, p, V_FIXED, ci, csz, 200000 + d * 1000 + pi * 50 + ci * 997))
         for pi, p in enumerate(NEW_SH_M1_P):
             for d in DISTANCES:
                 csz = 256 if d >= 11 else 512
                 for ci in range(1024 // csz):
-                    jobs.append((str(DENSE_CACHE), f"shx_m1_d{d:02d}_p{int(round(p*1000)):03d}", "m1", d, d, "x", True, 0.60, p, V_FIXED, ci, csz, 9100000 + d * 1000 + pi * 53 + ci * 1009))
+                    jobs.append((str(dense_cache), f"shx_m1_d{d:02d}_p{int(round(p*1000)):03d}", "m1", d, d, "x", True, 0.60, p, V_FIXED, ci, csz, 9100000 + d * 1000 + pi * 53 + ci * 1009))
         for pi, p in enumerate(NEW_SH_FU_P):
             for d in DISTANCES:
                 csz = 256 if d >= 11 else 512
                 for ci in range(1024 // csz):
-                    jobs.append((str(DENSE_CACHE), f"shx_fu_d{d:02d}_p{int(round(p*1000)):03d}", "fu", d, d, "x", True, 0.60, p, V_FIXED, ci, csz, 9200000 + d * 1000 + pi * 53 + ci * 1009))
+                    jobs.append((str(dense_cache), f"shx_fu_d{d:02d}_p{int(round(p*1000)):03d}", "fu", d, d, "x", True, 0.60, p, V_FIXED, ci, csz, 9200000 + d * 1000 + pi * 53 + ci * 1009))
         for pi, p in enumerate(NEW_IN_M1_P):
             for d in DISTANCES:
                 csz = 256 if d >= 11 else 512
                 for ci in range(1024 // csz):
-                    jobs.append((str(DENSE_CACHE), f"inz_m1_d{d:02d}_p{int(round(p*1000)):03d}", "m1", d, d, "z", False, 0.0, p, V_FIXED, ci, csz, 9300000 + d * 1000 + pi * 53 + ci * 1009))
+                    jobs.append((str(dense_cache), f"inz_m1_d{d:02d}_p{int(round(p*1000)):03d}", "m1", d, d, "z", False, 0.0, p, V_FIXED, ci, csz, 9300000 + d * 1000 + pi * 53 + ci * 1009))
         for pi, p in enumerate(NEW_IN_FU_P):
             for d in DISTANCES:
                 csz = 256 if d >= 11 else 512
                 for ci in range(1024 // csz):
-                    jobs.append((str(DENSE_CACHE), f"inz_fu_d{d:02d}_p{int(round(p*1000)):03d}", "fu", d, d, "z", False, 0.0, p, V_FIXED, ci, csz, 9400000 + d * 1000 + pi * 53 + ci * 1009))
+                    jobs.append((str(dense_cache), f"inz_fu_d{d:02d}_p{int(round(p*1000)):03d}", "fu", d, d, "z", False, 0.0, p, V_FIXED, ci, csz, 9400000 + d * 1000 + pi * 53 + ci * 1009))
         ctx = multiprocessing.get_context("spawn")
         with ctx.Pool(args.workers) as pool:
             for _ in pool.imap_unordered(_run_chunk, jobs, chunksize=1):
@@ -285,18 +384,31 @@ def main() -> None:
     res = summarize_fss(
         n_boot_lam=200 if args.quick else 2000,
         n_boot_fss=50 if args.quick else 500,
+        n_boot_poly=50 if args.quick else 250,
+        n_boot_pair=100 if args.quick else 1000,
         write_json=False,
+        data_dir=args.data_dir,
     )
-    print(f"Experiment 06 — Surface-Code Scaling & FSS Validation ({res['elapsed_s']:.1f}s)")
+    print(f"Experiment 06 — Surface-Code Scaling & Paired-Bootstrap FSS Validation ({res['elapsed_s']:.1f}s)")
     for reg in ("shared_x", "indep_z"):
         rv = res["regimes"][reg]["fss"]
-        fm1 = rv["markov_1"]["d5_15"]
-        ffu = rv["full_renewal"]["d5_15"]
+        fm1 = rv["markov_1"]["d5_15"]["logistic_quad"]
+        ffu = rv["full_renewal"]["d5_15"]["logistic_quad"]
+        pm1 = rv["markov_1"]["d5_15"]["poly_quad"]
+        pfu = rv["full_renewal"]["d5_15"]["poly_quad"]
+        im1 = rv["markov_1"]["d5_15"]["logistic_quad_irrel"]
+        ifu = rv["full_renewal"]["d5_15"]["logistic_quad_irrel"]
         rat = rv["ratio"]["d5_15"]
+        lrat = res["regimes"][reg]["lambda_ratios"]["d5_15"]
         print(
-            f"  {reg:9s} FSS (d=5..15): M1={100*fm1['p_c']:.2f}% [{100*fm1['p_c_ci95'][0]:.2f}, {100*fm1['p_c_ci95'][1]:.2f}] "
+            f"  {reg:9s} Log.-quad (d=5..15): M1={100*fm1['p_c']:.2f}% [{100*fm1['p_c_ci95'][0]:.2f}, {100*fm1['p_c_ci95'][1]:.2f}] "
             f"| Full={100*ffu['p_c']:.2f}% [{100*ffu['p_c_ci95'][0]:.2f}, {100*ffu['p_c_ci95'][1]:.2f}] "
-            f"| ratio={rat['pt']:.2f}x [{rat['ci95'][0]:.2f}, {rat['ci95'][1]:.2f}]"
+            f"| ratio={rat['pt']:.2f}x [{rat['ci95'][0]:.2f}, {rat['ci95'][1]:.2f}] (joint_pts={rat['paired_joint_points']})"
+        )
+        print(
+            f"            Poly.-quad: M1={100*pm1['p_c']:.2f}% Full={100*pfu['p_c']:.2f}% (ratio={rat['poly_quad_pt']:.2f}x) | "
+            f"Irrel: M1={100*im1['p_c']:.2f}% Full={100*ifu['p_c']:.2f}% ({rat['logistic_quad_irrel_pt']:.2f}x) | "
+            f"Lambda=1 (unw): {lrat['unweighted_pt']:.2f}x [{lrat['unweighted_ci95'][0]:.2f}, {lrat['unweighted_ci95'][1]:.2f}]"
         )
     d7 = res["duration_d7"]
     print(
@@ -305,6 +417,9 @@ def main() -> None:
         f"({d7['markov_1']['eps_per_round_pct']/d7['full_renewal']['eps_per_round_pct']:.2f}x)"
     )
     print("  Phase diagram 5-category counts:", res["phase_diagram_bootstrap"]["category_counts"])
+    if args.out:
+        args.out.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+        print(f"Saved {args.out}")
 
 
 if __name__ == "__main__":

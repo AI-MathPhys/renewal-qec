@@ -140,5 +140,331 @@
         "renewal_superiority": false
       }
     }
+  },
+  "cells": {
+    "d07_independent_z_matched": {
+      "n": 7680,
+      "renewal_errors": 308,
+      "hmm_errors": 314,
+      "benefit": 71,
+      "harm": 65,
+      "both_errors": 243,
+      "correlated_errors": 506
+    },
+    "d07_independent_x_matched": {
+      "n": 7680,
+      "renewal_errors": 343,
+      "hmm_errors": 312,
+      "benefit": 88,
+      "harm": 119,
+      "both_errors": 224,
+      "correlated_errors": 527
+    },
+    "d07_shared_z_matched": {
+      "n": 7680,
+      "renewal_errors": 151,
+      "hmm_errors": 174,
+      "benefit": 74,
+      "harm": 51,
+      "both_errors": 100,
+      "correlated_errors": 388
+    },
+    "d07_shared_x_matched": {
+      "n": 7680,
+      "renewal_errors": 707,
+      "hmm_errors": 913,
+      "benefit": 447,
+      "harm": 241,
+      "both_errors": 466,
+      "correlated_errors": 1394
+    },
+    "d07_independent_z_regime": {
+      "n": 7680,
+      "renewal_errors": 352,
+      "hmm_errors": 369,
+      "benefit": 87,
+      "harm": 70,
+      "both_errors": 282,
+      "correlated_errors": 573
+    },
+    "d07_independent_x_regime": {
+      "n": 7680,
+      "renewal_errors": 395,
+      "hmm_errors": 377,
+      "benefit": 100,
+      "harm": 118,
+      "both_errors": 277,
+      "correlated_errors": 604
+    },
+    "d07_shared_z_regime": {
+      "n": 7680,
+      "renewal_errors": 285,
+      "hmm_errors": 300,
+      "benefit": 114,
+      "harm": 99,
+      "both_errors": 186,
+      "correlated_errors": 568
+    },
+    "d07_shared_x_regime": {
+      "n": 7680,
+      "renewal_errors": 580,
+      "hmm_errors": 762,
+      "benefit": 422,
+      "harm": 240,
+      "both_errors": 340,
+      "correlated_errors": 1561
+    },
+    "d07_independent_z_row_burst": {
+      "n": 7680,
+      "renewal_errors": 320,
+      "hmm_errors": 311,
+      "benefit": 72,
+      "harm": 81,
+      "both_errors": 239,
+      "correlated_errors": 472
+    },
+    "d07_independent_x_row_burst": {
+      "n": 7680,
+      "renewal_errors": 850,
+      "hmm_errors": 846,
+      "benefit": 76,
+      "harm": 80,
+      "both_errors": 770,
+      "correlated_errors": 992
+    },
+    "d07_shared_z_row_burst": {
+      "n": 7680,
+      "renewal_errors": 202,
+      "hmm_errors": 220,
+      "benefit": 90,
+      "harm": 72,
+      "both_errors": 130,
+      "correlated_errors": 403
+    },
+    "d07_shared_x_row_burst": {
+      "n": 7680,
+      "renewal_errors": 1122,
+      "hmm_errors": 1249,
+      "benefit": 364,
+      "harm": 237,
+      "both_errors": 885,
+      "correlated_errors": 1641
+    },
+    "d11_independent_z_matched": {
+      "n": 7680,
+      "renewal_errors": 178,
+      "hmm_errors": 157,
+      "benefit": 54,
+      "harm": 75,
+      "both_errors": 103,
+      "correlated_errors": 431
+    },
+    "d11_independent_x_matched": {
+      "n": 7680,
+      "renewal_errors": 216,
+      "hmm_errors": 186,
+      "benefit": 60,
+      "harm": 90,
+      "both_errors": 126,
+      "correlated_errors": 465
+    },
+    "d11_shared_z_matched": {
+      "n": 7680,
+      "renewal_errors": 75,
+      "hmm_errors": 93,
+      "benefit": 60,
+      "harm": 42,
+      "both_errors": 33,
+      "correlated_errors": 370
+    },
+    "d11_shared_x_matched": {
+      "n": 7680,
+      "renewal_errors": 520,
+      "hmm_errors": 793,
+      "benefit": 494,
+      "harm": 221,
+      "both_errors": 299,
+      "correlated_errors": 1616
+    },
+    "d11_independent_z_regime": {
+      "n": 7680,
+      "renewal_errors": 229,
+      "hmm_errors": 176,
+      "benefit": 54,
+      "harm": 107,
+      "both_errors": 122,
+      "correlated_errors": 466
+    },
+    "d11_independent_x_regime": {
+      "n": 7680,
+      "renewal_errors": 269,
+      "hmm_errors": 233,
+      "benefit": 79,
+      "harm": 115,
+      "both_errors": 154,
+      "correlated_errors": 558
+    },
+    "d11_shared_z_regime": {
+      "n": 7680,
+      "renewal_errors": 175,
+      "hmm_errors": 196,
+      "benefit": 109,
+      "harm": 88,
+      "both_errors": 87,
+      "correlated_errors": 600
+    },
+    "d11_shared_x_regime": {
+      "n": 7680,
+      "renewal_errors": 479,
+      "hmm_errors": 712,
+      "benefit": 450,
+      "harm": 217,
+      "both_errors": 262,
+      "correlated_errors": 1857
+    },
+    "d11_independent_z_row_burst": {
+      "n": 7680,
+      "renewal_errors": 262,
+      "hmm_errors": 246,
+      "benefit": 85,
+      "harm": 101,
+      "both_errors": 161,
+      "correlated_errors": 472
+    },
+    "d11_independent_x_row_burst": {
+      "n": 7680,
+      "renewal_errors": 1649,
+      "hmm_errors": 1641,
+      "benefit": 99,
+      "harm": 107,
+      "both_errors": 1542,
+      "correlated_errors": 1711
+    },
+    "d11_shared_z_row_burst": {
+      "n": 7680,
+      "renewal_errors": 168,
+      "hmm_errors": 199,
+      "benefit": 105,
+      "harm": 74,
+      "both_errors": 94,
+      "correlated_errors": 427
+    },
+    "d11_shared_x_row_burst": {
+      "n": 7680,
+      "renewal_errors": 1660,
+      "hmm_errors": 1798,
+      "benefit": 432,
+      "harm": 294,
+      "both_errors": 1366,
+      "correlated_errors": 2214
+    },
+    "d15_independent_z_matched": {
+      "n": 7680,
+      "renewal_errors": 123,
+      "hmm_errors": 79,
+      "benefit": 34,
+      "harm": 78,
+      "both_errors": 45,
+      "correlated_errors": 361
+    },
+    "d15_independent_x_matched": {
+      "n": 7680,
+      "renewal_errors": 160,
+      "hmm_errors": 134,
+      "benefit": 65,
+      "harm": 91,
+      "both_errors": 69,
+      "correlated_errors": 446
+    },
+    "d15_shared_z_matched": {
+      "n": 7680,
+      "renewal_errors": 40,
+      "hmm_errors": 61,
+      "benefit": 44,
+      "harm": 23,
+      "both_errors": 17,
+      "correlated_errors": 376
+    },
+    "d15_shared_x_matched": {
+      "n": 7680,
+      "renewal_errors": 406,
+      "hmm_errors": 765,
+      "benefit": 555,
+      "harm": 196,
+      "both_errors": 210,
+      "correlated_errors": 1783
+    },
+    "d15_independent_z_regime": {
+      "n": 7680,
+      "renewal_errors": 152,
+      "hmm_errors": 108,
+      "benefit": 38,
+      "harm": 82,
+      "both_errors": 70,
+      "correlated_errors": 388
+    },
+    "d15_independent_x_regime": {
+      "n": 7680,
+      "renewal_errors": 192,
+      "hmm_errors": 156,
+      "benefit": 65,
+      "harm": 101,
+      "both_errors": 91,
+      "correlated_errors": 489
+    },
+    "d15_shared_z_regime": {
+      "n": 7680,
+      "renewal_errors": 134,
+      "hmm_errors": 154,
+      "benefit": 101,
+      "harm": 81,
+      "both_errors": 53,
+      "correlated_errors": 652
+    },
+    "d15_shared_x_regime": {
+      "n": 7680,
+      "renewal_errors": 413,
+      "hmm_errors": 661,
+      "benefit": 467,
+      "harm": 219,
+      "both_errors": 194,
+      "correlated_errors": 2105
+    },
+    "d15_independent_z_row_burst": {
+      "n": 7680,
+      "renewal_errors": 358,
+      "hmm_errors": 280,
+      "benefit": 97,
+      "harm": 175,
+      "both_errors": 183,
+      "correlated_errors": 481
+    },
+    "d15_independent_x_row_burst": {
+      "n": 7680,
+      "renewal_errors": 2370,
+      "hmm_errors": 2348,
+      "benefit": 143,
+      "harm": 165,
+      "both_errors": 2205,
+      "correlated_errors": 2372
+    },
+    "d15_shared_z_row_burst": {
+      "n": 7680,
+      "renewal_errors": 240,
+      "hmm_errors": 224,
+      "benefit": 105,
+      "harm": 121,
+      "both_errors": 119,
+      "correlated_errors": 524
+    },
+    "d15_shared_x_row_burst": {
+      "n": 7680,
+      "renewal_errors": 2354,
+      "hmm_errors": 2453,
+      "benefit": 441,
+      "harm": 342,
+      "both_errors": 2012,
+      "correlated_errors": 2711
+    }
   }
 }
