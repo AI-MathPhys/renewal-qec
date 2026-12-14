@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate all thirteen supplementary manuscript figures directly from ``results/*.json``
+"""Generate all fourteen supplementary manuscript figures directly from ``results/*.json``
 and ``renewal_qec.exact``.
 
 Figures produced:
@@ -16,6 +16,7 @@ Figures produced:
   - ``figS11_cross_hardware_characterization.pdf``
   - ``figS12_hardware_transfer.pdf``
   - ``figS13_experimental_robustness.pdf``
+  - ``figS14_noisy_and_correlated_theory.pdf``
 """
 
 from __future__ import annotations
@@ -1630,6 +1631,156 @@ def build_figS13(results_dir: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "figS13_experimental_robustness")
 
 
+def build_figS14(results_dir: Path, out_dir: Path) -> None:
+    """Supplementary Fig. S14: Exact noisy-syndrome scaling, joint transition, spatial correlations, and CSS invariants."""
+    nc = json.loads((results_dir / "noisy_and_correlated_theory.json").read_text())
+    pa = nc["part_a_proportional_noisy_readout"]
+    pb = nc["part_b_joint_scaling_and_disappearance"]
+    pc = nc["part_c_spatially_correlated_and_combined"]
+    pd_inv = nc["part_d_css_noisy_witness_invariants"]
+
+    fig = plt.figure(figsize=(9.2, 6.2), facecolor="white")
+    _draw_card(fig, 0.012, 0.514, 0.480, 0.470, "a", "Proportional readout noise ($q = cp$)", header_h=0.050)
+    _draw_card(fig, 0.508, 0.514, 0.480, 0.470, "b", "Joint noise-scaling dichotomy ($\\kappa = q^K / p$)", header_h=0.050)
+    _draw_card(fig, 0.012, 0.014, 0.480, 0.482, "c", "Spatially correlated and combined noise", header_h=0.050)
+    _draw_card(fig, 0.508, 0.014, 0.480, 0.482, "d", "CSS noisy-readout witness invariants", header_h=0.050)
+
+    # Panel a: Relative minimax excess risk vs ratio c = q/p at low p across codes
+    ax_a = fig.add_axes([0.088, 0.680, 0.386, 0.224], zorder=2)
+    _style_card_axes(ax_a)
+    ax_a.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    c_vals = [0.0, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0]
+    x_pos = np.arange(len(c_vals))
+    series_a = [
+        ("rep3_K2", "Rep. [[3,1,3]], $K{=}2$", CARD["blue"], "-", "o"),
+        ("steane_K2", "Steane [[7,1,3]], $K{=}2$", CARD["teal"], "--", "s"),
+        ("surf9_K2", "Surf. [[9,1,3]], $K{=}2$", CARD["amber"], "-", "D"),
+        ("rep3_K3", "Rep. [[3,1,3]], $K{=}3$", CARD["purple"], ":", "^"),
+        ("rep5_K2", "Rep. [[5,1,5]], $K{=}2$", CARD["rust"], "-.", "v"),
+    ]
+    for tag, lbl, col, ls, mk in series_a:
+        by_c = pa[tag]["by_c"]
+        ys = [by_c[f"{c:g}"][-1]["minimax_rel_excess_pct"] for c in c_vals]
+        ax_a.plot(x_pos, ys, ls=ls, marker=mk, color=col, lw=1.45, ms=4.0, label=lbl)
+    ax_a.axhline(100.0 * 10.0 / 71.0, color=CARD["blue"], ls=":", lw=0.85, alpha=0.55)
+    ax_a.text(5.85, 100.0 * 10.0 / 71.0 - 1.1, "10/71", fontsize=6.8, color=CARD["blue"], ha="right", va="top")
+    ax_a.set_xticks(x_pos)
+    ax_a.set_xticklabels([f"{c:g}" for c in c_vals], fontsize=7.6)
+    ax_a.set_xlabel("Readout-to-data noise ratio $c = q / p$", fontsize=8.0)
+    ax_a.set_ylabel("Rel. minimax excess (%)", fontsize=8.0)
+    ax_a.set_ylim(0.0, 32.0)
+    ax_a.legend(loc="upper center", bbox_to_anchor=(0.48, -0.27), ncol=2, frameon=False,
+                fontsize=6.7, handlelength=1.5, columnspacing=0.8, labelspacing=0.32)
+
+    # Panel b: Joint scaling kappa = q^K / p phase transition
+    ax_b = fig.add_axes([0.582, 0.680, 0.388, 0.224], zorder=2)
+    _style_card_axes(ax_b)
+    ax_b.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    ks = pb["kappa_sweeps"]
+    for tag, lbl, col, ls, mk in [
+        ("rep3_K2", "Rep. [[3,1,3]] $K{=}2$", CARD["blue"], "-", "o"),
+        ("rep3_K3", "Rep. [[3,1,3]] $K{=}3$", CARD["teal"], "--", "s"),
+        ("rep3_K4", "Rep. [[3,1,3]] $K{=}4$", CARD["purple"], ":", "^"),
+        ("surf9_K2", "Surf. [[9,1,3]] $K{=}2$", CARD["amber"], "-", "D"),
+    ]:
+        rows = ks[tag]["rows"]
+        xs = [r["kappa"] for r in rows]
+        ys = [r["minimax_rel_excess_pct"] for r in rows]
+        ax_b.plot(xs, ys, ls=ls, marker=mk, color=col, lw=1.4, ms=3.2, label=lbl)
+    ax_b.axvline(1.0, color=CARD["blue"], ls="--", lw=0.95, alpha=0.8)
+    ax_b.axvline(2.0, color=CARD["amber"], ls="--", lw=0.95, alpha=0.8)
+    ax_b.text(1.03, 25.0, r"$\kappa_c=1$" + "\n(Rep. 3)", fontsize=6.9, color=CARD["blue"], va="top")
+    ax_b.text(2.03, 18.0, r"$\kappa_c=2$" + "\n(Surf. 9)", fontsize=6.9, color=CARD["amber"], va="top")
+    ax_b.set_xlabel(r"Scaling parameter $\kappa = q^K / p$", fontsize=8.0)
+    ax_b.set_ylabel("Rel. minimax excess (%)", fontsize=8.0)
+    ax_b.set_xlim(-0.04, 2.55)
+    ax_b.set_ylim(-0.8, 31.0)
+    ax_b.legend(loc="upper center", bbox_to_anchor=(0.48, -0.27), ncol=2, frameon=False,
+                fontsize=7.0, handlelength=1.6, columnspacing=0.9)
+
+    # Panel c: Spatially correlated and combined noise on Rotated Surface [[9,1,3]] (K=2)
+    ax_c = fig.add_axes([0.088, 0.175, 0.386, 0.236], zorder=2)
+    _style_card_axes(ax_c)
+    ax_c.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    regs = pc["regimes"]
+    c_specs = [
+        ("surf9_ideal", "Ideal ($q{=}0, p_2{=}0$)", CARD["slate"], ":", "o"),
+        ("surf9_noisy_q1p", "Noisy readout ($q{=}p$)", CARD["blue"], "--", "s"),
+        ("surf9_lin_perp_c2_1", "Perp. pairs ($p_2{=}p, d_{\\mathrm{eff}}{=}3$)", CARD["teal"], "-", "^"),
+        ("surf9_combined_q1p_linperp1", "Combined ($q{=}p$ + perp. $p_2{=}p$)", "#0B4F6C", "-", "D"),
+        ("surf9_combined_q1p_quad5", "Combined ($q{=}p$ + all $p_2{=}5p^2$)", CARD["purple"], "-.", "P"),
+        ("surf9_lin_par_c2_1", "Parallel pairs ($p_2{=}p, d_{\\mathrm{eff}}{=}2$)", CARD["rust"], "-", "x"),
+    ]
+    for rk, lbl, col, ls, mk in c_specs:
+        rows = regs[rk]["rows"]
+        ps = [r["p"] for r in rows]
+        ys = [r["minimax_rel_excess_pct"] for r in rows]
+        ax_c.semilogx(ps, ys, ls=ls, marker=mk, color=col, lw=1.4, ms=3.8, label=lbl)
+    ax_c.invert_xaxis()
+    ax_c.set_xlabel("Physical fault rate $p$ ([[9,1,3]], $K{=}2$, $v_B{=}0.75$)", fontsize=7.8)
+    ax_c.set_ylabel("Rel. minimax excess (%)", fontsize=8.0)
+    ax_c.set_ylim(-0.8, 24.5)
+    ax_c.legend(loc="upper center", bbox_to_anchor=(0.48, -0.26), ncol=2, frameon=False,
+                fontsize=6.4, handlelength=1.4, columnspacing=0.65, labelspacing=0.32)
+
+    # Panel d: Exact CSS noisy-witness invariants table (Theorem S6 & Corollary S3)
+    ax_d = fig.add_axes([0.518, 0.026, 0.460, 0.398], zorder=2)
+    ax_d.set_xlim(0.0, 10.0)
+    ax_d.set_ylim(0.0, 10.2)
+    ax_d.axis("off")
+    ax_d.text(5.0, 9.65, "Canonical CSS witness invariants ($K = 2$ and $K = 3$)",
+              ha="center", va="center", fontsize=7.8, color=CARD["subtitle"])
+    cols_d = [
+        (0.05, "Code", "left"),
+        (3.85, "$d_X$", "center"),
+        (4.70, "$v_*$", "center"),
+        (5.65, r"$\mu_{\min}$", "center"),
+        (6.75, r"$Q_{\mathrm{ro}}^{(2)}$", "center"),
+        (7.90, r"$\kappa_c^{(2)}$", "center"),
+        (9.20, r"$\kappa_c^{(3)}$", "center"),
+    ]
+    for xc, clbl, ha in cols_d:
+        ax_d.text(xc, 8.85, clbl, ha=ha, va="center", fontsize=7.5, fontweight="bold", color=CARD["title"])
+    ax_d.plot([0.05, 9.90], [8.40, 8.40], color=CARD["grid"], lw=0.8)
+
+    short_names = {
+        "Repetition [[3,1,3]]": "Rep. [[3,1,3]]",
+        "Repetition [[5,1,5]]": "Rep. [[5,1,5]]",
+        "Steane [[7,1,3]]": "Steane [[7,1,3]]",
+        "Shor [[9,1,3]] (X-fault sector)": "Shor [[9,1,3]] (X)",
+        "Shor [[9,1,3]] (Z-fault sector, deg.)": "Shor [[9,1,3]] (Z)",
+        "Rotated surface [[9,1,3]]": "Surf. [[9,1,3]]",
+        "Toric [[18,2,3]]": "Toric [[18,2,3]]",
+    }
+    for i, item in enumerate(pd_inv):
+        yr = 7.72 - i * 0.90
+        is_toric = item["mu_min"] >= 2
+        if i % 2 == 1:
+            ax_d.add_patch(mpatches.Rectangle((0.02, yr - 0.39), 9.90, 0.78, facecolor="#F4F7FA", edgecolor="none", zorder=0))
+        if is_toric:
+            ax_d.add_patch(mpatches.Rectangle((0.02, yr - 0.39), 9.90, 0.78, facecolor="#E1F2EC", edgecolor="none", zorder=0))
+        k2 = item["by_horizon"]["2"]
+        k3 = item["by_horizon"]["3"]
+        nm = short_names.get(item["name"], item["name"])
+        tcol = CARD["teal"] if is_toric else CARD["title"]
+        fw = "bold" if is_toric else "normal"
+        ax_d.text(0.05, yr, nm, ha="left", va="center", fontsize=7.5, fontweight=fw, color=tcol)
+        ax_d.text(3.85, yr, str(item["d_x"]), ha="center", va="center", fontsize=7.5, color=tcol)
+        ax_d.text(4.70, yr, f"{item['v_star']:.3f}", ha="center", va="center", fontsize=7.5, color=tcol)
+        ax_d.text(5.65, yr, str(item["mu_min"]), ha="center", va="center", fontsize=7.7, fontweight="bold", color=CARD["teal"] if is_toric else CARD["blue"])
+        ax_d.text(6.75, yr, str(k2["Q_ro_0"]), ha="center", va="center", fontsize=7.5, color=tcol)
+        ax_d.text(7.90, yr, f"{k2['kappa_c']:.3f}", ha="center", va="center", fontsize=7.5, fontweight=fw, color=tcol)
+        ax_d.text(9.20, yr, f"{k3['kappa_c']:.3f}", ha="center", va="center", fontsize=7.5, fontweight=fw, color=tcol)
+
+    ax_d.plot([0.05, 9.90], [1.75, 1.75], color=CARD["grid"], lw=0.75)
+    ax_d.text(5.0, 1.18, r"Survival requires $q^{K\mu_{\min}}/p < \kappa_c = N_0 / Q_{\mathrm{ro}}(0)$.",
+              ha="center", va="center", fontsize=7.4, color=CARD["title"])
+    ax_d.text(5.0, 0.48, r"Periodic toric checks yield $\mu_{\min}=2$ ($q^{2K}/p < \kappa_c$). Fixed $q>0 \Rightarrow 0$ risk.",
+              ha="center", va="center", fontsize=7.2, color=CARD["subtitle"])
+
+    _save(fig, out_dir, "figS14_noisy_and_correlated_theory")
+
+
 BUILDERS = {
     "S1": build_figS1,
     "S2": build_figS2,
@@ -1644,6 +1795,7 @@ BUILDERS = {
     "S11": build_figS11,
     "S12": build_figS12,
     "S13": build_figS13,
+    "S14": build_figS14,
 }
 
 
@@ -1651,7 +1803,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
-    ordered = [f"S{i}" for i in range(1, 14)]
+    ordered = [f"S{i}" for i in range(1, 15)]
     parser.add_argument("--figures", nargs="*", choices=ordered, default=ordered)
     args = parser.parse_args()
 

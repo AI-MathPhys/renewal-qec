@@ -21,7 +21,7 @@ to its exact verification script, Lean 4 formalization, archived JSON summary (`
   The test suite explicitly separates:
   1. **Library API & safety tests** (`tests/test_library_api.py`): pure library invariants, paired FSS bootstrap, and safe Zenodo extraction / checksum checks.
   2. **Archived-result validation** (`tests/test_paper_reproduction.py`): verifies numerical consistency of all tracked `results/*.json` archives against published manuscript headlines.
-  3. **Live regeneration tests** (`tests/test_regeneration.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, and all 19 figures (`fig1`–`fig6`, `figS1`–`figS13`) + 18 supplementary tables into a temporary directory without relying on cached figure files.
+  3. **Live regeneration tests** (`tests/test_regeneration.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, and all 20 figures (`fig1`–`fig6`, `figS1`–`figS14`) + 19 supplementary tables into a temporary directory without relying on cached figure files.
   A ready-to-enable GitHub Actions workflow separating these three jobs is provided in [`scripts/ci_workflow.yml`](scripts/ci_workflow.yml) (copy to `.github/workflows/ci.yml` to enable automated CI on GitHub).
 - **Archival per-batch datasets (`data/`):** Hosted on Zenodo under concept DOI `10.5281/zenodo.25070104` (release record `25070105`, 8.40 MB, containing all 9 processed simulation & hardware subdirectories under `data/`). Download safely into a dedicated archival folder without overwriting tracked repository files:
   ```bash
@@ -52,6 +52,10 @@ All analytical claims are verified both by exact rational arithmetic in Python (
 | **Theorem S4** | Anytime-valid sequential logical-risk certificate via mixture likelihood-ratio e-process | `src/renewal_qec/sequential_certification.py`, `experiments/13_adaptive_robustness.py` → `results/adaptive_robustness.json` | Verified empirically across 9,000 adaptive-stopping replicates (`tests/test_sequential_certification.py`) |
 | **Theorem S5** | Uncertainty-aware paired cross-decoding risk-matrix certification | `experiments/16_risk_matrix_and_info_lower_bound.py` → `results/risk_matrix_and_info_bounds.json` | Verified in `tests/test_robust_and_bounds.py` |
 | **Proposition S3** | Model-free reference-decoder disagreement safety bound | `experiments/15_robust_adaptive_calibration.py` → `results/robust_adaptive_calibration.json` | Verified in `tests/test_robust_and_bounds.py` |
+| **Theorem S6** | Robustness of CSS logical non-identifiability under phenomenological noisy syndrome extraction ($q^{K\mu_{\min}}/p \to \kappa < \kappa_c$) | `src/renewal_qec/noisy_correlated.py`, `experiments/20_noisy_and_correlated_theory.py` → `results/noisy_and_correlated_theory.json` | Verified via exact MacWilliams FWHT (`tests/test_noisy_correlated.py`) |
+| **Corollary S3 & Remark S1** | Joint noise-scaling dichotomy ($q^K = o(p)$ vs. supercritical collapse & fixed-$q$ global disappearance) and terminal data-qubit readout $q_{\mathrm{data}} = c_{\mathrm{data}} p$ | `experiments/20_noisy_and_correlated_theory.py` → `results/noisy_and_correlated_theory.json` | Verified in `tests/test_noisy_correlated.py` |
+| **Theorem S7** | Combined robustness under weak ($p_e = o(p^{|e|})$) & critical ($p_e = c_e p^{|e|}$) spatially correlated background faults plus noisy syndrome extraction | `experiments/20_noisy_and_correlated_theory.py` → `results/noisy_and_correlated_theory.json` | Verified in `tests/test_noisy_correlated.py` |
+| **Proposition S4** | Geometric dichotomy under linear-rate correlated pairs ($p_e = c_e p$) governed by generalized fault distance $d_{\mathrm{eff}}(\mathcal{C}, \mathcal{E}_{\mathrm{lin}})$ | `experiments/20_noisy_and_correlated_theory.py` → `results/noisy_and_correlated_theory.json` | Verified in `tests/test_noisy_correlated.py` |
 
 To verify all Lean 4 proofs from scratch:
 ```bash
@@ -78,9 +82,9 @@ python scripts/make_main_figures.py --out-dir figures_reproduced
 
 ---
 
-## 4. Supplementary Figures (`figures/figS1`–`figS13`)
+## 4. Supplementary Figures (`figures/figS1`–`figS14`)
 
-Regenerate all 13 supplementary figures directly from `results/*.json`:
+Regenerate all 14 supplementary figures directly from `results/*.json`:
 ```bash
 python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 ```
@@ -100,6 +104,7 @@ python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 | **Fig. S11** (`figS11_cross_hardware_characterization.pdf`) | `results/cross_hardware_validation.json`, `results/conditional_hardware_prediction.json` | `experiments/14_cross_hardware_benchmark.py`, `experiments/19_conditional_hardware_prediction.py` |
 | **Fig. S12** (`figS12_hardware_transfer.pdf`) | `results/hardware_joint_temporal.json`, `results/extended_hardware_summary.json`, `results/hardware_transfer_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
 | **Fig. S13** (`figS13_experimental_robustness.pdf`) | `results/extended_hardware_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
+| **Fig. S14** (`figS14_noisy_and_correlated_theory.pdf`) | `results/noisy_and_correlated_theory.json` | `experiments/20_noisy_and_correlated_theory.py` |
 
 ---
 
@@ -138,6 +143,7 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 | **Table S27** | Retrospective adaptive calibration on 2024/2026 Google Willow & 72Q $d=29$ repetition code | `results/adaptive_hardware.json` | `python experiments/12_adaptive_hardware.py` |
 | **Table S28** | Conditional cross-hardware prediction (pooled, vendor-demeaned, LOPO, LOCFO, incremental $\Delta R^2$) | `results/conditional_hardware_prediction.json`, `results/cross_hardware_validation.json` | `python experiments/19_conditional_hardware_prediction.py` |
 | **Table S29** | Scope and generality summary across noise mechanisms & decoder architectures | — | Synthesized from Sections A–G |
+| **Table S30** | Exact MacWilliams FWHT verification of Theorems S6–S7, Corollary S3, Remark S1, and Proposition S4 ($K=2$) | `results/noisy_and_correlated_theory.json` | `python experiments/20_noisy_and_correlated_theory.py` |
 
 ---
 

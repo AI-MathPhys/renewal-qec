@@ -1,0 +1,4830 @@
+{
+  "metadata": {
+    "script": "experiments/20_noisy_and_correlated_theory.py",
+    "quick": false,
+    "fwht_vs_bruteforce_max_err": 3.3306690738754696e-16,
+    "k_round_indistinguishability_max_err": 3.3306690738754696e-16,
+    "elapsed_sec": 4.2
+  },
+  "part_a_proportional_noisy_readout": {
+    "rep3_K2": {
+      "code": "Repetition [[3,1,3]]",
+      "K": 2,
+      "v_B": 0.75,
+      "m": 1,
+      "ideal_exact_rep3_limit_pct": 28.571428571428573,
+      "by_c": {
+        "0": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 0.0008818532920000788,
+            "bayes_risk_b": 0.0003699375000004723,
+            "ra_over_p_mp1": 8.818532920000788,
+            "rb_over_p_mp1": 3.699375000004723,
+            "minimax_rel_excess_pct": 27.785184256093352,
+            "minimax_abs_excess_over_p_mp1": 1.3786724712028773,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 8.051279301302117e-05,
+            "bayes_risk_b": 3.361331250018029e-05,
+            "ra_over_p_mp1": 8.945865890335686,
+            "rb_over_p_mp1": 3.7348125000200323,
+            "minimax_rel_excess_pct": 28.336091888125907,
+            "minimax_abs_excess_over_p_mp1": 1.4135946077001105,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 8.981985032963102e-06,
+            "bayes_risk_b": 3.7449375001052942e-06,
+            "ra_over_p_mp1": 8.981985032963102,
+            "rb_over_p_mp1": 3.7449375001052942,
+            "minimax_rel_excess_pct": 28.493034887182727,
+            "minimax_abs_excess_over_p_mp1": 1.423578532942392,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 8.095138789299128e-07,
+            "bayes_risk_b": 3.373633125081099e-07,
+            "ra_over_p_mp1": 8.99459865477681,
+            "rb_over_p_mp1": 3.748481250090111,
+            "minimax_rel_excess_pct": 28.547915868294023,
+            "minimax_abs_excess_over_p_mp1": 1.4270734907472709,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 8.998199774179483e-08,
+            "bayes_risk_b": 3.749493715510255e-08,
+            "ra_over_p_mp1": 8.998199774179483,
+            "rb_over_p_mp1": 3.749493715510255,
+            "minimax_rel_excess_pct": 28.563593117290576,
+            "minimax_abs_excess_over_p_mp1": 1.428072176319946,
+            "n_reversing_records": 6
+          }
+        ],
+        "0.25": [
+          {
+            "p": 0.01,
+            "q": 0.0025,
+            "c": 0.25,
+            "bayes_risk_a": 0.0012777604577740576,
+            "bayes_risk_b": 0.0005928148634540831,
+            "ra_over_p_mp1": 12.777604577740576,
+            "rb_over_p_mp1": 5.928148634540831,
+            "minimax_rel_excess_pct": 20.188494553969075,
+            "minimax_abs_excess_over_p_mp1": 1.5400382984336387,
+            "n_reversing_records": 15
+          },
+          {
+            "p": 0.003,
+            "q": 0.00075,
+            "c": 0.25,
+            "bayes_risk_a": 0.00011640282557745518,
+            "bayes_risk_b": 5.380536679255865e-05,
+            "ra_over_p_mp1": 12.93364728638391,
+            "rb_over_p_mp1": 5.978374088062072,
+            "minimax_rel_excess_pct": 20.836108540642027,
+            "minimax_abs_excess_over_p_mp1": 1.5950457304326093,
+            "n_reversing_records": 15
+          },
+          {
+            "p": 0.001,
+            "q": 0.00025,
+            "c": 0.25,
+            "bayes_risk_a": 1.2977918954160117e-05,
+            "bayes_risk_b": 5.992784623654046e-06,
+            "ra_over_p_mp1": 12.977918954160117,
+            "rb_over_p_mp1": 5.992784623654046,
+            "minimax_rel_excess_pct": 21.02375674535554,
+            "minimax_abs_excess_over_p_mp1": 1.6110185796274463,
+            "n_reversing_records": 15
+          },
+          {
+            "p": 0.0003,
+            "q": 7.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 1.1694041622822837e-06,
+            "bayes_risk_b": 5.398051212690547e-07,
+            "ra_over_p_mp1": 12.993379580914265,
+            "rb_over_p_mp1": 5.997834680767275,
+            "minimax_rel_excess_pct": 21.08970553800713,
+            "minimax_abs_excess_over_p_mp1": 1.6166359243596418,
+            "n_reversing_records": 15
+          },
+          {
+            "p": 0.0001,
+            "q": 2.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 1.2997793508162658e-07,
+            "bayes_risk_b": 5.999278096524563e-08,
+            "ra_over_p_mp1": 12.997793508162658,
+            "rb_over_p_mp1": 5.999278096524563,
+            "minimax_rel_excess_pct": 21.108574912384405,
+            "minimax_abs_excess_over_p_mp1": 1.6182434964855472,
+            "n_reversing_records": 15
+          }
+        ],
+        "0.5": [
+          {
+            "p": 0.01,
+            "q": 0.005,
+            "c": 0.5,
+            "bayes_risk_a": 0.001656358622995735,
+            "bayes_risk_b": 0.0006203874318364555,
+            "ra_over_p_mp1": 16.563586229957348,
+            "rb_over_p_mp1": 6.203874318364555,
+            "minimax_rel_excess_pct": 21.4501971079808,
+            "minimax_abs_excess_over_p_mp1": 1.9052022036299527,
+            "n_reversing_records": 21
+          },
+          {
+            "p": 0.003,
+            "q": 0.0015,
+            "c": 0.5,
+            "bayes_risk_a": 0.000151814884519208,
+            "bayes_risk_b": 5.612640379493161e-05,
+            "ra_over_p_mp1": 16.86832050213422,
+            "rb_over_p_mp1": 6.236267088325734,
+            "minimax_rel_excess_pct": 21.569846205929395,
+            "minimax_abs_excess_over_p_mp1": 1.914039103344561,
+            "n_reversing_records": 21
+          },
+          {
+            "p": 0.001,
+            "q": 0.0005,
+            "c": 0.5,
+            "bayes_risk_a": 1.6956035537307734e-05,
+            "bayes_risk_b": 6.245432443097165e-06,
+            "ra_over_p_mp1": 16.956035537307734,
+            "rb_over_p_mp1": 6.245432443097165,
+            "minimax_rel_excess_pct": 21.604327709749583,
+            "minimax_abs_excess_over_p_mp1": 1.9158698887629186,
+            "n_reversing_records": 21
+          },
+          {
+            "p": 0.0003,
+            "q": 0.00015,
+            "c": 0.5,
+            "bayes_risk_a": 1.5288122877654686e-06,
+            "bayes_risk_b": 5.623767713736072e-07,
+            "ra_over_p_mp1": 16.9868031973941,
+            "rb_over_p_mp1": 6.248630793040081,
+            "minimax_rel_excess_pct": 21.61642963747682,
+            "minimax_abs_excess_over_p_mp1": 1.9164359930269512,
+            "n_reversing_records": 21
+          },
+          {
+            "p": 0.0001,
+            "q": 5e-05,
+            "c": 0.5,
+            "bayes_risk_a": 1.699560029377878e-07,
+            "bayes_risk_b": 6.249543638148225e-08,
+            "ra_over_p_mp1": 16.99560029377878,
+            "rb_over_p_mp1": 6.249543638148225,
+            "minimax_rel_excess_pct": 21.619891407460457,
+            "minimax_abs_excess_over_p_mp1": 1.9165906322867903,
+            "n_reversing_records": 17
+          }
+        ],
+        "1": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "c": 1.0,
+            "bayes_risk_a": 0.0020515357368754428,
+            "bayes_risk_b": 0.0006682500000002589,
+            "ra_over_p_mp1": 20.515357368754426,
+            "rb_over_p_mp1": 6.682500000002589,
+            "minimax_rel_excess_pct": 13.786897957467625,
+            "minimax_abs_excess_over_p_mp1": 1.4085719070217817,
+            "n_reversing_records": 18
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "c": 1.0,
+            "bayes_risk_a": 0.0001877000379651994,
+            "bayes_risk_b": 6.056775000007342e-05,
+            "ra_over_p_mp1": 20.855559773911043,
+            "rb_over_p_mp1": 6.729750000008157,
+            "minimax_rel_excess_pct": 13.998483801584147,
+            "minimax_abs_excess_over_p_mp1": 1.4230508177537986,
+            "n_reversing_records": 18
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "c": 1.0,
+            "bayes_risk_a": 2.0951950363112815e-05,
+            "bayes_risk_b": 6.7432499999409146e-06,
+            "ra_over_p_mp1": 20.951950363112815,
+            "rb_over_p_mp1": 6.743249999940915,
+            "minimax_rel_excess_pct": 14.056166822330466,
+            "minimax_abs_excess_over_p_mp1": 1.426778682920406,
+            "n_reversing_records": 18
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "c": 1.0,
+            "bayes_risk_a": 1.8887035964088028e-06,
+            "bayes_risk_b": 6.073177498677751e-07,
+            "ra_over_p_mp1": 20.98559551565337,
+            "rb_over_p_mp1": 6.747974998530835,
+            "minimax_rel_excess_pct": 14.07604085147804,
+            "minimax_abs_excess_over_p_mp1": 1.4280386470729836,
+            "n_reversing_records": 18
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "c": 1.0,
+            "bayes_risk_a": 2.0995199423445854e-07,
+            "bayes_risk_b": 6.749324943378099e-08,
+            "ra_over_p_mp1": 20.995199423445854,
+            "rb_over_p_mp1": 6.749324943378099,
+            "minimax_rel_excess_pct": 14.081689032516016,
+            "minimax_abs_excess_over_p_mp1": 1.4283943683416387,
+            "n_reversing_records": 18
+          }
+        ],
+        "2": [
+          {
+            "p": 0.01,
+            "q": 0.02,
+            "c": 2.0,
+            "bayes_risk_a": 0.0021063703304087245,
+            "bayes_risk_b": 0.0006682500000003699,
+            "ra_over_p_mp1": 21.063703304087245,
+            "rb_over_p_mp1": 6.682500000003699,
+            "minimax_rel_excess_pct": 12.951904856980764,
+            "minimax_abs_excess_over_p_mp1": 1.380694062210207,
+            "n_reversing_records": 10
+          },
+          {
+            "p": 0.003,
+            "q": 0.006,
+            "c": 2.0,
+            "bayes_risk_a": 0.00018927710161609212,
+            "bayes_risk_b": 6.056775000018444e-05,
+            "ra_over_p_mp1": 21.03078906845468,
+            "rb_over_p_mp1": 6.729750000020493,
+            "minimax_rel_excess_pct": 13.752902769052922,
+            "minimax_abs_excess_over_p_mp1": 1.4170230764019995,
+            "n_reversing_records": 10
+          },
+          {
+            "p": 0.001,
+            "q": 0.002,
+            "c": 2.0,
+            "bayes_risk_a": 2.1011416345251277e-05,
+            "bayes_risk_b": 6.743250000162959e-06,
+            "ra_over_p_mp1": 21.011416345251277,
+            "rb_over_p_mp1": 6.743250000162959,
+            "minimax_rel_excess_pct": 13.974883730290284,
+            "minimax_abs_excess_over_p_mp1": 1.4249932046118636,
+            "n_reversing_records": 10
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0006,
+            "c": 2.0,
+            "bayes_risk_a": 1.8903192594565965e-06,
+            "bayes_risk_b": 6.073177498677751e-07,
+            "ra_over_p_mp1": 21.00354732729552,
+            "rb_over_p_mp1": 6.747974998530835,
+            "minimax_rel_excess_pct": 14.051719999025195,
+            "minimax_abs_excess_over_p_mp1": 1.4275265203651861,
+            "n_reversing_records": 10
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0002,
+            "c": 2.0,
+            "bayes_risk_a": 2.1001194094871778e-07,
+            "bayes_risk_b": 6.749324921173638e-08,
+            "ra_over_p_mp1": 21.001194094871778,
+            "rb_over_p_mp1": 6.749324921173638,
+            "minimax_rel_excess_pct": 14.073588379980247,
+            "minimax_abs_excess_over_p_mp1": 1.4282259076222277,
+            "n_reversing_records": 10
+          }
+        ],
+        "5": [
+          {
+            "p": 0.01,
+            "q": 0.05,
+            "c": 5.0,
+            "bayes_risk_a": 0.002322936367195383,
+            "bayes_risk_b": 0.000668250000000481,
+            "ra_over_p_mp1": 23.229363671953827,
+            "rb_over_p_mp1": 6.68250000000481,
+            "minimax_rel_excess_pct": 8.491394731471818,
+            "minimax_abs_excess_over_p_mp1": 1.1070521429254545,
+            "n_reversing_records": 8
+          },
+          {
+            "p": 0.003,
+            "q": 0.015,
+            "c": 5.0,
+            "bayes_risk_a": 0.00019578014949162004,
+            "bayes_risk_b": 6.056775000007342e-05,
+            "ra_over_p_mp1": 21.75334994351334,
+            "rb_over_p_mp1": 6.729750000008157,
+            "minimax_rel_excess_pct": 12.620310241793758,
+            "minimax_abs_excess_over_p_mp1": 1.3866515540525874,
+            "n_reversing_records": 8
+          },
+          {
+            "p": 0.001,
+            "q": 0.005,
+            "c": 5.0,
+            "bayes_risk_a": 2.1259650049398893e-05,
+            "bayes_risk_b": 6.7432499999409146e-06,
+            "ra_over_p_mp1": 21.259650049398893,
+            "rb_over_p_mp1": 6.743249999940915,
+            "minimax_rel_excess_pct": 13.621473343383128,
+            "minimax_abs_excess_over_p_mp1": 1.4254672343368273,
+            "n_reversing_records": 8
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0014999999999999998,
+            "c": 5.0,
+            "bayes_risk_a": 1.8970926068950789e-06,
+            "bayes_risk_b": 6.073177498677751e-07,
+            "ra_over_p_mp1": 21.07880674327866,
+            "rb_over_p_mp1": 6.747974998530835,
+            "minimax_rel_excess_pct": 13.94836294973108,
+            "minimax_abs_excess_over_p_mp1": 1.4287081010626514,
+            "n_reversing_records": 8
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0005,
+            "c": 5.0,
+            "bayes_risk_a": 2.1026356189501882e-07,
+            "bayes_risk_b": 6.749324921173638e-08,
+            "ra_over_p_mp1": 21.026356189501882,
+            "rb_over_p_mp1": 6.749324921173638,
+            "minimax_rel_excess_pct": 14.039394219433618,
+            "minimax_abs_excess_over_p_mp1": 1.428716633024526,
+            "n_reversing_records": 8
+          }
+        ],
+        "10": [
+          {
+            "p": 0.01,
+            "q": 0.1,
+            "c": 10.0,
+            "bayes_risk_a": 0.002611192815999974,
+            "bayes_risk_b": 0.0006682500000001479,
+            "ra_over_p_mp1": 26.111928159999742,
+            "rb_over_p_mp1": 6.682500000001479,
+            "minimax_rel_excess_pct": 0.0,
+            "minimax_abs_excess_over_p_mp1": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.003,
+            "q": 0.03,
+            "c": 10.0,
+            "bayes_risk_a": 0.00021623117183289242,
+            "bayes_risk_b": 6.0567749999962395e-05,
+            "ra_over_p_mp1": 24.02568575921027,
+            "rb_over_p_mp1": 6.729749999995821,
+            "minimax_rel_excess_pct": 7.802225345557989,
+            "minimax_abs_excess_over_p_mp1": 1.0476402922353516,
+            "n_reversing_records": 8
+          },
+          {
+            "p": 0.001,
+            "q": 0.01,
+            "c": 10.0,
+            "bayes_risk_a": 2.205175252678604e-05,
+            "bayes_risk_b": 6.7432499999409146e-06,
+            "ra_over_p_mp1": 22.05175252678604,
+            "rb_over_p_mp1": 6.743249999940915,
+            "minimax_rel_excess_pct": 12.33829815591233,
+            "minimax_abs_excess_over_p_mp1": 1.3666438409734734,
+            "n_reversing_records": 8
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0029999999999999996,
+            "c": 10.0,
+            "bayes_risk_a": 1.9188165472083796e-06,
+            "bayes_risk_b": 6.073177500898197e-07,
+            "ra_over_p_mp1": 21.320183857870887,
+            "rb_over_p_mp1": 6.7479750009979975,
+            "minimax_rel_excess_pct": 13.601885517971034,
+            "minimax_abs_excess_over_p_mp1": 1.4297702086100486,
+            "n_reversing_records": 8
+          },
+          {
+            "p": 0.0001,
+            "q": 0.001,
+            "c": 10.0,
+            "bayes_risk_a": 2.1107175507406595e-07,
+            "bayes_risk_b": 6.749324932275869e-08,
+            "ra_over_p_mp1": 21.107175507406595,
+            "rb_over_p_mp1": 6.749324932275869,
+            "minimax_rel_excess_pct": 13.92768472983312,
+            "minimax_abs_excess_over_p_mp1": 1.430662724019087,
+            "n_reversing_records": 8
+          }
+        ]
+      }
+    },
+    "rep3_K3": {
+      "code": "Repetition [[3,1,3]]",
+      "K": 3,
+      "v_B": 0.75,
+      "m": 1,
+      "ideal_exact_rep3_limit_pct": 17.857142857142858,
+      "by_c": {
+        "0": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 0.0011618841919996958,
+            "bayes_risk_b": 0.0006591250000002047,
+            "ra_over_p_mp1": 11.618841919996958,
+            "rb_over_p_mp1": 6.591250000002047,
+            "minimax_rel_excess_pct": 17.424118117734032,
+            "minimax_abs_excess_over_p_mp1": 1.3645259107639978,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 0.00010697303820006443,
+            "bayes_risk_b": 6.0321374999339206e-05,
+            "ra_over_p_mp1": 11.885893133340492,
+            "rb_over_p_mp1": 6.702374999926578,
+            "minimax_rel_excess_pct": 17.728171797893783,
+            "minimax_abs_excess_over_p_mp1": 1.4093212201065732,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 1.1961988041875316e-05,
+            "bayes_risk_b": 6.734124999963065e-06,
+            "ra_over_p_mp1": 11.961988041875316,
+            "rb_over_p_mp1": 6.734124999963065,
+            "minimax_rel_excess_pct": 17.814241308161062,
+            "minimax_abs_excess_over_p_mp1": 1.4221513229185567,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 1.07897390300149e-06,
+            "bayes_risk_b": 6.070713747252654e-07,
+            "ra_over_p_mp1": 11.98859892223878,
+            "rb_over_p_mp1": 6.745237496947395,
+            "minimax_rel_excess_pct": 17.84428174983353,
+            "minimax_abs_excess_over_p_mp1": 1.4266450449412944,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 1.199619981129274e-07,
+            "bayes_risk_b": 6.748412417767469e-08,
+            "ra_over_p_mp1": 11.99619981129274,
+            "rb_over_p_mp1": 6.748412417767469,
+            "minimax_rel_excess_pct": 17.852858250244537,
+            "minimax_abs_excess_over_p_mp1": 1.4279293789130163,
+            "n_reversing_records": 6
+          }
+        ],
+        "0.25": [
+          {
+            "p": 0.01,
+            "q": 0.0025,
+            "c": 0.25,
+            "bayes_risk_a": 0.0017542613447406596,
+            "bayes_risk_b": 0.001081486411721455,
+            "ra_over_p_mp1": 17.542613447406595,
+            "rb_over_p_mp1": 10.814864117214551,
+            "minimax_rel_excess_pct": 12.170090976031767,
+            "minimax_abs_excess_over_p_mp1": 1.5192563788378615,
+            "n_reversing_records": 80
+          },
+          {
+            "p": 0.003,
+            "q": 0.00075,
+            "c": 0.25,
+            "bayes_risk_a": 0.00016075890164224393,
+            "bayes_risk_b": 9.849802520833784e-05,
+            "ra_over_p_mp1": 17.862100182471547,
+            "rb_over_p_mp1": 10.944225023148649,
+            "minimax_rel_excess_pct": 12.59590634577811,
+            "minimax_abs_excess_over_p_mp1": 1.5885477670906616,
+            "n_reversing_records": 80
+          },
+          {
+            "p": 0.001,
+            "q": 0.00025,
+            "c": 0.25,
+            "bayes_risk_a": 1.79539693427877e-05,
+            "bayes_risk_b": 1.0981386105557434e-05,
+            "ra_over_p_mp1": 17.9539693427877,
+            "rb_over_p_mp1": 10.981386105557434,
+            "minimax_rel_excess_pct": 12.719705524093763,
+            "minimax_abs_excess_over_p_mp1": 1.608827477981388,
+            "n_reversing_records": 80
+          },
+          {
+            "p": 0.0003,
+            "q": 7.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 1.6187565705649831e-06,
+            "bayes_risk_b": 9.89497214720636e-07,
+            "ra_over_p_mp1": 17.986184117388703,
+            "rb_over_p_mp1": 10.994413496895957,
+            "minimax_rel_excess_pct": 12.763255685948943,
+            "minimax_abs_excess_over_p_mp1": 1.615975958124067,
+            "n_reversing_records": 70
+          },
+          {
+            "p": 0.0001,
+            "q": 2.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 1.7995393997161102e-07,
+            "bayes_risk_b": 1.0998137567330701e-07,
+            "ra_over_p_mp1": 17.995393997161102,
+            "rb_over_p_mp1": 10.998137567330701,
+            "minimax_rel_excess_pct": 12.77571997501136,
+            "minimax_abs_excess_over_p_mp1": 1.618023248562046,
+            "n_reversing_records": 64
+          }
+        ],
+        "0.5": [
+          {
+            "p": 0.01,
+            "q": 0.005,
+            "c": 0.5,
+            "bayes_risk_a": 0.002317087978827015,
+            "bayes_risk_b": 0.001304075360354373,
+            "ra_over_p_mp1": 23.17087978827015,
+            "rb_over_p_mp1": 13.040753603543731,
+            "minimax_rel_excess_pct": 12.191980221238419,
+            "minimax_abs_excess_over_p_mp1": 1.9249521575994513,
+            "n_reversing_records": 104
+          },
+          {
+            "p": 0.003,
+            "q": 0.0015,
+            "c": 0.5,
+            "bayes_risk_a": 0.00021375010516921922,
+            "bayes_risk_b": 0.00011868360836908565,
+            "ra_over_p_mp1": 23.750011685468802,
+            "rb_over_p_mp1": 13.187067596565072,
+            "minimax_rel_excess_pct": 12.092792810129074,
+            "minimax_abs_excess_over_p_mp1": 1.921629288904009,
+            "n_reversing_records": 104
+          },
+          {
+            "p": 0.001,
+            "q": 0.0005,
+            "c": 0.5,
+            "bayes_risk_a": 2.391655628630751e-05,
+            "bayes_risk_b": 1.3229007503223755e-05,
+            "ra_over_p_mp1": 23.91655628630751,
+            "rb_over_p_mp1": 13.229007503223755,
+            "minimax_rel_excess_pct": 12.063205831584135,
+            "minimax_abs_excess_over_p_mp1": 1.9185602727772642,
+            "n_reversing_records": 104
+          },
+          {
+            "p": 0.0003,
+            "q": 0.00015,
+            "c": 0.5,
+            "bayes_risk_a": 2.157745954578516e-06,
+            "bayes_risk_b": 1.191933060251671e-06,
+            "ra_over_p_mp1": 23.974955050872403,
+            "rb_over_p_mp1": 13.243700669463012,
+            "minimax_rel_excess_pct": 12.052712309177386,
+            "minimax_abs_excess_over_p_mp1": 1.9172599982227634,
+            "n_reversing_records": 104
+          },
+          {
+            "p": 0.0001,
+            "q": 5e-05,
+            "c": 0.5,
+            "bayes_risk_a": 2.3991650499599615e-07,
+            "bayes_risk_b": 1.3247900032542503e-07,
+            "ra_over_p_mp1": 23.991650499599615,
+            "rb_over_p_mp1": 13.247900032542503,
+            "minimax_rel_excess_pct": 12.049701101492156,
+            "minimax_abs_excess_over_p_mp1": 1.9168668990546862,
+            "n_reversing_records": 72
+          }
+        ],
+        "1": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "c": 1.0,
+            "bayes_risk_a": 0.0029357858694984973,
+            "bayes_risk_b": 0.0015637948978972638,
+            "ra_over_p_mp1": 29.357858694984973,
+            "rb_over_p_mp1": 15.637948978972638,
+            "minimax_rel_excess_pct": 7.2444522014620985,
+            "minimax_abs_excess_over_p_mp1": 1.383558941145644,
+            "n_reversing_records": 100
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "c": 1.0,
+            "bayes_risk_a": 0.0002683445928811645,
+            "bayes_risk_b": 0.00014146999248609848,
+            "ra_over_p_mp1": 29.816065875684945,
+            "rb_over_p_mp1": 15.718888054010943,
+            "minimax_rel_excess_pct": 7.387340779118319,
+            "minimax_abs_excess_over_p_mp1": 1.4134994262809897,
+            "n_reversing_records": 100
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "c": 1.0,
+            "bayes_risk_a": 2.9939558301106395e-05,
+            "bayes_risk_b": 1.5739875568354655e-05,
+            "ra_over_p_mp1": 29.939558301106395,
+            "rb_over_p_mp1": 15.739875568354655,
+            "minimax_rel_excess_pct": 7.43661427178094,
+            "minimax_abs_excess_over_p_mp1": 1.423395877826912,
+            "n_reversing_records": 100
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "c": 1.0,
+            "bayes_risk_a": 2.6983764092047835e-06,
+            "bayes_risk_b": 1.4172289898306545e-06,
+            "ra_over_p_mp1": 29.981960102275377,
+            "rb_over_p_mp1": 15.746988775896163,
+            "minimax_rel_excess_pct": 7.4547638005177355,
+            "minimax_abs_excess_over_p_mp1": 1.4270027731237214,
+            "n_reversing_records": 90
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "c": 1.0,
+            "bayes_risk_a": 2.9993995498411863e-07,
+            "bayes_risk_b": 1.5748998727360686e-07,
+            "ra_over_p_mp1": 29.993995498411863,
+            "rb_over_p_mp1": 15.748998727360686,
+            "minimax_rel_excess_pct": 7.460036197919057,
+            "minimax_abs_excess_over_p_mp1": 1.4280470546135369,
+            "n_reversing_records": 46
+          }
+        ],
+        "2": [
+          {
+            "p": 0.01,
+            "q": 0.02,
+            "c": 2.0,
+            "bayes_risk_a": 0.00307573870662603,
+            "bayes_risk_b": 0.0016281972771519104,
+            "ra_over_p_mp1": 30.7573870662603,
+            "rb_over_p_mp1": 16.281972771519104,
+            "minimax_rel_excess_pct": 6.859181631804049,
+            "minimax_abs_excess_over_p_mp1": 1.3729114436772702,
+            "n_reversing_records": 50
+          },
+          {
+            "p": 0.003,
+            "q": 0.006,
+            "c": 2.0,
+            "bayes_risk_a": 0.00027234879025117564,
+            "bayes_risk_b": 0.00014335032255152758,
+            "ra_over_p_mp1": 30.26097669457507,
+            "rb_over_p_mp1": 15.927813616836398,
+            "minimax_rel_excess_pct": 7.262308810871787,
+            "minimax_abs_excess_over_p_mp1": 1.4106269467740546,
+            "n_reversing_records": 50
+          },
+          {
+            "p": 0.001,
+            "q": 0.002,
+            "c": 2.0,
+            "bayes_risk_a": 3.0090318265396654e-05,
+            "bayes_risk_b": 1.5811081823247086e-05,
+            "ra_over_p_mp1": 30.090318265396654,
+            "rb_over_p_mp1": 15.811081823247086,
+            "minimax_rel_excess_pct": 7.393845449011822,
+            "minimax_abs_excess_over_p_mp1": 1.4224609067119247,
+            "n_reversing_records": 50
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0006,
+            "c": 2.0,
+            "bayes_risk_a": 2.7024703426192787e-06,
+            "bayes_risk_b": 1.4191665385077101e-06,
+            "ra_over_p_mp1": 30.027448251325325,
+            "rb_over_p_mp1": 15.768517094530115,
+            "minimax_rel_excess_pct": 7.441811815823221,
+            "minimax_abs_excess_over_p_mp1": 1.4267243733263943,
+            "n_reversing_records": 50
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0002,
+            "c": 2.0,
+            "bayes_risk_a": 3.000918306073075e-07,
+            "bayes_risk_b": 1.5756190718807517e-07,
+            "ra_over_p_mp1": 30.00918306073075,
+            "rb_over_p_mp1": 15.756190718807517,
+            "minimax_rel_excess_pct": 7.455707223483192,
+            "minimax_abs_excess_over_p_mp1": 1.4279544723226936,
+            "n_reversing_records": 34
+          }
+        ],
+        "5": [
+          {
+            "p": 0.01,
+            "q": 0.05,
+            "c": 5.0,
+            "bayes_risk_a": 0.0035590401966105745,
+            "bayes_risk_b": 0.001794927701875615,
+            "ra_over_p_mp1": 35.590401966105745,
+            "rb_over_p_mp1": 17.94927701875615,
+            "minimax_rel_excess_pct": 7.104068857921169,
+            "minimax_abs_excess_over_p_mp1": 1.63569447461156,
+            "n_reversing_records": 30
+          },
+          {
+            "p": 0.003,
+            "q": 0.015,
+            "c": 5.0,
+            "bayes_risk_a": 0.00028704116175481964,
+            "bayes_risk_b": 0.00015186409233236553,
+            "ra_over_p_mp1": 31.89346241720218,
+            "rb_over_p_mp1": 16.873788036929504,
+            "minimax_rel_excess_pct": 6.745577754496533,
+            "minimax_abs_excess_over_p_mp1": 1.3906895480558739,
+            "n_reversing_records": 30
+          },
+          {
+            "p": 0.001,
+            "q": 0.005,
+            "c": 5.0,
+            "bayes_risk_a": 3.0650309378321694e-05,
+            "bayes_risk_b": 1.6141047408990694e-05,
+            "ra_over_p_mp1": 30.650309378321694,
+            "rb_over_p_mp1": 16.141047408990694,
+            "minimax_rel_excess_pct": 7.207225865977726,
+            "minimax_abs_excess_over_p_mp1": 1.4160664297372971,
+            "n_reversing_records": 30
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0014999999999999998,
+            "c": 5.0,
+            "bayes_risk_a": 2.717741294455678e-06,
+            "bayes_risk_b": 1.4282175994084767e-06,
+            "ra_over_p_mp1": 30.19712549395198,
+            "rb_over_p_mp1": 15.869084437871965,
+            "minimax_rel_excess_pct": 7.384104333227383,
+            "minimax_abs_excess_over_p_mp1": 1.4248266665529175,
+            "n_reversing_records": 30
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0005,
+            "c": 5.0,
+            "bayes_risk_a": 3.006590265641762e-07,
+            "bayes_risk_b": 1.5789864693527278e-07,
+            "ra_over_p_mp1": 30.06590265641762,
+            "rb_over_p_mp1": 15.789864693527278,
+            "minimax_rel_excess_pct": 7.4363002080652745,
+            "minimax_abs_excess_over_p_mp1": 1.4273237298509893,
+            "n_reversing_records": 30
+          }
+        ],
+        "10": [
+          {
+            "p": 0.01,
+            "q": 0.1,
+            "c": 10.0,
+            "bayes_risk_a": 0.004292162285736922,
+            "bayes_risk_b": 0.001843750000000477,
+            "ra_over_p_mp1": 42.92162285736922,
+            "rb_over_p_mp1": 18.437500000004768,
+            "minimax_rel_excess_pct": 4.331526543223635,
+            "minimax_abs_excess_over_p_mp1": 1.2071828598932843,
+            "n_reversing_records": 18
+          },
+          {
+            "p": 0.003,
+            "q": 0.03,
+            "c": 10.0,
+            "bayes_risk_a": 0.00032995706224137056,
+            "bayes_risk_b": 0.00016310956751575123,
+            "ra_over_p_mp1": 36.661895804596725,
+            "rb_over_p_mp1": 18.123285279527913,
+            "minimax_rel_excess_pct": 7.280997316176544,
+            "minimax_abs_excess_over_p_mp1": 1.670764368941694,
+            "n_reversing_records": 30
+          },
+          {
+            "p": 0.001,
+            "q": 0.01,
+            "c": 10.0,
+            "bayes_risk_a": 3.2331277101671496e-05,
+            "bayes_risk_b": 1.7218633041493625e-05,
+            "ra_over_p_mp1": 32.331277101671496,
+            "rb_over_p_mp1": 17.218633041493625,
+            "minimax_rel_excess_pct": 6.744110803314529,
+            "minimax_abs_excess_over_p_mp1": 1.4106525733011672,
+            "n_reversing_records": 28
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0029999999999999996,
+            "c": 10.0,
+            "bayes_risk_a": 2.7639385010713724e-06,
+            "bayes_risk_b": 1.458157001921201e-06,
+            "ra_over_p_mp1": 30.71042778968192,
+            "rb_over_p_mp1": 16.201744465791123,
+            "minimax_rel_excess_pct": 7.231019766062051,
+            "minimax_abs_excess_over_p_mp1": 1.423349507595679,
+            "n_reversing_records": 28
+          },
+          {
+            "p": 0.0001,
+            "q": 0.001,
+            "c": 10.0,
+            "bayes_risk_a": 3.0237671433397395e-07,
+            "bayes_risk_b": 1.5901658756423132e-07,
+            "ra_over_p_mp1": 30.237671433397395,
+            "rb_over_p_mp1": 15.901658756423132,
+            "minimax_rel_excess_pct": 7.383895101211571,
+            "minimax_abs_excess_over_p_mp1": 1.4268668250054248,
+            "n_reversing_records": 30
+          }
+        ]
+      }
+    },
+    "rep3_K4": {
+      "code": "Repetition [[3,1,3]]",
+      "K": 4,
+      "v_B": 0.75,
+      "m": 1,
+      "ideal_exact_rep3_limit_pct": 12.987012987012987,
+      "by_c": {
+        "0": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 0.0014359150919995844,
+            "bayes_risk_b": 0.0009423124999993204,
+            "ra_over_p_mp1": 14.359150919995844,
+            "rb_over_p_mp1": 9.423124999993204,
+            "minimax_rel_excess_pct": 12.690822807742924,
+            "minimax_abs_excess_over_p_mp1": 1.3503793456627182,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 0.00013327128338613825,
+            "bayes_risk_b": 8.686743749908299e-05,
+            "ra_over_p_mp1": 14.807920376237583,
+            "rb_over_p_mp1": 9.651937499898109,
+            "minimax_rel_excess_pct": 12.899156147063353,
+            "minimax_abs_excess_over_p_mp1": 1.405047831864333,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 1.4935991050402109e-05,
+            "bayes_risk_b": 9.717312498991326e-06,
+            "ra_over_p_mp1": 14.935991050402109,
+            "rb_over_p_mp1": 9.717312498991326,
+            "minimax_rel_excess_pct": 12.957821313383878,
+            "minimax_abs_excess_over_p_mp1": 1.4207241172934657,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 1.3482719272150945e-06,
+            "bayes_risk_b": 8.766174367513813e-07,
+            "ra_over_p_mp1": 14.98079919127883,
+            "rb_over_p_mp1": 9.740193741682015,
+            "minimax_rel_excess_pct": 12.97826535697261,
+            "minimax_abs_excess_over_p_mp1": 1.4262166028467549,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 1.499359983947457e-07,
+            "bayes_risk_b": 9.746731133297715e-08,
+            "ra_over_p_mp1": 14.99359983947457,
+            "rb_over_p_mp1": 9.746731133297715,
+            "minimax_rel_excess_pct": 12.98409939759897,
+            "minimax_abs_excess_over_p_mp1": 1.4277865637767666,
+            "n_reversing_records": 6
+          }
+        ],
+        "0.25": [
+          {
+            "p": 0.01,
+            "q": 0.0025,
+            "c": 0.25,
+            "bayes_risk_a": 0.0022137021135834045,
+            "bayes_risk_b": 0.0015592201064649203,
+            "ra_over_p_mp1": 22.137021135834043,
+            "rb_over_p_mp1": 15.592201064649203,
+            "minimax_rel_excess_pct": 8.8193854503224,
+            "minimax_abs_excess_over_p_mp1": 1.5183070072367137,
+            "n_reversing_records": 247
+          },
+          {
+            "p": 0.003,
+            "q": 0.00075,
+            "c": 0.25,
+            "bayes_risk_a": 0.00020464720144308668,
+            "bayes_risk_b": 0.00014289121713673136,
+            "ra_over_p_mp1": 22.73857793812074,
+            "rb_over_p_mp1": 15.876801904081262,
+            "minimax_rel_excess_pct": 9.058722324111471,
+            "minimax_abs_excess_over_p_mp1": 1.5880557527836838,
+            "n_reversing_records": 245
+          },
+          {
+            "p": 0.001,
+            "q": 0.00025,
+            "c": 0.25,
+            "bayes_risk_a": 2.2912619640269583e-05,
+            "bayes_risk_b": 1.5958852910613608e-05,
+            "ra_over_p_mp1": 22.912619640269583,
+            "rb_over_p_mp1": 15.958852910613608,
+            "minimax_rel_excess_pct": 9.128985745881167,
+            "minimax_abs_excess_over_p_mp1": 1.608643836440912,
+            "n_reversing_records": 224
+          },
+          {
+            "p": 0.0003,
+            "q": 7.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 2.0676384686613147e-06,
+            "bayes_risk_b": 1.438888264537752e-06,
+            "ra_over_p_mp1": 22.9737607629035,
+            "rb_over_p_mp1": 15.987647383752803,
+            "minimax_rel_excess_pct": 9.153769054282526,
+            "minimax_abs_excess_over_p_mp1": 1.6159188084756895,
+            "n_reversing_records": 148
+          },
+          {
+            "p": 0.0001,
+            "q": 2.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 2.2991251102943977e-07,
+            "bayes_risk_b": 1.5995881574859538e-07,
+            "ra_over_p_mp1": 22.991251102943977,
+            "rb_over_p_mp1": 15.995881574859538,
+            "minimax_rel_excess_pct": 9.160868626957255,
+            "minimax_abs_excess_over_p_mp1": 1.6180040486498508,
+            "n_reversing_records": 110
+          }
+        ],
+        "0.5": [
+          {
+            "p": 0.01,
+            "q": 0.005,
+            "c": 0.5,
+            "bayes_risk_a": 0.00295143243024365,
+            "bayes_risk_b": 0.001969942345199538,
+            "ra_over_p_mp1": 29.5143243024365,
+            "rb_over_p_mp1": 19.69942345199538,
+            "minimax_rel_excess_pct": 8.713180966613496,
+            "minimax_abs_excess_over_p_mp1": 1.9642740984909075,
+            "n_reversing_records": 325
+          },
+          {
+            "p": 0.003,
+            "q": 0.0015,
+            "c": 0.5,
+            "bayes_risk_a": 0.0002749518686031571,
+            "bayes_risk_b": 0.00018076318709348005,
+            "ra_over_p_mp1": 30.550207622573012,
+            "rb_over_p_mp1": 20.084798565942226,
+            "minimax_rel_excess_pct": 8.459379146560583,
+            "minimax_abs_excess_over_p_mp1": 1.935808639259348,
+            "n_reversing_records": 325
+          },
+          {
+            "p": 0.001,
+            "q": 0.0005,
+            "c": 0.5,
+            "bayes_risk_a": 3.0849688706591216e-05,
+            "bayes_risk_b": 2.0194935360318134e-05,
+            "ra_over_p_mp1": 30.849688706591216,
+            "rb_over_p_mp1": 20.194935360318134,
+            "minimax_rel_excess_pct": 8.386943193114321,
+            "minimax_abs_excess_over_p_mp1": 1.9235235220438975,
+            "n_reversing_records": 294
+          },
+          {
+            "p": 0.0003,
+            "q": 0.00015,
+            "c": 0.5,
+            "bayes_risk_a": 2.7859380257178046e-06,
+            "bayes_risk_b": 1.8210132937124257e-06,
+            "ra_over_p_mp1": 30.954866952420055,
+            "rb_over_p_mp1": 20.233481041249178,
+            "minimax_rel_excess_pct": 8.361594192165184,
+            "minimax_abs_excess_over_p_mp1": 1.9187741494043347,
+            "n_reversing_records": 252
+          },
+          {
+            "p": 0.0001,
+            "q": 5e-05,
+            "c": 0.5,
+            "bayes_risk_a": 3.098495182651817e-07,
+            "bayes_risk_b": 2.0244493659227203e-07,
+            "ra_over_p_mp1": 30.98495182651817,
+            "rb_over_p_mp1": 20.244493659227203,
+            "minimax_rel_excess_pct": 8.354352119119875,
+            "minimax_abs_excess_over_p_mp1": 1.917374038037464,
+            "n_reversing_records": 122
+          }
+        ],
+        "1": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "c": 1.0,
+            "bayes_risk_a": 0.0037828273206896856,
+            "bayes_risk_b": 0.0024454301131296985,
+            "ra_over_p_mp1": 37.82827320689685,
+            "rb_over_p_mp1": 24.454301131296983,
+            "minimax_rel_excess_pct": 5.277872697805165,
+            "minimax_abs_excess_over_p_mp1": 1.4686744562540832,
+            "n_reversing_records": 383
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "c": 1.0,
+            "bayes_risk_a": 0.00034796893890720604,
+            "bayes_risk_b": 0.0002219915470785816,
+            "ra_over_p_mp1": 38.663215434134,
+            "rb_over_p_mp1": 24.665727453175734,
+            "minimax_rel_excess_pct": 5.124549190784709,
+            "minimax_abs_excess_over_p_mp1": 1.4377813323344137,
+            "n_reversing_records": 383
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "c": 1.0,
+            "bayes_risk_a": 3.888923541950362e-05,
+            "bayes_risk_b": 2.472234340700208e-05,
+            "ra_over_p_mp1": 38.88923541950362,
+            "rb_over_p_mp1": 24.72234340700208,
+            "minimax_rel_excess_pct": 5.091108081298166,
+            "minimax_abs_excess_over_p_mp1": 1.4313643983419655,
+            "n_reversing_records": 368
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "c": 1.0,
+            "bayes_risk_a": 3.5070237768275447e-06,
+            "bayes_risk_b": 2.2267574089074316e-06,
+            "ra_over_p_mp1": 38.96693085363939,
+            "rb_over_p_mp1": 24.741748987860355,
+            "minimax_rel_excess_pct": 5.080508529345367,
+            "minimax_abs_excess_over_p_mp1": 1.4293799690954945,
+            "n_reversing_records": 288
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "c": 1.0,
+            "bayes_risk_a": 3.898899225696084e-07,
+            "bayes_risk_b": 2.474725399048694e-07,
+            "ra_over_p_mp1": 38.98899225696084,
+            "rb_over_p_mp1": 24.74725399048694,
+            "minimax_rel_excess_pct": 5.077586065528516,
+            "minimax_abs_excess_over_p_mp1": 1.4288382016190917,
+            "n_reversing_records": 124
+          }
+        ],
+        "2": [
+          {
+            "p": 0.01,
+            "q": 0.02,
+            "c": 2.0,
+            "bayes_risk_a": 0.004019749014959606,
+            "bayes_risk_b": 0.0025938533022208388,
+            "ra_over_p_mp1": 40.19749014959606,
+            "rb_over_p_mp1": 25.938533022208386,
+            "minimax_rel_excess_pct": 4.946096434688399,
+            "minimax_abs_excess_over_p_mp1": 1.4646745377745674,
+            "n_reversing_records": 264
+          },
+          {
+            "p": 0.003,
+            "q": 0.006,
+            "c": 2.0,
+            "bayes_risk_a": 0.00035465376642174196,
+            "bayes_risk_b": 0.00022627760911864137,
+            "ra_over_p_mp1": 39.405974046860216,
+            "rb_over_p_mp1": 25.14195656873793,
+            "minimax_rel_excess_pct": 5.030361959784164,
+            "minimax_abs_excess_over_p_mp1": 1.4397348142092032,
+            "n_reversing_records": 262
+          },
+          {
+            "p": 0.001,
+            "q": 0.002,
+            "c": 2.0,
+            "bayes_risk_a": 3.913977615177533e-05,
+            "bayes_risk_b": 2.4884081468279362e-05,
+            "ra_over_p_mp1": 39.13977615177533,
+            "rb_over_p_mp1": 24.884081468279362,
+            "minimax_rel_excess_pct": 5.060313093150092,
+            "minimax_abs_excess_over_p_mp1": 1.4323600049392307,
+            "n_reversing_records": 262
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0006,
+            "c": 2.0,
+            "bayes_risk_a": 3.5138159918401968e-06,
+            "bayes_risk_b": 2.231152885223686e-06,
+            "ra_over_p_mp1": 39.04239990933553,
+            "rb_over_p_mp1": 24.790587613596518,
+            "minimax_rel_excess_pct": 5.071332456360789,
+            "minimax_abs_excess_over_p_mp1": 1.429715236889284,
+            "n_reversing_records": 226
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0002,
+            "c": 2.0,
+            "bayes_risk_a": 3.9014177699581154e-07,
+            "bayes_risk_b": 2.4763563810648037e-07,
+            "ra_over_p_mp1": 39.014177699581154,
+            "rb_over_p_mp1": 24.763563810648037,
+            "minimax_rel_excess_pct": 5.074533384499483,
+            "minimax_abs_excess_over_p_mp1": 1.4289534833216775,
+            "n_reversing_records": 98
+          }
+        ],
+        "5": [
+          {
+            "p": 0.01,
+            "q": 0.05,
+            "c": 5.0,
+            "bayes_risk_a": 0.004807753908019907,
+            "bayes_risk_b": 0.0030600503771298637,
+            "ra_over_p_mp1": 48.07753908019907,
+            "rb_over_p_mp1": 30.600503771298637,
+            "minimax_rel_excess_pct": 5.184442842786396,
+            "minimax_abs_excess_over_p_mp1": 1.944625391444577,
+            "n_reversing_records": 205
+          },
+          {
+            "p": 0.003,
+            "q": 0.015,
+            "c": 5.0,
+            "bayes_risk_a": 0.0003780537925662797,
+            "bayes_risk_b": 0.0002434264183841517,
+            "ra_over_p_mp1": 42.005976951808854,
+            "rb_over_p_mp1": 27.0473798204613,
+            "minimax_rel_excess_pct": 4.789817271630213,
+            "minimax_abs_excess_over_p_mp1": 1.4737776128430096,
+            "n_reversing_records": 213
+          },
+          {
+            "p": 0.001,
+            "q": 0.005,
+            "c": 5.0,
+            "bayes_risk_a": 4.0020936898255144e-05,
+            "bayes_risk_b": 2.5547338849074563e-05,
+            "ra_over_p_mp1": 40.020936898255144,
+            "rb_over_p_mp1": 25.547338849074563,
+            "minimax_rel_excess_pct": 4.967748906689069,
+            "minimax_abs_excess_over_p_mp1": 1.442879936540369,
+            "n_reversing_records": 223
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0014999999999999998,
+            "c": 5.0,
+            "bayes_risk_a": 3.537624766014602e-06,
+            "bayes_risk_b": 2.2493037026283247e-06,
+            "ra_over_p_mp1": 39.3069418446067,
+            "rb_over_p_mp1": 24.992263362536946,
+            "minimax_rel_excess_pct": 5.0430403721461845,
+            "minimax_abs_excess_over_p_mp1": 1.4330199421468626,
+            "n_reversing_records": 212
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0005,
+            "c": 5.0,
+            "bayes_risk_a": 3.910237184046039e-07,
+            "bayes_risk_b": 2.483103036521328e-07,
+            "ra_over_p_mp1": 39.10237184046039,
+            "rb_over_p_mp1": 24.83103036521328,
+            "minimax_rel_excess_pct": 5.065029932769375,
+            "minimax_abs_excess_over_p_mp1": 1.4300627546429387,
+            "n_reversing_records": 186
+          }
+        ],
+        "10": [
+          {
+            "p": 0.01,
+            "q": 0.1,
+            "c": 10.0,
+            "bayes_risk_a": 0.006116539177359104,
+            "bayes_risk_b": 0.0035302025325001374,
+            "ra_over_p_mp1": 61.16539177359103,
+            "rb_over_p_mp1": 35.302025325001374,
+            "minimax_rel_excess_pct": 3.696468108965027,
+            "minimax_abs_excess_over_p_mp1": 1.6559672762564437,
+            "n_reversing_records": 108
+          },
+          {
+            "p": 0.003,
+            "q": 0.03,
+            "c": 10.0,
+            "bayes_risk_a": 0.00044542041339978855,
+            "bayes_risk_b": 0.0002790052048129432,
+            "ra_over_p_mp1": 49.49115704442095,
+            "rb_over_p_mp1": 31.000578312549244,
+            "minimax_rel_excess_pct": 4.8956074936483205,
+            "minimax_abs_excess_over_p_mp1": 1.7502680035625808,
+            "n_reversing_records": 175
+          },
+          {
+            "p": 0.001,
+            "q": 0.01,
+            "c": 10.0,
+            "bayes_risk_a": 4.261739696598266e-05,
+            "bayes_risk_b": 2.7527416143868777e-05,
+            "ra_over_p_mp1": 42.61739696598266,
+            "rb_over_p_mp1": 27.527416143868777,
+            "minimax_rel_excess_pct": 4.700551982439043,
+            "minimax_abs_excess_over_p_mp1": 1.4672752752261695,
+            "n_reversing_records": 179
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0029999999999999996,
+            "c": 10.0,
+            "bayes_risk_a": 3.6087373298521186e-06,
+            "bayes_risk_b": 2.304413141307471e-06,
+            "ra_over_p_mp1": 40.097081442801326,
+            "rb_over_p_mp1": 25.604590458971902,
+            "minimax_rel_excess_pct": 4.949261531355995,
+            "minimax_abs_excess_over_p_mp1": 1.4393674344968075,
+            "n_reversing_records": 183
+          },
+          {
+            "p": 0.0001,
+            "q": 0.001,
+            "c": 10.0,
+            "bayes_risk_a": 3.936652864799939e-07,
+            "bayes_risk_b": 2.503669292996946e-07,
+            "ra_over_p_mp1": 39.36652864799939,
+            "rb_over_p_mp1": 25.036692929969462,
+            "minimax_rel_excess_pct": 5.032160559268801,
+            "minimax_abs_excess_over_p_mp1": 1.4320297254951377,
+            "n_reversing_records": 174
+          }
+        ]
+      }
+    },
+    "steane_K2": {
+      "code": "Steane [[7,1,3]]",
+      "K": 2,
+      "v_B": 0.75,
+      "m": 1,
+      "ideal_exact_rep3_limit_pct": null,
+      "by_c": {
+        "0": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 0.005920983549757675,
+            "bayes_risk_b": 0.002497881264959645,
+            "ra_over_p_mp1": 59.20983549757674,
+            "rb_over_p_mp1": 24.97881264959645,
+            "minimax_rel_excess_pct": 26.690470141050437,
+            "minimax_abs_excess_over_p_mp1": 9.057750675091407,
+            "n_reversing_records": 210
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 0.0005567801085650803,
+            "bayes_risk_b": 0.00023276471039013202,
+            "ra_over_p_mp1": 61.86445650723115,
+            "rb_over_p_mp1": 25.862745598903558,
+            "minimax_rel_excess_pct": 28.011146749504988,
+            "minimax_abs_excess_over_p_mp1": 9.714546281529351,
+            "n_reversing_records": 210
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 6.262180760774338e-05,
+            "bayes_risk_b": 2.6120347410785172e-05,
+            "ra_over_p_mp1": 62.621807607743385,
+            "rb_over_p_mp1": 26.120347410785172,
+            "minimax_rel_excess_pct": 28.385089045069094,
+            "minimax_abs_excess_over_p_mp1": 9.90459872667757,
+            "n_reversing_records": 210
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 5.659792381762507e-06,
+            "bayes_risk_b": 2.3589939971424556e-06,
+            "ra_over_p_mp1": 62.88658201958342,
+            "rb_over_p_mp1": 26.211044412693955,
+            "minimax_rel_excess_pct": 28.51557204379632,
+            "minimax_abs_excess_over_p_mp1": 9.971353833757357,
+            "n_reversing_records": 210
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 6.296219787760293e-07,
+            "bayes_risk_b": 2.6237008954321794e-07,
+            "ra_over_p_mp1": 62.96219787760293,
+            "rb_over_p_mp1": 26.237008954321794,
+            "minimax_rel_excess_pct": 28.55281466575074,
+            "minimax_abs_excess_over_p_mp1": 9.990448993419621,
+            "n_reversing_records": 210
+          }
+        ],
+        "0.25": [
+          {
+            "p": 0.01,
+            "q": 0.0025,
+            "c": 0.25,
+            "bayes_risk_a": 0.007530464886055466,
+            "bayes_risk_b": 0.003458040715800914,
+            "ra_over_p_mp1": 75.30464886055465,
+            "rb_over_p_mp1": 34.58040715800914,
+            "minimax_rel_excess_pct": 20.250138482084363,
+            "minimax_abs_excess_over_p_mp1": 9.172277296346396,
+            "n_reversing_records": 225
+          },
+          {
+            "p": 0.003,
+            "q": 0.00075,
+            "c": 0.25,
+            "bayes_risk_a": 0.0007135995130435058,
+            "bayes_risk_b": 0.00032477504360151066,
+            "ra_over_p_mp1": 79.28883478261174,
+            "rb_over_p_mp1": 36.08611595572341,
+            "minimax_rel_excess_pct": 21.709284340326906,
+            "minimax_abs_excess_over_p_mp1": 10.135568758646842,
+            "n_reversing_records": 219
+          },
+          {
+            "p": 0.001,
+            "q": 0.00025,
+            "c": 0.25,
+            "bayes_risk_a": 8.04295433683988e-05,
+            "bayes_risk_b": 3.652744579363265e-05,
+            "ra_over_p_mp1": 80.42954336839881,
+            "rb_over_p_mp1": 36.52744579363265,
+            "minimax_rel_excess_pct": 22.139365341446542,
+            "minimax_abs_excess_over_p_mp1": 10.424600824395524,
+            "n_reversing_records": 219
+          },
+          {
+            "p": 0.0003,
+            "q": 7.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 7.274597930817528e-06,
+            "bayes_risk_b": 3.301479074013791e-06,
+            "ra_over_p_mp1": 80.82886589797255,
+            "rb_over_p_mp1": 36.683100822375465,
+            "minimax_rel_excess_pct": 22.291209440081918,
+            "minimax_abs_excess_over_p_mp1": 10.527217154237112,
+            "n_reversing_records": 219
+          },
+          {
+            "p": 0.0001,
+            "q": 2.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 8.094295576022148e-07,
+            "bayes_risk_b": 3.6727687446891366e-07,
+            "ra_over_p_mp1": 80.94295576022148,
+            "rb_over_p_mp1": 36.727687446891366,
+            "minimax_rel_excess_pct": 22.33471983731721,
+            "minimax_abs_excess_over_p_mp1": 10.556676006161256,
+            "n_reversing_records": 195
+          }
+        ],
+        "0.5": [
+          {
+            "p": 0.01,
+            "q": 0.005,
+            "c": 0.5,
+            "bayes_risk_a": 0.009031522505489775,
+            "bayes_risk_b": 0.0036199221939396953,
+            "ra_over_p_mp1": 90.31522505489775,
+            "rb_over_p_mp1": 36.19922193939695,
+            "minimax_rel_excess_pct": 22.207783478436028,
+            "minimax_abs_excess_over_p_mp1": 11.232734994647227,
+            "n_reversing_records": 219
+          },
+          {
+            "p": 0.003,
+            "q": 0.0015,
+            "c": 0.5,
+            "bayes_risk_a": 0.0008670835652671016,
+            "bayes_risk_b": 0.00033865250407216774,
+            "ra_over_p_mp1": 96.34261836301128,
+            "rb_over_p_mp1": 37.62805600801864,
+            "minimax_rel_excess_pct": 23.72261788307903,
+            "minimax_abs_excess_over_p_mp1": 12.354579906886839,
+            "n_reversing_records": 219
+          },
+          {
+            "p": 0.001,
+            "q": 0.0005,
+            "c": 0.5,
+            "bayes_risk_a": 9.810938618803888e-05,
+            "bayes_risk_b": 3.804206014379474e-05,
+            "ra_over_p_mp1": 98.10938618803888,
+            "rb_over_p_mp1": 38.04206014379474,
+            "minimax_rel_excess_pct": 24.16645445049741,
+            "minimax_abs_excess_over_p_mp1": 12.688148542410651,
+            "n_reversing_records": 219
+          },
+          {
+            "p": 0.0003,
+            "q": 0.00015,
+            "c": 0.5,
+            "bayes_risk_a": 8.885908282518784e-06,
+            "bayes_risk_b": 3.4368797580119903e-06,
+            "ra_over_p_mp1": 98.73231425020873,
+            "rb_over_p_mp1": 38.1875528667999,
+            "minimax_rel_excess_pct": 24.322975394362086,
+            "minimax_abs_excess_over_p_mp1": 12.806289152120435,
+            "n_reversing_records": 207
+          },
+          {
+            "p": 0.0001,
+            "q": 5e-05,
+            "c": 0.5,
+            "bayes_risk_a": 9.891072365597608e-07,
+            "bayes_risk_b": 3.822917794549241e-07,
+            "ra_over_p_mp1": 98.91072365597608,
+            "rb_over_p_mp1": 38.22917794549241,
+            "minimax_rel_excess_pct": 24.367808865431204,
+            "minimax_abs_excess_over_p_mp1": 12.84017696230755,
+            "n_reversing_records": 177
+          }
+        ],
+        "1": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "c": 1.0,
+            "bayes_risk_a": 0.0110133632988757,
+            "bayes_risk_b": 0.0039052615726726803,
+            "ra_over_p_mp1": 110.133632988757,
+            "rb_over_p_mp1": 39.0526157267268,
+            "minimax_rel_excess_pct": 14.96195640929123,
+            "minimax_abs_excess_over_p_mp1": 8.719561836512225,
+            "n_reversing_records": 251
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "c": 1.0,
+            "bayes_risk_a": 0.001071109078369048,
+            "bayes_risk_b": 0.0003652733377736972,
+            "ra_over_p_mp1": 119.0121198187831,
+            "rb_over_p_mp1": 40.58592641929969,
+            "minimax_rel_excess_pct": 16.013607449254224,
+            "minimax_abs_excess_over_p_mp1": 9.607740576585584,
+            "n_reversing_records": 251
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "c": 1.0,
+            "bayes_risk_a": 0.00012165826444332506,
+            "bayes_risk_b": 4.102821044771332e-05,
+            "ra_over_p_mp1": 121.65826444332507,
+            "rb_over_p_mp1": 41.02821044771332,
+            "minimax_rel_excess_pct": 16.3178823419596,
+            "minimax_abs_excess_over_p_mp1": 9.868506848612775,
+            "n_reversing_records": 251
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "c": 1.0,
+            "bayes_risk_a": 1.1033654825243211e-05,
+            "bayes_risk_b": 3.70650769454528e-06,
+            "ra_over_p_mp1": 122.59616472492459,
+            "rb_over_p_mp1": 41.1834188282809,
+            "minimax_rel_excess_pct": 16.424737949359756,
+            "minimax_abs_excess_over_p_mp1": 9.960475472662921,
+            "n_reversing_records": 248
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "c": 1.0,
+            "bayes_risk_a": 1.2286526265281594e-06,
+            "bayes_risk_b": 4.1227801950149967e-07,
+            "ra_over_p_mp1": 122.86526265281594,
+            "rb_over_p_mp1": 41.22780195014997,
+            "minimax_rel_excess_pct": 16.45530142431087,
+            "minimax_abs_excess_over_p_mp1": 9.986818028600302,
+            "n_reversing_records": 209
+          }
+        ],
+        "2": [
+          {
+            "p": 0.01,
+            "q": 0.02,
+            "c": 2.0,
+            "bayes_risk_a": 0.011327371965587085,
+            "bayes_risk_b": 0.003982027167519053,
+            "ra_over_p_mp1": 113.27371965587085,
+            "rb_over_p_mp1": 39.82027167519053,
+            "minimax_rel_excess_pct": 13.947948211047162,
+            "minimax_abs_excess_over_p_mp1": 8.479510933388136,
+            "n_reversing_records": 175
+          },
+          {
+            "p": 0.003,
+            "q": 0.006,
+            "c": 2.0,
+            "bayes_risk_a": 0.001081057033144095,
+            "bayes_risk_b": 0.0003676481265126874,
+            "ra_over_p_mp1": 120.11744812712166,
+            "rb_over_p_mp1": 40.849791834743044,
+            "minimax_rel_excess_pct": 15.672581635530763,
+            "minimax_abs_excess_over_p_mp1": 9.530725163593443,
+            "n_reversing_records": 175
+          },
+          {
+            "p": 0.001,
+            "q": 0.002,
+            "c": 2.0,
+            "bayes_risk_a": 0.00012204359135303822,
+            "bayes_risk_b": 4.111962331720953e-05,
+            "ra_over_p_mp1": 122.04359135303822,
+            "rb_over_p_mp1": 41.11962331720953,
+            "minimax_rel_excess_pct": 16.200346294450924,
+            "minimax_abs_excess_over_p_mp1": 9.842277795004694,
+            "n_reversing_records": 175
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0006,
+            "c": 2.0,
+            "bayes_risk_a": 1.1044222131939563e-05,
+            "bayes_risk_b": 3.7090092945835096e-06,
+            "ra_over_p_mp1": 122.71357924377294,
+            "rb_over_p_mp1": 41.211214384261226,
+            "minimax_rel_excess_pct": 16.3890593634134,
+            "minimax_abs_excess_over_p_mp1": 9.95254521387664,
+            "n_reversing_records": 175
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0002,
+            "c": 2.0,
+            "bayes_risk_a": 1.2290457521713094e-06,
+            "bayes_risk_b": 4.1237102832436534e-07,
+            "ra_over_p_mp1": 122.90457521713094,
+            "rb_over_p_mp1": 41.237102832436534,
+            "minimax_rel_excess_pct": 16.443368345175198,
+            "minimax_abs_excess_over_p_mp1": 9.984168631352393,
+            "n_reversing_records": 175
+          }
+        ],
+        "5": [
+          {
+            "p": 0.01,
+            "q": 0.05,
+            "c": 5.0,
+            "bayes_risk_a": 0.012736607720545967,
+            "bayes_risk_b": 0.0043217177395771245,
+            "ra_over_p_mp1": 127.36607720545966,
+            "rb_over_p_mp1": 43.217177395771245,
+            "minimax_rel_excess_pct": 10.627408464638052,
+            "minimax_abs_excess_over_p_mp1": 7.8676520571779,
+            "n_reversing_records": 162
+          },
+          {
+            "p": 0.003,
+            "q": 0.015,
+            "c": 5.0,
+            "bayes_risk_a": 0.001127769159865566,
+            "bayes_risk_b": 0.00038054345789939603,
+            "ra_over_p_mp1": 125.30768442950732,
+            "rb_over_p_mp1": 42.282606433266224,
+            "minimax_rel_excess_pct": 14.351626714676724,
+            "minimax_abs_excess_over_p_mp1": 9.353944338549505,
+            "n_reversing_records": 151
+          },
+          {
+            "p": 0.001,
+            "q": 0.005,
+            "c": 5.0,
+            "bayes_risk_a": 0.0001238716364044823,
+            "bayes_risk_b": 4.162642477612e-05,
+            "ra_over_p_mp1": 123.87163640448229,
+            "rb_over_p_mp1": 41.62642477612,
+            "minimax_rel_excess_pct": 15.735063331318983,
+            "minimax_abs_excess_over_p_mp1": 9.79049127256746,
+            "n_reversing_records": 163
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0014999999999999998,
+            "c": 5.0,
+            "bayes_risk_a": 1.1094408353007346e-05,
+            "bayes_risk_b": 3.722979027176443e-06,
+            "ra_over_p_mp1": 123.27120392230385,
+            "rb_over_p_mp1": 41.36643363529382,
+            "minimax_rel_excess_pct": 16.247123029638683,
+            "minimax_abs_excess_over_p_mp1": 9.93799675361547,
+            "n_reversing_records": 163
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0005,
+            "c": 5.0,
+            "bayes_risk_a": 1.2309133285981488e-06,
+            "bayes_risk_b": 4.1289148999812397e-07,
+            "ra_over_p_mp1": 123.09133285981488,
+            "rb_over_p_mp1": 41.2891489998124,
+            "minimax_rel_excess_pct": 16.395821476371133,
+            "minimax_abs_excess_over_p_mp1": 9.979409695183506,
+            "n_reversing_records": 163
+          }
+        ],
+        "10": [
+          {
+            "p": 0.01,
+            "q": 0.1,
+            "c": 10.0,
+            "bayes_risk_a": 0.015355139549612429,
+            "bayes_risk_b": 0.0044046917929245755,
+            "ra_over_p_mp1": 153.5513954961243,
+            "rb_over_p_mp1": 44.04691792924575,
+            "minimax_rel_excess_pct": 3.4060071506400647,
+            "minimax_abs_excess_over_p_mp1": 2.835498048622729,
+            "n_reversing_records": 105
+          },
+          {
+            "p": 0.003,
+            "q": 0.03,
+            "c": 10.0,
+            "bayes_risk_a": 0.0012774763768531594,
+            "bayes_risk_b": 0.00040842271924745877,
+            "ra_over_p_mp1": 141.94181965035105,
+            "rb_over_p_mp1": 45.38030213860653,
+            "minimax_rel_excess_pct": 11.358404343764104,
+            "minimax_abs_excess_over_p_mp1": 9.118486779260925,
+            "n_reversing_records": 180
+          },
+          {
+            "p": 0.001,
+            "q": 0.01,
+            "c": 10.0,
+            "bayes_risk_a": 0.00012984015153261197,
+            "bayes_risk_b": 4.330837550392541e-05,
+            "ra_over_p_mp1": 129.84015153261197,
+            "rb_over_p_mp1": 43.30837550392541,
+            "minimax_rel_excess_pct": 14.247458385555761,
+            "minimax_abs_excess_over_p_mp1": 9.600389545597695,
+            "n_reversing_records": 144
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0029999999999999996,
+            "c": 10.0,
+            "bayes_risk_a": 1.1259767229820916e-05,
+            "bayes_risk_b": 3.7700634651915976e-06,
+            "ra_over_p_mp1": 125.10852477578798,
+            "rb_over_p_mp1": 41.88959405768443,
+            "minimax_rel_excess_pct": 15.78797172310672,
+            "minimax_abs_excess_over_p_mp1": 9.89514357226953,
+            "n_reversing_records": 151
+          },
+          {
+            "p": 0.0001,
+            "q": 0.001,
+            "c": 10.0,
+            "bayes_risk_a": 1.2370827437990783e-06,
+            "bayes_risk_b": 4.146527412540735e-07,
+            "ra_over_p_mp1": 123.70827437990783,
+            "rb_over_p_mp1": 41.46527412540735,
+            "minimax_rel_excess_pct": 16.241324812832612,
+            "minimax_abs_excess_over_p_mp1": 9.966376093678635,
+            "n_reversing_records": 151
+          }
+        ]
+      }
+    },
+    "surf9_K2": {
+      "code": "Rotated surface [[9,1,3]]",
+      "K": 2,
+      "v_B": 0.75,
+      "m": 1,
+      "ideal_exact_rep3_limit_pct": null,
+      "by_c": {
+        "0": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 0.005136532079691225,
+            "bayes_risk_b": 0.002161074740382296,
+            "ra_over_p_mp1": 51.36532079691225,
+            "rb_over_p_mp1": 21.61074740382296,
+            "minimax_rel_excess_pct": 19.2207631926855,
+            "minimax_abs_excess_over_p_mp1": 6.176377608123316,
+            "n_reversing_records": 1390
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 0.000478985204336424,
+            "bayes_risk_b": 0.00020007868579630106,
+            "ra_over_p_mp1": 53.22057825960267,
+            "rb_over_p_mp1": 22.230965088477895,
+            "minimax_rel_excess_pct": 20.546140167141054,
+            "minimax_abs_excess_over_p_mp1": 6.748057031652937,
+            "n_reversing_records": 1182
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 5.3741381244587494e-05,
+            "bayes_risk_b": 2.2410107160975024e-05,
+            "ra_over_p_mp1": 53.741381244587494,
+            "rb_over_p_mp1": 22.410107160975024,
+            "minimax_rel_excess_pct": 20.989072852498115,
+            "minimax_abs_excess_over_p_mp1": 6.9155675916808645,
+            "n_reversing_records": 742
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 4.853028942153337e-06,
+            "bayes_risk_b": 2.0225708682319876e-06,
+            "ra_over_p_mp1": 53.92254380170375,
+            "rb_over_p_mp1": 22.47300964702209,
+            "minimax_rel_excess_pct": 21.145096848946437,
+            "minimax_abs_excess_over_p_mp1": 6.974623220425509,
+            "n_reversing_records": 514
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 5.397419344799204e-07,
+            "bayes_risk_b": 2.2491000850610732e-07,
+            "ra_over_p_mp1": 53.974193447992036,
+            "rb_over_p_mp1": 22.49100085061073,
+            "minimax_rel_excess_pct": 21.189770416304672,
+            "minimax_abs_excess_over_p_mp1": 6.99153691465777,
+            "n_reversing_records": 178
+          }
+        ],
+        "0.25": [
+          {
+            "p": 0.01,
+            "q": 0.0025,
+            "c": 0.25,
+            "bayes_risk_a": 0.006600437609287968,
+            "bayes_risk_b": 0.0030064010263091134,
+            "ra_over_p_mp1": 66.00437609287968,
+            "rb_over_p_mp1": 30.064010263091134,
+            "minimax_rel_excess_pct": 15.266575332116354,
+            "minimax_abs_excess_over_p_mp1": 6.555454233420977,
+            "n_reversing_records": 1386
+          },
+          {
+            "p": 0.003,
+            "q": 0.00075,
+            "c": 0.25,
+            "bayes_risk_a": 0.0006194185811129183,
+            "bayes_risk_b": 0.0002795920155873599,
+            "ra_over_p_mp1": 68.82428679032425,
+            "rb_over_p_mp1": 31.065779509706655,
+            "minimax_rel_excess_pct": 16.635882531728647,
+            "minimax_abs_excess_over_p_mp1": 7.316854104009971,
+            "n_reversing_records": 1265
+          },
+          {
+            "p": 0.001,
+            "q": 0.00025,
+            "c": 0.25,
+            "bayes_risk_a": 6.961003901351237e-05,
+            "bayes_risk_b": 3.135494006345496e-05,
+            "ra_over_p_mp1": 69.61003901351238,
+            "rb_over_p_mp1": 31.35494006345496,
+            "minimax_rel_excess_pct": 17.069511006103777,
+            "minimax_abs_excess_over_p_mp1": 7.548659062922008,
+            "n_reversing_records": 941
+          },
+          {
+            "p": 0.0003,
+            "q": 7.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 6.289490299016265e-06,
+            "bayes_risk_b": 2.831080378240536e-06,
+            "ra_over_p_mp1": 69.88322554462518,
+            "rb_over_p_mp1": 31.45644864711707,
+            "minimax_rel_excess_pct": 17.225622180355497,
+            "minimax_abs_excess_over_p_mp1": 7.631115885363318,
+            "n_reversing_records": 581
+          },
+          {
+            "p": 0.0001,
+            "q": 2.5e-05,
+            "c": 0.25,
+            "bayes_risk_a": 6.99610955723351e-07,
+            "bayes_risk_b": 3.148547946807412e-07,
+            "ra_over_p_mp1": 69.9610955723351,
+            "rb_over_p_mp1": 31.485479468074118,
+            "minimax_rel_excess_pct": 17.27064944980661,
+            "minimax_abs_excess_over_p_mp1": 7.654802519029806,
+            "n_reversing_records": 261
+          }
+        ],
+        "0.5": [
+          {
+            "p": 0.01,
+            "q": 0.005,
+            "c": 0.5,
+            "bayes_risk_a": 0.007983228139875842,
+            "bayes_risk_b": 0.0034631483907272553,
+            "ra_over_p_mp1": 79.83228139875841,
+            "rb_over_p_mp1": 34.63148390727255,
+            "minimax_rel_excess_pct": 14.810326987738467,
+            "minimax_abs_excess_over_p_mp1": 7.5095234280062915,
+            "n_reversing_records": 1522
+          },
+          {
+            "p": 0.003,
+            "q": 0.0015,
+            "c": 0.5,
+            "bayes_risk_a": 0.0007573135886448368,
+            "bayes_risk_b": 0.00032340001273445385,
+            "ra_over_p_mp1": 84.14595429387074,
+            "rb_over_p_mp1": 35.93333474827265,
+            "minimax_rel_excess_pct": 16.291363845607115,
+            "minimax_abs_excess_over_p_mp1": 8.52865427104425,
+            "n_reversing_records": 1453
+          },
+          {
+            "p": 0.001,
+            "q": 0.0005,
+            "c": 0.5,
+            "bayes_risk_a": 8.538195637075585e-05,
+            "bayes_risk_b": 3.6310536401962246e-05,
+            "ra_over_p_mp1": 85.38195637075586,
+            "rb_over_p_mp1": 36.310536401962246,
+            "minimax_rel_excess_pct": 16.747311922942405,
+            "minimax_abs_excess_over_p_mp1": 8.840492347881609,
+            "n_reversing_records": 1155
+          },
+          {
+            "p": 0.0003,
+            "q": 0.00015,
+            "c": 0.5,
+            "bayes_risk_a": 7.723313536489584e-06,
+            "bayes_risk_b": 3.2798790676746847e-06,
+            "ra_over_p_mp1": 85.81459484988429,
+            "rb_over_p_mp1": 36.443100751940946,
+            "minimax_rel_excess_pct": 16.910569206464736,
+            "minimax_abs_excess_over_p_mp1": 8.951893679317825,
+            "n_reversing_records": 805
+          },
+          {
+            "p": 0.0001,
+            "q": 5e-05,
+            "c": 0.5,
+            "bayes_risk_a": 8.593819914581857e-07,
+            "bayes_risk_b": 3.648102765430039e-07,
+            "ra_over_p_mp1": 85.93819914581857,
+            "rb_over_p_mp1": 36.48102765430039,
+            "minimax_rel_excess_pct": 16.957571714730648,
+            "minimax_abs_excess_over_p_mp1": 8.983940518371424,
+            "n_reversing_records": 333
+          }
+        ],
+        "1": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "c": 1.0,
+            "bayes_risk_a": 0.01002649477860873,
+            "bayes_risk_b": 0.003731381315226434,
+            "ra_over_p_mp1": 100.26494778608729,
+            "rb_over_p_mp1": 37.31381315226434,
+            "minimax_rel_excess_pct": 12.590958434544364,
+            "minimax_abs_excess_over_p_mp1": 7.508850147343849,
+            "n_reversing_records": 1394
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "c": 1.0,
+            "bayes_risk_a": 0.0009632468445297526,
+            "bayes_risk_b": 0.00034950555866641864,
+            "ra_over_p_mp1": 107.02742716997251,
+            "rb_over_p_mp1": 38.833950962935404,
+            "minimax_rel_excess_pct": 13.74500519875905,
+            "minimax_abs_excess_over_p_mp1": 8.526042000205894,
+            "n_reversing_records": 1394
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "c": 1.0,
+            "bayes_risk_a": 0.00010900435975924605,
+            "bayes_risk_b": 3.927699650307925e-05,
+            "ra_over_p_mp1": 109.00435975924606,
+            "rb_over_p_mp1": 39.27699650307925,
+            "minimax_rel_excess_pct": 14.10238663394633,
+            "minimax_abs_excess_over_p_mp1": 8.839346390890261,
+            "n_reversing_records": 1205
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "c": 1.0,
+            "bayes_risk_a": 9.873073054111892e-06,
+            "bayes_risk_b": 3.5489695272561406e-06,
+            "ra_over_p_mp1": 109.70081171235437,
+            "rb_over_p_mp1": 39.43299474729046,
+            "minimax_rel_excess_pct": 14.230384247741569,
+            "minimax_abs_excess_over_p_mp1": 8.951519469989275,
+            "n_reversing_records": 815
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "c": 1.0,
+            "bayes_risk_a": 1.099002232107793e-06,
+            "bayes_risk_b": 3.9477654778519167e-07,
+            "ra_over_p_mp1": 109.9002232107793,
+            "rb_over_p_mp1": 39.47765477851917,
+            "minimax_rel_excess_pct": 14.2672395660565,
+            "minimax_abs_excess_over_p_mp1": 8.983812847377628,
+            "n_reversing_records": 319
+          }
+        ],
+        "2": [
+          {
+            "p": 0.01,
+            "q": 0.02,
+            "c": 2.0,
+            "bayes_risk_a": 0.011462951297610324,
+            "bayes_risk_b": 0.003814819104943523,
+            "ra_over_p_mp1": 114.62951297610324,
+            "rb_over_p_mp1": 38.148191049435226,
+            "minimax_rel_excess_pct": 9.351786845878172,
+            "minimax_abs_excess_over_p_mp1": 6.044928189473325,
+            "n_reversing_records": 1003
+          },
+          {
+            "p": 0.003,
+            "q": 0.006,
+            "c": 2.0,
+            "bayes_risk_a": 0.0011027897732537317,
+            "bayes_risk_b": 0.0003580185331052421,
+            "ra_over_p_mp1": 122.53219702819241,
+            "rb_over_p_mp1": 39.779837011693566,
+            "minimax_rel_excess_pct": 10.139285173524524,
+            "minimax_abs_excess_over_p_mp1": 6.715919915899439,
+            "n_reversing_records": 1007
+          },
+          {
+            "p": 0.001,
+            "q": 0.002,
+            "c": 2.0,
+            "bayes_risk_a": 0.00012483868979595858,
+            "bayes_risk_b": 4.025848960376166e-05,
+            "ra_over_p_mp1": 124.83868979595859,
+            "rb_over_p_mp1": 40.25848960376166,
+            "minimax_rel_excess_pct": 10.359355492794686,
+            "minimax_abs_excess_over_p_mp1": 6.905652061683876,
+            "n_reversing_records": 938
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0006,
+            "c": 2.0,
+            "bayes_risk_a": 1.1308593794834287e-05,
+            "bayes_risk_b": 3.638465263189339e-06,
+            "ra_over_p_mp1": 125.65104216482544,
+            "rb_over_p_mp1": 40.42739181321488,
+            "minimax_rel_excess_pct": 10.435710238520382,
+            "minimax_abs_excess_over_p_mp1": 6.971735456604806,
+            "n_reversing_records": 640
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0002,
+            "c": 2.0,
+            "bayes_risk_a": 1.2588362664489594e-06,
+            "bayes_risk_b": 4.047578223698167e-07,
+            "ra_over_p_mp1": 125.88362664489594,
+            "rb_over_p_mp1": 40.47578223698167,
+            "minimax_rel_excess_pct": 10.457458020359416,
+            "minimax_abs_excess_over_p_mp1": 6.990582622197654,
+            "n_reversing_records": 236
+          }
+        ],
+        "5": [
+          {
+            "p": 0.01,
+            "q": 0.05,
+            "c": 5.0,
+            "bayes_risk_a": 0.012323006236775624,
+            "bayes_risk_b": 0.0038183674604830298,
+            "ra_over_p_mp1": 123.23006236775623,
+            "rb_over_p_mp1": 38.183674604830294,
+            "minimax_rel_excess_pct": 7.5111662264248205,
+            "minimax_abs_excess_over_p_mp1": 5.414315044809388,
+            "n_reversing_records": 807
+          },
+          {
+            "p": 0.003,
+            "q": 0.015,
+            "c": 5.0,
+            "bayes_risk_a": 0.001130787741179251,
+            "bayes_risk_b": 0.00035809611080950265,
+            "ra_over_p_mp1": 125.64308235325012,
+            "rb_over_p_mp1": 39.7884567566114,
+            "minimax_rel_excess_pct": 9.947473198860349,
+            "minimax_abs_excess_over_p_mp1": 6.7016107265679485,
+            "n_reversing_records": 824
+          },
+          {
+            "p": 0.001,
+            "q": 0.005,
+            "c": 5.0,
+            "bayes_risk_a": 0.00012593051749920647,
+            "bayes_risk_b": 4.026084317976242e-05,
+            "ra_over_p_mp1": 125.93051749920647,
+            "rb_over_p_mp1": 40.26084317976242,
+            "minimax_rel_excess_pct": 10.340060874254057,
+            "minimax_abs_excess_over_p_mp1": 6.91786081400429,
+            "n_reversing_records": 828
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0014999999999999998,
+            "c": 5.0,
+            "bayes_risk_a": 1.1338604141264419e-05,
+            "bayes_risk_b": 3.6385222074164503e-06,
+            "ra_over_p_mp1": 125.98449045849357,
+            "rb_over_p_mp1": 40.428024526849455,
+            "minimax_rel_excess_pct": 10.434971448183763,
+            "minimax_abs_excess_over_p_mp1": 6.977207287763783,
+            "n_reversing_records": 626
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0005,
+            "c": 5.0,
+            "bayes_risk_a": 1.259953426702154e-06,
+            "bayes_risk_b": 4.047598588519108e-07,
+            "ra_over_p_mp1": 125.9953426702154,
+            "rb_over_p_mp1": 40.47598588519108,
+            "minimax_rel_excess_pct": 10.457703708976911,
+            "minimax_abs_excess_over_p_mp1": 6.992579451643067,
+            "n_reversing_records": 330
+          }
+        ],
+        "10": [
+          {
+            "p": 0.01,
+            "q": 0.1,
+            "c": 10.0,
+            "bayes_risk_a": 0.013858318190366758,
+            "bayes_risk_b": 0.003818755445764155,
+            "ra_over_p_mp1": 138.58318190366757,
+            "rb_over_p_mp1": 38.187554457641546,
+            "minimax_rel_excess_pct": 1.963369374930766,
+            "minimax_abs_excess_over_p_mp1": 1.8645597124384556,
+            "n_reversing_records": 372
+          },
+          {
+            "p": 0.003,
+            "q": 0.03,
+            "c": 10.0,
+            "bayes_risk_a": 0.001210085286222018,
+            "bayes_risk_b": 0.00035814638328335313,
+            "ra_over_p_mp1": 134.45392069133533,
+            "rb_over_p_mp1": 39.794042587039236,
+            "minimax_rel_excess_pct": 8.121865590464905,
+            "minimax_abs_excess_over_p_mp1": 6.400314518303346,
+            "n_reversing_records": 739
+          },
+          {
+            "p": 0.001,
+            "q": 0.01,
+            "c": 10.0,
+            "bayes_risk_a": 0.00012906255895572816,
+            "bayes_risk_b": 4.02619720641928e-05,
+            "ra_over_p_mp1": 129.06255895572815,
+            "rb_over_p_mp1": 40.2619720641928,
+            "minimax_rel_excess_pct": 10.270775319712786,
+            "minimax_abs_excess_over_p_mp1": 7.047164585145037,
+            "n_reversing_records": 770
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0029999999999999996,
+            "c": 10.0,
+            "bayes_risk_a": 1.1425053956237718e-05,
+            "bayes_risk_b": 3.638534190053555e-06,
+            "ra_over_p_mp1": 126.94504395819689,
+            "rb_over_p_mp1": 40.42815766726173,
+            "minimax_rel_excess_pct": 10.49272318791759,
+            "minimax_abs_excess_over_p_mp1": 7.037412119104755,
+            "n_reversing_records": 662
+          },
+          {
+            "p": 0.0001,
+            "q": 0.001,
+            "c": 10.0,
+            "bayes_risk_a": 1.2631753589786854e-06,
+            "bayes_risk_b": 4.047600081769076e-07,
+            "ra_over_p_mp1": 126.31753589786854,
+            "rb_over_p_mp1": 40.47600081769076,
+            "minimax_rel_excess_pct": 10.484932409783868,
+            "minimax_abs_excess_over_p_mp1": 7.01462088553959,
+            "n_reversing_records": 348
+          }
+        ]
+      }
+    },
+    "rep5_K2": {
+      "code": "Repetition [[5,1,5]]",
+      "K": 2,
+      "v_B": 0.85,
+      "m": 2,
+      "ideal_exact_rep3_limit_pct": null,
+      "by_c": {
+        "0": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 2.8765552605669598e-05,
+            "bayes_risk_b": 9.88794823597594e-06,
+            "ra_over_p_mp1": 28.765552605669594,
+            "rb_over_p_mp1": 9.887948235975939,
+            "minimax_rel_excess_pct": 8.85915011933982,
+            "minimax_abs_excess_over_p_mp1": 0.9037150989866597,
+            "n_reversing_records": 90
+          },
+          {
+            "p": 0.005,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 3.6723648251246743e-06,
+            "bayes_risk_b": 1.2597291635385588e-06,
+            "ra_over_p_mp1": 29.37891860099739,
+            "rb_over_p_mp1": 10.077833308308469,
+            "minimax_rel_excess_pct": 8.828215630482179,
+            "minimax_abs_excess_over_p_mp1": 0.9170084746280205,
+            "n_reversing_records": 90
+          },
+          {
+            "p": 0.002,
+            "q": 0.0,
+            "c": 0.0,
+            "bayes_risk_a": 2.3800503878845802e-07,
+            "bayes_risk_b": 8.154287600703469e-08,
+            "ra_over_p_mp1": 29.75062984855725,
+            "rb_over_p_mp1": 10.192859500879337,
+            "minimax_rel_excess_pct": 8.80943955995845,
+            "minimax_abs_excess_over_p_mp1": 0.9250063623329494,
+            "n_reversing_records": 90
+          }
+        ],
+        "0.25": [
+          {
+            "p": 0.01,
+            "q": 0.0025,
+            "c": 0.25,
+            "bayes_risk_a": 5.889571087602796e-05,
+            "bayes_risk_b": 1.4896256926077989e-05,
+            "ra_over_p_mp1": 58.895710876027955,
+            "rb_over_p_mp1": 14.896256926077987,
+            "minimax_rel_excess_pct": 17.651940483517127,
+            "minimax_abs_excess_over_p_mp1": 4.423099540252115,
+            "n_reversing_records": 1329
+          },
+          {
+            "p": 0.005,
+            "q": 0.00125,
+            "c": 0.25,
+            "bayes_risk_a": 7.4315448367334724e-06,
+            "bayes_risk_b": 1.8725607918712583e-06,
+            "ra_over_p_mp1": 59.45235869386777,
+            "rb_over_p_mp1": 14.980486334970065,
+            "minimax_rel_excess_pct": 17.487146003194816,
+            "minimax_abs_excess_over_p_mp1": 4.363647583457734,
+            "n_reversing_records": 1314
+          },
+          {
+            "p": 0.002,
+            "q": 0.0005,
+            "c": 0.25,
+            "bayes_risk_a": 4.78255141933559e-07,
+            "bayes_risk_b": 1.2023968698482435e-07,
+            "ra_over_p_mp1": 59.78189274169487,
+            "rb_over_p_mp1": 15.029960873103041,
+            "minimax_rel_excess_pct": 17.369806079206917,
+            "minimax_abs_excess_over_p_mp1": 4.343170995409567,
+            "n_reversing_records": 1160
+          }
+        ],
+        "0.5": [
+          {
+            "p": 0.01,
+            "q": 0.005,
+            "c": 0.5,
+            "bayes_risk_a": 8.41375879702122e-05,
+            "bayes_risk_b": 1.5691202030376772e-05,
+            "ra_over_p_mp1": 84.1375879702122,
+            "rb_over_p_mp1": 15.69120203037677,
+            "minimax_rel_excess_pct": 10.6000602892823,
+            "minimax_abs_excess_over_p_mp1": 4.535224603384549,
+            "n_reversing_records": 1241
+          },
+          {
+            "p": 0.005,
+            "q": 0.0025,
+            "c": 0.5,
+            "bayes_risk_a": 1.06352066087112e-05,
+            "bayes_risk_b": 1.957872948321615e-06,
+            "ra_over_p_mp1": 85.08165286968959,
+            "rb_over_p_mp1": 15.662983586572919,
+            "minimax_rel_excess_pct": 9.891738939312114,
+            "minimax_abs_excess_over_p_mp1": 4.327360225677019,
+            "n_reversing_records": 1225
+          },
+          {
+            "p": 0.002,
+            "q": 0.001,
+            "c": 0.5,
+            "bayes_risk_a": 6.850867283469952e-07,
+            "bayes_risk_b": 1.2513114033829709e-07,
+            "ra_over_p_mp1": 85.6358410433744,
+            "rb_over_p_mp1": 15.641392542287134,
+            "minimax_rel_excess_pct": 9.45698595619541,
+            "minimax_abs_excess_over_p_mp1": 4.1919389694788975,
+            "n_reversing_records": 1138
+          }
+        ],
+        "1": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "c": 1.0,
+            "bayes_risk_a": 0.00010973237040923234,
+            "bayes_risk_b": 1.7220577067100784e-05,
+            "ra_over_p_mp1": 109.73237040923232,
+            "rb_over_p_mp1": 17.22057706710078,
+            "minimax_rel_excess_pct": 5.832064837527166,
+            "minimax_abs_excess_over_p_mp1": 1.6583106386275697,
+            "n_reversing_records": 1019
+          },
+          {
+            "p": 0.005,
+            "q": 0.005,
+            "c": 1.0,
+            "bayes_risk_a": 1.3742442114161868e-05,
+            "bayes_risk_b": 2.1195792642147993e-06,
+            "ra_over_p_mp1": 109.93953691329493,
+            "rb_over_p_mp1": 16.95663411371839,
+            "minimax_rel_excess_pct": 5.4461133161628,
+            "minimax_abs_excess_over_p_mp1": 1.2021594798656392,
+            "n_reversing_records": 1019
+          },
+          {
+            "p": 0.002,
+            "q": 0.002,
+            "c": 1.0,
+            "bayes_risk_a": 8.799506077128427e-07,
+            "bayes_risk_b": 1.342615387756041e-07,
+            "ra_over_p_mp1": 109.99382596410534,
+            "rb_over_p_mp1": 16.782692346950512,
+            "minimax_rel_excess_pct": 5.252252918278168,
+            "minimax_abs_excess_over_p_mp1": 0.971863220824144,
+            "n_reversing_records": 892
+          }
+        ],
+        "2": [
+          {
+            "p": 0.01,
+            "q": 0.02,
+            "c": 2.0,
+            "bayes_risk_a": 0.00012032639197001593,
+            "bayes_risk_b": 1.8642949292435596e-05,
+            "ra_over_p_mp1": 120.32639197001592,
+            "rb_over_p_mp1": 18.642949292435592,
+            "minimax_rel_excess_pct": 8.36110915812704,
+            "minimax_abs_excess_over_p_mp1": 2.5597777437889455,
+            "n_reversing_records": 829
+          },
+          {
+            "p": 0.005,
+            "q": 0.01,
+            "c": 2.0,
+            "bayes_risk_a": 1.4437817836499e-05,
+            "bayes_risk_b": 2.242990930101385e-06,
+            "ra_over_p_mp1": 115.50254269199199,
+            "rb_over_p_mp1": 17.943927440811077,
+            "minimax_rel_excess_pct": 6.338335547482088,
+            "minimax_abs_excess_over_p_mp1": 1.7049975862310662,
+            "n_reversing_records": 777
+          },
+          {
+            "p": 0.002,
+            "q": 0.004,
+            "c": 2.0,
+            "bayes_risk_a": 8.982647954347556e-07,
+            "bayes_risk_b": 1.37993916293766e-07,
+            "ra_over_p_mp1": 112.28309942934445,
+            "rb_over_p_mp1": 17.24923953672075,
+            "minimax_rel_excess_pct": 5.779580907185709,
+            "minimax_abs_excess_over_p_mp1": 1.4003400537576935,
+            "n_reversing_records": 767
+          }
+        ],
+        "5": [
+          {
+            "p": 0.01,
+            "q": 0.05,
+            "c": 5.0,
+            "bayes_risk_a": 0.00016739789898878588,
+            "bayes_risk_b": 2.1323804821449244e-05,
+            "ra_over_p_mp1": 167.39789898878584,
+            "rb_over_p_mp1": 21.32380482144924,
+            "minimax_rel_excess_pct": 11.219120297425016,
+            "minimax_abs_excess_over_p_mp1": 5.84895120191142,
+            "n_reversing_records": 663
+          },
+          {
+            "p": 0.005,
+            "q": 0.025,
+            "c": 5.0,
+            "bayes_risk_a": 1.7747736199669184e-05,
+            "bayes_risk_b": 2.6285828896854824e-06,
+            "ra_over_p_mp1": 141.98188959735344,
+            "rb_over_p_mp1": 21.028663117483855,
+            "minimax_rel_excess_pct": 8.580958307200866,
+            "minimax_abs_excess_over_p_mp1": 3.610820944696245,
+            "n_reversing_records": 668
+          },
+          {
+            "p": 0.002,
+            "q": 0.01,
+            "c": 5.0,
+            "bayes_risk_a": 9.87238460425921e-07,
+            "bayes_risk_b": 1.527985616922578e-07,
+            "ra_over_p_mp1": 123.40480755324012,
+            "rb_over_p_mp1": 19.099820211532226,
+            "minimax_rel_excess_pct": 7.062588929519137,
+            "minimax_abs_excess_over_p_mp1": 1.9176053624065061,
+            "n_reversing_records": 666
+          }
+        ],
+        "10": [
+          {
+            "p": 0.01,
+            "q": 0.1,
+            "c": 10.0,
+            "bayes_risk_a": 0.00022236709278011801,
+            "bayes_risk_b": 2.1543812758095804e-05,
+            "ra_over_p_mp1": 222.36709278011799,
+            "rb_over_p_mp1": 21.5438127580958,
+            "minimax_rel_excess_pct": 5.62904585211257,
+            "minimax_abs_excess_over_p_mp1": 3.9133981397286948,
+            "n_reversing_records": 256
+          },
+          {
+            "p": 0.005,
+            "q": 0.05,
+            "c": 10.0,
+            "bayes_risk_a": 2.4828356692374598e-05,
+            "bayes_risk_b": 2.7097290125066564e-06,
+            "ra_over_p_mp1": 198.62685353899676,
+            "rb_over_p_mp1": 21.677832100053248,
+            "minimax_rel_excess_pct": 7.2763115619626975,
+            "minimax_abs_excess_over_p_mp1": 4.253846777657943,
+            "n_reversing_records": 464
+          },
+          {
+            "p": 0.002,
+            "q": 0.02,
+            "c": 10.0,
+            "bayes_risk_a": 1.2537965793368855e-06,
+            "bayes_risk_b": 1.7034821431227698e-07,
+            "ra_over_p_mp1": 156.72457241711066,
+            "rb_over_p_mp1": 21.293526789034622,
+            "minimax_rel_excess_pct": 9.796808943668353,
+            "minimax_abs_excess_over_p_mp1": 4.533223777783249,
+            "n_reversing_records": 639
+          }
+        ]
+      }
+    }
+  },
+  "part_b_joint_scaling_and_disappearance": {
+    "kappa_sweeps": {
+      "rep3_K2": {
+        "code": "Repetition [[3,1,3]]",
+        "K": 2,
+        "p": 1e-05,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "kappa": 0.0,
+            "p": 1e-05,
+            "q": 0.0,
+            "bayes_risk_a": 8.999823108979399e-10,
+            "bayes_risk_b": 3.7499492400172585e-10,
+            "minimax_rel_excess_pct": 28.570656649886367,
+            "n_reversing_records": 6
+          },
+          {
+            "kappa": 0.1,
+            "p": 1e-05,
+            "q": 0.001,
+            "bayes_risk_a": 2.2010250289028477e-09,
+            "bayes_risk_b": 6.749931724669977e-10,
+            "minimax_rel_excess_pct": 12.488089751311414,
+            "n_reversing_records": 8
+          },
+          {
+            "kappa": 0.25,
+            "p": 1e-05,
+            "q": 0.0015811388300841897,
+            "bayes_risk_a": 2.351354555507612e-09,
+            "bayes_risk_b": 6.749933945116027e-10,
+            "minimax_rel_excess_pct": 9.438778331402242,
+            "n_reversing_records": 8
+          },
+          {
+            "kappa": 0.4,
+            "p": 1e-05,
+            "q": 0.002,
+            "bayes_risk_a": 2.461521209085049e-09,
+            "bayes_risk_b": 6.749931724669977e-10,
+            "minimax_rel_excess_pct": 6.942216046577975,
+            "n_reversing_records": 6
+          },
+          {
+            "kappa": 0.5,
+            "p": 1e-05,
+            "q": 0.00223606797749979,
+            "bayes_risk_a": 2.5017057314613567e-09,
+            "bayes_risk_b": 6.749931724669977e-10,
+            "minimax_rel_excess_pct": 6.07324057205426,
+            "n_reversing_records": 6
+          },
+          {
+            "kappa": 0.65,
+            "p": 1e-05,
+            "q": 0.0025495097567963926,
+            "bayes_risk_a": 2.561949430379684e-09,
+            "bayes_risk_b": 6.749932834893002e-10,
+            "minimax_rel_excess_pct": 4.523289988457557,
+            "n_reversing_records": 6
+          },
+          {
+            "kappa": 0.75,
+            "p": 1e-05,
+            "q": 0.0027386127875258306,
+            "bayes_risk_a": 2.602096538240062e-09,
+            "bayes_risk_b": 6.749933945116027e-10,
+            "minimax_rel_excess_pct": 3.3375846093050665,
+            "n_reversing_records": 6
+          },
+          {
+            "kappa": 0.9,
+            "p": 1e-05,
+            "q": 0.003,
+            "bayes_risk_a": 2.6622984927726634e-09,
+            "bayes_risk_b": 6.749931724669977e-10,
+            "minimax_rel_excess_pct": 1.35305855675751,
+            "n_reversing_records": 6
+          },
+          {
+            "kappa": 0.95,
+            "p": 1e-05,
+            "q": 0.0030822070014844883,
+            "bayes_risk_a": 2.6823619991844794e-09,
+            "bayes_risk_b": 6.749931724669977e-10,
+            "minimax_rel_excess_pct": 0.6413960758617043,
+            "n_reversing_records": 6
+          },
+          {
+            "kappa": 1.0,
+            "p": 1e-05,
+            "q": 0.0031622776601683794,
+            "bayes_risk_a": 2.6999106284009144e-09,
+            "bayes_risk_b": 6.749933945116027e-10,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.1,
+            "p": 1e-05,
+            "q": 0.0033166247903554003,
+            "bayes_risk_a": 2.699910073289402e-09,
+            "bayes_risk_b": 6.749935055339051e-10,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.25,
+            "p": 1e-05,
+            "q": 0.0035355339059327377,
+            "bayes_risk_a": 2.699910073289402e-09,
+            "bayes_risk_b": 6.749931724669977e-10,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.5,
+            "p": 1e-05,
+            "q": 0.0038729833462074173,
+            "bayes_risk_a": 2.6999101843117046e-09,
+            "bayes_risk_b": 6.749932834893002e-10,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.8,
+            "p": 1e-05,
+            "q": 0.004242640687119285,
+            "bayes_risk_a": 2.699910295334007e-09,
+            "bayes_risk_b": 6.749932834893002e-10,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.9,
+            "p": 1e-05,
+            "q": 0.0043588989435406735,
+            "bayes_risk_a": 2.699910295334007e-09,
+            "bayes_risk_b": 6.749932834893002e-10,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 2.0,
+            "p": 1e-05,
+            "q": 0.00447213595499958,
+            "bayes_risk_a": 2.699910295334007e-09,
+            "bayes_risk_b": 6.749932834893002e-10,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 2.1,
+            "p": 1e-05,
+            "q": 0.0045825756949558405,
+            "bayes_risk_a": 2.699910295334007e-09,
+            "bayes_risk_b": 6.749932834893002e-10,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 2.5,
+            "p": 1e-05,
+            "q": 0.005,
+            "bayes_risk_a": 2.699910517378612e-09,
+            "bayes_risk_b": 6.749932834893002e-10,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          }
+        ]
+      },
+      "rep3_K3": {
+        "code": "Repetition [[3,1,3]]",
+        "K": 3,
+        "p": 1e-06,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "kappa": 0.0,
+            "p": 1e-06,
+            "q": 0.0,
+            "bayes_risk_a": 1.199962351705608e-11,
+            "bayes_risk_b": 6.749600878208639e-12,
+            "minimax_rel_excess_pct": 17.864762701922825,
+            "n_reversing_records": 6
+          },
+          {
+            "kappa": 0.1,
+            "p": 1e-06,
+            "q": 0.00464158883361278,
+            "bayes_risk_a": 4.328259972652404e-11,
+            "bayes_risk_b": 1.8749890529079494e-11,
+            "minimax_rel_excess_pct": 5.102018783737572,
+            "n_reversing_records": 14
+          },
+          {
+            "kappa": 0.25,
+            "p": 1e-06,
+            "q": 0.006299605249474367,
+            "bayes_risk_a": 4.5080827959509406e-11,
+            "bayes_risk_b": 1.875011257368442e-11,
+            "minimax_rel_excess_pct": 3.580220686735397,
+            "n_reversing_records": 12
+          },
+          {
+            "kappa": 0.4,
+            "p": 1e-06,
+            "q": 0.007368062997280775,
+            "bayes_risk_a": 4.569888911731823e-11,
+            "bayes_risk_b": 1.8750001551381956e-11,
+            "minimax_rel_excess_pct": 3.203082443134189,
+            "n_reversing_records": 12
+          },
+          {
+            "kappa": 0.5,
+            "p": 1e-06,
+            "q": 0.007937005259841,
+            "bayes_risk_a": 4.6109005502614764e-11,
+            "bayes_risk_b": 1.875011257368442e-11,
+            "minimax_rel_excess_pct": 2.8481279081815662,
+            "n_reversing_records": 8
+          },
+          {
+            "kappa": 0.65,
+            "p": 1e-06,
+            "q": 0.00866239105340903,
+            "bayes_risk_a": 4.671352193952316e-11,
+            "bayes_risk_b": 1.875011257368442e-11,
+            "minimax_rel_excess_pct": 2.1653968882741896,
+            "n_reversing_records": 8
+          },
+          {
+            "kappa": 0.75,
+            "p": 1e-06,
+            "q": 0.0090856029641607,
+            "bayes_risk_a": 4.711542267443747e-11,
+            "bayes_risk_b": 1.874966848447457e-11,
+            "minimax_rel_excess_pct": 1.5969854929717449,
+            "n_reversing_records": 8
+          },
+          {
+            "kappa": 0.9,
+            "p": 1e-06,
+            "q": 0.0096548938460563,
+            "bayes_risk_a": 4.771671946457445e-11,
+            "bayes_risk_b": 1.8749890529079494e-11,
+            "minimax_rel_excess_pct": 0.5644680581678934,
+            "n_reversing_records": 4
+          },
+          {
+            "kappa": 0.95,
+            "p": 1e-06,
+            "q": 0.009830475724915588,
+            "bayes_risk_a": 4.791689267591437e-11,
+            "bayes_risk_b": 1.8749557462172106e-11,
+            "minimax_rel_excess_pct": 0.17070957472962253,
+            "n_reversing_records": 4
+          },
+          {
+            "kappa": 1.0,
+            "p": 1e-06,
+            "q": 0.010000000000000002,
+            "bayes_risk_a": 4.7999715313551405e-11,
+            "bayes_risk_b": 1.875022359598688e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.1,
+            "p": 1e-06,
+            "q": 0.010322801154563674,
+            "bayes_risk_a": 4.7999715313551405e-11,
+            "bayes_risk_b": 1.874977950677703e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.25,
+            "p": 1e-06,
+            "q": 0.010772173450159421,
+            "bayes_risk_a": 4.800027042506372e-11,
+            "bayes_risk_b": 1.875011257368442e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.5,
+            "p": 1e-06,
+            "q": 0.01144714242553332,
+            "bayes_risk_a": 4.799982633585387e-11,
+            "bayes_risk_b": 1.875022359598688e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.8,
+            "p": 1e-06,
+            "q": 0.012164403991146803,
+            "bayes_risk_a": 4.799938224664402e-11,
+            "bayes_risk_b": 1.8749890529079494e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.9,
+            "p": 1e-06,
+            "q": 0.01238562329630171,
+            "bayes_risk_a": 4.799960429124894e-11,
+            "bayes_risk_b": 1.8749890529079494e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 2.0,
+            "p": 1e-06,
+            "q": 0.012599210498948734,
+            "bayes_risk_a": 4.799993735815633e-11,
+            "bayes_risk_b": 1.8749890529079494e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 2.1,
+            "p": 1e-06,
+            "q": 0.012805791649874946,
+            "bayes_risk_a": 4.799982633585387e-11,
+            "bayes_risk_b": 1.8750001551381956e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 2.5,
+            "p": 1e-06,
+            "q": 0.013572088082974536,
+            "bayes_risk_a": 4.799982633585387e-11,
+            "bayes_risk_b": 1.8749890529079494e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          }
+        ]
+      },
+      "rep3_K4": {
+        "code": "Repetition [[3,1,3]]",
+        "K": 4,
+        "p": 1e-06,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "kappa": 0.0,
+            "p": 1e-06,
+            "q": 0.0,
+            "bayes_risk_a": 1.4999113062685865e-11,
+            "bayes_risk_b": 9.748979401535962e-12,
+            "minimax_rel_excess_pct": 12.999114657180474,
+            "n_reversing_records": 6
+          },
+          {
+            "kappa": 0.1,
+            "p": 1e-06,
+            "q": 0.01778279410038923,
+            "bayes_risk_a": 7.081657482643777e-11,
+            "bayes_risk_b": 3.6749492338117307e-11,
+            "minimax_rel_excess_pct": 2.5744626923940603,
+            "n_reversing_records": 18
+          },
+          {
+            "kappa": 0.25,
+            "p": 1e-06,
+            "q": 0.022360679774997897,
+            "bayes_risk_a": 7.236533594578987e-11,
+            "bayes_risk_b": 3.674971438272223e-11,
+            "minimax_rel_excess_pct": 1.9094690350713497,
+            "n_reversing_records": 16
+          },
+          {
+            "kappa": 0.4,
+            "p": 1e-06,
+            "q": 0.025148668593658708,
+            "bayes_risk_a": 7.302403126629997e-11,
+            "bayes_risk_b": 3.675015847193208e-11,
+            "minimax_rel_excess_pct": 1.6744735377148556,
+            "n_reversing_records": 16
+          },
+          {
+            "kappa": 0.5,
+            "p": 1e-06,
+            "q": 0.026591479484724942,
+            "bayes_risk_a": 7.344769237249693e-11,
+            "bayes_risk_b": 3.6749936427327157e-11,
+            "minimax_rel_excess_pct": 1.4529266010972595,
+            "n_reversing_records": 12
+          },
+          {
+            "kappa": 0.65,
+            "p": 1e-06,
+            "q": 0.028394115144336776,
+            "bayes_risk_a": 7.406042445978755e-11,
+            "bayes_risk_b": 3.6749936427327157e-11,
+            "minimax_rel_excess_pct": 1.0146357998389066,
+            "n_reversing_records": 12
+          },
+          {
+            "kappa": 0.75,
+            "p": 1e-06,
+            "q": 0.02942830956382712,
+            "bayes_risk_a": 7.446498972996096e-11,
+            "bayes_risk_b": 3.6749936427327157e-11,
+            "minimax_rel_excess_pct": 0.6331434389592863,
+            "n_reversing_records": 12
+          },
+          {
+            "kappa": 0.9,
+            "p": 1e-06,
+            "q": 0.030800702882410227,
+            "bayes_risk_a": 7.499934007171305e-11,
+            "bayes_risk_b": 3.6749936427327157e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 0.95,
+            "p": 1e-06,
+            "q": 0.03121985641352145,
+            "bayes_risk_a": 7.499956211631797e-11,
+            "bayes_risk_b": 3.674971438272223e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.0,
+            "p": 1e-06,
+            "q": 0.03162277660168379,
+            "bayes_risk_a": 7.499945109401551e-11,
+            "bayes_risk_b": 3.6749825405024694e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.1,
+            "p": 1e-06,
+            "q": 0.03238531840464366,
+            "bayes_risk_a": 7.499945109401551e-11,
+            "bayes_risk_b": 3.6750269494234544e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.25,
+            "p": 1e-06,
+            "q": 0.0334370152488211,
+            "bayes_risk_a": 7.49997841609229e-11,
+            "bayes_risk_b": 3.674971438272223e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.5,
+            "p": 1e-06,
+            "q": 0.03499635511580583,
+            "bayes_risk_a": 7.499967313862044e-11,
+            "bayes_risk_b": 3.6750269494234544e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.8,
+            "p": 1e-06,
+            "q": 0.036628415014847066,
+            "bayes_risk_a": 7.499934007171305e-11,
+            "bayes_risk_b": 3.6749936427327157e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 1.9,
+            "p": 1e-06,
+            "q": 0.03712687537632304,
+            "bayes_risk_a": 7.499989518322536e-11,
+            "bayes_risk_b": 3.674960336041977e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 2.0,
+            "p": 1e-06,
+            "q": 0.03760603093086393,
+            "bayes_risk_a": 7.499967313862044e-11,
+            "bayes_risk_b": 3.6749825405024694e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 2.1,
+            "p": 1e-06,
+            "q": 0.0380675409583932,
+            "bayes_risk_a": 7.499922904941059e-11,
+            "bayes_risk_b": 3.675038051653701e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "kappa": 2.5,
+            "p": 1e-06,
+            "q": 0.03976353643835253,
+            "bayes_risk_a": 7.499956211631797e-11,
+            "bayes_risk_b": 3.675049153883947e-11,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          }
+        ]
+      },
+      "surf9_K2": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "p": 0.0001,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "kappa": 0.0,
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 5.397419344799204e-07,
+            "bayes_risk_b": 2.2491000850610732e-07,
+            "minimax_rel_excess_pct": 21.189770416304672,
+            "n_reversing_records": 178
+          },
+          {
+            "kappa": 0.1,
+            "p": 0.0001,
+            "q": 0.0031622776601683794,
+            "bayes_risk_a": 1.2987461721625237e-06,
+            "bayes_risk_b": 4.047613870739042e-07,
+            "minimax_rel_excess_pct": 10.55986564224015,
+            "n_reversing_records": 488
+          },
+          {
+            "kappa": 0.25,
+            "p": 0.0001,
+            "q": 0.005,
+            "bayes_risk_a": 1.356609161673461e-06,
+            "bayes_risk_b": 4.0476271589984236e-07,
+            "minimax_rel_excess_pct": 9.369113145321064,
+            "n_reversing_records": 552
+          },
+          {
+            "kappa": 0.4,
+            "p": 0.0001,
+            "q": 0.006324555320336759,
+            "bayes_risk_a": 1.4139734071383359e-06,
+            "bayes_risk_b": 4.047627991665692e-07,
+            "minimax_rel_excess_pct": 8.010311387083712,
+            "n_reversing_records": 506
+          },
+          {
+            "kappa": 0.5,
+            "p": 0.0001,
+            "q": 0.007071067811865475,
+            "bayes_risk_a": 1.4515020871908035e-06,
+            "bayes_risk_b": 4.047628527903413e-07,
+            "minimax_rel_excess_pct": 6.770771844710702,
+            "n_reversing_records": 440
+          },
+          {
+            "kappa": 0.65,
+            "p": 0.0001,
+            "q": 0.00806225774829855,
+            "bayes_risk_a": 1.4964191189514864e-06,
+            "bayes_risk_b": 4.047629328374214e-07,
+            "minimax_rel_excess_pct": 5.1145410086819085,
+            "n_reversing_records": 396
+          },
+          {
+            "kappa": 0.75,
+            "p": 0.0001,
+            "q": 0.008660254037844387,
+            "bayes_risk_a": 1.5164611149032226e-06,
+            "bayes_risk_b": 4.04762987016305e-07,
+            "minimax_rel_excess_pct": 4.42240424712175,
+            "n_reversing_records": 340
+          },
+          {
+            "kappa": 0.9,
+            "p": 0.0001,
+            "q": 0.009486832980505138,
+            "bayes_risk_a": 1.5435407910713295e-06,
+            "bayes_risk_b": 4.047630693948534e-07,
+            "minimax_rel_excess_pct": 3.4053036000509995,
+            "n_reversing_records": 324
+          },
+          {
+            "kappa": 0.95,
+            "p": 0.0001,
+            "q": 0.009746794344808964,
+            "bayes_risk_a": 1.5525540205674204e-06,
+            "bayes_risk_b": 4.047630961512283e-07,
+            "minimax_rel_excess_pct": 3.038662694151261,
+            "n_reversing_records": 324
+          },
+          {
+            "kappa": 1.0,
+            "p": 0.0001,
+            "q": 0.01,
+            "bayes_risk_a": 1.5599738456550938e-06,
+            "bayes_risk_b": 4.0476311125026143e-07,
+            "minimax_rel_excess_pct": 2.7357959848846036,
+            "n_reversing_records": 240
+          },
+          {
+            "kappa": 1.1,
+            "p": 0.0001,
+            "q": 0.010488088481701517,
+            "bayes_risk_a": 1.5699183665285332e-06,
+            "bayes_risk_b": 4.047631412262831e-07,
+            "minimax_rel_excess_pct": 2.339934383585121,
+            "n_reversing_records": 236
+          },
+          {
+            "kappa": 1.25,
+            "p": 0.0001,
+            "q": 0.011180339887498949,
+            "bayes_risk_a": 1.5848064900403358e-06,
+            "bayes_risk_b": 4.0476318785565013e-07,
+            "minimax_rel_excess_pct": 1.6879183782377793,
+            "n_reversing_records": 240
+          },
+          {
+            "kappa": 1.5,
+            "p": 0.0001,
+            "q": 0.012247448713915891,
+            "bayes_risk_a": 1.599828147735849e-06,
+            "bayes_risk_b": 4.0476326901295323e-07,
+            "minimax_rel_excess_pct": 0.990900565629534,
+            "n_reversing_records": 204
+          },
+          {
+            "kappa": 1.8,
+            "p": 0.0001,
+            "q": 0.01341640786499874,
+            "bayes_risk_a": 1.6119808785575174e-06,
+            "bayes_risk_b": 4.0476337059836e-07,
+            "minimax_rel_excess_pct": 0.350691306831924,
+            "n_reversing_records": 200
+          },
+          {
+            "kappa": 1.9,
+            "p": 0.0001,
+            "q": 0.013784048752090222,
+            "bayes_risk_a": 1.6160281925969855e-06,
+            "bayes_risk_b": 4.0476340557038526e-07,
+            "minimax_rel_excess_pct": 0.11225929997460916,
+            "n_reversing_records": 188
+          },
+          {
+            "kappa": 2.0,
+            "p": 0.0001,
+            "q": 0.01414213562373095,
+            "bayes_risk_a": 1.6178658165388882e-06,
+            "bayes_risk_b": 4.0476344087547744e-07,
+            "minimax_rel_excess_pct": 0.00027231575096013183,
+            "n_reversing_records": 96
+          },
+          {
+            "kappa": 2.1,
+            "p": 0.0001,
+            "q": 0.014491376746189439,
+            "bayes_risk_a": 1.6178667905375477e-06,
+            "bayes_risk_b": 4.0476346352402715e-07,
+            "minimax_rel_excess_pct": 0.00026152588236825754,
+            "n_reversing_records": 101
+          },
+          {
+            "kappa": 2.5,
+            "p": 0.0001,
+            "q": 0.015811388300841896,
+            "bayes_risk_a": 1.6178706845337842e-06,
+            "bayes_risk_b": 4.0476352791696257e-07,
+            "minimax_rel_excess_pct": 0.00018562411929591997,
+            "n_reversing_records": 95
+          }
+        ]
+      }
+    },
+    "fixed_q_collapse": {
+      "rep3_K2_q005": {
+        "code": "Repetition [[3,1,3]]",
+        "K": 2,
+        "q": 0.05,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.05,
+            "q": 0.05,
+            "q_K_over_p": 0.05000000000000001,
+            "bayes_risk_a": 0.04629130471562537,
+            "bayes_risk_b": 0.01603124999999983,
+            "minimax_rel_excess_pct": 12.398042061261478,
+            "n_reversing_records": 18
+          },
+          {
+            "p": 0.02,
+            "q": 0.05,
+            "q_K_over_p": 0.12500000000000003,
+            "bayes_risk_a": 0.008593975478579763,
+            "bayes_risk_b": 0.0026460000000001482,
+            "minimax_rel_excess_pct": 10.830368044534666,
+            "n_reversing_records": 10
+          },
+          {
+            "p": 0.01,
+            "q": 0.05,
+            "q_K_over_p": 0.25000000000000006,
+            "bayes_risk_a": 0.002322936367195383,
+            "bayes_risk_b": 0.000668250000000481,
+            "minimax_rel_excess_pct": 8.491394731471818,
+            "n_reversing_records": 8
+          },
+          {
+            "p": 0.005,
+            "q": 0.05,
+            "q_K_over_p": 0.5000000000000001,
+            "bayes_risk_a": 0.0006242879421991532,
+            "bayes_risk_b": 0.00016790625000007164,
+            "minimax_rel_excess_pct": 5.141346400946669,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.002,
+            "q": 0.05,
+            "q_K_over_p": 1.2500000000000002,
+            "bayes_risk_a": 0.0001072819176970441,
+            "bayes_risk_b": 2.694600000052727e-05,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.001,
+            "q": 0.05,
+            "q_K_over_p": 2.5000000000000004,
+            "bayes_risk_a": 2.6910119927947562e-05,
+            "bayes_risk_b": 6.74324999971887e-06,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          }
+        ]
+      },
+      "rep3_K3_q015": {
+        "code": "Repetition [[3,1,3]]",
+        "K": 3,
+        "q": 0.15,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.05,
+            "q": 0.15,
+            "q_K_over_p": 0.06749999999999999,
+            "bayes_risk_a": 0.08690105542421867,
+            "bayes_risk_b": 0.042934115039062415,
+            "minimax_rel_excess_pct": 5.661490790463647,
+            "n_reversing_records": 38
+          },
+          {
+            "p": 0.02,
+            "q": 0.15,
+            "q_K_over_p": 0.16874999999999998,
+            "bayes_risk_a": 0.016967751089371097,
+            "bayes_risk_b": 0.007249999999999757,
+            "minimax_rel_excess_pct": 3.2573577611153723,
+            "n_reversing_records": 18
+          },
+          {
+            "p": 0.01,
+            "q": 0.15,
+            "q_K_over_p": 0.33749999999999997,
+            "bayes_risk_a": 0.0045141199486496975,
+            "bayes_risk_b": 0.001843750000000477,
+            "minimax_rel_excess_pct": 1.9079968225778283,
+            "n_reversing_records": 12
+          },
+          {
+            "p": 0.005,
+            "q": 0.15,
+            "q_K_over_p": 0.6749999999999999,
+            "bayes_risk_a": 0.00117812720024979,
+            "bayes_risk_b": 0.0004648437499998881,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.002,
+            "q": 0.15,
+            "q_K_over_p": 1.6874999999999998,
+            "bayes_risk_a": 0.0001905952609287942,
+            "bayes_risk_b": 7.475000000067844e-05,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.001,
+            "q": 0.15,
+            "q_K_over_p": 3.3749999999999996,
+            "bayes_risk_a": 4.782420390403441e-05,
+            "bayes_risk_b": 1.8718749999924178e-05,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          }
+        ]
+      },
+      "steane_K2_q025": {
+        "code": "Steane [[7,1,3]]",
+        "K": 2,
+        "q": 0.25,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.02,
+            "q": 0.25,
+            "q_K_over_p": 3.125,
+            "bayes_risk_a": 0.05539704263393719,
+            "bayes_risk_b": 0.01641809782224002,
+            "minimax_rel_excess_pct": 0.4330200557014317,
+            "n_reversing_records": 12
+          },
+          {
+            "p": 0.01,
+            "q": 0.25,
+            "q_K_over_p": 6.25,
+            "bayes_risk_a": 0.016215211611525282,
+            "bayes_risk_b": 0.0044046917929246865,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.005,
+            "q": 0.25,
+            "q_K_over_p": 12.5,
+            "bayes_risk_a": 0.004376402867767637,
+            "bayes_risk_b": 0.0011405647528831553,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.002,
+            "q": 0.25,
+            "q_K_over_p": 31.25,
+            "bayes_risk_a": 0.000733170675773831,
+            "bayes_risk_b": 0.00018637094888707129,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.001,
+            "q": 0.25,
+            "q_K_over_p": 62.5,
+            "bayes_risk_a": 0.00018612427624753458,
+            "bayes_risk_b": 4.692031121333873e-05,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          }
+        ]
+      },
+      "rep5_K2_q025": {
+        "code": "Repetition [[5,1,5]]",
+        "K": 2,
+        "q": 0.25,
+        "v_B": 0.85,
+        "rows": [
+          {
+            "p": 0.02,
+            "q": 0.25,
+            "q_K_over_p": 3.125,
+            "bayes_risk_a": 0.0018898393697308613,
+            "bayes_risk_b": 0.0001689766482559918,
+            "minimax_rel_excess_pct": 0.23280944088256444,
+            "n_reversing_records": 11
+          },
+          {
+            "p": 0.01,
+            "q": 0.25,
+            "q_K_over_p": 6.25,
+            "bayes_risk_a": 0.00025294769874539824,
+            "bayes_risk_b": 2.1543812758650915e-05,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.005,
+            "q": 0.25,
+            "q_K_over_p": 12.5,
+            "bayes_risk_a": 3.266880405450312e-05,
+            "bayes_risk_b": 2.7195436798077566e-06,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.002,
+            "q": 0.25,
+            "q_K_over_p": 31.25,
+            "bayes_risk_a": 2.1320813335945488e-06,
+            "bayes_risk_b": 1.7507524885385095e-07,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.001,
+            "q": 0.25,
+            "q_K_over_p": 62.5,
+            "bayes_risk_a": 2.6825004983965783e-07,
+            "bayes_risk_b": 2.192718062676846e-08,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          }
+        ]
+      },
+      "surf9_K2_q025": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "q": 0.25,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.02,
+            "q": 0.25,
+            "q_K_over_p": 3.125,
+            "bayes_risk_a": 0.04976101962514501,
+            "bayes_risk_b": 0.014389926882951487,
+            "minimax_rel_excess_pct": 0.006226298571847121,
+            "n_reversing_records": 24
+          },
+          {
+            "p": 0.01,
+            "q": 0.25,
+            "q_K_over_p": 6.25,
+            "bayes_risk_a": 0.01421008771044141,
+            "bayes_risk_b": 0.003818755445764488,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.005,
+            "q": 0.25,
+            "q_K_over_p": 12.5,
+            "bayes_risk_a": 0.0037940887003468093,
+            "bayes_risk_b": 0.0009832818202231142,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.002,
+            "q": 0.25,
+            "q_K_over_p": 31.25,
+            "bayes_risk_a": 0.0006313411184200035,
+            "bayes_risk_b": 0.00016011801742088494,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          },
+          {
+            "p": 0.001,
+            "q": 0.25,
+            "q_K_over_p": 62.5,
+            "bayes_risk_a": 0.00015990584554326226,
+            "bayes_risk_b": 4.0264251140009755e-05,
+            "minimax_rel_excess_pct": 0.0,
+            "n_reversing_records": 0
+          }
+        ]
+      }
+    },
+    "terminal_data_readout": {
+      "rep3_K2": {
+        "code": "Repetition [[3,1,3]]",
+        "K": 2,
+        "p": 0.0001,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "c_data": 0.0,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.0,
+            "bayes_risk_a": 2.0995199423445854e-07,
+            "bayes_risk_b": 6.749324943378099e-08,
+            "minimax_rel_excess_pct": 14.081689032516016,
+            "n_reversing_records": 18
+          },
+          {
+            "c_data": 0.25,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 2.5e-05,
+            "bayes_risk_a": 2.368095881610799e-07,
+            "bayes_risk_b": 9.185640714726162e-08,
+            "minimax_rel_excess_pct": 16.013975400558788,
+            "n_reversing_records": 18
+          },
+          {
+            "c_data": 0.5,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 5e-05,
+            "bayes_risk_a": 2.674132456581546e-07,
+            "bayes_risk_b": 1.1996600357555565e-07,
+            "minimax_rel_excess_pct": 17.01310561122571,
+            "n_reversing_records": 18
+          },
+          {
+            "c_data": 1.0,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.0001,
+            "bayes_risk_a": 3.3985800107494413e-07,
+            "bayes_risk_b": 1.8243225863301404e-07,
+            "minimax_rel_excess_pct": 15.195102351095944,
+            "n_reversing_records": 14
+          },
+          {
+            "c_data": 1.5,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.00015000000000000001,
+            "bayes_risk_a": 4.272837682561814e-07,
+            "bayes_risk_b": 2.548875170926834e-07,
+            "minimax_rel_excess_pct": 14.587781104708904,
+            "n_reversing_records": 12
+          },
+          {
+            "c_data": 2.0,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.0002,
+            "bayes_risk_a": 5.296900394968773e-07,
+            "bayes_risk_b": 3.4232740608874934e-07,
+            "minimax_rel_excess_pct": 13.69912678903804,
+            "n_reversing_records": 14
+          },
+          {
+            "c_data": 3.0,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.00030000000000000003,
+            "bayes_risk_a": 7.794381116088545e-07,
+            "bayes_risk_b": 5.621559528989906e-07,
+            "minimax_rel_excess_pct": 11.86084224187348,
+            "n_reversing_records": 14
+          }
+        ]
+      },
+      "surf9_K2": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "p": 0.0001,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "c_data": 0.0,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.0,
+            "bayes_risk_a": 1.099002232107793e-06,
+            "bayes_risk_b": 3.9477654778519167e-07,
+            "minimax_rel_excess_pct": 14.2672395660565,
+            "n_reversing_records": 319
+          },
+          {
+            "c_data": 0.25,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 2.5e-05,
+            "bayes_risk_a": 1.2400404280077382e-06,
+            "bayes_risk_b": 5.258713307032536e-07,
+            "minimax_rel_excess_pct": 13.930800784183377,
+            "n_reversing_records": 322
+          },
+          {
+            "c_data": 0.5,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 5e-05,
+            "bayes_risk_a": 1.4035166086001638e-06,
+            "bayes_risk_b": 6.644488088625167e-07,
+            "minimax_rel_excess_pct": 14.600425936705388,
+            "n_reversing_records": 316
+          },
+          {
+            "c_data": 1.0,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.0001,
+            "bayes_risk_a": 1.7977647062128455e-06,
+            "bayes_risk_b": 9.890094709863462e-07,
+            "minimax_rel_excess_pct": 12.67375823829789,
+            "n_reversing_records": 304
+          },
+          {
+            "c_data": 1.5,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.00015000000000000001,
+            "bayes_risk_a": 2.2717475431921486e-06,
+            "bayes_risk_b": 1.3833499709070551e-06,
+            "minimax_rel_excess_pct": 12.064651627532452,
+            "n_reversing_records": 326
+          },
+          {
+            "c_data": 2.0,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.0002,
+            "bayes_risk_a": 2.8353583612084066e-06,
+            "bayes_risk_b": 1.8624292107416451e-06,
+            "minimax_rel_excess_pct": 10.932659320136063,
+            "n_reversing_records": 340
+          },
+          {
+            "c_data": 3.0,
+            "p": 0.0001,
+            "q_meas": 0.0001,
+            "q_data": 0.00030000000000000003,
+            "bayes_risk_a": 4.231286464206896e-06,
+            "bayes_risk_b": 3.079499097946581e-06,
+            "minimax_rel_excess_pct": 9.195790297843761,
+            "n_reversing_records": 446
+          }
+        ]
+      },
+      "rep5_K2": {
+        "code": "Repetition [[5,1,5]]",
+        "K": 2,
+        "p": 0.002,
+        "v_B": 0.85,
+        "rows": [
+          {
+            "c_data": 0.0,
+            "p": 0.002,
+            "q_meas": 0.002,
+            "q_data": 0.0,
+            "bayes_risk_a": 8.799506077128427e-07,
+            "bayes_risk_b": 1.342615387756041e-07,
+            "minimax_rel_excess_pct": 5.252252918278168,
+            "n_reversing_records": 892
+          },
+          {
+            "c_data": 0.25,
+            "p": 0.002,
+            "q_meas": 0.002,
+            "q_data": 0.0005,
+            "bayes_risk_a": 1.0543073672986125e-06,
+            "bayes_risk_b": 2.0555670821043037e-07,
+            "minimax_rel_excess_pct": 11.390597125788632,
+            "n_reversing_records": 932
+          },
+          {
+            "c_data": 0.5,
+            "p": 0.002,
+            "q_meas": 0.002,
+            "q_data": 0.001,
+            "bayes_risk_a": 1.2788095558047274e-06,
+            "bayes_risk_b": 3.147281737447827e-07,
+            "minimax_rel_excess_pct": 16.911432003387887,
+            "n_reversing_records": 938
+          },
+          {
+            "c_data": 1.0,
+            "p": 0.002,
+            "q_meas": 0.002,
+            "q_data": 0.002,
+            "bayes_risk_a": 1.892804789904723e-06,
+            "bayes_risk_b": 6.550037990882274e-07,
+            "minimax_rel_excess_pct": 20.146893096085723,
+            "n_reversing_records": 836
+          },
+          {
+            "c_data": 1.5,
+            "p": 0.002,
+            "q_meas": 0.002,
+            "q_data": 0.003,
+            "bayes_risk_a": 2.7831842769332482e-06,
+            "bayes_risk_b": 1.165469404429409e-06,
+            "minimax_rel_excess_pct": 21.98572085114341,
+            "n_reversing_records": 846
+          },
+          {
+            "c_data": 2.0,
+            "p": 0.002,
+            "q_meas": 0.002,
+            "q_data": 0.004,
+            "bayes_risk_a": 4.011192253683404e-06,
+            "bayes_risk_b": 1.9221719711470797e-06,
+            "minimax_rel_excess_pct": 22.213071590170447,
+            "n_reversing_records": 851
+          },
+          {
+            "c_data": 3.0,
+            "p": 0.002,
+            "q_meas": 0.002,
+            "q_data": 0.006,
+            "bayes_risk_a": 7.706847857669175e-06,
+            "bayes_risk_b": 4.443318707636479e-06,
+            "minimax_rel_excess_pct": 20.38976450942607,
+            "n_reversing_records": 852
+          }
+        ]
+      }
+    }
+  },
+  "part_c_spatially_correlated_and_combined": {
+    "effective_distances": {
+      "rep3_adj": 2,
+      "rep5_adj": 3,
+      "surf9_row_parallel": 2,
+      "surf9_col_perpendicular": 3,
+      "surf9_all_adj": 2
+    },
+    "regimes": {
+      "surf9_ideal": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "bayes_risk_a": 0.005136532079691225,
+            "bayes_risk_b": 0.002161074740382296,
+            "minimax_rel_excess_pct": 19.2207631926855,
+            "n_reversing_records": 1390
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "bayes_risk_a": 0.000478985204336424,
+            "bayes_risk_b": 0.00020007868579630106,
+            "minimax_rel_excess_pct": 20.546140167141054,
+            "n_reversing_records": 1182
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "bayes_risk_a": 5.3741381244587494e-05,
+            "bayes_risk_b": 2.2410107160975024e-05,
+            "minimax_rel_excess_pct": 20.989072852498115,
+            "n_reversing_records": 742
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "bayes_risk_a": 4.853028942153337e-06,
+            "bayes_risk_b": 2.0225708682319876e-06,
+            "minimax_rel_excess_pct": 21.145096848946437,
+            "n_reversing_records": 514
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 5.397419344799204e-07,
+            "bayes_risk_b": 2.2491000850610732e-07,
+            "minimax_rel_excess_pct": 21.189770416304672,
+            "n_reversing_records": 178
+          }
+        ]
+      },
+      "surf9_noisy_q1p": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "bayes_risk_a": 0.01002649477860873,
+            "bayes_risk_b": 0.003731381315226434,
+            "minimax_rel_excess_pct": 12.590958434544364,
+            "n_reversing_records": 1394
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "bayes_risk_a": 0.0009632468445297526,
+            "bayes_risk_b": 0.00034950555866641864,
+            "minimax_rel_excess_pct": 13.74500519875905,
+            "n_reversing_records": 1394
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "bayes_risk_a": 0.00010900435975924605,
+            "bayes_risk_b": 3.927699650307925e-05,
+            "minimax_rel_excess_pct": 14.10238663394633,
+            "n_reversing_records": 1205
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "bayes_risk_a": 9.873073054111892e-06,
+            "bayes_risk_b": 3.5489695272561406e-06,
+            "minimax_rel_excess_pct": 14.230384247741569,
+            "n_reversing_records": 815
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "bayes_risk_a": 1.099002232107793e-06,
+            "bayes_risk_b": 3.9477654778519167e-07,
+            "minimax_rel_excess_pct": 14.2672395660565,
+            "n_reversing_records": 319
+          }
+        ]
+      },
+      "surf9_weak_p25": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "bayes_risk_a": 0.005311259905937393,
+            "bayes_risk_b": 0.002337837176440094,
+            "minimax_rel_excess_pct": 18.103873355711602,
+            "n_reversing_records": 1408
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "bayes_risk_a": 0.0004877953438728877,
+            "bayes_risk_b": 0.00020891000026301842,
+            "minimax_rel_excess_pct": 19.953532332971477,
+            "n_reversing_records": 1220
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "bayes_risk_a": 5.430934090511208e-05,
+            "bayes_risk_b": 2.2978460728628747e-05,
+            "minimax_rel_excess_pct": 20.633851846633274,
+            "n_reversing_records": 746
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "bayes_risk_a": 4.881070177376046e-06,
+            "bayes_risk_b": 2.0506176167112145e-06,
+            "minimax_rel_excess_pct": 20.94731002358452,
+            "n_reversing_records": 498
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 5.415415469389728e-07,
+            "bayes_risk_b": 2.2670974053617954e-07,
+            "minimax_rel_excess_pct": 21.074840476256828,
+            "n_reversing_records": 178
+          }
+        ]
+      },
+      "surf9_quad_all_c2_1": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "bayes_risk_a": 0.006881064347002308,
+            "bayes_risk_b": 0.003921375097028945,
+            "minimax_rel_excess_pct": 12.340471601168742,
+            "n_reversing_records": 1248
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "bayes_risk_a": 0.0006398115940017268,
+            "bayes_risk_b": 0.0003611563697036857,
+            "minimax_rel_excess_pct": 13.303545651400354,
+            "n_reversing_records": 1128
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "bayes_risk_a": 7.170153773761179e-05,
+            "bayes_risk_b": 4.037758909813949e-05,
+            "minimax_rel_excess_pct": 13.58425118887386,
+            "n_reversing_records": 768
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "bayes_risk_a": 6.471987950118496e-06,
+            "bayes_risk_b": 3.641708559043444e-06,
+            "minimax_rel_excess_pct": 13.683057186258656,
+            "n_reversing_records": 466
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 7.197037493744673e-07,
+            "bayes_risk_b": 4.0487823727008987e-07,
+            "minimax_rel_excess_pct": 13.71134076568914,
+            "n_reversing_records": 170
+          }
+        ]
+      },
+      "surf9_quad_all_c2_5": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "bayes_risk_a": 0.01379973707894011,
+            "bayes_risk_b": 0.010892568535382341,
+            "minimax_rel_excess_pct": 4.8841472359026294,
+            "n_reversing_records": 1294
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "bayes_risk_a": 0.0012826153444680521,
+            "bayes_risk_b": 0.0010046902353334497,
+            "minimax_rel_excess_pct": 5.444429640644092,
+            "n_reversing_records": 1172
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "bayes_risk_a": 0.00014353591041371683,
+            "bayes_risk_b": 0.0001122303890566112,
+            "minimax_rel_excess_pct": 5.608826882392667,
+            "n_reversing_records": 850
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "bayes_risk_a": 1.2947773177507393e-05,
+            "bayes_risk_b": 1.0117907867090992e-05,
+            "minimax_rel_excess_pct": 5.66638866954097,
+            "n_reversing_records": 454
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 1.4395503799002896e-06,
+            "bayes_risk_b": 1.1247393130187078e-06,
+            "minimax_rel_excess_pct": 5.682834656023808,
+            "n_reversing_records": 190
+          }
+        ]
+      },
+      "surf9_lin_perp_c2_1": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "bayes_risk_a": 0.007577658745236082,
+            "bayes_risk_b": 0.0031233948849855864,
+            "minimax_rel_excess_pct": 12.968310666750346,
+            "n_reversing_records": 1265
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "bayes_risk_a": 0.0007151135201702852,
+            "bayes_risk_b": 0.00028988407110042136,
+            "minimax_rel_excess_pct": 13.920552178827029,
+            "n_reversing_records": 1257
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "bayes_risk_a": 8.048850097241989e-05,
+            "bayes_risk_b": 3.248662594745877e-05,
+            "minimax_rel_excess_pct": 14.21142622173008,
+            "n_reversing_records": 1098
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "bayes_risk_a": 7.2762176835938774e-06,
+            "bayes_risk_b": 2.932515648645939e-06,
+            "minimax_rel_excess_pct": 14.314560020359762,
+            "n_reversing_records": 704
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 8.094898445998311e-07,
+            "bayes_risk_b": 3.2611170730501016e-07,
+            "minimax_rel_excess_pct": 14.344155873435946,
+            "n_reversing_records": 208
+          }
+        ]
+      },
+      "surf9_lin_perp_c2_5": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "bayes_risk_a": 0.007600046850525732,
+            "bayes_risk_b": 0.003195671858628568,
+            "minimax_rel_excess_pct": 15.621830768057121,
+            "n_reversing_records": 1524
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "bayes_risk_a": 0.0007157383286718888,
+            "bayes_risk_b": 0.00029441069476576764,
+            "minimax_rel_excess_pct": 14.493251812512254,
+            "n_reversing_records": 1302
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "bayes_risk_a": 8.050708310658461e-05,
+            "bayes_risk_b": 3.266583486993824e-05,
+            "minimax_rel_excess_pct": 14.409199087827046,
+            "n_reversing_records": 1253
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "bayes_risk_a": 7.276671196043694e-06,
+            "bayes_risk_b": 2.9374641825619108e-06,
+            "minimax_rel_excess_pct": 14.374590498752632,
+            "n_reversing_records": 816
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 8.095061126978109e-07,
+            "bayes_risk_b": 3.2629613200274576e-07,
+            "minimax_rel_excess_pct": 14.364238065908852,
+            "n_reversing_records": 504
+          }
+        ]
+      },
+      "surf9_lin_par_c2_1": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "bayes_risk_a": 0.15157980425207862,
+            "bayes_risk_b": 0.08427168496545079,
+            "minimax_rel_excess_pct": 0.5422308041524518,
+            "n_reversing_records": 1861
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "bayes_risk_a": 0.051234632659170165,
+            "bayes_risk_b": 0.026481149266246784,
+            "minimax_rel_excess_pct": 0.1883075473739121,
+            "n_reversing_records": 1255
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "bayes_risk_a": 0.017685639268201214,
+            "bayes_risk_b": 0.00894227917924062,
+            "minimax_rel_excess_pct": 0.06535209786494127,
+            "n_reversing_records": 668
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "bayes_risk_a": 0.005371478839939492,
+            "bayes_risk_b": 0.0026948032479351403,
+            "minimax_rel_excess_pct": 0.01988120628767465,
+            "n_reversing_records": 334
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 0.00179682366690459,
+            "bayes_risk_b": 0.0008994225272731526,
+            "minimax_rel_excess_pct": 0.006653452320061122,
+            "n_reversing_records": 88
+          }
+        ]
+      },
+      "surf9_combined_q1p_quad5": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "bayes_risk_a": 0.01843479833853723,
+            "bayes_risk_b": 0.0121912290633861,
+            "minimax_rel_excess_pct": 5.210726985094213,
+            "n_reversing_records": 1123
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "bayes_risk_a": 0.0017603811897669575,
+            "bayes_risk_b": 0.0011461080812573687,
+            "minimax_rel_excess_pct": 5.684336675525136,
+            "n_reversing_records": 1099
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "bayes_risk_a": 0.00019856385942074173,
+            "bayes_risk_b": 0.0001287929828824863,
+            "minimax_rel_excess_pct": 5.81710088289063,
+            "n_reversing_records": 993
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "bayes_risk_a": 1.796152827160391e-05,
+            "bayes_risk_b": 1.1636015936233868e-05,
+            "minimax_rel_excess_pct": 5.862868977417104,
+            "n_reversing_records": 669
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "bayes_risk_a": 1.9985783668019508e-06,
+            "bayes_risk_b": 1.2942980007757399e-06,
+            "minimax_rel_excess_pct": 5.875867441289607,
+            "n_reversing_records": 313
+          }
+        ]
+      },
+      "surf9_combined_q1p_linperp1": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "bayes_risk_a": 0.012453696729825436,
+            "bayes_risk_b": 0.004791798910739775,
+            "minimax_rel_excess_pct": 10.07969044043406,
+            "n_reversing_records": 973
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "bayes_risk_a": 0.001199394391999009,
+            "bayes_risk_b": 0.00044256664198438767,
+            "minimax_rel_excess_pct": 11.001563474361905,
+            "n_reversing_records": 937
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "bayes_risk_a": 0.00013575698293866179,
+            "bayes_risk_b": 4.948055742615143e-05,
+            "minimax_rel_excess_pct": 11.284430915299119,
+            "n_reversing_records": 919
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "bayes_risk_a": 1.2296457383209614e-05,
+            "bayes_risk_b": 4.4624049211350325e-06,
+            "minimax_rel_excess_pct": 11.385157217020014,
+            "n_reversing_records": 768
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "bayes_risk_a": 1.3687578900301034e-06,
+            "bayes_risk_b": 4.961081732091088e-07,
+            "minimax_rel_excess_pct": 11.414083869401972,
+            "n_reversing_records": 324
+          }
+        ]
+      },
+      "surf9_combined_q1p_linperp5": {
+        "code": "Rotated surface [[9,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "bayes_risk_a": 0.013109684230999341,
+            "bayes_risk_b": 0.005183930115569835,
+            "minimax_rel_excess_pct": 11.81111305327906,
+            "n_reversing_records": 864
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "bayes_risk_a": 0.0012224253730825918,
+            "bayes_risk_b": 0.0004599090077015422,
+            "minimax_rel_excess_pct": 11.48347681390016,
+            "n_reversing_records": 854
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "bayes_risk_a": 0.00013664375020450148,
+            "bayes_risk_b": 5.017521430017435e-05,
+            "minimax_rel_excess_pct": 11.472962350387247,
+            "n_reversing_records": 851
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "bayes_risk_a": 1.2320654228958894e-05,
+            "bayes_risk_b": 4.481662585487101e-06,
+            "minimax_rel_excess_pct": 11.442724563794709,
+            "n_reversing_records": 782
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "bayes_risk_a": 1.3696566317777936e-06,
+            "bayes_risk_b": 4.968261066995439e-07,
+            "minimax_rel_excess_pct": 11.43337122459542,
+            "n_reversing_records": 574
+          }
+        ]
+      },
+      "rep3_quad_adj_c2_5": {
+        "code": "Repetition [[3,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "bayes_risk_a": 0.0037757658659537396,
+            "bayes_risk_b": 0.003292708561850821,
+            "minimax_rel_excess_pct": 3.422333105491792,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "bayes_risk_a": 0.0003477614316209632,
+            "bayes_risk_b": 0.00030161657069915915,
+            "minimax_rel_excess_pct": 3.8801514908933408,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "bayes_risk_a": 3.888134367191487e-05,
+            "bayes_risk_b": 3.3671949757452246e-05,
+            "minimax_rel_excess_pct": 4.014150087548767,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "bayes_risk_a": 3.5068086630118955e-06,
+            "bayes_risk_b": 3.0354018524247905e-06,
+            "minimax_rel_excess_pct": 4.061355030864449,
+            "n_reversing_records": 6
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 3.898819334047232e-07,
+            "bayes_risk_b": 3.3742238791933943e-07,
+            "minimax_rel_excess_pct": 4.074870531673415,
+            "n_reversing_records": 6
+          }
+        ]
+      },
+      "rep3_lin_adj_c2_1": {
+        "code": "Repetition [[3,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.0,
+            "bayes_risk_a": 0.056711631952800046,
+            "bayes_risk_b": 0.029532345816600136,
+            "minimax_rel_excess_pct": 0.6396488512416377,
+            "n_reversing_records": 28
+          },
+          {
+            "p": 0.003,
+            "q": 0.0,
+            "bayes_risk_a": 0.017697058638065588,
+            "bayes_risk_b": 0.00895822934594126,
+            "minimax_rel_excess_pct": 0.19759022265097476,
+            "n_reversing_records": 28
+          },
+          {
+            "p": 0.001,
+            "q": 0.0,
+            "bayes_risk_a": 0.005966113760321523,
+            "bayes_risk_b": 0.0029953695352948895,
+            "minimax_rel_excess_pct": 0.06639963477283972,
+            "n_reversing_records": 28
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0,
+            "bayes_risk_a": 0.001796943076057489,
+            "bayes_risk_b": 0.0008995836017866576,
+            "minimax_rel_excess_pct": 0.019975989992314352,
+            "n_reversing_records": 28
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0,
+            "bayes_risk_a": 0.0005996601139754976,
+            "bayes_risk_b": 0.00029995374450308976,
+            "minimax_rel_excess_pct": 0.006663999718371158,
+            "n_reversing_records": 16
+          }
+        ]
+      },
+      "rep3_combined_q1p_quad5": {
+        "code": "Repetition [[3,1,3]]",
+        "K": 2,
+        "v_B": 0.75,
+        "rows": [
+          {
+            "p": 0.01,
+            "q": 0.01,
+            "bayes_risk_a": 0.0049043746019998835,
+            "bayes_risk_b": 0.0035618648117674567,
+            "minimax_rel_excess_pct": 3.0172471587933565,
+            "n_reversing_records": 14
+          },
+          {
+            "p": 0.003,
+            "q": 0.003,
+            "bayes_risk_a": 0.0004538592630485283,
+            "bayes_risk_b": 0.00032777252362437004,
+            "minimax_rel_excess_pct": 3.3899014536865058,
+            "n_reversing_records": 14
+          },
+          {
+            "p": 0.001,
+            "q": 0.001,
+            "bayes_risk_a": 5.081119026206782e-05,
+            "bayes_risk_b": 3.6640570949542095e-05,
+            "minimax_rel_excess_pct": 3.5018651526075946,
+            "n_reversing_records": 14
+          },
+          {
+            "p": 0.0003,
+            "q": 0.0003,
+            "bayes_risk_a": 4.584917411620815e-06,
+            "bayes_risk_b": 3.3045535150488803e-06,
+            "minimax_rel_excess_pct": 3.541602606116929,
+            "n_reversing_records": 14
+          },
+          {
+            "p": 0.0001,
+            "q": 0.0001,
+            "bayes_risk_a": 5.098119175706017e-07,
+            "bayes_risk_b": 3.6739095621296514e-07,
+            "minimax_rel_excess_pct": 3.553007897991625,
+            "n_reversing_records": 14
+          }
+        ]
+      },
+      "rep5_ideal": {
+        "code": "Repetition [[5,1,5]]",
+        "K": 2,
+        "v_B": 0.85,
+        "rows": [
+          {
+            "p": 0.005,
+            "q": 0.0,
+            "bayes_risk_a": 3.6723648251246743e-06,
+            "bayes_risk_b": 1.2597291635385588e-06,
+            "minimax_rel_excess_pct": 8.828215630482179,
+            "n_reversing_records": 90
+          },
+          {
+            "p": 0.002,
+            "q": 0.0,
+            "bayes_risk_a": 2.3800503878845802e-07,
+            "bayes_risk_b": 8.154287600703469e-08,
+            "minimax_rel_excess_pct": 8.80943955995845,
+            "n_reversing_records": 90
+          }
+        ]
+      },
+      "rep5_quad_adj_c2_2": {
+        "code": "Repetition [[5,1,5]]",
+        "K": 2,
+        "v_B": 0.85,
+        "rows": [
+          {
+            "p": 0.005,
+            "q": 0.0,
+            "bayes_risk_a": 1.252168423204747e-05,
+            "bayes_risk_b": 5.611363160240579e-06,
+            "minimax_rel_excess_pct": 24.259596677571384,
+            "n_reversing_records": 884
+          },
+          {
+            "p": 0.002,
+            "q": 0.0,
+            "bayes_risk_a": 8.101201621757426e-07,
+            "bayes_risk_b": 3.608913660135826e-07,
+            "minimax_rel_excess_pct": 24.501094476189024,
+            "n_reversing_records": 482
+          }
+        ]
+      },
+      "rep5_combined_q1p_quad2": {
+        "code": "Repetition [[5,1,5]]",
+        "K": 2,
+        "v_B": 0.85,
+        "rows": [
+          {
+            "p": 0.005,
+            "q": 0.005,
+            "bayes_risk_a": 3.047555993651585e-05,
+            "bayes_risk_b": 1.0909726202879e-05,
+            "minimax_rel_excess_pct": 11.866943473445346,
+            "n_reversing_records": 931
+          },
+          {
+            "p": 0.002,
+            "q": 0.002,
+            "bayes_risk_a": 1.9613765138704053e-06,
+            "bayes_risk_b": 6.955342853887103e-07,
+            "minimax_rel_excess_pct": 12.11346398635516,
+            "n_reversing_records": 846
+          }
+        ]
+      },
+      "rep5_lin_adj_c2_1": {
+        "code": "Repetition [[5,1,5]]",
+        "K": 2,
+        "v_B": 0.85,
+        "rows": [
+          {
+            "p": 0.005,
+            "q": 0.0,
+            "bayes_risk_a": 0.0010281377200673791,
+            "bayes_risk_b": 0.0006012417459760888,
+            "minimax_rel_excess_pct": 14.99841222604851,
+            "n_reversing_records": 1057
+          },
+          {
+            "p": 0.002,
+            "q": 0.0,
+            "bayes_risk_a": 0.0001666144167742356,
+            "bayes_risk_b": 9.689298965376292e-05,
+            "minimax_rel_excess_pct": 15.375981464210268,
+            "n_reversing_records": 822
+          }
+        ]
+      }
+    }
+  },
+  "part_d_css_noisy_witness_invariants": [
+    {
+      "name": "Repetition [[3,1,3]]",
+      "n": 3,
+      "k": 1,
+      "r_z": 2,
+      "d_x": 3,
+      "m": 1,
+      "N0": 1,
+      "N_lbar": 2,
+      "v_star": 0.3333333333333333,
+      "s1": [
+        0
+      ],
+      "s2": [
+        1
+      ],
+      "n_weight_m_rivals": 1,
+      "mu_min": 1,
+      "by_horizon": {
+        "2": {
+          "K": 2,
+          "total_min_flips": 2,
+          "Q_ro_0": 1,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            1
+          ],
+          "kappa_c": 1.0
+        },
+        "3": {
+          "K": 3,
+          "total_min_flips": 3,
+          "Q_ro_0": 1,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            1
+          ],
+          "kappa_c": 1.0
+        },
+        "4": {
+          "K": 4,
+          "total_min_flips": 4,
+          "Q_ro_0": 1,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            1
+          ],
+          "kappa_c": 1.0
+        }
+      }
+    },
+    {
+      "name": "Repetition [[5,1,5]]",
+      "n": 5,
+      "k": 1,
+      "r_z": 4,
+      "d_x": 5,
+      "m": 2,
+      "N0": 1,
+      "N_lbar": 1,
+      "v_star": 0.5,
+      "s1": [
+        0,
+        1
+      ],
+      "s2": [
+        2
+      ],
+      "n_weight_m_rivals": 1,
+      "mu_min": 1,
+      "by_horizon": {
+        "2": {
+          "K": 2,
+          "total_min_flips": 2,
+          "Q_ro_0": 1,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            0,
+            1
+          ],
+          "kappa_c": 1.0
+        },
+        "3": {
+          "K": 3,
+          "total_min_flips": 3,
+          "Q_ro_0": 1,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            0,
+            1
+          ],
+          "kappa_c": 1.0
+        },
+        "4": {
+          "K": 4,
+          "total_min_flips": 4,
+          "Q_ro_0": 1,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            0,
+            1
+          ],
+          "kappa_c": 1.0
+        }
+      }
+    },
+    {
+      "name": "Steane [[7,1,3]]",
+      "n": 7,
+      "k": 1,
+      "r_z": 3,
+      "d_x": 3,
+      "m": 1,
+      "N0": 1,
+      "N_lbar": 2,
+      "v_star": 0.3333333333333333,
+      "s1": [
+        0
+      ],
+      "s2": [
+        1
+      ],
+      "n_weight_m_rivals": 1,
+      "mu_min": 1,
+      "by_horizon": {
+        "2": {
+          "K": 2,
+          "total_min_flips": 2,
+          "Q_ro_0": 3,
+          "Q_ro_poly_in_1_minus_v": [
+            1,
+            2
+          ],
+          "kappa_c": 0.3333333333333333
+        },
+        "3": {
+          "K": 3,
+          "total_min_flips": 3,
+          "Q_ro_0": 4,
+          "Q_ro_poly_in_1_minus_v": [
+            2,
+            2
+          ],
+          "kappa_c": 0.25
+        },
+        "4": {
+          "K": 4,
+          "total_min_flips": 4,
+          "Q_ro_0": 5,
+          "Q_ro_poly_in_1_minus_v": [
+            3,
+            2
+          ],
+          "kappa_c": 0.2
+        }
+      }
+    },
+    {
+      "name": "Shor [[9,1,3]] (X-fault sector)",
+      "n": 9,
+      "k": 1,
+      "r_z": 6,
+      "d_x": 3,
+      "m": 1,
+      "N0": 1,
+      "N_lbar": 2,
+      "v_star": 0.3333333333333333,
+      "s1": [
+        0
+      ],
+      "s2": [
+        1
+      ],
+      "n_weight_m_rivals": 1,
+      "mu_min": 1,
+      "by_horizon": {
+        "2": {
+          "K": 2,
+          "total_min_flips": 2,
+          "Q_ro_0": 1,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            1
+          ],
+          "kappa_c": 1.0
+        },
+        "3": {
+          "K": 3,
+          "total_min_flips": 3,
+          "Q_ro_0": 1,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            1
+          ],
+          "kappa_c": 1.0
+        },
+        "4": {
+          "K": 4,
+          "total_min_flips": 4,
+          "Q_ro_0": 1,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            1
+          ],
+          "kappa_c": 1.0
+        }
+      }
+    },
+    {
+      "name": "Shor [[9,1,3]] (Z-fault sector, deg.)",
+      "n": 9,
+      "k": 1,
+      "r_z": 2,
+      "d_x": 3,
+      "m": 1,
+      "N0": 9,
+      "N_lbar": 18,
+      "v_star": 0.3333333333333333,
+      "s1": [
+        0
+      ],
+      "s2": [
+        3
+      ],
+      "n_weight_m_rivals": 3,
+      "mu_min": 1,
+      "by_horizon": {
+        "2": {
+          "K": 2,
+          "total_min_flips": 2,
+          "Q_ro_0": 3,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            3
+          ],
+          "kappa_c": 3.0
+        },
+        "3": {
+          "K": 3,
+          "total_min_flips": 3,
+          "Q_ro_0": 3,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            3
+          ],
+          "kappa_c": 3.0
+        },
+        "4": {
+          "K": 4,
+          "total_min_flips": 4,
+          "Q_ro_0": 3,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            3
+          ],
+          "kappa_c": 3.0
+        }
+      }
+    },
+    {
+      "name": "Rotated surface [[9,1,3]]",
+      "n": 9,
+      "k": 1,
+      "r_z": 4,
+      "d_x": 3,
+      "m": 1,
+      "N0": 1,
+      "N_lbar": 4,
+      "v_star": 0.2,
+      "s1": [
+        0
+      ],
+      "s2": [
+        1
+      ],
+      "n_weight_m_rivals": 2,
+      "mu_min": 1,
+      "by_horizon": {
+        "2": {
+          "K": 2,
+          "total_min_flips": 2,
+          "Q_ro_0": 2,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            2
+          ],
+          "kappa_c": 0.5
+        },
+        "3": {
+          "K": 3,
+          "total_min_flips": 3,
+          "Q_ro_0": 2,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            2
+          ],
+          "kappa_c": 0.5
+        },
+        "4": {
+          "K": 4,
+          "total_min_flips": 4,
+          "Q_ro_0": 2,
+          "Q_ro_poly_in_1_minus_v": [
+            0,
+            2
+          ],
+          "kappa_c": 0.5
+        }
+      }
+    },
+    {
+      "name": "Toric [[18,2,3]]",
+      "n": 18,
+      "k": 2,
+      "r_z": 9,
+      "d_x": 3,
+      "m": 1,
+      "N0": 1,
+      "N_lbar": 2,
+      "v_star": 0.3333333333333333,
+      "s1": [
+        0
+      ],
+      "s2": [
+        1
+      ],
+      "n_weight_m_rivals": 1,
+      "mu_min": 2,
+      "by_horizon": {
+        "2": {
+          "K": 2,
+          "total_min_flips": 4,
+          "Q_ro_0": 3,
+          "Q_ro_poly_in_1_minus_v": [
+            1,
+            2
+          ],
+          "kappa_c": 0.3333333333333333
+        },
+        "3": {
+          "K": 3,
+          "total_min_flips": 6,
+          "Q_ro_0": 4,
+          "Q_ro_poly_in_1_minus_v": [
+            2,
+            2
+          ],
+          "kappa_c": 0.25
+        },
+        "4": {
+          "K": 4,
+          "total_min_flips": 8,
+          "Q_ro_0": 5,
+          "Q_ro_poly_in_1_minus_v": [
+            3,
+            2
+          ],
+          "kappa_c": 0.2
+        }
+      }
+    }
+  ]
+}

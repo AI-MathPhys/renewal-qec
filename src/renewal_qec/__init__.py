@@ -5,8 +5,9 @@ Modular Python library accompanying:
 (Aurélien Pélissier, 2026).
 
 Core pure-NumPy/SciPy modules (always available):
-  - ``renewal_qec.exact``: exact rational verification of analytical results (Theorem 1, Corollary S1, Propositions S1-S2, Theorems S1-S2).
+  - ``renewal_qec.exact``: exact rational verification of analytical results (Theorem 1, Corollary S1, Propositions S1-S2, Theorems S1 & S3).
   - ``renewal_qec.css``: arbitrary-rate CSS & quantum LDPC code verification (Theorem 2, Corollary S2).
+  - ``renewal_qec.noisy_correlated``: exact FWHT noisy-syndrome and spatially correlated extensions (Theorems S6-S7, Corollary S3, Proposition S4).
   - ``renewal_qec.models``: stationary renewal laws, EdgeHMM, BlockHMM, exact Markov-k surrogates.
   - ``renewal_qec.calibration``: syndrome-only overlap estimation, variable-horizon repetition likelihoods & 64-bin MLE.
   - ``renewal_qec.decision_risk``: posterior-optimal recovery, exact Bayes regret, risk matrices & worst-case bounds.
@@ -136,6 +137,13 @@ from .models import (
     stationary_age,
     stationary_distribution,
 )
+from .noisy_correlated import (
+    effective_hyperedge_distance,
+    exact_css_noisy_correlated_cosets,
+    exact_minimax_relative_risk,
+    logical_z_basis,
+    noisy_witness_invariants,
+)
 from .scaling import (
     bootstrap_fss,
     bootstrap_lambda_crossing,
@@ -209,11 +217,14 @@ __all__ = [
     "clopper_pearson_ci",
     "cross_check_moments",
     "download_zenodo_archive",
+    "effective_hyperedge_distance",
     "encode_general",
     "evaluate_detector_logloss",
     "exact_64bin_probs",
+    "exact_css_noisy_correlated_cosets",
     "exact_horizon_k_minimax",
     "exact_mcnemar_z",
+    "exact_minimax_relative_risk",
     "exact_repetition3_cosets",
     "exact_repetition3_syndrome_probs",
     "expand_states",
@@ -234,7 +245,9 @@ __all__ = [
     "lag_k_renewal_hazards",
     "local_from_record",
     "log_lambda_at_rates",
+    "logical_z_basis",
     "markov_surrogate",
+    "noisy_witness_invariants",
     "nonrenewal_witness",
     "outer_margin",
     "pair_discordance",

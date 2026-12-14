@@ -9,7 +9,7 @@
 
 **Renewal Quantum Error Correction (`renewal-qec`)** is a Python library and reproducible research suite investigating the temporal information required for optimal logical recovery in quantum error correction.
 
-Using stationary renewal processes, the accompanying study establishes that finite-horizon calibration can be insufficient for optimal logical recovery: independent stochastic Pauli fault laws with identical finite-window statistics can require different optimal logical corrections on longer syndrome records. Under ideal syndrome extraction, this informational obstruction extends across a broad class of admissible arbitrary-rate CSS codes, including qLDPC codes, with a nonvanishing relative minimax excess risk at arbitrarily low physical fault rates for each fixed admissible code.
+Using stationary renewal processes, the accompanying study establishes that finite-horizon calibration can be insufficient for optimal logical recovery: independent stochastic Pauli fault laws with identical finite-window statistics can require different optimal logical corrections on longer syndrome records. This informational obstruction extends across a broad class of admissible arbitrary-rate CSS codes, including qLDPC codes, with a nonvanishing relative minimax excess risk at arbitrarily low physical fault rates—and persists under imperfect syndrome extraction ($q^K = o(p)$, including proportional $q = cp$, with a sharp collapse at $q^{K\mu_{\min}}/p = \kappa_c$) and spatially correlated background faults (including distance-preserving linear-rate correlated pairs).
 
 The library provides exact rational verification of analytical results, machine-checked Lean 4 proofs, syndrome-based temporal calibration, exact Bayesian logical-coset decoding, history-aware surface-code simulations, finite-size scaling analyses, and experimental superconducting-memory diagnostics. Its central objective is to identify which aspects of noise dynamics must be preserved for logical recovery, rather than to establish the universal superiority of a particular decoder or noise representation.
 
@@ -17,7 +17,7 @@ The library provides exact rational verification of analytical results, machine-
   <img src="https://raw.githubusercontent.com/AI-MathPhys/renewal-qec/main/figures/fig1_witness.png" width="94%" alt="Figure 1: Identical local noise statistics can conceal opposite optimal logical recoveries"/>
 </p>
 
-*Figure 1 — Two stationary renewal fault laws on a three-qubit repetition code (**a**) share the exact same fault rate and adjacent-round joint distribution while differing in lag-two recurrence (**b**). Because identical syndrome records can arise from competing parity histories (**c**), the Bayes-optimal logical recovery reverses between the two laws (**d**). All 6 main figures (`fig1`–`fig6`) and 13 supplementary figures (`figS1`–`figS13`) are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/figures) and can be regenerated directly from `results/*.json` via [`scripts/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/scripts).*
+*Figure 1 — Two stationary renewal fault laws on a three-qubit repetition code (**a**) share the exact same fault rate and adjacent-round joint distribution while differing in lag-two recurrence (**b**). Because identical syndrome records can arise from competing parity histories (**c**), the Bayes-optimal logical recovery reverses between the two laws (**d**). All 6 main figures (`fig1`–`fig6`) and 14 supplementary figures (`figS1`–`figS14`) are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/figures) and can be regenerated directly from `results/*.json` via [`scripts/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/scripts).*
 
 > **Accompanying Paper, Formalization & Archival Data**  
 > **Temporal fault memory and the limits of local noise calibration in quantum error correction** — Aurélien Pélissier  
@@ -27,7 +27,7 @@ The library provides exact rational verification of analytical results, machine-
 
 ## What `renewal-qec` Provides
 
-- **Finite-Horizon Non-Identifiability (`exact.py`, `css.py`, `lean/`):** Exact rational verification of analytical results — arbitrary-horizon minimax relative excess risk $\frac{10}{21K - 7}$ (**Theorem 1**), the three-round witness and minimax floor $3809/469476$ (**Corollary S1**), noiseless and noisy-readout identification (**Propositions S1–S2**), two-round switching and finite-sample certified intervals (**Theorems S1 & S3**), and automated GF(2) + Sum-Over-Subsets verification of the arbitrary-rate CSS extension (**Theorem 2** and **Corollary S2**) across 199 single- and multi-logical CSS/qLDPC code sectors. All eight core analytical theorems, propositions, and corollaries are independently machine-checked in Lean 4 under [`lean/`](lean/) with zero `sorry`s.
+- **Finite-Horizon Non-Identifiability (`exact.py`, `css.py`, `noisy_correlated.py`, `lean/`):** Exact rational verification of analytical results — arbitrary-horizon minimax relative excess risk $\frac{10}{21K - 7}$ (**Theorem 1**), the three-round witness and minimax floor $3809/469476$ (**Corollary S1**), noiseless and noisy-readout identification (**Propositions S1–S2**), two-round switching and finite-sample certified intervals (**Theorems S1 & S3**), automated GF(2) + Sum-Over-Subsets verification of the arbitrary-rate CSS extension (**Theorem 2** and **Corollary S2**) across 199 single- and multi-logical CSS/qLDPC code sectors, and exact MacWilliams FWHT verification of robustness to imperfect syndrome extraction and spatially correlated background faults (**Theorems S6–S7**, **Corollary S3**, **Remark S1**, **Proposition S4**). All eight core ideal-syndrome analytical theorems, propositions, and corollaries are independently machine-checked in Lean 4 under [`lean/`](lean/) with zero `sorry`s.
 - **Temporal Models & Syndrome Calibration (`models.py`, `calibration.py`):** Stationary renewal and hidden-Markov fault models, exact stationary Markov-$k$ surrogates that preserve $(k+1)$-round joint distributions while removing longer conditional memory, and 64-bin full-likelihood / overlap calibration under unknown readout noise.
 - **Exact & History-Aware Surface-Code Decoding (`exact_bayes.py`, `fast_exchange.py`):** Zero-variance exact Bayesian logical-coset decoding on small rotated surface codes via MacWilliams Walsh-Hadamard duality, alongside a vectorized two-pass density-ratio belief-propagation + PyMatching engine for controlled distance-scaling studies.
 - **Threshold Scaling & Hardware Diagnostics (`scaling.py`, `hardware.py`, `stats.py`):** Binomial-MLE finite-size scaling (FSS) collapse with paired joint-shot bootstrap ratios, error-suppression factor ($\Lambda$) estimation, stratified block-bootstrap inference, elapsed-age detector forecasting, Spitz lag inversion, and sequential rate tracking using preceding records in file order (noting that physical acquisition chronology is not independently established in the Google public superconducting hardware archives).
@@ -94,7 +94,7 @@ renewal-qec check-css --code toric --param 3     # Theorem 2 & Corollary S2 on c
 
 ## Reproducing the Paper
 
-See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for a complete mapping of every manuscript theorem, main figure (`Fig. 1`–`Fig. 6`), supplementary figure (`Fig. S1`–`Fig. S13`), main Table 1, and supplementary tables (`Table S1`–`Table S29`) to its script, result archive, and reproduction command.
+See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for a complete mapping of every manuscript theorem, main figure (`Fig. 1`–`Fig. 6`), supplementary figure (`Fig. S1`–`Fig. S14`), main Table 1, and supplementary tables (`Table S1`–`Table S30`) to its script, result archive, and reproduction command.
 
 Compact JSON summaries for every experiment are tracked in `results/`, so `pytest -v` and the figure/table generators run immediately after cloning. To re-aggregate the full per-batch simulation and processed hardware archives (`data/`), safely download and verify the archival dataset from [Zenodo (`10.5281/zenodo.25070104`)](https://doi.org/10.5281/zenodo.25070104) into a dedicated archival directory (which checks checksums and never overwrites tracked manuscript, figure, or result files):
 
@@ -126,10 +126,11 @@ renewal-qec fetch-zenodo --record-id 25070105 --dest data/zenodo --import-data-d
 | [`experiments/17_nested_cross_hardware.py`](experiments/17_nested_cross_hardware.py) | Chronological 40/20/40 nested cross-hardware evaluation, IBM snapshot-level cluster bootstrap, & 9 strictly untouched confirmatory IBM configurations (54 snapshots, 967k test shots; Fig. 6a,e, Table S20) | `python experiments/17_nested_cross_hardware.py --help` |
 | [`experiments/18_rigetti_reset_intervention.py`](experiments/18_rigetti_reset_intervention.py) | Rigetti Ankaa-2 unpaired-between-arms difference-in-differences reset interaction $\Delta_{\mathrm{reset}}(r)$, circuit-native `M(p)` lag-2 readout decomposition, IQ stratification, & true per-shot soft-IQ MWPM control (Fig. 6b–c, Table S21) | `python experiments/18_rigetti_reset_intervention.py --help` |
 | [`experiments/19_conditional_hardware_prediction.py`](experiments/19_conditional_hardware_prediction.py) | Within-vendor, LOPO (8 devices), LOCFO (5 families), & incremental $\Delta R^2$ prediction; Google dynamic phase decomposition; capacity-matched $K\in\{2,4,8\}$ Baum–Welch EM HMM vs. renewal forecasting (Fig. 6d, Fig. S11b,d, Tables S18, S28) | `python experiments/19_conditional_hardware_prediction.py --help` |
+| [`experiments/20_noisy_and_correlated_theory.py`](experiments/20_noisy_and_correlated_theory.py) | Exact MacWilliams FWHT verification of noisy-syndrome extraction ($q=cp$, joint scaling $\kappa=q^{K\mu_{\min}}/p$, fixed-$q$ collapse, terminal readout) & spatially correlated background faults ($d_{\mathrm{eff}}$ geometric dichotomy & combined relaxations; SI Section F, Theorems S6–S7, Corollary S3, Remark S1, Prop. S4, Fig. S14, Table S30) | `python experiments/20_noisy_and_correlated_theory.py --quick` |
 
 ### Figure & Table Generation Pipeline
 
-All 6 main figures, 13 supplementary figures, and quantitative supplementary tables can be regenerated directly from `results/*.json`:
+All 6 main figures, 14 supplementary figures, and quantitative supplementary tables can be regenerated directly from `results/*.json`:
 
 ```bash
 python scripts/make_main_figures.py --out-dir figures_reproduced
@@ -147,12 +148,12 @@ Raw superconducting hardware datasets are hosted publicly on Zenodo: Google Quan
 renewal-qec/
 ├── src/renewal_qec/        # Installable Python library & CLI (including adaptive calibration)
 ├── configs/                # Experiment YAML configurations (adaptive_calibration.yaml)
-├── experiments/            # Reproducible paper experiment scripts (01–19 + witness_tolerance_check.py)
+├── experiments/            # Reproducible paper experiment scripts (01–20 + witness_tolerance_check.py)
 ├── scripts/                # Direct JSON-to-figure and JSON-to-table generators
 ├── lean/                   # Machine-checked Lean 4 formalization of analytical theorems
-├── tests/                  # API, adaptive invariants, archived-result & live regeneration tests
-├── results/                # Compact structured JSON summaries (26 files)
-├── figures/                # All 6 main & 13 supplementary vector PDFs (+ Figure 1 PNG)
+├── tests/                  # API, adaptive, noisy/correlated invariants, archived-result & live regeneration tests
+├── results/                # Compact structured JSON summaries (27 files)
+├── figures/                # All 6 main & 14 supplementary vector PDFs (+ Figure 1 PNG)
 ├── manuscript/             # Compiled manuscript PDF
 ├── REPRODUCIBILITY.md      # Complete figure/table/theorem provenance map
 └── requirements-lock.txt   # Exact pinned environment versions

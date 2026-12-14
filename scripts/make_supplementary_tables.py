@@ -22,6 +22,7 @@ covering the principal numerical tables in the finalized manuscript:
   - Table S23: Experimental Willow hardware subgroup & block-length sensitivity
   - Table S25: Matched 2x2 factorial on 32,768 identical Willow shots
   - Table S28: Conditional cross-hardware prediction (pooled, vendor-demeaned, LOPO, LOCFO)
+  - Table S30: Exact MacWilliams FWHT verification of noisy-syndrome & spatially correlated theory
 """
 
 from __future__ import annotations
@@ -519,6 +520,70 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         "tab:supp_xhw_predictors",
         ["Indicator", "Pooled (best ext.)", "Vendor-demeaned (L2)", "Hold out device (L2)", "Hold out family (L2)"],
         rows_s28,
+    )
+
+    # Table S30: Exact MacWilliams FWHT verification of Theorems S6-S7, Corollary S3, Proposition S4
+    nc = json.loads((results_dir / "noisy_and_correlated_theory.json").read_text())
+    pa = nc["part_a_proportional_noisy_readout"]
+    pb_nc = nc["part_b_joint_scaling_and_disappearance"]
+    pc_nc = nc["part_c_spatially_correlated_and_combined"]["regimes"]
+
+    def _row_by(rows_list: list[dict], key: str, val: float) -> dict:
+        return next(r for r in rows_list if abs(r[key] - val) < 1e-12)
+
+    def _fsci(x: float) -> str:
+        return "0" if x == 0.0 else f"{x:.2e}"
+
+    def _frel(x: float) -> str:
+        return f"{x:.3f}%" if 0.0 < x < 0.1 else f"{x:.2f}%"
+
+    rows_s30: list[list[str]] = []
+    panel_a_specs = [
+        ("Rep. [[3,1,3]]", "Ideal (c=0)", _row_by(pa["rep3_K2"]["by_c"]["0"], "p", 1e-4), "Survives (2/7)"),
+        ("Rep. [[3,1,3]]", "Proportional (c=1)", _row_by(pa["rep3_K2"]["by_c"]["1"], "p", 1e-4), "Survives (10/71)"),
+        ("Rep. [[3,1,3]]", "Proportional (c=10)", _row_by(pa["rep3_K2"]["by_c"]["10"], "p", 1e-4), "Survives (10/71)"),
+        ("Rep. [[3,1,3]]", "Terminal readout (c=1, c_data=3)", _row_by(pb_nc["terminal_data_readout"]["rep3_K2"]["rows"], "c_data", 3.0), "Survives"),
+        ("Steane [[7,1,3]]", "Proportional (c=1)", _row_by(pa["steane_K2"]["by_c"]["1"], "p", 1e-4), "Survives"),
+        ("Surf. [[9,1,3]]", "Ideal (c=0)", _row_by(pa["surf9_K2"]["by_c"]["0"], "p", 1e-4), "Survives"),
+        ("Surf. [[9,1,3]]", "Proportional (c=1)", _row_by(pa["surf9_K2"]["by_c"]["1"], "p", 1e-4), "Survives"),
+        ("Surf. [[9,1,3]]", "Proportional (c=5)", _row_by(pa["surf9_K2"]["by_c"]["5"], "p", 1e-4), "Survives"),
+        ("Surf. [[9,1,3]]", "Terminal readout (c=1, c_data=3)", _row_by(pb_nc["terminal_data_readout"]["surf9_K2"]["rows"], "c_data", 3.0), "Survives"),
+        ("Rep. [[5,1,5]]", "Proportional (c=1)", _row_by(pa["rep5_K2"]["by_c"]["1"], "p", 2e-3), "Survives"),
+    ]
+    panel_b_specs = [
+        ("Rep. [[3,1,3]]", "Subcritical (kappa=0.50)", _row_by(pb_nc["kappa_sweeps"]["rep3_K2"]["rows"], "kappa", 0.5), "Survives (kappa<kappa_c)"),
+        ("Rep. [[3,1,3]]", "Critical (kappa=1.00)", _row_by(pb_nc["kappa_sweeps"]["rep3_K2"]["rows"], "kappa", 1.0), "Disappears (0 rev.)"),
+        ("Rep. [[3,1,3]]", "Fixed q=0.05", _row_by(pb_nc["fixed_q_collapse"]["rep3_K2_q005"]["rows"], "p", 1e-3), "Disappears (0 rev.)"),
+        ("Steane [[7,1,3]]", "Fixed q=0.25", _row_by(pb_nc["fixed_q_collapse"]["steane_K2_q025"]["rows"], "p", 1e-3), "Disappears (0 rev.)"),
+        ("Rep. [[5,1,5]]", "Fixed q=0.25", _row_by(pb_nc["fixed_q_collapse"]["rep5_K2_q025"]["rows"], "p", 1e-3), "Disappears (0 rev.)"),
+        ("Surf. [[9,1,3]]", "Fixed q=0.25", _row_by(pb_nc["fixed_q_collapse"]["surf9_K2_q025"]["rows"], "p", 1e-3), "Disappears (0 rev.)"),
+    ]
+    panel_c_specs = [
+        ("Surf. [[9,1,3]]", "Weak all-adj. (p2=p^2.5)", _row_by(pc_nc["surf9_weak_p25"]["rows"], "p", 1e-4), "Survives (Thm. S7)"),
+        ("Surf. [[9,1,3]]", "Quad. all-adj. (p2=5p^2)", _row_by(pc_nc["surf9_quad_all_c2_5"]["rows"], "p", 1e-4), "Survives (Thm. S7)"),
+        ("Surf. [[9,1,3]]", "Combined (q=p, p2=5p^2)", _row_by(pc_nc["surf9_combined_q1p_quad5"]["rows"], "p", 1e-4), "Survives (Thm. S7)"),
+        ("Surf. [[9,1,3]]", "Linear perp. (p2=p, d_eff=3)", _row_by(pc_nc["surf9_lin_perp_c2_1"]["rows"], "p", 1e-4), "Survives (Prop. S4)"),
+        ("Surf. [[9,1,3]]", "Combined (q=p, perp. p2=p)", _row_by(pc_nc["surf9_combined_q1p_linperp1"]["rows"], "p", 1e-4), "Survives (Prop. S4)"),
+        ("Surf. [[9,1,3]]", "Linear parallel (p2=p, d_eff=2)", _row_by(pc_nc["surf9_lin_par_c2_1"]["rows"], "p", 1e-4), "Collapses (O(p))"),
+        ("Rep. [[5,1,5]]", "Quad. adj. (p2=2p^2)", _row_by(pc_nc["rep5_quad_adj_c2_2"]["rows"], "p", 2e-3), "Survives (Thm. S7)"),
+        ("Rep. [[5,1,5]]", "Combined (q=p, p2=2p^2)", _row_by(pc_nc["rep5_combined_q1p_quad2"]["rows"], "p", 2e-3), "Survives (Thm. S7)"),
+    ]
+    for code_lbl, regime_lbl, r, status in panel_a_specs + panel_b_specs + panel_c_specs:
+        q_val = r.get("q", r.get("q_meas", 0.0))
+        rows_s30.append([
+            code_lbl,
+            regime_lbl,
+            f"{r['p']:g}",
+            _fsci(q_val) if q_val < 0.01 else f"{q_val:g}",
+            _fsci(r["bayes_risk_a"]),
+            _frel(r["minimax_rel_excess_pct"]),
+            status,
+        ])
+    tables["S30"] = (
+        "Exact MacWilliams FWHT verification of Theorems S6-S7, Corollary S3, and Proposition S4 (K=2).",
+        "tab:supp_noisy_corr_theory",
+        ["Code", "Noise regime", "p", "q", "R_A*", "Rel. minimax", "Status"],
+        rows_s30,
     )
     return tables
 

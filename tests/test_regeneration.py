@@ -59,6 +59,17 @@ def test_regenerate_witness_tolerance_quick(tmp_path: Path) -> None:
     assert abs(data["ideal"]["kl_lower_bound_alpha05_beta05"]["Law_A_rounds"] - 26.97) < 0.02
 
 
+def test_regenerate_experiment_20_quick(tmp_path: Path) -> None:
+    out_json = tmp_path / "exp20.json"
+    _run([sys.executable, "experiments/20_noisy_and_correlated_theory.py", "--quick", "--out", str(out_json)])
+    data = json.loads(out_json.read_text(encoding="utf-8"))
+    assert data["metadata"]["fwht_vs_bruteforce_max_err"] < 1e-14
+    assert data["metadata"]["k_round_indistinguishability_max_err"] < 1e-15
+    assert data["part_c_spatially_correlated_and_combined"]["effective_distances"]["surf9_col_perpendicular"] == 3
+    assert data["part_c_spatially_correlated_and_combined"]["effective_distances"]["surf9_row_parallel"] == 2
+    assert len(data["part_d_css_noisy_witness_invariants"]) == 7
+
+
 def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     fig_dir = tmp_path / "figures"
     tab_dir = tmp_path / "tables"
@@ -88,6 +99,7 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
         "figS11_cross_hardware_characterization.pdf",
         "figS12_hardware_transfer.pdf",
         "figS13_experimental_robustness.pdf",
+        "figS14_noisy_and_correlated_theory.pdf",
     ]
     for fname in expected_figs:
         fpath = fig_dir / fname
@@ -95,7 +107,7 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
 
     expected_tables = (
         "S2", "S3", "S4", "S6", "S7", "S8", "S9",
-        "S12", "S13", "S14", "S15", "S17", "S18", "S20", "S21", "S23", "S25", "S28",
+        "S12", "S13", "S14", "S15", "S17", "S18", "S20", "S21", "S23", "S25", "S28", "S30",
     )
     for tid in expected_tables:
         assert (tab_dir / f"table_{tid}.md").is_file()
@@ -104,3 +116,5 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     assert "22.26%" in t6 and "+1.58" in t6 and "+1.55" in t6
     t14 = (tab_dir / "table_S14.md").read_text(encoding="utf-8")
     assert "26.97" in t14 and "63.90" in t14 and "69.86" in t14
+    t30 = (tab_dir / "table_S30.md").read_text(encoding="utf-8")
+    assert "14.08%" in t30 and "11.41%" in t30 and "0.007%" in t30

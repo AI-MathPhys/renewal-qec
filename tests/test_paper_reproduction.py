@@ -342,3 +342,47 @@ def test_consolidation_experiments_15_to_19_results() -> None:
     assert cp["locfo_family_best_ext"]["models"]["univariate_predictive_logloss_gain"]["oof_auroc_gt_0p1pp"] > 0.98
     hmm_wins = sum(1 for row in r19["capacity_matched_hmm_comparison"] if not row["renewal_beats_best_hmm"])
     assert hmm_wins == 4
+
+
+def test_noisy_and_correlated_theory_results() -> None:
+    """SI Section F: Theorems S6-S7, Corollary S3, Remark S1, Proposition S4 (Fig. S14, Table S30)."""
+    d = json.loads((RESULTS / "noisy_and_correlated_theory.json").read_text())
+    meta = d["metadata"]
+    assert meta["fwht_vs_bruteforce_max_err"] < 1e-14
+    assert meta["k_round_indistinguishability_max_err"] < 1e-15
+
+    # Part A: proportional q = c * p plateaus
+    pa = d["part_a_proportional_noisy_readout"]
+    r_rep3_c1 = next(r for r in pa["rep3_K2"]["by_c"]["1"] if abs(r["p"] - 1e-4) < 1e-12)
+    r_surf9_c5 = next(r for r in pa["surf9_K2"]["by_c"]["5"] if abs(r["p"] - 1e-4) < 1e-12)
+    r_steane_c1 = next(r for r in pa["steane_K2"]["by_c"]["1"] if abs(r["p"] - 1e-4) < 1e-12)
+    assert abs(r_rep3_c1["minimax_rel_excess_pct"] - 14.08) < 0.02
+    assert abs(r_surf9_c5["minimax_rel_excess_pct"] - 10.46) < 0.02
+    assert abs(r_steane_c1["minimax_rel_excess_pct"] - 16.46) < 0.02
+
+    # Part B: kappa_c = 1.0 collapse, fixed-q disappearance, and terminal data readout survival
+    pb = d["part_b_joint_scaling_and_disappearance"]
+    k_sub = next(r for r in pb["kappa_sweeps"]["rep3_K2"]["rows"] if abs(r["kappa"] - 0.5) < 1e-12)
+    k_crit = next(r for r in pb["kappa_sweeps"]["rep3_K2"]["rows"] if abs(r["kappa"] - 1.0) < 1e-12)
+    assert abs(k_sub["minimax_rel_excess_pct"] - 6.07) < 0.02
+    assert k_crit["minimax_rel_excess_pct"] == 0.0 and k_crit["n_reversing_records"] == 0
+    for tag in ("rep3_K2_q005", "steane_K2_q025", "rep5_K2_q025", "surf9_K2_q025"):
+        row_1e3 = next(r for r in pb["fixed_q_collapse"][tag]["rows"] if abs(r["p"] - 1e-3) < 1e-12)
+        assert row_1e3["minimax_rel_excess_pct"] == 0.0 and row_1e3["n_reversing_records"] == 0
+    tr_rep3 = next(r for r in pb["terminal_data_readout"]["rep3_K2"]["rows"] if abs(r["c_data"] - 3.0) < 1e-12)
+    assert abs(tr_rep3["minimax_rel_excess_pct"] - 11.86) < 0.02
+
+    # Part C: spatially correlated & combined noise + d_eff dichotomy
+    pc = d["part_c_spatially_correlated_and_combined"]
+    assert pc["effective_distances"]["surf9_col_perpendicular"] == 3
+    assert pc["effective_distances"]["surf9_row_parallel"] == 2
+    r_comb_perp = next(r for r in pc["regimes"]["surf9_combined_q1p_linperp1"]["rows"] if abs(r["p"] - 1e-4) < 1e-12)
+    r_lin_par = next(r for r in pc["regimes"]["surf9_lin_par_c2_1"]["rows"] if abs(r["p"] - 1e-4) < 1e-12)
+    assert abs(r_comb_perp["minimax_rel_excess_pct"] - 11.41) < 0.02
+    assert r_lin_par["minimax_rel_excess_pct"] < 0.01
+
+    # Part D: 7 canonical CSS codes, Toric [[18,2,3]] has mu_min = 2
+    pd_inv = d["part_d_css_noisy_witness_invariants"]
+    assert len(pd_inv) == 7
+    toric = next(item for item in pd_inv if "Toric" in item["name"])
+    assert toric["mu_min"] == 2 and abs(toric["by_horizon"]["2"]["kappa_c"] - 1.0 / 3.0) < 1e-9
