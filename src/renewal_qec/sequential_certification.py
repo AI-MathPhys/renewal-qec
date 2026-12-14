@@ -1,7 +1,8 @@
 """Anytime-valid sequential likelihood-ratio certification for adaptive QEC calibration.
 
-Extends the finite-sample decision certificate of Supplementary Theorem S2 to
-adaptive stopping times via the sequential mixture likelihood-ratio e-process:
+Extends the finite-sample decision certificate of Supplementary Theorem S3 to
+adaptive stopping times (Supplementary Theorem S4) via the sequential mixture
+likelihood-ratio e-process:
 
     E_t(theta) = [sum_j pi_0(j) L_t(theta_j)] / L_t(theta),
 

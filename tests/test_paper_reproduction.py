@@ -283,7 +283,7 @@ def test_consolidation_experiments_15_to_19_results() -> None:
     assert hw15["Google_Willow2026"]["mean_unlabeled_eps10_gain_pp"] == 0.0
     assert hw15["Google_Willow2026"]["mean_unprotected_gain_pp"] < -0.25
 
-    # Experiment 16: Theorem S4 paired vs marginal risk-matrix audit & Theorem S5 KL lower bounds
+    # Experiment 16: Theorem S5 paired vs marginal risk-matrix audit & Theorem S2 KL lower bounds (alpha=beta=0.05)
     r16 = json.loads((RESULTS / "risk_matrix_and_info_bounds.json").read_text())
     pa = r16["part_a_risk_matrix_certification_audit"]
     d5_8k = pa["d5"]["ladder"]["8192"]["adaptive_episodes"]
@@ -294,9 +294,27 @@ def test_consolidation_experiments_15_to_19_results() -> None:
     assert d5_32k["nominal_shared"]["marginal_rel10"]["certified_rate"] == 0.0
     assert d5_32k["nominal_shared"]["paired_rel10"]["certified_rate"] == 1.0
     pb = r16["part_b_information_lower_bounds"]
+    assert pb["witness_laws_AB"]["ideal"]["alpha"] == 0.05
+    assert pb["witness_laws_AB"]["ideal"]["beta"] == 0.05
     assert pb["witness_laws_AB"]["ideal"]["T2_only_kl_nats"] == 0.0
+    assert abs(pb["witness_laws_AB"]["ideal"]["Law_A"]["lower_bound_rounds"] - 26.97) < 0.02
+    assert abs(pb["witness_laws_AB"]["ideal"]["Law_B"]["lower_bound_rounds"] - 32.24) < 0.02
+    assert abs(pb["witness_laws_AB"]["noisy_005_010"]["Law_A"]["lower_bound_rounds"] - 63.90) < 0.02
+    assert abs(pb["witness_laws_AB"]["noisy_005_010"]["Law_B"]["lower_bound_rounds"] - 68.47) < 0.02
+    assert abs(pb["multilag_T6_hardest_rival"]["0.030"]["lag3_v75"]["exact_kl_lower_bound_rounds"] - 69.86) < 0.02
+    assert abs(pb["multilag_T6_hardest_rival"]["0.030"]["lag5_v75"]["exact_kl_lower_bound_rounds"] - 61.19) < 0.02
     assert pb["witness_laws_AB"]["noisy_005_010"]["Law_B"]["ratio_mean_to_lb"] < 2.5
     assert pb["multilag_T6_hardest_rival"]["0.030"]["lag3_v75"]["ratio_do_mean_to_lb"] < 4.0
+
+    # Witness tolerance check (Section D.3 & Table S14)
+    wt = json.loads((RESULTS / "witness_tolerance_check.json").read_text())["results"]
+    assert abs(wt["ideal"]["initial_equal_prior_worst_rel_excess_pct"] - 6.682) < 0.002
+    assert abs(wt["ideal"]["randomized_minimax_rel_excess_pct"] - 3.863) < 0.002
+    assert wt["ideal"]["tolerances"]["10pct"]["Law_A"]["mean_rounds"] == 0.0
+    assert wt["ideal"]["tolerances"]["2pct"]["Law_A"]["mean_rounds"] == 112.64
+    assert wt["ideal"]["tolerances"]["2pct"]["Law_B"]["mean_rounds"] == 110.08
+    assert wt["noisy_005_010"]["tolerances"]["2pct"]["Law_A"]["mean_rounds"] == 169.60
+    assert wt["noisy_005_010"]["tolerances"]["2pct"]["Law_B"]["mean_rounds"] == 173.44
 
     # Experiment 17: Nested 40/20/40 cross-hardware evaluation & untouched confirmatory IBM configs
     r17 = json.loads((RESULTS / "nested_cross_hardware.json").read_text())

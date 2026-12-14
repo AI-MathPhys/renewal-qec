@@ -1,0 +1,222 @@
+{
+  "metadata": {
+    "script": "experiments/witness_tolerance_check.py",
+    "replicates": 300,
+    "batch_size": 32,
+    "alpha": 0.05,
+    "beta": 0.05,
+    "budget_rounds": 12000.0,
+    "tolerances": [
+      0.1,
+      0.05,
+      0.02
+    ],
+    "seed_formula": "314159 + 1000*i_q + 100*i_h"
+  },
+  "results": {
+    "ideal": {
+      "readout_q": [
+        0.0,
+        0.0
+      ],
+      "initial_equal_prior_worst_rel_excess_pct": 6.68187001140251,
+      "randomized_minimax_rel_excess_pct": 3.862652231363997,
+      "randomized_minimax_abs_excess_pp": 0.8113300756433282,
+      "kl_lower_bound_alpha05_beta05": {
+        "kl_numerator_nats": 2.3762054022458985,
+        "Law_A_rounds": 26.96959443838101,
+        "Law_B_rounds": 32.235399580167474,
+        "Law_A_info_rate_nats_per_round": 0.08810682740057335,
+        "Law_B_info_rate_nats_per_round": 0.07371415999781297
+      },
+      "tolerances": {
+        "10pct": {
+          "Law_A": {
+            "replicates": 300,
+            "mean_rounds": 0.0,
+            "median_rounds": 0.0,
+            "iqr_rounds": [
+              0.0,
+              0.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 0,
+            "coverage_rate": 1.0
+          },
+          "Law_B": {
+            "replicates": 300,
+            "mean_rounds": 0.0,
+            "median_rounds": 0.0,
+            "iqr_rounds": [
+              0.0,
+              0.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 0,
+            "coverage_rate": 1.0
+          }
+        },
+        "5pct": {
+          "Law_A": {
+            "replicates": 300,
+            "mean_rounds": 112.64,
+            "median_rounds": 96.0,
+            "iqr_rounds": [
+              96.0,
+              96.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 1,
+            "coverage_rate": 0.9966666666666667
+          },
+          "Law_B": {
+            "replicates": 300,
+            "mean_rounds": 110.08,
+            "median_rounds": 96.0,
+            "iqr_rounds": [
+              96.0,
+              96.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 1,
+            "coverage_rate": 0.9966666666666667
+          }
+        },
+        "2pct": {
+          "Law_A": {
+            "replicates": 300,
+            "mean_rounds": 112.64,
+            "median_rounds": 96.0,
+            "iqr_rounds": [
+              96.0,
+              96.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 1,
+            "coverage_rate": 0.9966666666666667
+          },
+          "Law_B": {
+            "replicates": 300,
+            "mean_rounds": 110.08,
+            "median_rounds": 96.0,
+            "iqr_rounds": [
+              96.0,
+              96.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 1,
+            "coverage_rate": 0.9966666666666667
+          }
+        }
+      }
+    },
+    "noisy_005_010": {
+      "readout_q": [
+        0.05,
+        0.1
+      ],
+      "initial_equal_prior_worst_rel_excess_pct": 6.718669157372218,
+      "randomized_minimax_rel_excess_pct": 4.108502999305891,
+      "randomized_minimax_abs_excess_pp": 1.2071265730871177,
+      "kl_lower_bound_alpha05_beta05": {
+        "kl_numerator_nats": 2.3762054022458985,
+        "Law_A_rounds": 63.903555697072036,
+        "Law_B_rounds": 68.46659295023855,
+        "Law_A_info_rate_nats_per_round": 0.03718424391766314,
+        "Law_B_info_rate_nats_per_round": 0.034706055900472835
+      },
+      "tolerances": {
+        "10pct": {
+          "Law_A": {
+            "replicates": 300,
+            "mean_rounds": 0.0,
+            "median_rounds": 0.0,
+            "iqr_rounds": [
+              0.0,
+              0.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 0,
+            "coverage_rate": 1.0
+          },
+          "Law_B": {
+            "replicates": 300,
+            "mean_rounds": 0.0,
+            "median_rounds": 0.0,
+            "iqr_rounds": [
+              0.0,
+              0.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 0,
+            "coverage_rate": 1.0
+          }
+        },
+        "5pct": {
+          "Law_A": {
+            "replicates": 300,
+            "mean_rounds": 163.2,
+            "median_rounds": 96.0,
+            "iqr_rounds": [
+              96.0,
+              192.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 2,
+            "coverage_rate": 0.9933333333333333
+          },
+          "Law_B": {
+            "replicates": 300,
+            "mean_rounds": 167.36,
+            "median_rounds": 192.0,
+            "iqr_rounds": [
+              96.0,
+              192.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 2,
+            "coverage_rate": 0.9933333333333333
+          }
+        },
+        "2pct": {
+          "Law_A": {
+            "replicates": 300,
+            "mean_rounds": 169.6,
+            "median_rounds": 144.0,
+            "iqr_rounds": [
+              96.0,
+              192.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 3,
+            "coverage_rate": 0.99
+          },
+          "Law_B": {
+            "replicates": 300,
+            "mean_rounds": 173.44,
+            "median_rounds": 192.0,
+            "iqr_rounds": [
+              96.0,
+              192.0
+            ],
+            "certified_rate": 1.0,
+            "abstention_count": 0,
+            "erroneous_cert_count": 2,
+            "coverage_rate": 0.9933333333333333
+          }
+        }
+      }
+    }
+  }
+}

@@ -935,46 +935,56 @@
         "minimax_abs_excess_pp": 0.8113300756433282,
         "minimax_rel_excess_pct": 3.862652231363997,
         "disjoint_at_tol_2pct": true,
+        "alpha": 0.05,
+        "beta": 0.05,
+        "kl_numerator_nats": 2.3762054022458985,
         "T2_only_kl_nats": 0.0,
         "T2_only_lower_bound": "inf",
         "Law_A": {
           "kl_T3_1shot_nats": 0.26432048220172005,
           "info_rate_nats_per_round": 0.08810682740057335,
-          "lower_bound_rounds": 30.077068479627847,
+          "lower_bound_rounds": 26.96959443838101,
+          "lower_bound_rounds_beta0": 30.077068479627847,
           "observed_do_mean_rounds": 107.52,
           "observed_do_median_rounds": 96.0,
-          "ratio_mean_to_lb": 3.5748164776373303
+          "ratio_mean_to_lb": 3.9867117855871785
         },
         "Law_B": {
           "kl_T3_1shot_nats": 0.22114247999343892,
           "info_rate_nats_per_round": 0.07371415999781297,
-          "lower_bound_rounds": 35.94960698634318,
+          "lower_bound_rounds": 32.235399580167474,
+          "lower_bound_rounds_beta0": 35.94960698634318,
           "observed_do_mean_rounds": 106.56,
           "observed_do_median_rounds": 96.0,
-          "ratio_mean_to_lb": 2.9641492336892825
+          "ratio_mean_to_lb": 3.3056826156285664
         }
       },
       "noisy_005_010": {
         "minimax_abs_excess_pp": 1.2071265730871177,
         "minimax_rel_excess_pct": 4.108502999305891,
         "disjoint_at_tol_2pct": true,
+        "alpha": 0.05,
+        "beta": 0.05,
+        "kl_numerator_nats": 2.3762054022458985,
         "T2_only_kl_nats": 0.0,
         "T2_only_lower_bound": "inf",
         "Law_A": {
           "kl_T3_1shot_nats": 0.11155273175298941,
           "info_rate_nats_per_round": 0.03718424391766314,
-          "lower_bound_rounds": 71.26661193159299,
+          "lower_bound_rounds": 63.903555697072036,
+          "lower_bound_rounds_beta0": 71.26661193159299,
           "observed_do_mean_rounds": 155.84,
           "observed_do_median_rounds": 96.0,
-          "ratio_mean_to_lb": 2.186718236999773
+          "ratio_mean_to_lb": 2.438674942263664
         },
         "Law_B": {
           "kl_T3_1shot_nats": 0.1041181677014185,
           "info_rate_nats_per_round": 0.034706055900472835,
-          "lower_bound_rounds": 76.35540865978068,
+          "lower_bound_rounds": 68.46659295023855,
+          "lower_bound_rounds_beta0": 76.35540865978068,
           "observed_do_mean_rounds": 159.36,
           "observed_do_median_rounds": 96.0,
-          "ratio_mean_to_lb": 2.0870820128809164
+          "ratio_mean_to_lb": 2.3275584943422363
         }
       }
     },
@@ -989,12 +999,12 @@
             "info_rate_nats_per_round": 0.024496744334387918,
             "t2_kl_nats": 0.029322460269960805
           },
-          "exact_kl_lower_bound_rounds": 108.1774396253056,
+          "exact_kl_lower_bound_rounds": 97.00086549502176,
           "observed_do_mean_rounds": 3233.28,
           "observed_do_median_rounds": 3200.0,
           "observed_ig_stat_median_rounds": 5760.0,
-          "ratio_do_mean_to_lb": 29.888671900528596,
-          "ratio_do_median_to_lb": 29.581029196881033
+          "ratio_do_mean_to_lb": 33.332486091744585,
+          "ratio_do_median_to_lb": 32.98939636950177
         },
         "lag1_v50": {
           "n_disjoint_rivals_at_10pct": 9,
@@ -1016,12 +1026,12 @@
             "info_rate_nats_per_round": 0.03781992653713442,
             "t2_kl_nats": 7.042518952762106e-05
           },
-          "exact_kl_lower_bound_rounds": 70.06875274196616,
+          "exact_kl_lower_bound_rounds": 62.82945578735494,
           "observed_do_mean_rounds": 1022.72,
           "observed_do_median_rounds": 960.0,
           "observed_ig_stat_median_rounds": 2912.0,
-          "ratio_do_mean_to_lb": 14.595949834675222,
-          "ratio_do_median_to_lb": 13.700829006265852
+          "ratio_do_mean_to_lb": 16.2777153993085,
+          "ratio_do_median_to_lb": 15.279457508737641
         },
         "lag3_v75": {
           "n_disjoint_rivals_at_10pct": 14,
@@ -1032,12 +1042,12 @@
             "info_rate_nats_per_round": 0.005786547920264202,
             "t2_kl_nats": 0.0
           },
-          "exact_kl_lower_bound_rounds": 457.9578563532923,
+          "exact_kl_lower_bound_rounds": 410.6430007992409,
           "observed_do_mean_rounds": 1368.7466666666667,
           "observed_do_median_rounds": 1280.0,
           "observed_ig_stat_median_rounds": 3776.0,
-          "ratio_do_mean_to_lb": 2.988804859831349,
-          "ratio_do_median_to_lb": 2.7950170135579944
+          "ratio_do_mean_to_lb": 3.333179097178458,
+          "ratio_do_median_to_lb": 3.1170627467379597
         },
         "lag5_v75": {
           "n_disjoint_rivals_at_10pct": 10,
@@ -1048,12 +1058,12 @@
             "info_rate_nats_per_round": 0.00957688179944625,
             "t2_kl_nats": 7.042518952761438e-05
           },
-          "exact_kl_lower_bound_rounds": 276.7075063412627,
+          "exact_kl_lower_bound_rounds": 248.11890258301972,
           "observed_do_mean_rounds": 888.32,
           "observed_do_median_rounds": 768.0,
           "observed_ig_stat_median_rounds": 9728.0,
-          "ratio_do_mean_to_lb": 3.210321294661364,
-          "ratio_do_median_to_lb": 2.775493914692822
+          "ratio_do_mean_to_lb": 3.580218962570864,
+          "ratio_do_median_to_lb": 3.0952901693696226
         }
       },
       "0.010": {
@@ -1066,12 +1076,12 @@
             "info_rate_nats_per_round": 0.047598449104866915,
             "t2_kl_nats": 0.0568502509252607
           },
-          "exact_kl_lower_bound_rounds": 55.6739795326406,
+          "exact_kl_lower_bound_rounds": 49.92190810693731,
           "observed_do_mean_rounds": 1382.8266666666666,
           "observed_do_median_rounds": 1152.0,
           "observed_ig_stat_median_rounds": 2688.0,
-          "ratio_do_mean_to_lb": 24.837934673880127,
-          "ratio_do_median_to_lb": 20.691892508323466
+          "ratio_do_mean_to_lb": 27.69979592335543,
+          "ratio_do_median_to_lb": 23.076041034575645
         },
         "lag1_v50": {
           "n_disjoint_rivals_at_10pct": 9,
@@ -1093,12 +1103,12 @@
             "info_rate_nats_per_round": 0.06475873243222628,
             "t2_kl_nats": 0.0002675930106840462
           },
-          "exact_kl_lower_bound_rounds": 40.92104619285387,
+          "exact_kl_lower_bound_rounds": 36.69320434479988,
           "observed_do_mean_rounds": 599.8933333333333,
           "observed_do_median_rounds": 384.0,
           "observed_ig_stat_median_rounds": 1472.0,
-          "ratio_do_mean_to_lb": 14.65977508263447,
-          "ratio_do_median_to_lb": 9.383924306096034
+          "ratio_do_mean_to_lb": 16.348894680776212,
+          "ratio_do_median_to_lb": 10.465153067353194
         },
         "lag3_v75": {
           "n_disjoint_rivals_at_10pct": 14,
@@ -1109,12 +1119,12 @@
             "info_rate_nats_per_round": 0.011526393623991731,
             "t2_kl_nats": 0.0
           },
-          "exact_kl_lower_bound_rounds": 229.9066965519845,
+          "exact_kl_lower_bound_rounds": 206.15341448169193,
           "observed_do_mean_rounds": 742.4,
           "observed_do_median_rounds": 768.0,
           "observed_ig_stat_median_rounds": 2048.0,
-          "ratio_do_mean_to_lb": 3.2291360414207637,
-          "ratio_do_median_to_lb": 3.3404855600904453
+          "ratio_do_mean_to_lb": 3.6012015705222824,
+          "ratio_do_median_to_lb": 3.725380935023051
         },
         "lag5_v75": {
           "n_disjoint_rivals_at_10pct": 10,
@@ -1125,12 +1135,12 @@
             "info_rate_nats_per_round": 0.01665931195591514,
             "t2_kl_nats": 0.0002675930106840528
           },
-          "exact_kl_lower_bound_rounds": 159.06989966106465,
+          "exact_kl_lower_bound_rounds": 142.63526660248363,
           "observed_do_mean_rounds": 654.9333333333333,
           "observed_do_median_rounds": 384.0,
           "observed_ig_stat_median_rounds": 5568.0,
-          "ratio_do_mean_to_lb": 4.117267532882216,
-          "ratio_do_median_to_lb": 2.4140330811687263
+          "ratio_do_mean_to_lb": 4.591664803057404,
+          "ratio_do_median_to_lb": 2.6921813177535268
         }
       },
       "0.030": {
@@ -1143,12 +1153,12 @@
             "info_rate_nats_per_round": 0.1276724839462368,
             "t2_kl_nats": 0.15152234856420813
           },
-          "exact_kl_lower_bound_rounds": 20.756195848478328,
+          "exact_kl_lower_bound_rounds": 18.611726887420197,
           "observed_do_mean_rounds": 677.12,
           "observed_do_median_rounds": 576.0,
           "observed_ig_stat_median_rounds": 768.0,
-          "ratio_do_mean_to_lb": 32.622548223336445,
-          "ratio_do_median_to_lb": 27.75074990642987
+          "ratio_do_mean_to_lb": 36.38136343262539,
+          "ratio_do_median_to_lb": 30.948229763102887
         },
         "lag1_v50": {
           "n_disjoint_rivals_at_10pct": 11,
@@ -1170,12 +1180,12 @@
             "info_rate_nats_per_round": 0.14046734532119579,
             "t2_kl_nats": 0.002006528016009454
           },
-          "exact_kl_lower_bound_rounds": 18.865559644415985,
+          "exact_kl_lower_bound_rounds": 16.916425641934172,
           "observed_do_mean_rounds": 229.76,
           "observed_do_median_rounds": 192.0,
           "observed_ig_stat_median_rounds": 592.0,
-          "ratio_do_mean_to_lb": 12.178806477548978,
-          "ratio_do_median_to_lb": 10.177275607979649
+          "ratio_do_mean_to_lb": 13.582065435291916,
+          "ratio_do_median_to_lb": 11.349915405536422
         },
         "lag3_v75": {
           "n_disjoint_rivals_at_10pct": 14,
@@ -1186,12 +1196,12 @@
             "info_rate_nats_per_round": 0.03401563057129325,
             "t2_kl_nats": 1.9384494009955228e-17
           },
-          "exact_kl_lower_bound_rounds": 77.90521700591968,
+          "exact_kl_lower_bound_rounds": 69.85627966724348,
           "observed_do_mean_rounds": 258.9866666666667,
           "observed_do_median_rounds": 192.0,
           "observed_ig_stat_median_rounds": 736.0,
-          "ratio_do_mean_to_lb": 3.324381557745836,
-          "ratio_do_median_to_lb": 2.4645332800422177
+          "ratio_do_mean_to_lb": 3.7074214072140017,
+          "ratio_do_median_to_lb": 2.748500219516146
         },
         "lag5_v75": {
           "n_disjoint_rivals_at_10pct": 11,
@@ -1202,12 +1212,12 @@
             "info_rate_nats_per_round": 0.03883625991183289,
             "t2_kl_nats": 0.0020065280160094846
           },
-          "exact_kl_lower_bound_rounds": 68.23507431626746,
+          "exact_kl_lower_bound_rounds": 61.18522761049656,
           "observed_do_mean_rounds": 262.18666666666667,
           "observed_do_median_rounds": 192.0,
           "observed_ig_stat_median_rounds": 2080.0,
-          "ratio_do_mean_to_lb": 3.842403181851017,
-          "ratio_do_median_to_lb": 2.813802167344113
+          "ratio_do_mean_to_lb": 4.285130200638291,
+          "ratio_do_median_to_lb": 3.1380123519727117
         }
       },
       "0.050": {
@@ -1220,12 +1230,12 @@
             "info_rate_nats_per_round": 0.1901260073512888,
             "t2_kl_nats": 0.2248955649883508
           },
-          "exact_kl_lower_bound_rounds": 13.93809883333582,
+          "exact_kl_lower_bound_rounds": 12.498055554574771,
           "observed_do_mean_rounds": 489.38666666666666,
           "observed_do_median_rounds": 448.0,
           "observed_ig_stat_median_rounds": 608.0,
-          "ratio_do_mean_to_lb": 35.11143610893318,
-          "ratio_do_median_to_lb": 32.142116751856875
+          "ratio_do_mean_to_lb": 39.15702442909467,
+          "ratio_do_median_to_lb": 35.84557598129852
         },
         "lag1_v50": {
           "n_disjoint_rivals_at_10pct": 12,
@@ -1247,12 +1257,12 @@
             "info_rate_nats_per_round": 0.19034802461177236,
             "t2_kl_nats": 0.0046891369749208905
           },
-          "exact_kl_lower_bound_rounds": 13.921841777211188,
+          "exact_kl_lower_bound_rounds": 12.48347812955942,
           "observed_do_mean_rounds": 194.13333333333333,
           "observed_do_median_rounds": 192.0,
           "observed_ig_stat_median_rounds": 416.0,
-          "ratio_do_mean_to_lb": 13.944515132409583,
-          "ratio_do_median_to_lb": 13.791278702383103
+          "ratio_do_mean_to_lb": 15.55122148799606,
+          "ratio_do_median_to_lb": 15.380328944171929
         },
         "lag3_v75": {
           "n_disjoint_rivals_at_10pct": 14,
@@ -1263,12 +1273,12 @@
             "info_rate_nats_per_round": 0.05573068853303106,
             "t2_kl_nats": 0.0
           },
-          "exact_kl_lower_bound_rounds": 47.55001509947555,
+          "exact_kl_lower_bound_rounds": 42.63728772770399,
           "observed_do_mean_rounds": 216.32,
           "observed_do_median_rounds": 192.0,
           "observed_ig_stat_median_rounds": 544.0,
-          "ratio_do_mean_to_lb": 4.54931506430554,
-          "ratio_do_median_to_lb": 4.037853607371781
+          "ratio_do_mean_to_lb": 5.073493449712187,
+          "ratio_do_median_to_lb": 4.503100695010817
         },
         "lag5_v75": {
           "n_disjoint_rivals_at_10pct": 12,
@@ -1279,12 +1289,12 @@
             "info_rate_nats_per_round": 0.056940380556296244,
             "t2_kl_nats": 0.004689136974920916
           },
-          "exact_kl_lower_bound_rounds": 46.53982034120371,
+          "exact_kl_lower_bound_rounds": 41.731463313571886,
           "observed_do_mean_rounds": 243.2,
           "observed_do_median_rounds": 192.0,
           "observed_ig_stat_median_rounds": 1312.0,
-          "ratio_do_mean_to_lb": 5.225632549008457,
-          "ratio_do_median_to_lb": 4.125499380796151
+          "ratio_do_mean_to_lb": 5.827737172132821,
+          "ratio_do_median_to_lb": 4.600845135894333
         }
       }
     }

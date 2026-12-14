@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate all nine supplementary manuscript figures directly from ``results/*.json``
+"""Generate all thirteen supplementary manuscript figures directly from ``results/*.json``
 and ``renewal_qec.exact``.
 
 Figures produced:
@@ -11,7 +11,11 @@ Figures produced:
   - ``figS6_matched_memory_models.pdf``
   - ``figS7_geometry_and_inference_schedule.pdf``
   - ``figS8_latent_memory_and_detector_correlations.pdf``
-  - ``figS9_experimental_robustness.pdf``
+  - ``figS9_calibration_reliability_and_robustness.pdf``
+  - ``figS10_calibration_cost_and_risk_bounds.pdf``
+  - ``figS11_cross_hardware_characterization.pdf``
+  - ``figS12_hardware_transfer.pdf``
+  - ``figS13_experimental_robustness.pdf``
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.special import expit
+from scipy.stats import spearmanr
 
 import renewal_qec as rq
 
@@ -80,6 +85,77 @@ def _save(fig: plt.Figure, out_dir: Path, stem: str) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_dir / f"{stem}.pdf")
     plt.close(fig)
+
+
+CARD = {
+    "border": "#9BB3C4",
+    "header_bg": "#DEE8F0",
+    "title": "#142D45",
+    "subtitle": "#486581",
+    "blue": "#1B62A5",
+    "teal": "#0E7C66",
+    "rust": "#B8432E",
+    "amber": "#C86D2D",
+    "purple": "#6D4C8A",
+    "slate": "#5B748A",
+    "grid": "#D3DFE8",
+}
+
+
+def _draw_card(
+    fig: plt.Figure,
+    x0: float,
+    y0: float,
+    w: float,
+    h: float,
+    letter: str,
+    title: str,
+    header_h: float = 0.052,
+) -> None:
+    """Draw a rounded card panel with a shaded header strip in figure coordinates."""
+    bg = fig.add_axes([x0, y0, w, h], zorder=0)
+    bg.set_xlim(0.0, 1.0)
+    bg.set_ylim(0.0, 1.0)
+    bg.axis("off")
+    hh = header_h / h
+    outer = mpatches.FancyBboxPatch(
+        (0.004, 0.004), 0.992, 0.992,
+        boxstyle="round,pad=0.0,rounding_size=0.018",
+        facecolor="white", edgecolor=CARD["border"], lw=1.0, zorder=1,
+    )
+    bg.add_patch(outer)
+    hdr = mpatches.FancyBboxPatch(
+        (0.006, 1.0 - hh), 0.988, hh - 0.004,
+        boxstyle="round,pad=0.0,rounding_size=0.016",
+        facecolor=CARD["header_bg"], edgecolor="none", zorder=2,
+    )
+    bg.add_patch(hdr)
+    bg.add_patch(
+        mpatches.Rectangle(
+            (0.006, 1.0 - hh), 0.988, hh * 0.45,
+            facecolor=CARD["header_bg"], edgecolor="none", zorder=2,
+        )
+    )
+    bg.text(
+        0.032, 1.0 - 0.52 * hh, letter,
+        ha="left", va="center", fontsize=10.8, fontweight="bold", color=CARD["title"], zorder=3,
+    )
+    bg.text(
+        0.090, 1.0 - 0.52 * hh, title,
+        ha="left", va="center", fontsize=9.8, fontweight="bold", color=CARD["title"], zorder=3,
+    )
+
+
+def _style_card_axes(ax: plt.Axes) -> None:
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color(CARD["title"])
+    ax.spines["bottom"].set_color(CARD["title"])
+    ax.spines["left"].set_linewidth(0.85)
+    ax.spines["bottom"].set_linewidth(0.85)
+    ax.tick_params(colors=CARD["subtitle"], labelsize=7.7, length=3.0)
+    ax.xaxis.label.set_color(CARD["title"])
+    ax.yaxis.label.set_color(CARD["title"])
 
 
 def build_figS1(results_dir: Path, out_dir: Path) -> None:
@@ -298,21 +374,33 @@ def build_figS3(results_dir: Path, out_dir: Path) -> None:
 
 
 def build_figS4(results_dir: Path, out_dir: Path) -> None:
-    """Supplementary Fig. S4: FSS collapses & crossover ratio sensitivity across cutoffs and models."""
+    """Supplementary Fig. S4: Scaling collapses and sensitivity across code distances and fitting models."""
     fss_d = json.loads((results_dir / "threshold_fss_validation.json").read_text())
-    fig, axes = plt.subplots(2, 2, figsize=(7.20, 5.20), gridspec_kw={"wspace": 0.32, "hspace": 0.41})
+    fig = plt.figure(figsize=(8.6, 7.2), facecolor="white")
+    cards = [
+        (0.014, 0.512, 0.476, 0.472, "a", "Scaling collapse \u00b7 independent Z"),
+        (0.510, 0.512, 0.476, 0.472, "b", "Scaling collapse \u00b7 coupled X"),
+        (0.014, 0.016, 0.476, 0.474, "c", "Sensitivity to minimum code distance"),
+        (0.510, 0.016, 0.476, 0.474, "d", "Sensitivity to fitting procedure"),
+    ]
+    for x0, y0, w, h, let, ttl in cards:
+        _draw_card(fig, x0, y0, w, h, let, ttl, header_h=0.050)
 
-    d_cols = {5: PALETTE["sky"], 7: PALETTE["blue"], 9: PALETTE["teal"],
-              11: PALETTE["orange"], 13: PALETTE["red"], 15: PALETTE["navy"]}
+    d_cols = {5: CARD["blue"], 7: CARD["teal"], 9: CARD["amber"], 11: CARD["purple"], 13: CARD["rust"], 15: "#1E4B73"}
     d_mks = {5: "o", 7: "s", 9: "^", 11: "D", 13: "v", 15: "P"}
-
-    for ax, reg_key, letter, title in [
-        (axes[0, 0], "indep_z", "a", "FSS collapse: Indep. Z ($d=5$–$15$)"),
-        (axes[0, 1], "shared_x", "b", "FSS collapse: Coupled X ($d=5$–$15$)"),
-    ]:
-        despine(ax)
+    for reg_key, x0 in [("indep_z", 0.014), ("shared_x", 0.510)]:
         rv = fss_d["regimes"][reg_key]
-        for arm, ls_fit, c_fit, lbl in [("full_renewal", "-", PALETTE["navy"], "Full"), ("markov_1", "--", PALETTE["red"], "M1")]:
+        fm1 = rv["fss"]["markov_1"]["d5_15"]["logistic_quad"]
+        ffu = rv["fss"]["full_renewal"]["d5_15"]["logistic_quad"]
+        fig.text(
+            x0 + 0.022, 0.908,
+            f"$\\chi^2$/dof: M1 {fm1['chi2_per_dof']:.2f} \u00b7 Full {ffu['chi2_per_dof']:.2f}",
+            fontsize=8.0, color=CARD["subtitle"],
+        )
+        ax = fig.add_axes([x0 + 0.072, 0.652, 0.382, 0.232], zorder=2)
+        _style_card_axes(ax)
+        ax.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+        for arm, ls_fit, c_fit in [("full_renewal", "-", CARD["blue"]), ("markov_1", "--", CARD["rust"])]:
             fit = rv["fss"][arm]["d5_15"]["logistic_quad"]
             pc, inu, a0, a1, a2 = fit["params"]
             p_win = fit["p_grid_used"]
@@ -323,62 +411,85 @@ def build_figS4(results_dir: Path, out_dir: Path) -> None:
                 xs = (ps - pc) * (d ** inu)
                 ys = np.array([100.0 * cnt[f"{p:.3f}"][0] / cnt[f"{p:.3f}"][1] for p in p_win])
                 xs_all.extend(xs)
-                ax.scatter(xs, ys, s=15 if arm == "full_renewal" else 12, marker=d_mks[d],
-                           color=d_cols[d] if arm == "full_renewal" else "none", edgecolors=d_cols[d], lw=0.85)
+                ax.scatter(
+                    xs, ys, s=16 if arm == "full_renewal" else 14, marker=d_mks[d],
+                    facecolor=d_cols[d] if arm == "full_renewal" else "none",
+                    edgecolors=d_cols[d], lw=0.85, zorder=3,
+                )
             xg = np.linspace(min(xs_all), max(xs_all), 120)
-            ax.plot(xg, 100.0 * expit(a0 + a1 * xg + a2 * xg * xg), ls=ls_fit, color=c_fit, lw=1.35,
-                    label=f"{lbl} ($\\chi^2$/dof={fit['chi2_per_dof']:.2f})")
-        ax.axvline(0.0, color="#666666", ls=":", lw=0.8)
-        ax.set_xlabel(r"Scaling variable $(p - p_c)\,d^{1/\nu}$")
-        ax.set_ylabel("Logical error rate (%)")
+            ax.plot(xg, 100.0 * expit(a0 + a1 * xg + a2 * xg * xg), ls=ls_fit, color=c_fit, lw=1.45, zorder=4)
+        ax.axvline(0.0, color=CARD["slate"], ls=":", lw=0.9)
+        ax.set_xlabel(r"Scaling variable $(p - p_c)d^{1/\nu}$", fontsize=8.1)
+        ax.set_ylabel("Logical error (%)", fontsize=8.1)
         ax.set_ylim(0.0, 48.0)
-        ax.legend(frameon=False, loc="upper left", fontsize=6.4)
-        set_panel_title(ax, letter, title)
 
-    # Panel c: Crossover ratio vs minimum-distance cutoff d_min in {5, 7, 9}
-    ax_c = axes[1, 0]
-    despine(ax_c)
+        leg_d = [
+            mpl.lines.Line2D([], [], color=d_cols[d], ls="none", marker=d_mks[d], ms=4.0, label=str(d))
+            for d in [5, 7, 9, 11, 13, 15]
+        ]
+        ax.legend(handles=leg_d, loc="upper center", bbox_to_anchor=(0.48, -0.25),
+                  ncol=6, frameon=False, fontsize=7.4, handletextpad=0.25, columnspacing=0.7)
+        leg_arm = [
+            mpl.lines.Line2D([], [], color=CARD["rust"], ls="--", lw=1.4, label="Markov-1 (open)"),
+            mpl.lines.Line2D([], [], color=CARD["blue"], ls="-", lw=1.4, label="Full renewal (filled)"),
+        ]
+        fig.legend(handles=leg_arm, loc="upper center", bbox_to_anchor=(x0 + 0.25, 0.560),
+                   ncol=2, frameon=False, fontsize=7.5, handlelength=1.4, columnspacing=1.0)
+
+    # Panel c: Horizontal minimum-distance sensitivity
+    ax_c = fig.add_axes([0.098, 0.125, 0.370, 0.285], zorder=2)
+    _style_card_axes(ax_c)
+    ax_c.grid(axis="x", linestyle=":", color=CARD["grid"], lw=0.75)
+    ax_c.axvline(1.0, color=CARD["slate"], ls="--", lw=0.95)
     tags = ["d5_15", "d7_15", "d9_15"]
-    xc = np.arange(len(tags))
-    for off, reg, lbl, col, mk in [(-0.12, "indep_z", "Indep. Z", PALETTE["teal"], "o"), (+0.12, "shared_x", "Coupled X", PALETTE["navy"], "s")]:
+    yc = np.array([2.0, 1.0, 0.0])
+    for off, reg, lbl, col, mk in [
+        (+0.12, "indep_z", "Independent Z", CARD["blue"], "o"),
+        (-0.12, "shared_x", "Coupled X", CARD["teal"], "s"),
+    ]:
         rv = fss_d["regimes"][reg]["fss"]["ratio"]
         pts = [rv[t]["pt"] for t in tags]
         lo = [rv[t]["pt"] - rv[t]["ci95"][0] for t in tags]
         hi = [rv[t]["ci95"][1] - rv[t]["pt"] for t in tags]
-        ax_c.errorbar(xc + off, pts, yerr=[lo, hi], fmt=mk, color=col, ms=5.0, lw=1.35, capsize=2.5, label=lbl)
-    ax_c.axhline(1.0, color="#666666", ls=":", lw=0.85)
-    ax_c.set_xticks(xc)
-    ax_c.set_xticklabels(["$d=5$–$15$", "$d=7$–$15$", "$d=9$–$15$"])
-    ax_c.set_ylabel(r"Crossover ratio $p_c^{\mathrm{full}} / p_c^{\mathrm{M1}}$")
-    ax_c.set_ylim(1.2, 2.35)
-    ax_c.legend(frameon=False, loc="lower left", fontsize=6.8)
-    set_panel_title(ax_c, "c", "Sensitivity to minimum distance")
+        ax_c.errorbar(pts, yc + off, xerr=[lo, hi], fmt=mk, color=col, ms=4.5, lw=1.25, capsize=2.2, label=lbl)
+    ax_c.set_yticks(yc)
+    ax_c.set_yticklabels(["5\u201315", "7\u201315", "9\u201315"], fontsize=8.0)
+    ax_c.set_ylabel("Distance range", fontsize=8.1)
+    ax_c.set_xlabel("Full / Markov-1 crossover ratio", fontsize=8.1)
+    ax_c.set_xlim(0.92, 2.32)
+    ax_c.set_ylim(-0.45, 2.50)
+    ax_c.legend(loc="upper center", bbox_to_anchor=(0.48, -0.22), ncol=2, frameon=False, fontsize=7.6)
 
-    # Panel d: Ratio estimates across fitting procedures at d=5..15
-    ax_d = axes[1, 1]
-    despine(ax_d)
-    methods = ["Log.-quad", "Poly.-quad", r"$\Lambda{=}1$ (unw.)", "Log.+irrel."]
-    xd = np.arange(len(methods))
-    for off, reg, lbl, col, mk in [(-0.14, "indep_z", "Indep. Z", PALETTE["teal"], "o"), (+0.14, "shared_x", "Coupled X", PALETTE["navy"], "s")]:
+    # Panel d: Horizontal fitting-procedure sensitivity
+    ax_d = fig.add_axes([0.660, 0.125, 0.305, 0.285], zorder=2)
+    _style_card_axes(ax_d)
+    ax_d.grid(axis="x", linestyle=":", color=CARD["grid"], lw=0.75)
+    ax_d.axvline(1.0, color=CARD["slate"], ls="--", lw=0.95)
+    yd = np.array([3.0, 2.0, 1.0, 0.0])
+    methods = ["Logistic quad.", "Polynomial quad.", r"$\Lambda = 1$", "7-param. correction"]
+    for off, reg, col, mk in [
+        (+0.13, "indep_z", CARD["blue"], "o"),
+        (-0.13, "shared_x", CARD["teal"], "s"),
+    ]:
         rv = fss_d["regimes"][reg]
         f_lq = rv["fss"]["ratio"]["d5_15"]
         f_pq_pt = rv["fss"]["full_renewal"]["d5_15"]["poly_quad"]["p_c"] / rv["fss"]["markov_1"]["d5_15"]["poly_quad"]["p_c"]
         f_ir_pt = rv["fss"]["full_renewal"]["d5_15"]["logistic_quad_irrel"]["p_c"] / rv["fss"]["markov_1"]["d5_15"]["logistic_quad_irrel"]["p_c"]
         l_un = rv["lambda_ratios"]["d5_15"]
-        ax_d.errorbar([0 + off], [f_lq["pt"]], yerr=[[f_lq["pt"] - f_lq["ci95"][0]], [f_lq["ci95"][1] - f_lq["pt"]]],
-                      fmt=mk, color=col, ms=5.0, capsize=2.5, label=lbl)
-        ax_d.scatter([1 + off], [f_pq_pt], marker=mk, facecolors="none", edgecolors=col, s=28, lw=1.2)
-        ax_d.errorbar([2 + off], [l_un["unweighted_pt"]],
-                      yerr=[[l_un["unweighted_pt"] - l_un["unweighted_ci95"][0]], [l_un["unweighted_ci95"][1] - l_un["unweighted_pt"]]],
-                      fmt=mk, color=col, ms=5.0, capsize=2.5)
-        ax_d.scatter([3 + off], [f_ir_pt], marker=mk, facecolors="none", edgecolors=col, s=28, lw=1.2)
-    ax_d.axhline(1.0, color="#666666", ls=":", lw=0.85)
-    ax_d.set_xticks(xd)
-    ax_d.set_xticklabels(methods, fontsize=6.9)
-    ax_d.set_ylabel("Full / M1 crossover ratio")
-    ax_d.set_ylim(1.1, 2.55)
-    ax_d.legend(frameon=False, loc="lower left", fontsize=6.8)
-    set_panel_title(ax_d, "d", "Sensitivity across fitting models")
+        ax_d.errorbar([f_lq["pt"]], [3.0 + off], xerr=[[f_lq["pt"] - f_lq["ci95"][0]], [f_lq["ci95"][1] - f_lq["pt"]]],
+                      fmt=mk, color=col, ms=4.3, lw=1.2, capsize=2.0)
+        ax_d.scatter([f_pq_pt], [2.0 + off], marker=mk, facecolors="none", edgecolors=col, s=24, lw=1.15)
+        ax_d.errorbar([l_un["unweighted_pt"]], [1.0 + off],
+                      xerr=[[l_un["unweighted_pt"] - l_un["unweighted_ci95"][0]], [l_un["unweighted_ci95"][1] - l_un["unweighted_pt"]]],
+                      fmt=mk, color=col, ms=4.3, lw=1.2, capsize=2.0)
+        ax_d.scatter([f_ir_pt], [0.0 + off], marker=mk, facecolors="none", edgecolors=col, s=24, lw=1.15)
+    ax_d.set_yticks(yd)
+    ax_d.set_yticklabels(methods, fontsize=7.6)
+    ax_d.set_xlabel("Full / Markov-1 crossover ratio", fontsize=8.1)
+    ax_d.set_xlim(0.92, 2.55)
+    ax_d.set_ylim(-0.45, 3.55)
+    fig.text(0.750, 0.048, "Open symbols: point estimates only", ha="center", fontsize=7.4, color=CARD["subtitle"])
+    fig.text(0.750, 0.028, "All fits: distances 5\u201315", ha="center", fontsize=7.4, color=CARD["subtitle"])
 
     _save(fig, out_dir, "figS4_threshold_robustness")
 
@@ -688,7 +799,736 @@ def build_figS8(results_dir: Path, out_dir: Path) -> None:
 
 
 def build_figS9(results_dir: Path, out_dir: Path) -> None:
-    """Supplementary Fig. S9: Experimental hardware robustness, repetition-code ablations, and block sensitivity."""
+    """Supplementary Fig. S9: Calibration reliability, sensitivity, misspecification rescue (V0-V3), and V3 recovery."""
+    rob = json.loads((results_dir / "adaptive_robustness.json").read_text())
+    rac = json.loads((results_dir / "robust_adaptive_calibration.json").read_text())["part_a_b_synthetic_robustness"]
+
+    fig = plt.figure(figsize=(9.2, 5.75), facecolor="white")
+    _draw_card(fig, 0.012, 0.515, 0.480, 0.470, "a", "Coverage and errors at stopping", header_h=0.052)
+    _draw_card(fig, 0.508, 0.515, 0.480, 0.470, "b", "Decision-oriented calibration cost", header_h=0.052)
+    _draw_card(fig, 0.012, 0.014, 0.480, 0.482, "c", "Spurious certification (% of runs)", header_h=0.052)
+    _draw_card(fig, 0.508, 0.014, 0.480, 0.482, "d", "Reference-guarded recovery (V3)", header_h=0.052)
+
+    # Panel a: Optional-stopping coverage & false certificates at 90%, 95%, 99%
+    c8 = rob["check8_optional_stopping_coverage"]
+    alphas = [("alpha_10", "90%"), ("alpha_05", "95%"), ("alpha_01", "99%")]
+    pols = [
+        ("decision_oriented", "Decision-oriented", CARD["teal"], "o", -0.22),
+        ("info_gain", "Information gain", CARD["amber"], "^", 0.0),
+        ("fixed_full", "Fixed full", CARD["blue"], "s", +0.22),
+    ]
+    ax_a1 = fig.add_axes([0.072, 0.665, 0.172, 0.195], zorder=2)
+    ax_a2 = fig.add_axes([0.298, 0.665, 0.172, 0.195], zorder=2)
+    for ax_sub, metric, ci_k, ttl, ylim, yticks in [
+        (ax_a1, "coverage_rate", "coverage_ci95", "Coverage (%)", (98.2, 100.12), [98.5, 99.0, 99.5, 100.0]),
+        (ax_a2, "cert_error_rate", "cert_error_ci95", "False certificates (%)", (-0.05, 0.82), [0.0, 0.2, 0.4, 0.6, 0.8]),
+    ]:
+        _style_card_axes(ax_sub)
+        ax_sub.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+        ax_sub.set_title(ttl, fontsize=8.1, fontweight="bold", color=CARD["title"], pad=5)
+        for pkey, plbl, col, mk, off in pols:
+            xs, ys, lo, hi = [], [], [], []
+            for idx_a, (ak, _) in enumerate(alphas):
+                rec = c8[f"{ak}__{pkey}"]
+                v = 100.0 * rec[metric]
+                c_lo, c_hi = 100.0 * rec[ci_k][0], 100.0 * rec[ci_k][1]
+                xs.append(idx_a + off)
+                ys.append(v)
+                lo.append(max(0.0, v - c_lo))
+                hi.append(max(0.0, c_hi - v))
+            ax_sub.errorbar(xs, ys, yerr=[lo, hi], fmt=mk, color=col, ms=4.2, lw=1.1, capsize=2.0, label=plbl)
+        ax_sub.set_xticks([0, 1, 2])
+        ax_sub.set_xticklabels([lbl for _, lbl in alphas], fontsize=7.8)
+        ax_sub.set_xlim(-0.55, 2.55)
+        ax_sub.set_ylim(*ylim)
+        ax_sub.set_yticks(yticks)
+    fig.text(0.252, 0.598, "Nominal confidence (exact 95% intervals)", ha="center", fontsize=7.9, color=CARD["title"])
+    handles_a, labels_a = ax_a1.get_legend_handles_labels()
+    fig.legend(handles_a, labels_a, loc="upper center", bbox_to_anchor=(0.252, 0.568),
+               ncol=3, frameon=False, fontsize=7.4, handletextpad=0.3, columnspacing=0.9)
+
+    # Panel b: Cost sensitivity bars (+ rounds/shot, Batch size, Tolerance)
+    ax_b = fig.add_axes([0.585, 0.620, 0.388, 0.215], zorder=2)
+    _style_card_axes(ax_b)
+    ax_b.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    c5 = rob["check5_cost_overhead"]
+    c6 = rob["check6_batch_size"]
+    c7 = rob["check7_tolerance_tradeoff"]
+    bars_b = [
+        ("0", c5["c0_0"]["lag3_v75"]["decision_oriented"], CARD["blue"], 0.0),
+        ("1", c5["c0_1"]["lag3_v75"]["decision_oriented"], CARD["blue"], 1.0),
+        ("5", c5["c0_5"]["lag3_v75"]["decision_oriented"], CARD["blue"], 2.0),
+        ("16", c6["batch_16"]["decision_oriented"], CARD["blue"], 3.5),
+        ("32", c6["batch_32"]["decision_oriented"], CARD["blue"], 4.5),
+        ("64", c6["batch_64"]["decision_oriented"], CARD["blue"], 5.5),
+        ("128", c6["batch_128"]["decision_oriented"], CARD["blue"], 6.5),
+        ("5%", c7["tol_5pct"]["memoryless"]["decision_oriented"], CARD["teal"], 8.0),
+        ("10%", c7["tol_10pct"]["memoryless"]["decision_oriented"], CARD["teal"], 9.0),
+        ("20%", c7["tol_20pct"]["memoryless"]["decision_oriented"], CARD["teal"], 10.0),
+    ]
+    for lbl, st, col, xp in bars_b:
+        val_c = st["median_cost"]
+        abst = 100.0 * (1.0 - st["certified_rate"])
+        ax_b.bar([xp], [val_c], width=0.68, color=col, alpha=0.92, zorder=3)
+        ax_b.text(xp, val_c + 24, f"{int(round(val_c))}", ha="center", va="bottom", fontsize=7.6, color=CARD["title"])
+        abst_s = f"{abst:g}" if abst > 0 else "0"
+        ax_b.text(xp, -295, abst_s, ha="center", va="center", fontsize=7.6,
+                  fontweight="bold" if abst > 0 else "normal",
+                  color=CARD["amber"] if abst > 0 else CARD["subtitle"], clip_on=False)
+    ax_b.axvline(2.75, color=CARD["grid"], lw=0.8)
+    ax_b.axvline(7.25, color=CARD["grid"], lw=0.8)
+    ax_b.set_xticks([b[3] for b in bars_b])
+    ax_b.set_xticklabels([b[0] for b in bars_b], fontsize=7.7)
+    ax_b.set_ylabel("Median cost (rounds)", fontsize=8.0)
+    ax_b.set_xlim(-0.6, 10.6)
+    ax_b.set_ylim(0, 930)
+    ax_b.set_yticks([0, 400, 800])
+    ax_b.text(-1.55, -295, "Abst. (%)", ha="center", va="center", fontsize=7.5, color=CARD["subtitle"], clip_on=False)
+    for gx, ghead, gsub in [
+        (1.0, "+ rounds/shot", "Lag 3"),
+        (5.0, "Batch size", "Lag 3"),
+        (9.0, "Tolerance", "Memoryless"),
+    ]:
+        ax_b.text(gx, 1180, ghead, ha="center", va="center", fontsize=8.0, fontweight="bold", color=CARD["title"], clip_on=False)
+        ax_b.text(gx, 1040, gsub, ha="center", va="center", fontsize=7.6, color=CARD["subtitle"], clip_on=False)
+
+    # Panel c: Spurious certification (% of runs) heatmap table across V0-V3
+    row_specs = [
+        ("Included", "Two-state HMM", "nonrenewal_regime_hmm"),
+        ("", "Burst HMM", "persistent_burst_hmm"),
+        ("", "50/50 mixture", "mixture_mem_lag3"),
+        ("", "Noisy readout", "noisy_readout_005_010"),
+        ("Withheld", "Cyclic HMM", "withheld_3state_cyclic_hmm"),
+        ("", "65/35 mixture", "withheld_asym_mix_lag1_lag4"),
+        ("", "Extreme readout", "withheld_extreme_noisy_readout"),
+        ("Control", "Lag 3", "infamily_lag3_v75"),
+    ]
+    v_keys = [
+        ("V0", "v0_renewal_unguarded"),
+        ("V1", "v1_renewal_lowdim_guard"),
+        ("V2", "v2_heterogeneous_lowdim_guard"),
+        ("V3", "v3_heterogeneous_plus_ref_guard"),
+    ]
+    ax_c = fig.add_axes([0.022, 0.025, 0.460, 0.395], zorder=2)
+    ax_c.set_xlim(0.0, 10.0)
+    ax_c.set_ylim(0.0, 10.2)
+    ax_c.axis("off")
+    ax_c.text(0.05, 9.55, "Library", fontsize=7.8, fontweight="bold", color=CARD["subtitle"], va="center")
+    ax_c.text(2.05, 9.55, "Generator", fontsize=7.8, fontweight="bold", color=CARD["subtitle"], va="center")
+    x_vs = [5.55, 6.80, 8.05, 9.30]
+    for xv, (vlbl, _) in zip(x_vs, v_keys):
+        ax_c.text(xv, 9.55, vlbl, fontsize=8.0, fontweight="bold", color=CARD["title"], ha="center", va="center")
+    ax_c.plot([0.05, 9.90], [9.10, 9.10], color=CARD["grid"], lw=0.75)
+
+    y_rows = [8.55, 7.72, 6.89, 6.06, 5.05, 4.22, 3.39, 2.38]
+    ax_c.plot([0.05, 9.90], [5.56, 5.56], color=CARD["grid"], lw=0.65)
+    ax_c.plot([0.05, 9.90], [2.88, 2.88], color=CARD["grid"], lw=0.65)
+    cmap_sp = mpl.colors.LinearSegmentedColormap.from_list("sp_amber", ["#F1F5F8", "#FAD9A1", "#E67E22", "#A93B08"])
+    for yr, (grp, gen_lbl, rkey) in zip(y_rows, row_specs):
+        if grp:
+            ax_c.text(0.05, yr, grp, fontsize=7.7, fontweight="bold", color=CARD["title"], va="center")
+        ax_c.text(2.05, yr, gen_lbl, fontsize=7.7, color=CARD["title"], va="center")
+        for xv, (_, vk) in zip(x_vs, v_keys):
+            val_sp = 100.0 * rac[rkey][vk]["spurious_cert_rate"]
+            if val_sp <= 0.6:
+                fc, tc = "#F1F5F8", CARD["title"]
+            else:
+                norm = np.clip(val_sp / 100.0, 0.08, 1.0)
+                fc = cmap_sp(norm)
+                tc = "white" if val_sp >= 60.0 else CARD["title"]
+            txt = f"{val_sp:g}" if abs(val_sp - round(val_sp)) < 0.05 else f"{val_sp:.1f}"
+            ax_c.add_patch(mpatches.Rectangle((xv - 0.59, yr - 0.36), 1.18, 0.72, facecolor=fc, edgecolor="white", lw=0.7))
+            ax_c.text(xv, yr, txt, ha="center", va="center", fontsize=7.7, color=tc)
+    ax_c.text(0.05, 1.25, "V0", fontsize=7.3, fontweight="bold", color=CARD["title"])
+    ax_c.text(0.75, 1.25, "Renewal", fontsize=7.3, color=CARD["subtitle"])
+    ax_c.text(5.10, 1.25, "V1", fontsize=7.3, fontweight="bold", color=CARD["title"])
+    ax_c.text(5.80, 1.25, "Renewal + adequacy", fontsize=7.3, color=CARD["subtitle"])
+    ax_c.text(0.05, 0.55, "V2", fontsize=7.3, fontweight="bold", color=CARD["title"])
+    ax_c.text(0.75, 0.55, "Expanded + adequacy", fontsize=7.3, color=CARD["subtitle"])
+    ax_c.text(5.10, 0.55, "V3", fontsize=7.3, fontweight="bold", color=CARD["title"])
+    ax_c.text(5.80, 0.55, "V2 + reference guard", fontsize=7.3, color=CARD["subtitle"])
+
+    # Panel d: Reference-guarded recovery (V3) aligned row-by-row with Panel c
+    ax_d = fig.add_axes([0.520, 0.025, 0.456, 0.395], zorder=2)
+    ax_d.set_xlim(0.0, 10.0)
+    ax_d.set_ylim(0.0, 10.2)
+    ax_d.axis("off")
+    for xh, h1, h2 in [
+        (1.50, "Fallback", "(% of runs)"),
+        (4.80, "Mean gain", "vs ref. (pp)"),
+        (8.25, "Mean excess", "vs Bayes (%)"),
+    ]:
+        ax_d.text(xh, 9.75, h1, ha="center", va="center", fontsize=7.8, fontweight="bold", color=CARD["title"])
+        ax_d.text(xh, 9.25, h2, ha="center", va="center", fontsize=7.3, color=CARD["subtitle"])
+    ax_d.plot([3.12, 3.12], [1.70, 9.90], color=CARD["grid"], lw=0.7)
+    ax_d.plot([6.45, 6.45], [1.70, 9.90], color=CARD["grid"], lw=0.7)
+    ax_d.plot([0.05, 9.90], [5.56, 5.56], color=CARD["grid"], lw=0.65)
+    ax_d.plot([0.05, 9.90], [2.88, 2.88], color=CARD["grid"], lw=0.65)
+
+    # Log scale helper for right-hand Mean excess column: log10(val) in [0, 3.2] -> x in [6.70, 8.55]
+    def _logx(v: float) -> float:
+        lv = np.clip(np.log10(max(v, 0.8)), 0.0, 3.2)
+        return 6.72 + (lv / 3.2) * 1.85
+
+    for gv in [1.0, 10.0, 100.0, 1000.0]:
+        ls_g = "--" if gv == 10.0 else ":"
+        col_g = CARD["title"] if gv == 10.0 else CARD["grid"]
+        ax_d.plot([_logx(gv), _logx(gv)], [1.85, 8.95], ls=ls_g, color=col_g, lw=0.75, zorder=1)
+    for gv, gl in [(1.0, "1"), (10.0, "10"), (100.0, "100"), (1000.0, "1k")]:
+        ax_d.text(_logx(gv), 0.90, gl, ha="center", va="center", fontsize=7.3, color=CARD["subtitle"])
+
+    v3k = "v3_heterogeneous_plus_ref_guard"
+    for yr, (_, _, rkey) in zip(y_rows, row_specs):
+        st = rac[rkey][v3k]
+        fb = 100.0 * st["fallback_to_ref_rate"]
+        gain = -st["mean_deterioration_vs_ref_pp"]
+        exc = st["mean_rel_excess_pct"]
+        # Column 1: Fallback bar (0..100%)
+        ax_d.add_patch(mpatches.Rectangle((0.08, yr - 0.24), 1.80, 0.48, facecolor="#E8EFF5", edgecolor="none"))
+        ax_d.add_patch(mpatches.Rectangle((0.08, yr - 0.24), 1.80 * (fb / 100.0), 0.48, facecolor=CARD["blue"], edgecolor="none"))
+        ax_d.text(2.98, yr, f"{fb:g}" if abs(fb - round(fb)) < 0.05 else f"{fb:.1f}",
+                  ha="right", va="center", fontsize=7.6, color=CARD["title"])
+        # Column 2: Mean gain bar (max ~0.11 pp)
+        ax_d.add_patch(mpatches.Rectangle((3.35, yr - 0.24), 1.75, 0.48, facecolor="#E8EFF5", edgecolor="none"))
+        ax_d.add_patch(mpatches.Rectangle((3.35, yr - 0.24), 1.75 * np.clip(gain / 0.11, 0.0, 1.0), 0.48, facecolor=CARD["teal"], edgecolor="none"))
+        ax_d.text(6.30, yr, f"{max(0.0, gain):.3f}", ha="right", va="center", fontsize=7.6, color=CARD["title"])
+        # Column 3: Log-scale excess dot
+        ax_d.plot([6.72, 8.58], [yr, yr], color=CARD["grid"], lw=0.65, zorder=1)
+        dot_col = CARD["teal"] if exc <= 10.0 else CARD["amber"]
+        ax_d.scatter([_logx(exc)], [yr], color=dot_col, s=22, zorder=3)
+        ax_d.text(9.92, yr, f"{exc:,.1f}", ha="right", va="center", fontsize=7.6, color=CARD["title"])
+    ax_d.text(0.10, 0.90, "Rows as in c", fontsize=7.4, color=CARD["subtitle"], va="center")
+    ax_d.text(4.30, 0.90, "--- 10% tolerance", ha="center", fontsize=7.4, color=CARD["subtitle"], va="center")
+
+    _save(fig, out_dir, "figS9_calibration_reliability_and_robustness")
+
+
+def build_figS10(results_dir: Path, out_dir: Path) -> None:
+    """Supplementary Fig. S10: Known/joint nuisance calibration, KL lower bounds, and risk-matrix certification."""
+    rep = json.loads((results_dir / "adaptive_repetition.json").read_text())
+    rmb = json.loads((results_dir / "risk_matrix_and_info_bounds.json").read_text())
+
+    fig = plt.figure(figsize=(9.2, 5.8), facecolor="white")
+    _draw_card(fig, 0.012, 0.515, 0.480, 0.470, "a", "Calibration cost and certification", header_h=0.052)
+    _draw_card(fig, 0.508, 0.515, 0.480, 0.470, "b", "Calibration rounds and KL bounds", header_h=0.052)
+    _draw_card(fig, 0.012, 0.014, 0.480, 0.482, "c", "Stopping and certification rates (%)", header_h=0.052)
+    _draw_card(fig, 0.508, 0.014, 0.480, 0.482, "d", "Analytical risk bounds at $d = 11$", header_h=0.052)
+
+    # Panel a: Known vs Joint nuisance table
+    ax_a = fig.add_axes([0.020, 0.525, 0.464, 0.395], zorder=2)
+    ax_a.set_xlim(0.0, 10.0)
+    ax_a.set_ylim(0.0, 10.6)
+    ax_a.axis("off")
+    ax_a.text(4.75, 10.15, "Median rounds", ha="center", va="center", fontsize=8.0, fontweight="bold", color=CARD["title"])
+    ax_a.text(8.55, 10.15, "Certified (%)", ha="center", va="center", fontsize=8.0, fontweight="bold", color=CARD["title"])
+    ax_a.plot([2.55, 6.95], [9.68, 9.68], color=CARD["grid"], lw=0.75)
+    ax_a.plot([7.30, 9.85], [9.68, 9.68], color=CARD["grid"], lw=0.75)
+    ax_a.text(0.50, 9.15, "Rate", ha="center", va="center", fontsize=7.5, color=CARD["subtitle"])
+    ax_a.text(1.85, 9.15, "Lag", ha="center", va="center", fontsize=7.5, color=CARD["subtitle"])
+    x_m = [3.10, 4.20, 5.30, 6.40]
+    for xm, ml in zip(x_m, ["DO", "IG", "Full", r"IG$_{\mathrm{stat}}$"]):
+        ax_a.text(xm, 9.15, ml, ha="center", va="center", fontsize=7.5, color=CARD["subtitle"])
+    x_c = [7.90, 9.20]
+    for xc, cl in zip(x_c, ["DO", "Short"]):
+        ax_a.text(xc, 9.15, cl, ha="center", va="center", fontsize=7.5, color=CARD["subtitle"])
+
+    pr = rep["primary_multilag_p003"]
+    jn = rep["joint_unknown_readout_nuisance"]
+    rows_a = [
+        ("None", pr["memoryless"]["policies"]),
+        ("2", pr["lag2_v75"]["policies"]),
+        ("3", pr["lag3_v75"]["policies"]),
+        ("5", pr["lag5_v75"]["policies"]),
+        ("None", jn["memoryless_p30_q5_8"]["policies"]),
+        ("2", jn["lag2_v75_p30_q5_8"]["policies"]),
+        ("3", jn["lag3_v75_p30_q5_8"]["policies"]),
+        ("5", jn["lag5_v75_p30_q5_8"]["policies"]),
+    ]
+    y_ra = [8.35, 7.55, 6.75, 5.95, 4.80, 4.00, 3.20, 2.40]
+    ax_a.plot([0.10, 9.85], [5.38, 5.38], color=CARD["grid"], lw=0.75)
+    ax_a.text(0.55, 7.15, "Known", ha="center", va="center", fontsize=7.8, fontweight="bold", color=CARD["title"])
+    ax_a.text(0.55, 3.60, "Joint", ha="center", va="center", fontsize=7.8, fontweight="bold", color=CARD["title"])
+    cmap_nav = mpl.colors.LinearSegmentedColormap.from_list("s10_nav", ["#EFF4F8", "#9DB5CB", "#2D5275"])
+    for yr, (lglbl, pols_r) in zip(y_ra, rows_a):
+        ax_a.text(1.85, yr, lglbl, ha="center", va="center", fontsize=7.7, color=CARD["title"])
+        for xm, pk in zip(x_m, ["decision_oriented", "info_gain", "fixed_full", "info_gain_param_stop"]):
+            v = pols_r[pk]["median_cost"]
+            norm = np.clip((np.log10(max(v, 150.0)) - np.log10(180.0)) / (np.log10(2000.0) - np.log10(180.0)), 0.0, 1.0)
+            fc = cmap_nav(norm)
+            tc = "white" if norm > 0.65 else CARD["title"]
+            ax_a.add_patch(mpatches.Rectangle((xm - 0.52, yr - 0.35), 1.04, 0.70, facecolor=fc, edgecolor="white", lw=0.6))
+            ax_a.text(xm, yr, f"{int(round(v)):,}", ha="center", va="center", fontsize=7.5, color=tc)
+        for xc, pk in zip(x_c, ["decision_oriented", "fixed_short"]):
+            cr = 100.0 * pols_r[pk]["certified_rate"]
+            if cr >= 95.0:
+                fc, tc = "#D8EFE7", CARD["teal"]
+            else:
+                fc, tc = "#F5E2D2", CARD["amber"]
+            txt = f"{cr:g}" if abs(cr - round(cr)) < 0.05 else f"{cr:.1f}"
+            ax_a.add_patch(mpatches.Rectangle((xc - 0.61, yr - 0.35), 1.22, 0.70, facecolor=fc, edgecolor="white", lw=0.6))
+            ax_a.text(xc, yr, txt, ha="center", va="center", fontsize=7.5, fontweight="bold", color=tc)
+    ax_a.text(5.0, 1.25, "DO = decision-oriented. IG = information gain.", ha="center", va="center", fontsize=7.3, color=CARD["subtitle"])
+    ax_a.text(5.0, 0.55, "Joint estimation covers rate and readout noise ($p = 3\\%$).", ha="center", va="center", fontsize=7.3, color=CARD["subtitle"])
+
+    # Panel b: Multi-lag KL bounds dumbbell plot + Witness KL lower bound table
+    pb = rmb["part_b_information_lower_bounds"]
+    ml_b = pb["multilag_T6_hardest_rival"]
+    wit = pb["witness_laws_AB"]
+    fig.text(0.522, 0.896, "Multi-lag (10%)", fontsize=8.0, fontweight="bold", color=CARD["title"])
+    fig.text(0.672, 0.896, "\u25cf Lag 3", fontsize=7.8, fontweight="bold", color=CARD["blue"])
+    fig.text(0.746, 0.896, "\u25a0 Lag 5", fontsize=7.8, fontweight="bold", color=CARD["teal"])
+    fig.text(0.522, 0.860, "\u25cf DO mean", fontsize=7.5, color=CARD["slate"])
+    fig.text(0.672, 0.860, "\u25cb KL lower bound", fontsize=7.5, color=CARD["title"])
+
+    ax_b1 = fig.add_axes([0.578, 0.610, 0.232, 0.222], zorder=2)
+    _style_card_axes(ax_b1)
+    ax_b1.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    p_keys = [("0.005", "0.5"), ("0.010", "1"), ("0.030", "3"), ("0.050", "5")]
+    for pi, (pk, _) in enumerate(p_keys):
+        for off, lg, col, mk in [(-0.15, "lag3_v75", CARD["blue"], "o"), (+0.15, "lag5_v75", CARD["teal"], "s")]:
+            e = ml_b[pk][lg]
+            lb, dm = e["exact_kl_lower_bound_rounds"], e["observed_do_mean_rounds"]
+            ax_b1.plot([pi + off, pi + off], [lb, dm], "-", color=col, lw=1.5, zorder=2)
+            ax_b1.scatter([pi + off], [dm], marker=mk, color=col, s=26, zorder=3)
+            ax_b1.scatter([pi + off], [lb], marker=mk, facecolor="white", edgecolor=col, lw=1.3, s=28, zorder=4)
+    ax_b1.set_yscale("log")
+    ax_b1.set_xticks([0, 1, 2, 3])
+    ax_b1.set_xticklabels([pl for _, pl in p_keys], fontsize=7.8)
+    ax_b1.set_yticks([50, 100, 200, 500, 1000])
+    ax_b1.set_yticklabels(["50", "100", "200", "500", "1,000"], fontsize=7.5)
+    ax_b1.set_xlim(-0.55, 3.55)
+    ax_b1.set_ylim(32, 1800)
+    ax_b1.set_xlabel("Fault rate $p$ (%)", fontsize=8.0)
+
+    ax_b2 = fig.add_axes([0.822, 0.535, 0.158, 0.380], zorder=2)
+    ax_b2.set_xlim(0.0, 10.0)
+    ax_b2.set_ylim(0.0, 10.0)
+    ax_b2.axis("off")
+    ax_b2.plot([0.0, 0.0], [0.2, 9.8], color=CARD["grid"], lw=0.75)
+    ax_b2.text(5.2, 9.50, "Witness (2%)", ha="center", va="center", fontsize=8.0, fontweight="bold", color=CARD["title"])
+    ax_b2.text(5.2, 8.60, "KL lower bound", ha="center", va="center", fontsize=7.6, color=CARD["subtitle"])
+    ax_b2.text(5.3, 7.25, "A \u2192 B", ha="center", va="center", fontsize=7.3, color=CARD["subtitle"])
+    ax_b2.text(8.5, 7.25, "B \u2192 A", ha="center", va="center", fontsize=7.3, color=CARD["subtitle"])
+    ax_b2.plot([0.5, 9.8], [6.75, 6.75], color=CARD["grid"], lw=0.7)
+    ax_b2.text(0.5, 6.10, "Ideal", ha="left", va="center", fontsize=7.6, color=CARD["title"])
+    ax_b2.text(5.3, 6.10, f"{wit['ideal']['Law_A']['lower_bound_rounds']:.1f}", ha="center", va="center", fontsize=7.8, fontweight="bold", color=CARD["title"])
+    ax_b2.text(8.5, 6.10, f"{wit['ideal']['Law_B']['lower_bound_rounds']:.1f}", ha="center", va="center", fontsize=7.8, fontweight="bold", color=CARD["title"])
+    ax_b2.text(0.5, 4.95, "Noisy", ha="left", va="center", fontsize=7.6, color=CARD["title"])
+    ax_b2.text(5.3, 4.95, f"{wit['noisy_005_010']['Law_A']['lower_bound_rounds']:.1f}", ha="center", va="center", fontsize=7.8, fontweight="bold", color=CARD["title"])
+    ax_b2.text(8.5, 4.95, f"{wit['noisy_005_010']['Law_B']['lower_bound_rounds']:.1f}", ha="center", va="center", fontsize=7.8, fontweight="bold", color=CARD["title"])
+    ax_b2.plot([0.5, 9.8], [4.25, 4.25], color=CARD["grid"], lw=0.7)
+    ax_b2.text(5.2, 3.45, "Two rounds only", ha="center", va="center", fontsize=7.5, color=CARD["subtitle"])
+    ax_b2.text(5.2, 2.45, r"$T = 2 \;\Rightarrow\; \infty$", ha="center", va="center", fontsize=8.3, color=CARD["title"])
+    ax_b2.text(5.2, 0.85, r"$\alpha = \beta = 5\%$", ha="center", va="center", fontsize=7.6, color=CARD["subtitle"])
+
+    # Panel c: Risk-matrix stopping & certification rates (%) at d=5, 7
+    pa_rmb = rmb["part_a_risk_matrix_certification_audit"]
+    ax_c = fig.add_axes([0.020, 0.026, 0.464, 0.398], zorder=2)
+    ax_c.set_xlim(0.0, 10.0)
+    ax_c.set_ylim(0.0, 10.2)
+    ax_c.axis("off")
+    for xh, hlbl, hcol, x1, x2 in [
+        (2.85, "Plug-in stop", CARD["title"], 1.50, 4.20),
+        (5.75, "Marginal", CARD["blue"], 4.40, 7.10),
+        (8.60, "Paired", CARD["teal"], 7.25, 9.90),
+    ]:
+        ax_c.text(xh, 9.50, hlbl, ha="center", va="center", fontsize=8.0, fontweight="bold", color=hcol)
+        ax_c.plot([x1, x2], [9.05, 9.05], color=hcol, lw=0.95)
+    ax_c.text(0.25, 8.50, "$d$", ha="center", va="center", fontsize=7.6, color=CARD["subtitle"])
+    ax_c.text(1.00, 8.50, "Shots", ha="center", va="center", fontsize=7.5, color=CARD["subtitle"])
+    t_cols = [("nominal_shared", "N"), ("lag2_indep", "2i"), ("lag2_shared", "2s"), ("lag3_shared", "3s")]
+    g_starts = [("plugin_rel10", 1.84, CARD["slate"]), ("marginal_rel10", 4.74, CARD["blue"]), ("paired_rel10", 7.58, CARD["teal"])]
+    for _, gx0, _ in g_starts:
+        for ti, (_, tlbl) in enumerate(t_cols):
+            ax_c.text(gx0 + ti * 0.67, 8.50, tlbl, ha="center", va="center", fontsize=7.4, color=CARD["subtitle"])
+
+    rows_c = [
+        ("d5", "2048", "2k", 7.60),
+        ("d5", "8192", "8k", 6.62),
+        ("d5", "32768", "32k", 5.64),
+        ("d7", "2048", "2k", 4.30),
+        ("d7", "8192", "8k", 3.32),
+    ]
+    ax_c.plot([0.10, 9.90], [4.98, 4.98], color=CARD["grid"], lw=0.75)
+    ax_c.text(0.25, 6.62, "5", ha="center", va="center", fontsize=8.2, fontweight="bold", color=CARD["title"])
+    ax_c.text(0.25, 3.81, "7", ha="center", va="center", fontsize=8.2, fontweight="bold", color=CARD["title"])
+    for dk, nk, nlbl, yr in rows_c:
+        ax_c.text(1.00, yr, nlbl, ha="center", va="center", fontsize=7.7, color=CARD["title"])
+        ep = pa_rmb[dk]["ladder"][nk]["adaptive_episodes"]
+        for mk, gx0, gcol in g_starts:
+            for ti, (tk, _) in enumerate(t_cols):
+                v = 100.0 * ep[tk][mk]["certified_rate"]
+                fc = gcol if v >= 90.0 else "#EEF3F7"
+                tc = "white" if v >= 90.0 else CARD["subtitle"]
+                txt = f"{v:g}" if abs(v - round(v)) < 0.05 else f"{v:.1f}"
+                ax_c.add_patch(mpatches.Rectangle((gx0 + ti * 0.67 - 0.31, yr - 0.42), 0.62, 0.84, facecolor=fc, edgecolor="white", lw=0.6))
+                ax_c.text(gx0 + ti * 0.67, yr, txt, ha="center", va="center", fontsize=7.1, color=tc)
+    ax_c.text(5.0, 1.55, "N = nominal, 2i = lag 2 independent, 2s / 3s = shared.", ha="center", va="center", fontsize=7.3, color=CARD["subtitle"])
+    ax_c.text(5.0, 0.72, "1k = 1,024 risk shots per law. Each cell uses 40 episodes.", ha="center", va="center", fontsize=7.3, color=CARD["subtitle"])
+
+    # Panel d: Analytical risk bounds at d=11 across 2k..2,048k
+    d11 = pa_rmb["d11_sample_complexity"]["sample_size_progression"]
+    fig.text(0.522, 0.402, "\u25cf Paired upper bound", fontsize=7.7, color=CARD["blue"], fontweight="bold")
+    fig.text(0.710, 0.402, "\u25a0 10% relative", fontsize=7.7, color=CARD["teal"], fontweight="bold")
+    fig.text(0.840, 0.402, "\u25b2 10% + 0.2 pp", fontsize=7.7, color=CARD["amber"], fontweight="bold")
+    fig.text(0.748, 0.365, "Single candidate law and zero adverse discordance", ha="center", fontsize=7.6, color=CARD["subtitle"])
+
+    ax_d = fig.add_axes([0.596, 0.115, 0.365, 0.228], zorder=2)
+    _style_card_axes(ax_d)
+    ax_d.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    xs_d = np.arange(len(d11))
+    y_ub = [r["paired_abs_ub_zero_disc_pp"] for r in d11]
+    y_rel = [0.10 * r["oracle_lb_pct"] for r in d11]
+    y_cmb = [0.20 + 0.10 * r["oracle_lb_pct"] for r in d11]
+    ax_d.semilogy(xs_d, y_ub, "-o", color=CARD["blue"], lw=1.6, ms=4.2)
+    ax_d.semilogy(xs_d, y_rel, "--s", color=CARD["teal"], lw=1.35, ms=3.8)
+    ax_d.semilogy(xs_d, y_cmb, "--^", color=CARD["amber"], lw=1.35, ms=4.0)
+    ax_d.set_xticks(xs_d)
+    ax_d.set_xticklabels(["2k", "8k", "32k", "128k", "512k", "2,048k"], fontsize=7.6)
+    ax_d.set_yticks([0.001, 0.01, 0.1, 0.5])
+    ax_d.set_yticklabels(["0.001", "0.01", "0.1", "0.5"], fontsize=7.6)
+    ax_d.set_ylim(0.00035, 0.85)
+    ax_d.set_xlabel("Risk shots per law (1k = 1,024)", fontsize=8.0)
+    ax_d.set_ylabel("Excess risk (pp)", fontsize=8.0)
+
+    _save(fig, out_dir, "figS10_calibration_cost_and_risk_bounds")
+
+
+def build_figS11(results_dir: Path, out_dir: Path) -> None:
+    """Supplementary Fig. S11: Cross-hardware correlations, capacity-matched HMM forecasting, and prediction transfer."""
+    xhw = json.loads((results_dir / "cross_hardware_validation.json").read_text())
+    cond = json.loads((results_dir / "conditional_hardware_prediction.json").read_text())
+
+    fig = plt.figure(figsize=(9.2, 6.0), facecolor="white")
+    _draw_card(fig, 0.012, 0.514, 0.480, 0.470, "a", "Detector correlations by circuit family", header_h=0.050)
+    _draw_card(fig, 0.508, 0.514, 0.480, 0.470, "b", "Held-out detector forecasting", header_h=0.050)
+    _draw_card(fig, 0.012, 0.014, 0.480, 0.482, "c", "Calibration and fixed lag-2 gain", header_h=0.050)
+    _draw_card(fig, 0.508, 0.014, 0.480, 0.482, "d", "Pooled and held-out prediction", header_h=0.050)
+
+    def _fam(c: dict) -> str:
+        if c["manufacturer"] == "IBM":
+            return "ibm"
+        if c["manufacturer"] == "Rigetti":
+            return "rig_no_reset" if c.get("intervention") == "without_resets" else "rig_reset"
+        if c["architecture"] == "surface_dynamic":
+            return "g_dyn"
+        if c["architecture"] == "surface_stability":
+            return "g_stab"
+        return "g_mem"
+
+    fam_style = {
+        "ibm": ("IBM repetition", CARD["teal"], "-", "o"),
+        "rig_no_reset": ("Rigetti no reset", CARD["amber"], "-", "^"),
+        "rig_reset": ("Rigetti reset", CARD["blue"], "--", "v"),
+        "g_mem": ("Google memory", "#465D73", ":", "s"),
+        "g_dyn": ("Google dynamic", CARD["purple"], "-", "D"),
+        "g_stab": ("Google stability", "#8D6A1F", "--", "P"),
+    }
+
+    # Panel a: Mean |r(k)| across physical lags 1..10 by circuit family
+    ax_a = fig.add_axes([0.095, 0.665, 0.378, 0.228], zorder=2)
+    _style_card_axes(ax_a)
+    ax_a.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    lags = list(range(1, 11))
+    for fk in ["ibm", "rig_no_reset", "rig_reset", "g_mem", "g_dyn", "g_stab"]:
+        flbl, fcol, fls, fmk = fam_style[fk]
+        grp = [c for c in xhw["conditions"] if _fam(c) == fk]
+        xs_k, ys_k = [], []
+        for k in lags:
+            vals = [abs(c["temporal_stats"]["spectrum"][str(k)]) for c in grp if str(k) in c["temporal_stats"]["spectrum"]]
+            if vals:
+                xs_k.append(k)
+                ys_k.append(float(np.mean(vals)))
+        ax_a.semilogy(xs_k, ys_k, ls=fls, marker=fmk, color=fcol, lw=1.25, ms=3.8, label=flbl)
+    ax_a.set_xticks(lags)
+    ax_a.set_yticks([0.001, 0.01, 0.1])
+    ax_a.set_yticklabels(["0.001", "0.01", "0.1"], fontsize=7.6)
+    ax_a.set_ylim(0.0006, 0.24)
+    ax_a.set_xlabel("Physical lag $k$ (rounds)", fontsize=8.0)
+    ax_a.set_ylabel(r"Mean $|r(k)|$", fontsize=8.0)
+    ax_a.legend(loc="upper center", bbox_to_anchor=(0.46, -0.28), ncol=3, frameon=False,
+                fontsize=7.0, handlelength=1.6, columnspacing=0.8, handletextpad=0.35)
+
+    # Panel b: Held-out detector forecasting heatmap table (millinats per detector bit vs lag-1)
+    ax_b = fig.add_axes([0.518, 0.526, 0.462, 0.398], zorder=2)
+    ax_b.set_xlim(0.0, 10.0)
+    ax_b.set_ylim(0.0, 10.6)
+    ax_b.axis("off")
+    ax_b.text(5.0, 10.15, "Log-loss reduction vs. lag 1 (millinats per detector bit)",
+              ha="center", va="center", fontsize=7.7, color=CARD["subtitle"])
+    ax_b.text(3.25, 9.40, "Renewal", ha="center", va="center", fontsize=7.7, fontweight="bold", color=CARD["title"])
+    ax_b.text(5.15, 9.40, "Phase", ha="center", va="center", fontsize=7.7, fontweight="bold", color=CARD["title"])
+    ax_b.text(8.05, 9.40, "HMM states", ha="center", va="center", fontsize=7.7, fontweight="bold", color=CARD["title"])
+    ax_b.plot([2.65, 3.85], [9.02, 9.02], color=CARD["border"], lw=0.8)
+    ax_b.plot([4.05, 6.25], [9.02, 9.02], color=CARD["border"], lw=0.8)
+    ax_b.plot([6.45, 9.75], [9.02, 9.02], color=CARD["border"], lw=0.8)
+
+    cols_b = [
+        ("renewal_age", "Age", 3.25),
+        ("phase2_lag1_markov", "Lag 1", 4.55),
+        ("phase2_lag2_markov", "Lag 2", 5.75),
+        ("hmm_k2", "2", 6.95),
+        ("hmm_k4", "4", 8.10),
+        ("hmm_k8", "8", 9.25),
+    ]
+    for _, clbl, xc in cols_b:
+        ax_b.text(xc, 8.55, clbl, ha="center", va="center", fontsize=7.5, color=CARD["subtitle"])
+
+    hmap = {x["condition_id"]: x for x in cond["capacity_matched_hmm_comparison"]}
+    rows_b = [
+        ("Kingston", "ibm_kingston_d7_r7", 7.65),
+        ("Pittsburgh", "ibm_pittsburgh_d7_r7", 6.72),
+        ("Fez", "ibm_fez_d7_r7", 5.79),
+        ("No reset", "rigetti_without_resets_r20", 4.72),
+        ("Reset", "rigetti_with_resets_r20", 3.79),
+        ("Willow", "g24_willow_d5_Z_r50", 2.72),
+        ("Walking", "g25_walk_d5_Z_r48", 1.79),
+        ("iSWAP", "g25_iswp_d5_Z_r48", 0.86),
+    ]
+    for grp_lbl, y1, y2 in [("IBM", 5.55, 7.90), ("Rigetti", 3.55, 4.95), ("Google", 0.62, 2.95)]:
+        ax_b.plot([0.52, 0.52], [y1, y2], color=CARD["border"], lw=0.8)
+        ax_b.text(0.22, 0.5 * (y1 + y2), grp_lbl, ha="center", va="center", rotation=90, fontsize=7.2, color=CARD["subtitle"])
+    for rlbl, cid, yr in rows_b:
+        ax_b.text(2.48, yr, rlbl, ha="right", va="center", fontsize=7.6, color=CARD["title"])
+        ms = hmap[cid]["models"]
+        base_nll = ms["lag1_markov"]["nll"]
+        gains = {mk: 1e3 * (base_nll - ms[mk]["nll"]) for mk, _, _ in cols_b}
+        best_mk = max(gains, key=gains.get)
+        for mk, _, xc in cols_b:
+            v = gains[mk]
+            if v >= 0.05:
+                t = np.clip(v / 11.0, 0.08, 1.0)
+                fc = mpl.colors.to_hex((1 - 0.90 * t, 1 - 0.58 * t, 1 - 0.66 * t))
+                tc = "white" if t > 0.65 else CARD["title"]
+            elif v <= -0.15:
+                t = np.clip(abs(v) / 5.0, 0.12, 1.0)
+                fc = mpl.colors.to_hex((1 - 0.22 * t, 1 - 0.68 * t, 1 - 0.85 * t))
+                tc = "white" if t > 0.72 else CARD["title"]
+            else:
+                fc, tc = "#F1F5F8", CARD["title"]
+            ax_b.add_patch(mpatches.Rectangle((xc - 0.56, yr - 0.40), 1.12, 0.80, facecolor=fc, edgecolor="white", lw=0.6))
+            val_fmt = 0.0 if abs(v) < 0.005 else v
+            ax_b.text(xc, yr, f"{val_fmt:.2f}".replace("-", "\u2212"), ha="center", va="center", fontsize=7.5,
+                      fontweight="bold" if mk == best_mk else "normal", color=tc)
+
+    # Panel c: Calibration indicators vs fixed lag-2 gain (46 conditions)
+    ax_c1 = fig.add_axes([0.075, 0.132, 0.180, 0.268], zorder=2)
+    ax_c2 = fig.add_axes([0.292, 0.132, 0.180, 0.268], zorder=2)
+    y_l2_all = np.array([c["contrasts"]["order1_vs_order2"]["gain_pp"] for c in xhw["conditions"]])
+    for ax_s, ind_k, xlbl, show_y in [
+        (ax_c1, "lag2_autocorr", r"Lag-2 correlation $|r(2)|$", True),
+        (ax_c2, "integrated_autocorr", "Integrated correlation", False),
+    ]:
+        _style_card_axes(ax_s)
+        ax_s.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+        ax_s.axhline(0.0, color=CARD["slate"], ls="--", lw=0.75)
+        xs_all = np.array([c["predictive_indicators"][ind_k] for c in xhw["conditions"]])
+        rho = float(spearmanr(xs_all, y_l2_all).statistic)
+        for c, xv, yv in zip(xhw["conditions"], xs_all, y_l2_all):
+            _, fcol, _, fmk = fam_style[_fam(c)]
+            ax_s.scatter([xv], [yv], marker=fmk, color=fcol, edgecolor="white", lw=0.4, s=26, zorder=3)
+        ax_s.text(0.06, 0.90, f"$\\rho = {rho:.2f}$", transform=ax_s.transAxes, fontsize=8.1, color=CARD["subtitle"])
+        ax_s.set_xlabel(xlbl, fontsize=7.9)
+        ax_s.set_ylim(-1.12, 1.85)
+        if show_y:
+            ax_s.set_ylabel("Logical gain (pp)", fontsize=8.0)
+            ax_s.set_xticks([0.0, 0.05, 0.1])
+            ax_s.set_xticklabels(["0", "0.05", "0.1"])
+        else:
+            ax_s.set_yticklabels([])
+            ax_s.set_xticks([0.0, 0.2, 0.4, 0.6])
+            ax_s.set_xticklabels(["0", "0.2", "0.4", "0.6"])
+    fig.text(0.252, 0.042, "46 conditions, symbols as in a", ha="center", fontsize=7.5, color=CARD["subtitle"])
+
+    # Panel d: Pooled, Vendor-demeaned, Hold out device, Hold out family bars (fixed lag 2 + retrospective best dashes)
+    ax_d = fig.add_axes([0.578, 0.105, 0.392, 0.232], zorder=2)
+    _style_card_axes(ax_d)
+    ax_d.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    ind_specs = [
+        ("predictive_logloss_gain", "Held-out\nlog-loss gain"),
+        ("lag2_autocorr", "Lag-2\ncorr."),
+        ("integrated_autocorr", "Integrated\ncorr."),
+        ("adaptive_acquisition_utility", "Adaptive\nutility"),
+        ("estimated_logical_regret_pp", "Synthetic\nregret"),
+    ]
+    cp = cond["conditional_prediction"]
+    vd = cp["vendor_demeaned_pooled"]
+    lopo_l2 = cp["lopo_device_fixed_lag2"]["models"]
+    lopo_be = cp["lopo_device_best_ext"]["models"]
+    locfo_l2 = cp["locfo_family_fixed_lag2"]["models"]
+    locfo_be = cp["locfo_family_best_ext"]["models"]
+
+    bw = 0.18
+    cols_d = ["#8CA3BA", CARD["amber"], CARD["blue"], CARD["teal"]]
+    for ii, (ik, _) in enumerate(ind_specs):
+        x_ind = np.array([c["predictive_indicators"][ik] for c in xhw["conditions"]])
+        p_l2 = float(spearmanr(x_ind, y_l2_all).statistic)
+        p_be = float(xhw["predictive_indicator_analysis"]["indicators"][ik]["spearman_rho_abs_pp"])
+        vals_l2 = [
+            p_l2,
+            vd[ik]["spearman_rho_fixed_lag2"],
+            lopo_l2[f"univariate_{ik}"]["oof_spearman_rho"],
+            locfo_l2[f"univariate_{ik}"]["oof_spearman_rho"],
+        ]
+        vals_be = [
+            p_be,
+            vd[ik]["spearman_rho_best_ext"],
+            lopo_be[f"univariate_{ik}"]["oof_spearman_rho"],
+            locfo_be[f"univariate_{ik}"]["oof_spearman_rho"],
+        ]
+        for bi in range(4):
+            xb = ii + (bi - 1.5) * bw
+            ax_d.bar([xb], [vals_l2[bi]], width=bw * 0.92, color=cols_d[bi], zorder=2)
+            ax_d.plot([xb - bw * 0.42, xb + bw * 0.42], [vals_be[bi], vals_be[bi]], "-", color=CARD["title"], lw=1.45, zorder=4)
+    ax_d.set_xticks(np.arange(len(ind_specs)))
+    ax_d.set_xticklabels([lbl for _, lbl in ind_specs], fontsize=7.3)
+    ax_d.set_ylabel(r"Spearman $\rho$", fontsize=8.0)
+    ax_d.set_ylim(0.0, 0.88)
+    ax_d.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
+    fig.text(0.522, 0.402, "\u25a0 Pooled", fontsize=7.5, color="#8CA3BA", fontweight="bold")
+    fig.text(0.522, 0.368, "\u25a0 Vendor-demeaned", fontsize=7.5, color=CARD["amber"], fontweight="bold")
+    fig.text(0.680, 0.402, "\u25a0 Hold out device", fontsize=7.5, color=CARD["blue"], fontweight="bold")
+    fig.text(0.680, 0.368, "\u25a0 Hold out family", fontsize=7.5, color=CARD["teal"], fontweight="bold")
+    fig.text(0.832, 0.402, "Bars for fixed lag 2", fontsize=7.4, color=CARD["title"])
+    fig.text(0.832, 0.368, "\u2014 Retrospective best", fontsize=7.4, color=CARD["title"])
+
+    _save(fig, out_dir, "figS11_cross_hardware_characterization")
+
+
+def build_figS12(results_dir: Path, out_dir: Path) -> None:
+    """Supplementary Fig. S12: Detailed Google Willow correlation taxonomy, repetition/surface-code transfer, and 2x2 factorial."""
+    hw = json.loads((results_dir / "hardware_joint_temporal.json").read_text())
+    hw_ext = json.loads((results_dir / "extended_hardware_summary.json").read_text())
+    hw_rep = json.loads((results_dir / "hardware_transfer_summary.json").read_text())
+    val_boot = json.loads((results_dir / "validation_css_burst_bootstrap.json").read_text())
+
+    pa = hw["part_a_willow_105q"]
+    p3 = val_boot["part3_hardware_bootstrap_factorial"]
+
+    fig = plt.figure(figsize=(7.25, 5.65))
+    gs = fig.add_gridspec(2, 2, wspace=0.40, hspace=0.52)
+
+    # Panel a: Slow cross-shot trace on site (0,8) + within-shot L2..L10 inset
+    ax_a = fig.add_subplot(gs[0, 0])
+    despine(ax_a)
+    m7x = pa["memories"]["d7_at_q6_7_X_r70"]["correlations"]
+    trace = np.array(m7x["cross_shot_ac1_full"]["top_site_block_rates"], dtype=float) * 100.0
+    xs_blk = np.arange(len(trace)) * 0.5 + 0.25
+    ax_a.axvspan(0, 25, color="#EAEDED", alpha=0.65, zorder=0)
+    ax_a.axvline(25, color="#444444", ls="--", lw=0.9)
+    ax_a.plot(xs_blk, trace, "-", color=PALETTE["navy"], lw=1.25)
+    ax_a.axhline(trace[:50].mean(), color=PALETTE["red"], ls=":", lw=1.0)
+    ax_a.set_xlabel("File-order shot index (thousands)")
+    ax_a.set_ylabel("Stabilizer firing rate (%)")
+    ax_a.set_xlim(0, 50)
+    ax_a.set_ylim(4.4, 13.3)
+    set_panel_title(ax_a, "a", "Willow multi-round correlations & drift")
+
+    ax_in = ax_a.inset_axes([0.62, 0.44, 0.35, 0.36])
+    despine(ax_in)
+    ax_in.set_facecolor("white")
+    lags = [2, 3, 4, 5, 10]
+    lx = np.arange(len(lags))
+    ax_in.plot(lx, [1e3 * m7x["within_shot_same_site"][str(k)]["max_r"] for k in lags], "-o", color=PALETTE["orange"], lw=1.1, ms=2.5, label="Max")
+    ax_in.plot(lx, [1e3 * m7x["within_shot_same_site"][str(k)]["mean_r"] for k in lags], "-s", color=PALETTE["blue"], lw=1.1, ms=2.3, label="Mean")
+    ax_in.set_xticks(lx)
+    ax_in.set_xticklabels([f"L{k}" for k in lags], fontsize=5.8)
+    ax_in.tick_params(axis="y", labelsize=5.8)
+    ax_in.set_ylabel(r"$r\ (\times 10^{-3})$", fontsize=5.8, labelpad=1)
+    ax_in.legend(frameon=False, fontsize=5.4, loc="upper right")
+
+    # Panel b: Detector log-loss gain (lag-1 vs full elapsed age)
+    ax_b = fig.add_subplot(gs[0, 1])
+    despine(ax_b)
+    wsc = hw_ext["willow_surface_code"]
+    rep_ll_gain = hw_rep["static_logloss"] - hw_rep["age_logloss"]
+    rep_l1_gain = rep_ll_gain * hw_rep["logloss_gain"]["lag1_share"]
+    rows_b = [("Rep. $d{=}29$", rep_l1_gain, rep_ll_gain)]
+    for k, lbl in [
+        ("d5_at_q6_5_Z_r50", "W24 $d{=}5$ Z"),
+        ("d5_at_q6_5_X_r50", "W24 $d{=}5$ X"),
+        ("d7_at_q6_7_Z_r70", "W24 $d{=}7$ Z"),
+        ("d7_at_q6_7_X_r70", "W24 $d{=}7$ X"),
+    ]:
+        ll = wsc[k]["forecast"]
+        rows_b.append((lbl, ll["lag1_gain_nats"], ll["total_gain_nats"]))
+    yb = np.arange(len(rows_b))[::-1]
+    ax_b.barh(yb + 0.17, [1e3 * r[1] for r in rows_b], height=0.32, color=PALETTE["sky"], label="Lag-1 only")
+    ax_b.barh(yb - 0.17, [1e3 * r[2] for r in rows_b], height=0.32, color=PALETTE["navy"], label="Full elapsed age")
+    ax_b.set_yticks(yb)
+    ax_b.set_yticklabels([r[0] for r in rows_b], fontsize=7.0)
+    ax_b.set_xlabel(r"Held-out detector log-loss gain ($\times 10^{-3}$ nats)")
+    ax_b.legend(frameon=False, loc="lower right", fontsize=6.4)
+    set_panel_title(ax_b, "b", "Detector log-loss gain (lag-1 vs. age)")
+
+    # Panel c: Pooled 2024 & 2026 Willow block-bootstrap contrasts
+    ax_c = fig.add_subplot(gs[1, 0])
+    despine(ax_c)
+    b24, b26 = p3["boot_2024"], p3["boot_2026"]
+    entries_c = [
+        ("2024 all 12: lag 2\u20133", b24["all_12_300k"]["lag23_corr_b500"], PALETTE["red"], "^"),
+        ("2024 all 12: seq. rate (shr.)", b24["all_12_300k"]["tls_shrunk_corr_b500"], PALETTE["blue"], "o"),
+        ("2024 $Z$-basis: seq. rate (shr.)", b24["Z_basis_150k"]["tls_shrunk_corr_b500"], PALETTE["sky"], "o"),
+        ("2026 SI1000 all 4: shr.", b26["all_4_200k"]["si1000_tls_shrunk_b500"], PALETTE["teal"], "s"),
+        ("2026 SI1000 all 4: unshr.", b26["all_4_200k"]["si1000_tls_unshrunk_b500"], PALETTE["navy"], "s"),
+        ("2026 Freq.-cal. all 4: shr.", b26["all_4_200k"]["freq_cal_tls_shrunk_b500"], PALETTE["orange"], "D"),
+    ]
+    yc = np.arange(len(entries_c))[::-1]
+    ax_c.axvline(0.0, color="#444444", ls="--", lw=0.9)
+    for y, (_, st, col, mk) in zip(yc, entries_c):
+        dm = st["delta_pp"]
+        lo, hi = st["boot_ci95_pp"]
+        ax_c.errorbar([dm], [y], xerr=[[dm - lo], [hi - dm]], fmt=mk, color=col, ms=4.5, elinewidth=1.35, capsize=2.2)
+    ax_c.set_yticks(yc)
+    ax_c.set_yticklabels([e[0] for e in entries_c], fontsize=6.6)
+    ax_c.set_xlabel("Gain vs. static corr. MWPM (pp, $b{=}500$ CI)")
+    set_panel_title(ax_c, "c", "2024 & 2026 Willow pooled contrasts")
+
+    # Panel d: Matched 2x2 factorial decoding hierarchy (32,768 identical Willow shots)
+    ax_d = fig.add_subplot(gs[1, 1])
+    despine(ax_d)
+    f2_rates = p3["factorial_2x2"]["pooled_rates_pct"]
+    f2_ct = p3["factorial_2x2"]["pooled_contrasts_b512"]
+    labels_d = [
+        "A: Static corr. MWPM",
+        "B: Seq. rate + MWPM",
+        "Pub. RL corr. MWPM",
+        "Within-shot HMM + BP",
+        "C: Static BP (BM)",
+        "D: Seq. rate + BP (BM)",
+    ]
+    vals_d = [
+        f2_rates["A_pm_static"],
+        f2_rates["B_pm_tls"],
+        f2_rates["pub_corr_rl"],
+        f2_rates["within_shot_hmm_bm"],
+        f2_rates["C_bm_static"],
+        f2_rates["D_bm_tls"],
+    ]
+    cols_d = [PALETTE["slate"], PALETTE["teal"], PALETTE["orange"], PALETTE["sky"], PALETTE["blue"], PALETTE["navy"]]
+    yd = np.arange(len(labels_d))[::-1]
+    ax_d.barh(yd, vals_d, height=0.60, color=cols_d, alpha=0.92)
+    for y, v in zip(yd, vals_d):
+        ax_d.text(v + 0.18, y, f"{v:.2f}%", va="center", ha="left", fontsize=6.7, color="#1B2631")
+    ax_d.axvline(vals_d[0], color=PALETTE["slate"], ls=":", lw=0.85, alpha=0.7)
+    ax_d.set_yticks(yd)
+    ax_d.set_yticklabels(labels_d, fontsize=6.7)
+    ax_d.set_xlabel("Pooled logical error rate (%)")
+    ax_d.set_xlim(0.0, 17.5)
+    ax_d.text(
+        0.98, 0.08,
+        f"BP gain $A{{-}}C$: {f2_ct['A_minus_C_hyperedge_bp']['delta_pp']:+.3f} pp\n"
+        f"Add. rate $C{{-}}D$: {f2_ct['C_minus_D_tls_in_bm']['delta_pp']:+.3f} pp",
+        transform=ax_d.transAxes, ha="right", va="bottom", fontsize=6.2, color=PALETTE["navy"],
+        bbox={"boxstyle": "round,pad=0.2", "facecolor": "#F4F6F9", "edgecolor": "#BDC3C7", "lw": 0.6},
+    )
+    set_panel_title(ax_d, "d", "Matched $2{\\times}2$ factorial (32.8k shots)")
+
+    _save(fig, out_dir, "figS12_hardware_transfer")
+
+
+def build_figS13(results_dir: Path, out_dir: Path) -> None:
+    """Supplementary Fig. S13: Experimental Willow robustness, repetition-code ablations, and block sensitivity."""
     ext_hw = json.loads((results_dir / "extended_hardware_summary.json").read_text())
     p3 = json.loads((results_dir / "validation_css_burst_bootstrap.json").read_text())["part3_hardware_bootstrap_factorial"]
 
@@ -787,7 +1627,7 @@ def build_figS9(results_dir: Path, out_dir: Path) -> None:
     ax_e.legend(frameon=False, loc="lower right", fontsize=6.6)
     set_panel_title(ax_e, "e", "Subgroup & bootstrap block-length sensitivity ($b{=}500$ vs. $1000$)")
 
-    _save(fig, out_dir, "figS9_experimental_robustness")
+    _save(fig, out_dir, "figS13_experimental_robustness")
 
 
 BUILDERS = {
@@ -800,6 +1640,10 @@ BUILDERS = {
     "S7": build_figS7,
     "S8": build_figS8,
     "S9": build_figS9,
+    "S10": build_figS10,
+    "S11": build_figS11,
+    "S12": build_figS12,
+    "S13": build_figS13,
 }
 
 
@@ -807,7 +1651,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
-    parser.add_argument("--figures", nargs="*", choices=sorted(BUILDERS), default=sorted(BUILDERS))
+    ordered = [f"S{i}" for i in range(1, 14)]
+    parser.add_argument("--figures", nargs="*", choices=ordered, default=ordered)
     args = parser.parse_args()
 
     for fid in args.figures:

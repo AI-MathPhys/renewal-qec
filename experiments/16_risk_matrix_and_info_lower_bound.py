@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Experiment 16: Uncertainty-aware cross-decoding risk certification (Theorem S4)
-and sequential calibration information lower bounds (Theorem S5).
+"""Experiment 16: Uncertainty-aware cross-decoding risk certification (Theorem S5)
+and sequential calibration information lower bounds (Theorem S2).
 
-Part A — Risk-Matrix Certification Audit (Theorem S4):
+Part A — Risk-Matrix Certification Audit (Theorem S5):
   - Simulates paired decoder error tensors (M, J, N) on d=5 (N in {2048, 8192, 32768})
     and d=7 (N in {2048, 8192}), plus a targeted high-shot audit on d=11 lag2_indep
     (where R ~ 0.29%, ~6 errors in 2048 shots), strictly disjoint from calibration and
@@ -14,7 +14,7 @@ Part A — Risk-Matrix Certification Audit (Theorem S4):
   - Quantifies the exact shot-budget requirement for rigorous relative certification
     at large distances, framing Stage B honestly.
 
-Part B — Sequential Calibration Information Lower Bound (Theorem S5):
+Part B — Sequential Calibration Information Lower Bound (Theorem S2):
   - Evaluates exact pairwise minimax excess risk (verifying disjoint acceptable rule
     sets even over randomized decoders) and exact KL change-of-measure lower bounds
     E_A[C] >= kl(1 - alpha - beta, alpha) / max_a [I_a(A, B) / c(a)] on:
@@ -261,7 +261,7 @@ def _d11_sample_complexity_audit() -> dict[str, Any]:
 
 
 def _part_b_information_lower_bounds() -> dict[str, Any]:
-    """Exact sequential KL change-of-measure lower bounds (Theorem S5) vs Experiment 10 costs."""
+    """Exact sequential KL change-of-measure lower bounds (Theorem S2) vs Experiment 10 costs."""
     rep_json = json.loads((ROOT / "results" / "adaptive_repetition.json").read_text())
     out: dict[str, Any] = {}
 
@@ -286,11 +286,17 @@ def _part_b_information_lower_bounds() -> dict[str, Any]:
         mm_abs = rq.pairwise_minimax_excess_risk(dec, 0, 1, relative=False)
         mm_rel = rq.pairwise_minimax_excess_risk(dec, 0, 1, relative=True)
 
-        lb_t2 = rq.calibration_cost_lower_bound({"T2": p2}, {"T2": 64.0}, {"T2": 32}, 0, 1, alpha=0.05, beta=0.0)
+        lb_t2 = rq.calibration_cost_lower_bound({"T2": p2}, {"T2": 64.0}, {"T2": 32}, 0, 1, alpha=0.05, beta=0.05)
         lb_a = rq.calibration_cost_lower_bound(
-            {"T2": p2, "T3": p3}, {"T2": 64.0, "T3": 96.0}, {"T2": 32, "T3": 32}, 0, 1, alpha=0.05, beta=0.0
+            {"T2": p2, "T3": p3}, {"T2": 64.0, "T3": 96.0}, {"T2": 32, "T3": 32}, 0, 1, alpha=0.05, beta=0.05
         )
         lb_b = rq.calibration_cost_lower_bound(
+            {"T2": p2, "T3": p3}, {"T2": 64.0, "T3": 96.0}, {"T2": 32, "T3": 32}, 1, 0, alpha=0.05, beta=0.05
+        )
+        lb_a_b0 = rq.calibration_cost_lower_bound(
+            {"T2": p2, "T3": p3}, {"T2": 64.0, "T3": 96.0}, {"T2": 32, "T3": 32}, 0, 1, alpha=0.05, beta=0.0
+        )
+        lb_b_b0 = rq.calibration_cost_lower_bound(
             {"T2": p2, "T3": p3}, {"T2": 64.0, "T3": 96.0}, {"T2": 32, "T3": 32}, 1, 0, alpha=0.05, beta=0.0
         )
         obs_a = rep_json["witness_sanity_check"][mode]["laws"]["Law_A"]["decision_oriented"]
@@ -299,12 +305,16 @@ def _part_b_information_lower_bounds() -> dict[str, Any]:
             "minimax_abs_excess_pp": 100.0 * mm_abs,
             "minimax_rel_excess_pct": 100.0 * mm_rel,
             "disjoint_at_tol_2pct": bool(mm_rel > 0.02),
+            "alpha": 0.05,
+            "beta": 0.05,
+            "kl_numerator_nats": float(lb_a["kl_numerator"]),
             "T2_only_kl_nats": lb_t2["per_action"]["T2"]["kl_1shot_nats"],
             "T2_only_lower_bound": "inf",
             "Law_A": {
                 "kl_T3_1shot_nats": lb_a["per_action"]["T3"]["kl_1shot_nats"],
                 "info_rate_nats_per_round": lb_a["max_info_per_cost"],
                 "lower_bound_rounds": lb_a["expected_cost_lower_bound"],
+                "lower_bound_rounds_beta0": lb_a_b0["expected_cost_lower_bound"],
                 "observed_do_mean_rounds": obs_a["mean_cost"],
                 "observed_do_median_rounds": obs_a["median_cost"],
                 "ratio_mean_to_lb": obs_a["mean_cost"] / lb_a["expected_cost_lower_bound"],
@@ -313,6 +323,7 @@ def _part_b_information_lower_bounds() -> dict[str, Any]:
                 "kl_T3_1shot_nats": lb_b["per_action"]["T3"]["kl_1shot_nats"],
                 "info_rate_nats_per_round": lb_b["max_info_per_cost"],
                 "lower_bound_rounds": lb_b["expected_cost_lower_bound"],
+                "lower_bound_rounds_beta0": lb_b_b0["expected_cost_lower_bound"],
                 "observed_do_mean_rounds": obs_b["mean_cost"],
                 "observed_do_median_rounds": obs_b["median_cost"],
                 "ratio_mean_to_lb": obs_b["mean_cost"] / lb_b["expected_cost_lower_bound"],
@@ -363,7 +374,7 @@ def _part_b_information_lower_bounds() -> dict[str, Any]:
                 mm = rq.pairwise_minimax_excess_risk(dec, ia, ib, relative=True)
                 if mm > 0.10:  # strictly disjoint at eps = 10%
                     n_disjoint += 1
-                    lb_res = rq.calibration_cost_lower_bound(obs_mats, costs, bsizes, ia, ib, alpha=0.05, beta=0.0)
+                    lb_res = rq.calibration_cost_lower_bound(obs_mats, costs, bsizes, ia, ib, alpha=0.05, beta=0.05)
                     if lb_res["expected_cost_lower_bound"] > hardest_lb:
                         hardest_lb = lb_res["expected_cost_lower_bound"]
                         hardest_rival = sp_b["name"]
@@ -413,7 +424,7 @@ def main() -> None:
     # Part B is fast and exact — run first so we see numbers immediately
     t_b = time.time()
     part_b = _part_b_information_lower_bounds()
-    print(f"  [Part B Theorem S5 KL lower bounds done in {time.time()-t_b:.1f}s]", flush=True)
+    print(f"  [Part B Theorem S2 KL lower bounds done in {time.time()-t_b:.1f}s]", flush=True)
     for pk, rows in part_b["multilag_T6_hardest_rival"].items():
         for lk, rv in rows.items():
             if pk == "0.030":

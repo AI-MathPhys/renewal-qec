@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
-"""Generate quantitative manuscript & supplementary tables directly from
+"""Generate quantitative supplementary manuscript tables directly from
 ``results/*.json`` and ``renewal_qec.exact``.
 
 Outputs Markdown tables (and optional LaTeX ``.tex`` tables with ``--latex``)
-covering the principal numerical tables in the manuscript:
-  - Table S1: Multi-logical CSS & qLDPC code verification (12 canonical + 60 random)
-  - Table S3: Noisy-readout calibration sample-complexity ladder
-  - Table S4: 600-trial 64-bin MLE constrained vs. unconstrained boundary & Wald coverage
-  - Table S5: Exact Bayesian vs. FastExchange logical-coset decoding ([[9, 1, 3]])
-  - Table S6: Controlled 7/8-arm memory-length hierarchy (d = 3..11)
-  - Table S7: Effective crossover sensitivity across FSS models & distance cutoffs
-  - Table S9: Expanded 19-condition matched replay contrasts (Bonferroni-3 CIs)
-  - Table S16: Experimental Willow hardware subgroup & block-length sensitivity
-  - Table S18: Matched 2x2 factorial on 32,768 identical Willow shots
+covering the principal numerical tables in the finalized manuscript:
+  - Table S2:  Multi-logical CSS & qLDPC code verification (12 canonical + 60 random)
+  - Table S3:  Noisy-readout calibration sample-complexity ladder
+  - Table S4:  600-trial 64-bin MLE constrained vs. unconstrained boundary & Wald coverage
+  - Table S6:  Exact Bayesian vs. FastExchange logical-coset decoding ([[9, 1, 3]])
+  - Table S7:  Controlled 7/8-arm memory-length hierarchy (d = 3..11)
+  - Table S8:  Effective crossover sensitivity across FSS models & distance cutoffs
+  - Table S9:  Expanded 19-condition matched replay contrasts (Bonferroni-3 CIs)
+  - Table S12: Adaptive repetition-code calibration & conventional stopping baselines
+  - Table S13: Adaptive surface-code calibration (d = 3 exact Bayes & d = 5..11 scalable)
+  - Table S14: Sequential KL calibration cost lower bounds (witness & multi-lag)
+  - Table S15: Uncertainty-aware cross-decoding risk-matrix audit (d = 5, 7, 11)
+  - Table S17: Misspecification rescue across V0-V3 and reference-decoder safety guard
+  - Table S18: Capacity-matched HMM vs. renewal and phase-conditioned detector forecasting
+  - Table S20: Nested cross-hardware evaluation and untouched IBM Heron confirmation
+  - Table S21: Rigetti reset intervention and soft-readout controls
+  - Table S23: Experimental Willow hardware subgroup & block-length sensitivity
+  - Table S25: Matched 2x2 factorial on 32,768 identical Willow shots
+  - Table S28: Conditional cross-hardware prediction (pooled, vendor-demeaned, LOPO, LOCFO)
 """
 
 from __future__ import annotations
@@ -54,11 +63,11 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
     """Return mapping ``table_id -> (caption, latex_label, headers, rows)``."""
     tables: dict[str, tuple[str, str, list[str], list[list[str]]]] = {}
 
-    # Table S1: Multi-logical CSS & qLDPC verification
+    # Table S2: Multi-logical CSS & qLDPC verification
     ml = json.loads((results_dir / "multilogical_css_qldpc.json").read_text())
-    rows_s1 = []
+    rows_s2 = []
     for c in ml["standard_codes"]:
-        rows_s1.append([
+        rows_s2.append([
             c["name"],
             f"{c['n']}",
             f"{c['k']}",
@@ -67,11 +76,11 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
             f"{c['N0']}/{c['N_lbar']}",
             f"{c['v_star']:.4f}",
         ])
-    tables["S1"] = (
+    tables["S2"] = (
         "Canonical multi-logical CSS and quantum LDPC code verification (Theorem 2).",
         "tab:supp_multilogical_css",
         ["Code", "n", "k", "d_X", "Rate", "N_0/N_L", "v_*"],
-        rows_s1,
+        rows_s2,
     )
 
     # Table S3: Calibration complexity ladder
@@ -113,14 +122,14 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         rows_s4,
     )
 
-    # Table S5: Exact Bayesian vs FastExchange on [[9,1,3]]
+    # Table S6: Exact Bayesian vs FastExchange on [[9,1,3]]
     ex = json.loads((results_dir / "exact_bayes_d3_validation.json").read_text())["part_a_exact_bayes_d3"]
-    rows_s5 = []
+    rows_s6 = []
     for cname, entry in ex["paired_16384_shots"].items():
         arms, dec = entry["arms"], entry["decomposition"]
         m1_b, fu_b = arms["markov_1"]["exact_bayes_pop_pct"], arms["full"]["exact_bayes_pop_pct"]
         m1_f, fu_f = arms["markov_1"]["fast_exchange_pct"], arms["full"]["fast_exchange_pct"]
-        rows_s5.append([
+        rows_s6.append([
             cname,
             f"{m1_b:.2f} / {fu_b:.2f}",
             f"{dec['intrinsic_trunc_m1_over_full_exact']:.2f}x",
@@ -131,33 +140,33 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
             f"{dec['paired_inference_gap_full_pp']:+.2f}",
             f"{dec['fe_share_intrinsic_pct']:.2f}%" if dec["fe_share_intrinsic_pct"] is not None else "--",
         ])
-    tables["S5"] = (
+    tables["S6"] = (
         "Exact Bayesian vs. FastExchange logical-coset decoding on [[9,1,3]] (16,384 paired shots).",
         "tab:supp_exact_bayes",
         ["Condition", "Bayes M1/Full", "Ratio", "FE M1/Full", "dBayes", "dFE", "FE-Bayes(pop)", "FE-Bayes(paired)", "FE share"],
-        rows_s5,
+        rows_s6,
     )
 
-    # Table S6: Memory hierarchy summary (d=11)
+    # Table S7: Memory hierarchy summary (d=11)
     mh = json.loads((results_dir / "memory_hierarchy_summary.json").read_text())["regimes"]
-    rows_s6 = []
+    rows_s7 = []
     for rkey, reg in mh.items():
         d11 = reg["distances"]["11"]["error_rate_pct"]
         m1 = d11["markov_1"]["mean_pp"]
         rf = d11["renewal_fit"]["mean_pp"]
         hf = d11["hmm_fit"]["mean_pp"]
         ora = d11["oracle"]["mean_pp"]
-        rows_s6.append([rkey, f"{m1:.2f}%", f"{rf:.2f}%", f"{hf:.2f}%", f"{ora:.2f}%", f"{m1 / max(rf, 1e-9):.2f}x"])
-    tables["S6"] = (
+        rows_s7.append([rkey, f"{m1:.2f}%", f"{rf:.2f}%", f"{hf:.2f}%", f"{ora:.2f}%", f"{m1 / max(rf, 1e-9):.2f}x"])
+    tables["S7"] = (
         "Controlled memory-length hierarchy at d=11 (2,048 paired circuits per cell).",
         "tab:supp_memory_hierarchy",
         ["Regime", "Markov-1", "Renewal fit", "HMM fit", "Oracle", "M1/Ren."],
-        rows_s6,
+        rows_s7,
     )
 
-    # Table S7: FSS crossover sensitivity
+    # Table S8: FSS crossover sensitivity
     fss = json.loads((results_dir / "threshold_fss_validation.json").read_text())["regimes"]
-    rows_s7 = []
+    rows_s8 = []
     for reg, rlbl in (("indep_z", "Indep. Z"), ("shared_x", "Coupled X")):
         rv = fss[reg]
         for model, mlbl in (("logistic_quad", "Log.-quad"), ("poly_quad", "Poly.-quad")):
@@ -170,7 +179,7 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
                     if model == "logistic_quad"
                     else f"{rat_pt:.2f}"
                 )
-                rows_s7.append([
+                rows_s8.append([
                     rlbl,
                     f"{mlbl} ({tlbl})",
                     f"{100*m1['p_c']:.2f}% [{100*m1['p_c_ci95'][0]:.2f}, {100*m1['p_c_ci95'][1]:.2f}]",
@@ -183,7 +192,7 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
             m1 = rv["lambda_crossings"]["markov_1"][tag]["unweighted"]
             fu = rv["lambda_crossings"]["full_renewal"][tag]["unweighted"]
             lr = rv["lambda_ratios"][tag]
-            rows_s7.append([
+            rows_s8.append([
                 rlbl,
                 f"Lambda=1 ({tlbl})",
                 f"{100*m1['p_th']:.2f}% [{100*m1['ci95_lo']:.2f}, {100*m1['ci95_hi']:.2f}]",
@@ -192,11 +201,11 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
                 "--",
                 f"{lr['unweighted_pt']:.2f} [{lr['unweighted_ci95'][0]:.2f}, {lr['unweighted_ci95'][1]:.2f}]",
             ])
-    tables["S7"] = (
+    tables["S8"] = (
         "Sensitivity of the effective decoding crossover to finite-size scaling assumptions.",
         "tab:supp_fss",
         ["Regime", "Model (d)", "M1 (%)", "chi2/dof", "Full (%)", "chi2/dof", "Ratio (95% CI)"],
-        rows_s7,
+        rows_s8,
     )
 
     # Table S9: Expanded 19-condition replay Bonferroni-3 contrasts
@@ -221,7 +230,214 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         rows_s9,
     )
 
-    # Table S16: Experimental hardware subgroup & bootstrap block-length sensitivity
+    # Table S12: Adaptive repetition-code calibration & conventional stopping baselines
+    rep = json.loads((results_dir / "adaptive_repetition.json").read_text())
+    rac = json.loads((results_dir / "robust_adaptive_calibration.json").read_text())
+    pr_rep = rep["primary_multilag_p003"]
+    pd_rac = rac["part_d_conventional_stopping_baselines"]
+    rows_s12 = []
+    for rkey, rlbl in [
+        ("memoryless", "Memoryless"),
+        ("lag2_v75", "Lag 2 (v=0.75)"),
+        ("lag3_v75", "Lag 3 (v=0.75)"),
+        ("lag4_v75", "Lag 4 (v=0.75)"),
+        ("lag5_v75", "Lag 5 (v=0.75)"),
+    ]:
+        ps = pr_rep[rkey]["policies"]
+        cb = pd_rac[rkey]
+        rows_s12.append([
+            rlbl,
+            f"{int(round(ps['decision_oriented']['median_cost'])):,}",
+            f"{int(round(ps['info_gain']['median_cost'])):,}",
+            f"{int(round(ps['fixed_full']['median_cost'])):,}",
+            f"{int(round(ps['info_gain_param_stop']['median_cost'])):,}",
+            f"{int(round(cb['info_gain_tv_001']['median_cost'])):,}",
+            f"{int(round(cb['info_gain_param_tol_15']['median_cost'])):,}",
+            f"{ps['decision_oriented']['mean_rel_excess_pct']:.2f}%",
+            f"{ps['decision_oriented']['mean_final_entropy']:.2f}",
+        ])
+    tables["S12"] = (
+        "Adaptive repetition-code calibration costs (median rounds) and conventional stopping baselines (p=0.03, T=6).",
+        "tab:supp_adaptive_rep",
+        ["Regime", "DO", "IG (dec)", "Full (dec)", "IG (single)", "IG (TV<=0.01)", "IG (param<=0.15)", "DO excess", "DO H (nats)"],
+        rows_s12,
+    )
+
+    # Table S13: Adaptive surface-code calibration
+    asc = json.loads((results_dir / "adaptive_surface_code.json").read_text())
+    rows_s13 = []
+    d3p = asc["stage_a_exact_d3"]["p10_q02"]["targets"]["lag2_v75_coupled"]["policies"]
+    rows_s13.append([
+        "d=3 exact Bayes (p=1%, q=0.2%, coupled)",
+        f"{int(round(d3p['decision_oriented']['median_cost'])):,}",
+        f"{int(round(d3p['info_gain_param_stop']['median_cost'])):,}",
+        f"{int(round(d3p['fixed_short']['median_cost'])):,}",
+        f"{d3p['decision_oriented']['mean_rel_excess_pct']:.2f}% rel.",
+    ])
+    for d in ["5", "7", "9", "11"]:
+        tg = asc["stage_b_scalable"][d]["targets"]["lag2_indep"]["policies"]
+        rows_s13.append([
+            f"d={d} scalable FastExchange (lag-2 indep.)",
+            f"{int(round(tg['decision_oriented']['median_cost'])):,}",
+            f"{int(round(tg['info_gain_param_stop']['median_cost'])):,}",
+            f"{int(round(tg['fixed_short']['median_cost'])):,}",
+            f"{tg['decision_oriented']['mean_deployed_risk_pct']:.2f}% vs {tg['fixed_short']['mean_deployed_risk_pct']:.2f}%",
+        ])
+    tables["S13"] = (
+        "Decision-oriented adaptive calibration on rotated surface codes (exact Bayes d=3 and FastExchange d=5..11).",
+        "tab:supp_adaptive_surface",
+        ["Configuration", "DO rounds", "Single-law rounds", "Short rounds", "Deployed risk (DO vs Short)"],
+        rows_s13,
+    )
+
+    # Table S14: Sequential KL calibration cost lower bounds (Theorem S2, alpha=beta=0.05)
+    rmb = json.loads((results_dir / "risk_matrix_and_info_bounds.json").read_text())
+    pb = rmb["part_b_information_lower_bounds"]
+    rows_s14 = []
+    for mode, mlbl in (("ideal", "Witness Ideal"), ("noisy_005_010", "Witness Noisy")):
+        for law in ("Law_A", "Law_B"):
+            e = pb["witness_laws_AB"][mode][law]
+            rows_s14.append([
+                f"{mlbl} ({law.replace('_', ' ')})",
+                f"{e['lower_bound_rounds']:.2f}",
+                f"{e['observed_do_mean_rounds']:.2f}",
+                f"{e['ratio_mean_to_lb']:.2f}x",
+            ])
+    for pv in ("0.005", "0.010", "0.030", "0.050"):
+        for lg in ("lag3_v75", "lag5_v75"):
+            e = pb["multilag_T6_hardest_rival"][pv][lg]
+            rows_s14.append([
+                f"Multi-lag p={pv} {lg}",
+                f"{e['exact_kl_lower_bound_rounds']:.2f}",
+                f"{e['observed_do_mean_rounds']:.2f}",
+                f"{e['ratio_do_mean_to_lb']:.2f}x",
+            ])
+    tables["S14"] = (
+        "Sequential KL lower bounds on decision-oriented calibration cost (Theorem S2, alpha=beta=0.05).",
+        "tab:supp_kl_bounds",
+        ["Condition", "KL lower bound (rds)", "Observed DO mean (rds)", "Mean / LB"],
+        rows_s14,
+    )
+
+    # Table S15: Uncertainty-aware risk-matrix certification audit (Theorem S5)
+    pa_rmb = rmb["part_a_risk_matrix_certification_audit"]
+    rows_s15 = []
+    for dk, nks in (("d5", ("2048", "8192", "32768")), ("d7", ("2048", "8192"))):
+        for nk in nks:
+            ep = pa_rmb[dk]["ladder"][nk]["adaptive_episodes"]
+            for tk in ("nominal_shared", "lag2_indep", "lag2_shared", "lag3_shared"):
+                rows_s15.append([
+                    f"{dk} (N={int(nk):,})",
+                    tk,
+                    f"{100*ep[tk]['plugin_rel10']['certified_rate']:.1f}%",
+                    f"{100*ep[tk]['marginal_rel10']['certified_rate']:.1f}%",
+                    f"{100*ep[tk]['paired_rel10']['certified_rate']:.1f}%",
+                    f"{int(round(ep[tk]['paired_rel10']['median_cost'])):,}",
+                ])
+    tables["S15"] = (
+        "Uncertainty-aware cross-decoding risk-matrix certification audit at d=5 and d=7 (Theorem S5, 40 episodes/cell).",
+        "tab:supp_risk_matrix",
+        ["Code / Risk Shots", "Target", "Plug-in (%)", "Marginal (%)", "Paired (%)", "Paired med. rds"],
+        rows_s15,
+    )
+
+    # Table S17: Misspecification rescue across V0-V3 and reference-decoder safety guard (Proposition S3)
+    pab = rac["part_a_b_synthetic_robustness"]
+    rows_s17 = []
+    for rk, rv in pab.items():
+        v3 = rv["v3_heterogeneous_plus_ref_guard"]
+        rows_s17.append([
+            rk,
+            f"{100*rv['v0_renewal_unguarded']['spurious_cert_rate']:.1f}%",
+            f"{100*rv['v1_renewal_lowdim_guard']['spurious_cert_rate']:.1f}%",
+            f"{100*rv['v2_heterogeneous_lowdim_guard']['spurious_cert_rate']:.1f}%",
+            f"{100*v3['spurious_cert_rate']:.1f}%",
+            f"{100*v3['fallback_to_ref_rate']:.1f}%",
+            f"{-v3['mean_deterioration_vs_ref_pp']:+.3f} pp",
+            f"{v3['mean_rel_excess_pct']:.1f}%",
+        ])
+    tables["S17"] = (
+        "Robust adaptive calibration under model misspecification across V0-V3 (200 episodes per generator).",
+        "tab:supp_robust_and_bounds",
+        ["Generator", "V0 spur.", "V1 spur.", "V2 spur.", "V3 spur.", "V3 fallback", "V3 gain vs ref", "V3 rel. excess"],
+        rows_s17,
+    )
+
+    # Table S18: Capacity-matched HMM vs renewal & phase-conditioned forecasting
+    cond = json.loads((results_dir / "conditional_hardware_prediction.json").read_text())
+    rows_s18 = []
+    for row in cond["capacity_matched_hmm_comparison"]:
+        ms = row["models"]
+        base = ms["lag1_markov"]["nll"]
+        rows_s18.append([
+            row["condition_id"],
+            f"{1e3*(base - ms['renewal_age']['nll']):+.2f}",
+            f"{1e3*(base - ms['phase2_lag1_markov']['nll']):+.2f}",
+            f"{1e3*(base - ms['phase2_lag2_markov']['nll']):+.2f}",
+            f"{1e3*(base - ms['hmm_k2']['nll']):+.2f}",
+            f"{1e3*(base - ms['hmm_k4']['nll']):+.2f}",
+            f"{1e3*(base - ms['hmm_k8']['nll']):+.2f}",
+            row["best_model"],
+        ])
+    tables["S18"] = (
+        "Held-out detector forecasting log-loss reduction vs. lag-1 Markov (millinats per bit).",
+        "tab:supp_hmm_capacity",
+        ["Condition", "Renewal", "Phase-L1", "Phase-L2", "HMM-2", "HMM-4", "HMM-8", "Best"],
+        rows_s18,
+    )
+
+    # Table S20: Nested cross-hardware evaluation and untouched IBM Heron confirmation
+    nested = json.loads((results_dir / "nested_cross_hardware.json").read_text())
+    rows_s20 = []
+    for c in nested["ibm_conditions"]:
+        if c["split_role"] != "nested_retrospective":
+            ci_k = "block_ci95_pp" if c["device"] == "ibm_fez" else "cluster_ci95_pp"
+            u = c["frozen_unlabeled_vs_order1"]
+            v = c["frozen_val_labeled_vs_order1"]
+            rows_s20.append([
+                c["condition_id"],
+                f"{c['n_final_test_shots']:,}",
+                f"{u['gain_pp']:+.3f} [{u[ci_k][0]:+.3f}, {u[ci_k][1]:+.3f}]",
+                f"{v['gain_pp']:+.3f} [{v[ci_k][0]:+.3f}, {v[ci_k][1]:+.3f}]",
+                f"{c['retrospective_oracle_gain_pp']:+.3f}",
+            ])
+    tables["S20"] = (
+        "Untouched IBM Heron confirmation across nine configurations (frozen selectors; 95% snapshot/block CIs).",
+        "tab:supp_xhw_nested",
+        ["Condition", "Held-out shots", "Unlabeled (pp)", "Validation-labeled (pp)", "Test oracle (pp)"],
+        rows_s20,
+    )
+
+    # Table S21: Rigetti reset intervention and soft-readout controls
+    rig = json.loads((results_dir / "rigetti_reset_intervention.json").read_text())
+    rows_s21 = []
+    for r in ("8", "12", "16", "20", "24"):
+        h = rig["hard_interaction_50k"]["per_round"][r]
+        s = rig["soft_controlled_interaction"]["per_round"][r]
+        rows_s21.append([
+            f"r={r}",
+            f"{h['no_reset_gain_pp']:+.3f} [{h['no_reset_ci95_pp'][0]:+.3f}, {h['no_reset_ci95_pp'][1]:+.3f}]",
+            f"{h['with_reset_gain_pp']:+.3f} [{h['with_reset_ci95_pp'][0]:+.3f}, {h['with_reset_ci95_pp'][1]:+.3f}]",
+            f"{h['delta_reset_pp']:+.3f} [{h['delta_reset_ci95_pp'][0]:+.3f}, {h['delta_reset_ci95_pp'][1]:+.3f}]",
+            f"{s['delta_reset_pp']:+.3f} [{s['delta_reset_ci95_pp'][0]:+.3f}, {s['delta_reset_ci95_pp'][1]:+.3f}]",
+        ])
+    ph = rig["hard_interaction_50k"]["pooled"]
+    ps_rig = rig["soft_controlled_interaction"]["pooled"]
+    rows_s21.append([
+        "Pooled mean",
+        f"{ph['no_reset_mean_gain_pp']:+.3f} [{ph['no_reset_ci95_pp'][0]:+.3f}, {ph['no_reset_ci95_pp'][1]:+.3f}]",
+        f"{ph['with_reset_mean_gain_pp']:+.3f} [{ph['with_reset_ci95_pp'][0]:+.3f}, {ph['with_reset_ci95_pp'][1]:+.3f}]",
+        f"{ph['delta_reset_pp']:+.3f} [{ph['delta_reset_ci95_pp'][0]:+.3f}, {ph['delta_reset_ci95_pp'][1]:+.3f}]",
+        f"{ps_rig['delta_reset_pp']:+.3f} [{ps_rig['delta_reset_ci95_pp'][0]:+.3f}, {ps_rig['delta_reset_ci95_pp'][1]:+.3f}]",
+    ])
+    tables["S21"] = (
+        "Rigetti Ankaa-2 reset intervention interaction across circuit durations (hard 50k and soft-readout 20k controls).",
+        "tab:supp_rigetti_mechanisms",
+        ["Rounds", "Hard no-reset (pp)", "Hard reset (pp)", "Hard Delta_reset (pp)", "Soft Delta_reset (pp)"],
+        rows_s21,
+    )
+
+    # Table S23: Experimental Willow hardware subgroup & bootstrap block-length sensitivity
     p3 = json.loads((results_dir / "validation_css_burst_bootstrap.json").read_text())["part3_hardware_bootstrap_factorial"]
     b24, b26 = p3["boot_2024"], p3["boot_2026"]
     hw_entries = [
@@ -236,25 +452,25 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         ("2026 SI1000 all 4 (200k), unshr.", b26["all_4_200k"]["si1000_tls_unshrunk_b500"], b26["all_4_200k"]["si1000_tls_unshrunk_b1000"]),
         ("2026 Freq.-cal. all 4 (200k), shr.", b26["all_4_200k"]["freq_cal_tls_shrunk_b500"], b26["all_4_200k"]["freq_cal_tls_shrunk_b1000"]),
     ]
-    rows_s16 = []
+    rows_s23 = []
     for lbl, s500, s1000 in hw_entries:
-        rows_s16.append([
+        rows_s23.append([
             lbl,
             f"{s500['delta_pp']:+.3f}",
             f"[{s500['boot_ci95_pp'][0]:+.3f}, {s500['boot_ci95_pp'][1]:+.3f}] (p={s500['boot_p_two']:.4f})",
             f"[{s1000['boot_ci95_pp'][0]:+.3f}, {s1000['boot_ci95_pp'][1]:+.3f}] (p={s1000['boot_p_two']:.4f})",
             f"{s500['mcnemar_z']:+.2f}",
         ])
-    tables["S16"] = (
+    tables["S23"] = (
         "Sensitivity of pooled Willow hardware contrasts to subgroup and bootstrap block length (b=500 vs. b=1000).",
-        "tab:supp_hw_factorial_boot",
+        "tab:supp_willow_12",
         ["Pooled hardware contrast", "Delta (pp)", "b=500 95% CI (p)", "b=1000 95% CI (p)", "z_McN"],
-        rows_s16,
+        rows_s23,
     )
 
-    # Table S18: Matched 2x2 factorial (32,768 identical Willow shots)
+    # Table S25: Matched 2x2 factorial (32,768 identical Willow shots)
     fac = p3["factorial_2x2"]["pooled_contrasts_b512"]
-    rows_s18 = []
+    rows_s25 = []
     for ck, lbl in [
         ("A_minus_B_tls_in_pm", "A - B: Seq. rate tracking in MWPM"),
         ("A_minus_C_hyperedge_bp", "A - C: Static BP hyperedges (BM)"),
@@ -262,18 +478,47 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         ("A_minus_D_combined", "A - D: Combined BP + rate tracking"),
     ]:
         c = fac[ck]
-        rows_s18.append([
+        rows_s25.append([
             lbl,
             f"{c['delta_pp']:+.3f}",
             f"[{c['boot_ci95_pp'][0]:+.3f}, {c['boot_ci95_pp'][1]:+.3f}]",
             f"{c['boot_p_two']:.4f}",
             f"{c['rescued']}/{c['spoiled']}",
         ])
-    tables["S18"] = (
+    tables["S25"] = (
         "Matched 2x2 factorial contrasts on 32,768 identical 2024 Willow shots (b=512 block bootstrap).",
         "tab:supp_willow_joint",
         ["Contrast", "Delta (pp)", "95% CI (pp)", "p-value", "Resc./Spoil."],
-        rows_s18,
+        rows_s25,
+    )
+
+    # Table S28: Conditional cross-hardware prediction across 46 conditions
+    xhw = json.loads((results_dir / "cross_hardware_validation.json").read_text())
+    cp = cond["conditional_prediction"]
+    rows_s28 = []
+    for ik, ilbl in [
+        ("predictive_logloss_gain", "Held-out log-loss gain"),
+        ("lag2_autocorr", "Lag-2 correlation |r(2)|"),
+        ("integrated_autocorr", "Integrated correlation"),
+        ("adaptive_acquisition_utility", "Adaptive utility"),
+        ("estimated_logical_regret_pp", "Synthetic regret"),
+    ]:
+        pooled_be = xhw["predictive_indicator_analysis"]["indicators"][ik]["spearman_rho_abs_pp"]
+        vd = cp["vendor_demeaned_pooled"][ik]
+        lopo_l2 = cp["lopo_device_fixed_lag2"]["models"][f"univariate_{ik}"]["oof_spearman_rho"]
+        locfo_l2 = cp["locfo_family_fixed_lag2"]["models"][f"univariate_{ik}"]["oof_spearman_rho"]
+        rows_s28.append([
+            ilbl,
+            f"{pooled_be:+.3f}",
+            f"{vd['spearman_rho_fixed_lag2']:+.3f}",
+            f"{lopo_l2:+.3f}",
+            f"{locfo_l2:+.3f}",
+        ])
+    tables["S28"] = (
+        "Conditional cross-hardware prediction across 46 conditions (Spearman rho: pooled, vendor-demeaned, LOPO, LOCFO).",
+        "tab:supp_xhw_predictors",
+        ["Indicator", "Pooled (best ext.)", "Vendor-demeaned (L2)", "Hold out device (L2)", "Hold out family (L2)"],
+        rows_s28,
     )
     return tables
 

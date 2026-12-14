@@ -50,6 +50,15 @@ def test_regenerate_experiment_04_quick() -> None:
     assert "lag2_indep_z_t4_q002" in res.stdout
 
 
+def test_regenerate_witness_tolerance_quick(tmp_path: Path) -> None:
+    out_json = tmp_path / "witness_tol.json"
+    _run([sys.executable, "experiments/witness_tolerance_check.py", "--replicates", "20", "--out", str(out_json)])
+    data = json.loads(out_json.read_text(encoding="utf-8"))["results"]
+    assert abs(data["ideal"]["initial_equal_prior_worst_rel_excess_pct"] - 6.682) < 0.002
+    assert data["ideal"]["tolerances"]["10pct"]["Law_A"]["mean_rounds"] == 0.0
+    assert abs(data["ideal"]["kl_lower_bound_alpha05_beta05"]["Law_A_rounds"] - 26.97) < 0.02
+
+
 def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     fig_dir = tmp_path / "figures"
     tab_dir = tmp_path / "tables"
@@ -64,7 +73,8 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
         "fig2_general_theory.pdf",
         "fig3_memory_hierarchy.pdf",
         "fig4_scaling_phase_diagram.pdf",
-        "fig5_hardware_transfer.pdf",
+        "fig5_decision_calibration.pdf",
+        "fig6_experimental_hardware.pdf",
         "figS1_recurrence_switching.pdf",
         "figS2_css_verification.pdf",
         "figS3_calibration_reliability.pdf",
@@ -73,14 +83,24 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
         "figS6_matched_memory_models.pdf",
         "figS7_geometry_and_inference_schedule.pdf",
         "figS8_latent_memory_and_detector_correlations.pdf",
-        "figS9_experimental_robustness.pdf",
+        "figS9_calibration_reliability_and_robustness.pdf",
+        "figS10_calibration_cost_and_risk_bounds.pdf",
+        "figS11_cross_hardware_characterization.pdf",
+        "figS12_hardware_transfer.pdf",
+        "figS13_experimental_robustness.pdf",
     ]
     for fname in expected_figs:
         fpath = fig_dir / fname
         assert fpath.is_file() and fpath.stat().st_size > 4096, f"Missing or empty figure: {fname}"
 
-    for tid in ("S1", "S3", "S4", "S5", "S6", "S7", "S9", "S16", "S18"):
+    expected_tables = (
+        "S2", "S3", "S4", "S6", "S7", "S8", "S9",
+        "S12", "S13", "S14", "S15", "S17", "S18", "S20", "S21", "S23", "S25", "S28",
+    )
+    for tid in expected_tables:
         assert (tab_dir / f"table_{tid}.md").is_file()
         assert (tab_dir / f"table_{tid}.tex").is_file()
-    t5 = (tab_dir / "table_S5.md").read_text(encoding="utf-8")
-    assert "22.26%" in t5 and "+1.58" in t5 and "+1.55" in t5
+    t6 = (tab_dir / "table_S6.md").read_text(encoding="utf-8")
+    assert "22.26%" in t6 and "+1.58" in t6 and "+1.55" in t6
+    t14 = (tab_dir / "table_S14.md").read_text(encoding="utf-8")
+    assert "26.97" in t14 and "63.90" in t14 and "69.86" in t14

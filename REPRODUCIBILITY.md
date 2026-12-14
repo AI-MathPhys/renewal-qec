@@ -21,7 +21,7 @@ to its exact verification script, Lean 4 formalization, archived JSON summary (`
   The test suite explicitly separates:
   1. **Library API & safety tests** (`tests/test_library_api.py`): pure library invariants, paired FSS bootstrap, and safe Zenodo extraction / checksum checks.
   2. **Archived-result validation** (`tests/test_paper_reproduction.py`): verifies numerical consistency of all tracked `results/*.json` archives against published manuscript headlines.
-  3. **Live regeneration tests** (`tests/test_regeneration.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, and all 14 figures + 9 supplementary tables into a temporary directory without relying on cached figure files.
+  3. **Live regeneration tests** (`tests/test_regeneration.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, and all 19 figures (`fig1`–`fig6`, `figS1`–`figS13`) + 18 supplementary tables into a temporary directory without relying on cached figure files.
   A ready-to-enable GitHub Actions workflow separating these three jobs is provided in [`scripts/ci_workflow.yml`](scripts/ci_workflow.yml) (copy to `.github/workflows/ci.yml` to enable automated CI on GitHub).
 - **Archival per-batch datasets (`data/`):** Hosted on Zenodo under concept DOI `10.5281/zenodo.25070104` (release record `25070105`, 8.40 MB, containing all 9 processed simulation & hardware subdirectories under `data/`). Download safely into a dedicated archival folder without overwriting tracked repository files:
   ```bash
@@ -41,14 +41,17 @@ All analytical claims are verified both by exact rational arithmetic in Python (
 
 | Manuscript Result | Summary | Python Script & Result JSON | Lean 4 Module |
 | :--- | :--- | :--- | :--- |
-| **Theorem 1** | Arbitrary-horizon $K$ non-identifiability & minimax relative excess risk $\frac{10}{21K-7}$ | `experiments/02_general_theory_and_mle.py` → `results/general_theory_and_calibration.json` | `lean/RenewalQEC/HorizonKMinimax.lean` |
-| **Theorem 2** | Universal arbitrary-rate CSS & qLDPC finite-horizon reversal ($v_* = N_0/(N_0+N_{\ell})$) | `experiments/03_css_and_qldpc_verification.py` → `results/multilogical_css_qldpc.json`, `results/validation_css_burst_bootstrap.json` | `lean/RenewalQEC/CSSUniversal.lean` |
+| **Theorem 1** | Arbitrary-horizon $K$ non-identifiability & minimax relative excess risk $\frac{10}{21K-7}$ | `experiments/02_general_theory_and_mle.py` → `results/general_theory_and_calibration.json` | `lean/RenewalQEC/HorizonNonIdentifiability.lean` |
+| **Theorem 2** | Universal arbitrary-rate CSS & qLDPC finite-horizon reversal ($v_* = N_0/(N_0+N_{\ell})$) | `experiments/03_css_and_qldpc_verification.py` → `results/multilogical_css_qldpc.json`, `results/validation_css_burst_bootstrap.json` | `lean/RenewalQEC/CSSNonIdentifiability.lean` |
 | **Corollary S1** | Three-round witness (`Law A` vs `Law B`, $29/45$ vs $1024/1755$) & minimax floor $3809/469476$ ($0.8113$ pp) | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/ThreeRoundWitness.lean` |
-| **Corollary S2** | Fixed-code CSS nonvanishing relative minimax excess risk as $p \to 0^+$ | `experiments/03_css_and_qldpc_verification.py` → `results/multilogical_css_qldpc.json` | `lean/RenewalQEC/CSSMinimax.lean` |
-| **Propositions S1–S2** | Overlapping-check renewal identification (noiseless & unknown unequal readout rates $q_L, q_R$) | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/Identification.lean` |
-| **Theorem S1** | Two-round switching boundary ($2b^d > a^{d-w}c^w + a^w c^{d-w}$) & excess risk $1/24$ | `experiments/01_exact_theory_and_witness.py`, `experiments/02_general_theory_and_mle.py` | `lean/RenewalQEC/TwoRoundSwitch.lean` |
-| **Theorem S2** | Finite-sample certified decision margins via outward interval arithmetic | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/FiniteSampleInterval.lean` |
-| **Theorem S3** | Anytime-valid sequential logical-risk certificate via mixture likelihood-ratio e-process | `src/renewal_qec/sequential_certification.py`, `experiments/13_adaptive_robustness.py` → `results/adaptive_robustness.json` | Verified empirically across 9,000 adaptive-stopping replicates (`tests/test_sequential_certification.py`) |
+| **Theorem S1** | Two-round switching boundary ($2b^d > a^{d-w}c^w + a^w c^{d-w}$) & excess risk $1/24$ | `experiments/01_exact_theory_and_witness.py`, `experiments/02_general_theory_and_mle.py` | `lean/RenewalQEC/TwoRoundSwitching.lean` |
+| **Corollary S2** | Fixed-code CSS nonvanishing relative minimax excess risk as $p \to 0^+$ | `experiments/03_css_and_qldpc_verification.py` → `results/multilogical_css_qldpc.json` | `lean/RenewalQEC/CSSRelativeRisk.lean` |
+| **Theorem S2** | Sequential KL information lower bound on decision-oriented calibration cost ($\alpha=\beta=0.05$) | `experiments/16_risk_matrix_and_info_lower_bound.py`, `experiments/witness_tolerance_check.py` → `results/risk_matrix_and_info_bounds.json`, `results/witness_tolerance_check.json` | Verified in `tests/test_robust_and_bounds.py` |
+| **Propositions S1–S2** | Overlapping-check renewal identification (noiseless & unknown unequal readout rates $q_L, q_R$) | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/SyndromeIdentification.lean` |
+| **Theorem S3** | Finite-sample certified decision margins via outward interval arithmetic | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/FiniteSampleCertification.lean` *(original label `Theorem S2`)* |
+| **Theorem S4** | Anytime-valid sequential logical-risk certificate via mixture likelihood-ratio e-process | `src/renewal_qec/sequential_certification.py`, `experiments/13_adaptive_robustness.py` → `results/adaptive_robustness.json` | Verified empirically across 9,000 adaptive-stopping replicates (`tests/test_sequential_certification.py`) |
+| **Theorem S5** | Uncertainty-aware paired cross-decoding risk-matrix certification | `experiments/16_risk_matrix_and_info_lower_bound.py` → `results/risk_matrix_and_info_bounds.json` | Verified in `tests/test_robust_and_bounds.py` |
+| **Proposition S3** | Model-free reference-decoder disagreement safety bound | `experiments/15_robust_adaptive_calibration.py` → `results/robust_adaptive_calibration.json` | Verified in `tests/test_robust_and_bounds.py` |
 
 To verify all Lean 4 proofs from scratch:
 ```bash
@@ -57,9 +60,9 @@ cd lean && lake build
 
 ---
 
-## 3. Main Figures (`figures/fig1`–`fig5`)
+## 3. Main Figures (`figures/fig1`–`fig6`)
 
-Regenerate all 5 main figures directly from `results/*.json` into a chosen output directory:
+Regenerate all 6 main figures directly from `results/*.json` into a chosen output directory:
 ```bash
 python scripts/make_main_figures.py --out-dir figures_reproduced
 ```
@@ -70,17 +73,16 @@ python scripts/make_main_figures.py --out-dir figures_reproduced
 | **Fig. 2** (`fig2_general_theory.pdf`) | `scripts/make_main_figures.py --figures 2` | `results/general_theory_and_calibration.json`, `results/extended_theory_summary.json`, `results/multilogical_css_qldpc.json` | `experiments/02_general_theory_and_mle.py`, `experiments/03_css_and_qldpc_verification.py` |
 | **Fig. 3** (`fig3_memory_hierarchy.pdf`) | `scripts/make_main_figures.py --figures 3` | `results/exact_bayes_d3_validation.json`, `results/memory_hierarchy_summary.json` | `experiments/04_exact_bayes_d3_surface.py`, `experiments/05_memory_hierarchy.py` |
 | **Fig. 4** (`fig4_scaling_phase_diagram.pdf`) | `scripts/make_main_figures.py --figures 4` | `results/scaling_phase_diagram.json`, `results/threshold_fss_validation.json` | `experiments/06_scaling_and_fss_thresholds.py` |
-| **Fig. 5** (`fig5_hardware_transfer.pdf`) | `scripts/make_main_figures.py --figures 5` | `results/hardware_joint_temporal.json`, `results/extended_hardware_summary.json`, `results/hardware_transfer_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
+| **Fig. 5** (`fig5_decision_calibration.pdf`) | `scripts/make_main_figures.py --figures 5` | `results/adaptive_repetition.json`, `results/robust_adaptive_calibration.json`, `results/adaptive_surface_code.json`, `results/risk_matrix_and_info_bounds.json` | `experiments/10_adaptive_repetition.py`, `experiments/11_adaptive_surface_code.py`, `experiments/15_robust_adaptive_calibration.py`, `experiments/16_risk_matrix_and_info_lower_bound.py` |
+| **Fig. 6** (`fig6_experimental_hardware.pdf`) | `scripts/make_main_figures.py --figures 6` | `results/nested_cross_hardware.json`, `results/rigetti_reset_intervention.json`, `results/conditional_hardware_prediction.json`, `results/cross_hardware_validation.json`, `results/validation_css_burst_bootstrap.json` | `experiments/14_cross_hardware_benchmark.py`, `experiments/17_nested_cross_hardware.py`, `experiments/18_rigetti_reset_intervention.py`, `experiments/19_conditional_hardware_prediction.py` |
 
 ---
 
-## 4. Supplementary Figures (`figures/figS1`–`figS14`)
+## 4. Supplementary Figures (`figures/figS1`–`figS13`)
 
-Regenerate supplementary figures `figS1`–`figS9`, `figS10`–`figS12`, and consolidation figures `figS13`–`figS14` directly from `results/*.json`:
+Regenerate all 13 supplementary figures directly from `results/*.json`:
 ```bash
 python scripts/make_supplementary_figures.py --out-dir figures_reproduced
-python scripts/make_fig6_adaptive_calibration.py --out-dir figures_reproduced
-python scripts/make_supplementary_consolidation_figures.py --out-dir figures_reproduced
 ```
 
 | Supplementary Figure | Result JSON(s) | Upstream Experiment Script |
@@ -93,12 +95,11 @@ python scripts/make_supplementary_consolidation_figures.py --out-dir figures_rep
 | **Fig. S6** (`figS6_matched_memory_models.pdf`) | `results/expanded_replay_summary.json` | `experiments/07_matched_replay_and_mismatch.py` |
 | **Fig. S7** (`figS7_geometry_and_inference_schedule.pdf`) | `results/scaling_summary.json`, `results/expanded_replay_summary.json` | `experiments/07_matched_replay_and_mismatch.py` |
 | **Fig. S8** (`figS8_latent_memory_and_detector_correlations.pdf`) | `results/exact_bayes_d3_validation.json`, `results/validation_css_burst_bootstrap.json` | `experiments/04_exact_bayes_d3_surface.py`, `experiments/08_hardware_transfer_and_bursts.py` |
-| **Fig. S9** (`figS9_experimental_robustness.pdf`) | `results/extended_hardware_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
-| **Fig. S10** (`figS10_adaptive_calibration.pdf`) | `results/adaptive_repetition.json`, `results/adaptive_surface_code.json`, `results/adaptive_hardware.json` | `experiments/10_adaptive_repetition.py`, `experiments/11_adaptive_surface_code.py`, `experiments/12_adaptive_hardware.py` |
-| **Fig. S11** (`figS11_adaptive_robustness.pdf`) | `results/adaptive_robustness.json` | `experiments/13_adaptive_robustness.py` |
-| **Fig. S12** (`figS13_robust_and_bounds.pdf`) | `results/robust_adaptive_calibration.json`, `results/risk_matrix_and_info_bounds.json` | `experiments/15_robust_adaptive_calibration.py`, `experiments/16_risk_matrix_and_info_lower_bound.py` |
-| **Fig. S13** (`figS12_cross_hardware_validation.pdf`) | `results/cross_hardware_validation.json` | `experiments/14_cross_hardware_benchmark.py` |
-| **Fig. S14** (`figS14_nested_rigetti_conditional.pdf`) | `results/nested_cross_hardware.json`, `results/rigetti_reset_intervention.json`, `results/conditional_hardware_prediction.json` | `experiments/17_nested_cross_hardware.py`, `experiments/18_rigetti_reset_intervention.py`, `experiments/19_conditional_hardware_prediction.py` |
+| **Fig. S9** (`figS9_calibration_reliability_and_robustness.pdf`) | `results/adaptive_robustness.json`, `results/robust_adaptive_calibration.json` | `experiments/13_adaptive_robustness.py`, `experiments/15_robust_adaptive_calibration.py` |
+| **Fig. S10** (`figS10_calibration_cost_and_risk_bounds.pdf`) | `results/adaptive_repetition.json`, `results/risk_matrix_and_info_bounds.json` | `experiments/10_adaptive_repetition.py`, `experiments/16_risk_matrix_and_info_lower_bound.py` |
+| **Fig. S11** (`figS11_cross_hardware_characterization.pdf`) | `results/cross_hardware_validation.json`, `results/conditional_hardware_prediction.json` | `experiments/14_cross_hardware_benchmark.py`, `experiments/19_conditional_hardware_prediction.py` |
+| **Fig. S12** (`figS12_hardware_transfer.pdf`) | `results/hardware_joint_temporal.json`, `results/extended_hardware_summary.json`, `results/hardware_transfer_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
+| **Fig. S13** (`figS13_experimental_robustness.pdf`) | `results/extended_hardware_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
 
 ---
 
@@ -111,25 +112,32 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 
 | Table | Content | Source JSON | Reproduction Command |
 | :--- | :--- | :--- | :--- |
-| **Table S1** | 12 canonical multi-logical CSS & qLDPC codes (72 multi-logical / 199 total sectors) | `results/multilogical_css_qldpc.json` | `python experiments/03_css_and_qldpc_verification.py` |
+| **Table 1** (main) | Six public superconducting hardware archives across Google, IBM, and Rigetti | `results/cross_hardware_validation.json` | `python experiments/14_cross_hardware_benchmark.py` |
+| **Table S1** | Two-round syndrome classes & exact switching examples | `results/exact_theory_verification.json` | `python experiments/01_exact_theory_and_witness.py` |
+| **Table S2** | 12 canonical multi-logical CSS & qLDPC codes (72 multi-logical / 199 total sectors) | `results/multilogical_css_qldpc.json` | `python experiments/03_css_and_qldpc_verification.py` |
 | **Table S3** | Noisy-readout calibration complexity ladder (`195 / 395` MLE vs `66.2M` Hoeffding) | `results/general_theory_and_calibration.json`, `results/extended_theory_summary.json` | `python experiments/02_general_theory_and_mle.py` |
 | **Table S4** | 600-trial constrained vs. unconstrained 64-bin MLE error, $\hat r_1=0$ boundary fraction & 95% Wald coverage | `results/validation_css_burst_bootstrap.json` | `python experiments/02_general_theory_and_mle.py --trials 600` |
-| **Table S5** | Exact Bayesian vs. FastExchange decoding on `[[9,1,3]]` (16,384 paired shots + exact $T=5$) | `results/exact_bayes_d3_validation.json` | `python experiments/04_exact_bayes_d3_surface.py` |
-| **Table S6** | Controlled 7/8-arm memory-length hierarchy (40,960 paired circuits) | `results/memory_hierarchy_summary.json` | `python experiments/05_memory_hierarchy.py --summarize-only` |
-| **Table S7** | Effective crossover sensitivity (`Log.-quad`, `Poly.-quad`, `Log.+irrel.`, $\Lambda=1$, pairwise) | `results/threshold_fss_validation.json` | `python experiments/06_scaling_and_fss_thresholds.py --summarize-only` |
-| **Tables S8–S9** | Expanded 19-condition matched replay rates & within-condition Bonferroni-3 95% CIs (48,640 circuits) | `results/expanded_replay_summary.json` | `python experiments/07_matched_replay_and_mismatch.py --summarize-only` |
-| **Tables S10–S11** | Archived 120-batch scaling disaggregation (276,480 circuits) | `results/scaling_summary.json` | `python experiments/07_matched_replay_and_mismatch.py --summarize-only` |
-| **Table S12** | 4-layout/basis distance scaling at $p=0.04, v=0.75$ | `results/scaling_phase_diagram.json` | `python experiments/06_scaling_and_fss_thresholds.py --summarize-only` |
-| **Table S13** | Fault-to-detector $L_2$ attenuation & hardware-informed burst sweep | `results/exact_bayes_d3_validation.json`, `results/validation_css_burst_bootstrap.json` | `python experiments/04_exact_bayes_d3_surface.py`, `experiments/08_hardware_transfer_and_bursts.py --summarize-only` |
-| **Tables S14–S18** | Experimental Willow repetition-code ablations, 12-memory 2024 & 4-memory 2026 subgroup/block-length ($b=500, 1000$) sensitivity & 32,768-shot $2\times 2$ factorial | `results/extended_hardware_summary.json`, `results/hardware_joint_temporal.json`, `results/validation_css_burst_bootstrap.json` | `python experiments/08_hardware_transfer_and_bursts.py --summarize-only` |
-| **Table S25** | Exact 3-qubit repetition-code adaptive calibration ($T=6$, 300 reps) & 45-law unknown-readout nuisance | `results/adaptive_repetition.json` | `python experiments/10_adaptive_repetition.py --config configs/adaptive_calibration.yaml --replicates 300 --seed 20261212` |
-| **Table S26** | Surface-code adaptive calibration: exact $d=3$ FWHT & scalable $d=5$–$11$ `FastExchange` | `results/adaptive_surface_code.json` | `python experiments/11_adaptive_surface_code.py --config configs/adaptive_calibration.yaml --distances 3 5 7 9 11 --replicates 40 --seed 20261213` |
-| **Table S27** | Retrospective adaptive calibration on 2024/2026 Google Willow & 72Q $d=29$ repetition code | `results/adaptive_hardware.json` | `python experiments/12_adaptive_hardware.py --datasets willow2024 willow2026 rep_d29 --seed 20261214` |
-| **Table S28** | Nine adaptive-calibration robustness checks (including 9,000-run optional-stopping coverage & misspecification boundary) | `results/adaptive_robustness.json` | `python experiments/13_adaptive_robustness.py --config configs/adaptive_calibration.yaml --seed 20261215` |
-| **Table S29** | Misspecification rescue (`v0`–`v3`, withheld OOF, conventional TV/KL/param-tol stopping), Theorem S4 paired risk-matrix audit, & Theorem S5 KL cost lower bounds | `results/robust_adaptive_calibration.json`, `results/risk_matrix_and_info_bounds.json` | `python experiments/15_robust_adaptive_calibration.py --replicates 200`, `python experiments/16_risk_matrix_and_info_lower_bound.py --replicates 40` |
-| **Tables S30–S31** | Independent 46-condition cross-hardware decoding contrasts (IBM, Rigetti, Google; 2.51M held-out shots) & 5-indicator predictive ranking | `results/cross_hardware_validation.json` | `python experiments/14_cross_hardware_benchmark.py --seed 20261216` |
-| **Table S32** | Nested 40/20/40 cross-hardware evaluation, IBM snapshot-clustered CIs, & 9 strictly untouched confirmatory IBM configurations (967k test shots) | `results/nested_cross_hardware.json` | `python experiments/17_nested_cross_hardware.py --seed 20261219` |
-| **Table S33** | Within-vendor / LOPO / LOCFO conditional prediction transfer (46 conditions), Google dynamic phase analysis, & capacity-matched $K\in\{2,4,8\}$ Baum–Welch HMM vs. renewal NLL | `results/conditional_hardware_prediction.json` | `python experiments/19_conditional_hardware_prediction.py --seed 20261220` |
+| **Table S5** | Manuscript-to-code reproducibility map | — | See this document |
+| **Table S6** | Exact Bayesian vs. FastExchange decoding on `[[9,1,3]]` (16,384 paired shots + exact $T=5$) | `results/exact_bayes_d3_validation.json` | `python experiments/04_exact_bayes_d3_surface.py` |
+| **Table S7** | Controlled 7/8-arm memory-length hierarchy (40,960 paired circuits) | `results/memory_hierarchy_summary.json` | `python experiments/05_memory_hierarchy.py --summarize-only` |
+| **Table S8** | Effective crossover sensitivity (`Log.-quad`, `Poly.-quad`, `Log.+irrel.`, $\Lambda=1$, pairwise) | `results/threshold_fss_validation.json` | `python experiments/06_scaling_and_fss_thresholds.py --summarize-only` |
+| **Table S9** | Expanded 19-condition matched replay rates & within-condition Bonferroni-3 95% CIs (48,640 circuits) | `results/expanded_replay_summary.json` | `python experiments/07_matched_replay_and_mismatch.py --summarize-only` |
+| **Table S10** | Archived 120-batch scaling disaggregation (276,480 circuits) & 4-layout geometry | `results/scaling_summary.json`, `results/scaling_phase_diagram.json` | `python experiments/07_matched_replay_and_mismatch.py --summarize-only` |
+| **Table S11** | Fault-to-detector $L_2$ attenuation & hardware-informed burst sweep | `results/exact_bayes_d3_validation.json`, `results/validation_css_burst_bootstrap.json` | `python experiments/04_exact_bayes_d3_surface.py`, `experiments/08_hardware_transfer_and_bursts.py --summarize-only` |
+| **Table S12** | Exact 3-qubit repetition-code adaptive calibration ($T=6$, 300 reps) & conventional stopping baselines | `results/adaptive_repetition.json`, `results/robust_adaptive_calibration.json` | `python experiments/10_adaptive_repetition.py`, `python experiments/15_robust_adaptive_calibration.py` |
+| **Table S13** | Surface-code adaptive calibration: exact $d=3$ FWHT & scalable $d=5$–$11$ `FastExchange` | `results/adaptive_surface_code.json` | `python experiments/11_adaptive_surface_code.py --distances 3 5 7 9 11` |
+| **Table S14** | Sequential KL calibration cost lower bounds (Theorem S2, $\alpha=\beta=0.05$) & witness tolerance sweep | `results/risk_matrix_and_info_bounds.json`, `results/witness_tolerance_check.json` | `python experiments/16_risk_matrix_and_info_lower_bound.py`, `python experiments/witness_tolerance_check.py` |
+| **Table S15** | Uncertainty-aware marginal vs. paired risk-matrix audit at $d=5, 7, 11$ (Theorem S5) | `results/risk_matrix_and_info_bounds.json` | `python experiments/16_risk_matrix_and_info_lower_bound.py` |
+| **Table S16** | Nine adaptive-calibration robustness stress tests (including 9,000-run optional-stopping coverage) | `results/adaptive_robustness.json` | `python experiments/13_adaptive_robustness.py` |
+| **Table S17** | Misspecification rescue (`V0`–`V3`, withheld OOF generators, Proposition S3 reference guard) | `results/robust_adaptive_calibration.json` | `python experiments/15_robust_adaptive_calibration.py` |
+| **Table S18** | Capacity-matched $K\in\{2,4,8\}$ Baum–Welch HMM vs. renewal & phase-conditioned detector forecasting | `results/conditional_hardware_prediction.json` | `python experiments/19_conditional_hardware_prediction.py` |
+| **Table S19** | Independent 46-condition cross-hardware decoding contrasts (IBM, Rigetti, Google; 2.51M held-out shots) | `results/cross_hardware_validation.json` | `python experiments/14_cross_hardware_benchmark.py` |
+| **Table S20** | Nested 40/20/40 cross-hardware evaluation, IBM snapshot-clustered CIs & 9 untouched IBM confirmation configs | `results/nested_cross_hardware.json` | `python experiments/17_nested_cross_hardware.py` |
+| **Table S21** | Rigetti Ankaa-2 reset intervention interaction $\Delta_{\mathrm{reset}}(r)$ & soft-readout controls | `results/rigetti_reset_intervention.json` | `python experiments/18_rigetti_reset_intervention.py` |
+| **Tables S22–S26** | Detailed Google Willow repetition-code ablations, 2024/2026 subgroup/block-length ($b=500, 1000$) sensitivity & 32,768-shot $2\times 2$ factorial | `results/extended_hardware_summary.json`, `results/hardware_joint_temporal.json`, `results/validation_css_burst_bootstrap.json` | `python experiments/08_hardware_transfer_and_bursts.py --summarize-only` |
+| **Table S27** | Retrospective adaptive calibration on 2024/2026 Google Willow & 72Q $d=29$ repetition code | `results/adaptive_hardware.json` | `python experiments/12_adaptive_hardware.py` |
+| **Table S28** | Conditional cross-hardware prediction (pooled, vendor-demeaned, LOPO, LOCFO, incremental $\Delta R^2$) | `results/conditional_hardware_prediction.json`, `results/cross_hardware_validation.json` | `python experiments/19_conditional_hardware_prediction.py` |
+| **Table S29** | Scope and generality summary across noise mechanisms & decoder architectures | — | Synthesized from Sections A–G |
 
 ---
 
@@ -137,8 +145,8 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 
 1. **Exact Bayesian decomposition fields (`results/exact_bayes_d3_validation.json`):**
    - `fe_share_intrinsic_pct` stores $100 \times \Delta_{\mathrm{FE}} / \Delta_{\mathrm{Bayes}}$ (for example, $22.26\%$ on `lag2_indep_z_t4_q002`, where $\Delta_{\mathrm{FE}}=0.4395$ pp and $\Delta_{\mathrm{Bayes}}=1.97426$ pp). An inverted ratio present in `v1.0.2` was corrected in `v1.0.3`; the manuscript itself was unaffected.
-   - Both definitions of the full-prior inference gap are stored unambiguously: `fe_minus_bayes_full_pop_pp` (and rounded `fe_minus_bayes_full_pop_table_s5_pp`, matching Table S5's final column $\widehat{R}_P(\delta_{\mathrm{FE},P}) - R_P(\delta_P^*)$) and `paired_inference_gap_full_pp` (equal to `fe_approx_gap_full["delta_pp"]`, the paired-shot contrast $\widehat{R}_P(\delta_{\mathrm{FE},P}) - \widehat{R}_P(\delta_P^*)$ evaluated on identical sampled shots).
+   - Both definitions of the full-prior inference gap are stored unambiguously: `fe_minus_bayes_full_pop_pp` (and rounded `fe_minus_bayes_full_pop_table_s5_pp`, matching Table S6's final column $\widehat{R}_P(\delta_{\mathrm{FE},P}) - R_P(\delta_P^*)$) and `paired_inference_gap_full_pp` (equal to `fe_approx_gap_full["delta_pp"]`, the paired-shot contrast $\widehat{R}_P(\delta_{\mathrm{FE},P}) - \widehat{R}_P(\delta_P^*)$ evaluated on identical sampled shots).
 
 2. **Paired joint-shot FSS bootstrap (`src/renewal_qec/scaling.py`, `experiments/06_scaling_and_fss_thresholds.py`):**
    - `paired_bootstrap_fss` and `paired_bootstrap_lambda_crossing` resample the 4-outcome `(c00, c10, c01, c11)` multinomial jointly on every shared `(d, p)` Sweep-A point and draw independent binomials on arm-specific dense near-crossing points within a single replicate-aligned RNG stream.
-   - On the original raw shot archives (`paired_joint_bootstrap_audit` inside `results/threshold_fss_validation.json`), the coupled-$X$ FSS fitting windows `[0.025, 0.045]` (Markov-1) and `[0.055, 0.080]` (full renewal) are disjoint (`0` overlapping points), while the independent-$Z$ FSS windows overlap only at the boundary point `p = 0.060` (`corr(p_c^M1, p_c^full) = -0.03`). Joint multinomial resampling confirms every reported Table S7 / Fig. S4 ratio interval to within bootstrap Monte Carlo error (e.g., independent-$Z$ $d=5$–$15$: `1.97x [1.89, 2.06]` vs. `[1.90, 2.06]`).
+   - On the original raw shot archives (`paired_joint_bootstrap_audit` inside `results/threshold_fss_validation.json`), the coupled-$X$ FSS fitting windows `[0.025, 0.045]` (Markov-1) and `[0.055, 0.080]` (full renewal) are disjoint (`0` overlapping points), while the independent-$Z$ FSS windows overlap only at the boundary point `p = 0.060` (`corr(p_c^M1, p_c^full) = -0.03`). Joint multinomial resampling confirms every reported Table S8 / Fig. S4 ratio interval to within bootstrap Monte Carlo error (e.g., independent-$Z$ $d=5$–$15$: `1.97x [1.89, 2.06]` vs. `[1.90, 2.06]`).
