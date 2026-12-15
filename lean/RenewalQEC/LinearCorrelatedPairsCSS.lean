@@ -1,10 +1,11 @@
 import RenewalQEC.SpatiallyCorrelatedCSS
 
 /-!
-# Linear-Rate Spatially Correlated Pairs: Geometric Dichotomy & Order-`Θ(p)` Counterexample (Proposition S4)
+# Linear-Rate Spatially Correlated Pairs: Geometric Trichotomy & Order-`Θ(p)` Counterexample (Proposition S1)
 
-This file formalizes **Proposition S4** (`prop:supp_linear_pairs`) in SI Section F.2 of *Temporal
-fault memory and the limits of local noise calibration in quantum error correction*:
+This file formalizes **Proposition S1** (`prop:supp_linear_pairs`, SI Section A.6; original Lean
+identifiers `prop_S4_*`) of *Temporal fault memory and the limits of local noise calibration in
+quantum error correction*:
 
 1. **Part (i) — Distance-preserving pairs (`d_eff = 3`, `prop_S4_distance_preserving_pairs`)**:
    no pair matches any single-qubit syndrome (`prop_S4_pair_syndrome_ne_single`), generalized

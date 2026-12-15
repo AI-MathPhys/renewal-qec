@@ -8,7 +8,7 @@ import Mathlib.Tactic.FinCases
 /-!
 # Finite-Horizon Non-Identifiability and Relative Minimax Risk (Theorem 1, `thm:general_d`)
 
-Formalizes **Theorem 1** (`thm:general_d`, Main Eq. (2), SI Section A.4 `supp:note7`):
+Formalizes **Theorem 1** (`thm:general_d`, Main Eq. (2), SI Section A.2 `supp:note7`):
 * Constructive existence of dead-time stationary renewal laws (`deadTimeWaitingLaw`) with
   `r₁ = ⋯ = r_{K-1} = 0` and `r_K = v ∈ [0, 1)` for every `K ≥ 2` and `0 < p < 1 / (K + 1)`.
 * Complete `n`-qubit `K`-round indistinguishability (`horizon_k_indistinguishable`), independent of `v`.

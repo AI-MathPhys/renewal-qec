@@ -85,6 +85,7 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
         "fig3_memory_hierarchy.pdf",
         "fig4_scaling_phase_diagram.pdf",
         "fig5_decision_calibration.pdf",
+        "fig5_hardware_transfer.pdf",
         "fig6_experimental_hardware.pdf",
         "figS1_recurrence_switching.pdf",
         "figS2_css_verification.pdf",
@@ -92,13 +93,9 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
         "figS4_threshold_robustness.pdf",
         "figS5_geometry_and_suppression.pdf",
         "figS6_matched_memory_models.pdf",
-        "figS7_geometry_and_inference_schedule.pdf",
-        "figS8_latent_memory_and_detector_correlations.pdf",
         "figS9_calibration_reliability_and_robustness.pdf",
         "figS10_calibration_cost_and_risk_bounds.pdf",
         "figS11_cross_hardware_characterization.pdf",
-        "figS12_hardware_transfer.pdf",
-        "figS13_experimental_robustness.pdf",
         "figS14_noisy_and_correlated_theory.pdf",
         "figS15_circuit_and_spatial_transition.pdf",
         "figS16_hardware_readout_and_geometry.pdf",
@@ -106,18 +103,17 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     for fname in expected_figs:
         fpath = fig_dir / fname
         assert fpath.is_file() and fpath.stat().st_size > 4096, f"Missing or empty figure: {fname}"
+    assert sorted(p.name for p in fig_dir.iterdir()) == sorted(expected_figs)
 
-    expected_tables = (
-        "S2", "S3", "S4", "S6", "S7", "S8", "S9",
-        "S12", "S13", "S14", "S15", "S17", "S18", "S20", "S21", "S23", "S25", "S28", "S30",
-        "S31", "S32", "S33",
-    )
+    expected_tables = tuple(f"S{i}" for i in range(1, 15))
     for tid in expected_tables:
         assert (tab_dir / f"table_{tid}.md").is_file()
         assert (tab_dir / f"table_{tid}.tex").is_file()
-    t6 = (tab_dir / "table_S6.md").read_text(encoding="utf-8")
-    assert "22.26%" in t6 and "+1.58" in t6 and "+1.55" in t6
-    t14 = (tab_dir / "table_S14.md").read_text(encoding="utf-8")
-    assert "26.97" in t14 and "63.90" in t14 and "69.86" in t14
-    t30 = (tab_dir / "table_S30.md").read_text(encoding="utf-8")
-    assert "14.08%" in t30 and "11.41%" in t30 and "0.007%" in t30 and "28.52%" in t30 and "28.55%" in t30
+    t3 = (tab_dir / "table_S3.md").read_text(encoding="utf-8")
+    assert "22.26%" in t3 and "+1.58" in t3 and "+1.55" in t3
+    t8 = (tab_dir / "table_S8.md").read_text(encoding="utf-8")
+    assert "26.97" in t8 and "63.90" in t8 and "69.86" in t8
+    t12 = (tab_dir / "table_S12.md").read_text(encoding="utf-8")
+    assert "86.7" in t12 and "1.127" in t12 and "-0.294" in t12
+    t13 = (tab_dir / "table_S13.md").read_text(encoding="utf-8")
+    assert "0.427" in t13 and "0.336" in t13 and "0.465" in t13 and "0.362" in t13

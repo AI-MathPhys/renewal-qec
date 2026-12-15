@@ -1,11 +1,12 @@
 import RenewalQEC.NoisySyndromeCSS
 
 /-!
-# Robustness Under Destructive Terminal Data-Qubit Readout Errors (Theorem S7)
+# Robustness Under Destructive Terminal Data-Qubit Readout Errors (Theorem S3)
 
-This file formalizes **Theorem S7** (`thm:supp_terminal_readout`, SI Section F.1) from *Temporal
-fault memory and the limits of local noise calibration in quantum error correction*, completing
-the full constructive proof under simultaneous:
+This file formalizes **Theorem S3** (`thm:supp_terminal_readout`, SI Section A.5; original Lean
+identifier `theorem_S7_terminal_readout_relative_minimax`) from *Temporal fault memory and the
+limits of local noise calibration in quantum error correction*, completing the full constructive
+proof under simultaneous:
 - phenomenological intermediate check-readout errors `η_{t,j} ~ Bernoulli(q)` (`1 ≤ t ≤ K`)
   satisfying `q^K = o(p)` (including every proportional ray `q = c p`), and
 - destructive terminal data-qubit readout bit-flip errors `ξ_j ~ Bernoulli(q_data)` at the

@@ -5,13 +5,14 @@ Modular Python library accompanying:
 (Aurélien Pélissier, 2026).
 
 Core pure-NumPy/SciPy modules (always available):
-  - ``renewal_qec.exact``: exact rational verification of analytical results (Theorem 1, Corollary S1, Propositions S1-S2, Theorems S1 & S3).
+  - ``renewal_qec.exact``: exact rational verification of analytical results (Theorem 1, Lemma S1, Corollary S1, Theorem S1, Propositions S2-S3, Theorem S5).
   - ``renewal_qec.css``: arbitrary-rate CSS & quantum LDPC code verification (Theorem 2, Corollary S2).
-  - ``renewal_qec.noisy_correlated``: exact FWHT noisy-syndrome and spatially correlated extensions (Theorems S6-S7, Corollary S3, Proposition S4).
+  - ``renewal_qec.noisy_correlated``: exact FWHT noisy-syndrome, terminal-readout, and spatially correlated extensions (Theorems S2-S4, Corollary S3, Proposition S1).
+  - ``renewal_qec.circuit_exact``: exact 80-bit/50-digit Stim circuit-level FWHT verification preserving mutually exclusive gate-error channels.
   - ``renewal_qec.models``: stationary renewal laws, EdgeHMM, BlockHMM, exact Markov-k surrogates.
   - ``renewal_qec.calibration``: syndrome-only overlap estimation, variable-horizon repetition likelihoods & 64-bin MLE.
-  - ``renewal_qec.decision_risk``: posterior-optimal recovery, exact Bayes regret, risk matrices & worst-case bounds.
-  - ``renewal_qec.sequential_certification``: anytime-valid likelihood-ratio e-processes & confidence sequences.
+  - ``renewal_qec.decision_risk``: posterior-optimal recovery, exact Bayes regret, risk matrices, KL lower bounds (Theorem S7) & uncertainty-aware certification (Theorem S8).
+  - ``renewal_qec.sequential_certification``: anytime-valid likelihood-ratio e-processes (Theorem S6), adequacy guards & reference-decoder safety bounds (Proposition S4).
   - ``renewal_qec.adaptive_calibration``: decision-oriented adaptive acquisition & baseline policies.
   - ``renewal_qec.scaling``: binomial-MLE finite-size scaling (FSS), paired bootstrap & suppression factors.
   - ``renewal_qec.stats``: stratified block bootstrap, cluster Student-t, Clopper-Pearson, McNemar.
@@ -26,7 +27,7 @@ Optional circuit-decoding modules (``pip install "renewal-qec[circuit]"``):
 
 from __future__ import annotations
 
-__version__ = "1.0.3"
+__version__ = "2.0.0"
 
 from .adaptive_calibration import (
     CalibrationAction,

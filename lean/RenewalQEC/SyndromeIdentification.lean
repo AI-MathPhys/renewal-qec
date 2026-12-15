@@ -7,14 +7,14 @@ import RenewalQEC.ThreeRoundWitness
 /-!
 # Syndrome-Based Identification, Readout Cancellation, and Physical Admissibility
 
-This file formalizes **Propositions S1 & S2** (`prop:identification`, `prop:noisy_readout`,
-Main Eqs. (5)–(6), Eq. (S29), SI Sections B.1–B.2), the **three-round renewal admissibility cone**
-(SI Section B.3, Eq. (S30)), and the **Spitz parity-inversion identity** (SI Section E.3) from
-*Temporal fault memory and the limits of local noise calibration in quantum error correction*.
+This file formalizes **Propositions S2 & S3** (`prop:identification`, `prop:noisy_readout`,
+Main Eqs. (5)–(6), SI Section B.1), the **three-round renewal admissibility cone** (SI Section B.2),
+and the **Spitz parity-inversion identity** (SI Section E.1) from *Temporal fault memory and the
+limits of local noise calibration in quantum error correction*.
 
 ## Main results
 
-1. **Proposition S1 (`prop_identification` & `prop_identification_unique`, Main Eqs. (5)–(6),
+1. **Proposition S2 (`prop_identification` & `prop_identification_unique`, Main Eqs. (5)–(6),
    SI Section B.1)**:
    For three independent stationary renewal qubits (`0 < p < 1/2`), the ideal overlapping-check
    parity moments satisfy `M = (1 - 2p)²` and `C_k = M (1 - 4p + 4p r_k)` (`1 ≤ k < T`), invert
@@ -22,19 +22,19 @@ Main Eqs. (5)–(6), Eq. (S29), SI Sections B.1–B.2), the **three-round renewa
    the full `T`-round 3-qubit fault distribution, all joint syndrome–class masses, and the
    Bayes-optimal recovery on every non-tied record. Also evaluates the exact Witness A/B lag-2
    moments `5/81` vs `23/243` (separation `8/243`, midpoint `19/243`).
-2. **Proposition S2 (`prop_noisy_readout_cancellation` & `prop_noisy_readout_unique`, Eq. (S29),
-   SI Section B.2)**:
+2. **Proposition S3 (`prop_noisy_readout_cancellation` & `prop_noisy_readout_unique`,
+   SI Section B.1)**:
    With unknown independent raw readout flip rates `q_L, q_R ∈ [0, 1/2)` on the two checks,
    interior noisy check-change parity moments satisfy `M_j = m² a_j`, `C_0 = m² a_L a_R`, and
    `C_k = C_0 (1 - 4p + 4p r_k)` with `m = 1 - 2p` and `a_j = (1 - 2q_j)² > 0`. The exact ratios
    recover `m² = M_L M_R / C_0`, `p`, `r_k` (`1 ≤ k < T`), `q_L`, and `q_R` simultaneously.
-3. **Three-round renewal admissibility (SI Section B.3, Eq. (S30))**:
+3. **Three-round renewal admissibility (SI Section B.2)**:
    Exact necessary and sufficient characterization (`admissible_three_round_iff`) of when
    `(p, r₁, r₂)` extends to a `WaitingTimeLaw` with `rate = p`; equivalence for `0 < p < 1/2`
-   between extendibility, the renewal cone Eq. (S30), and nonnegativity of all eight three-round
+   between extendibility, the renewal cone, and nonnegativity of all eight three-round
    word probabilities together with `P(100) > 0` (`admissible_three_round_cone_iff`); plus the
    explicit counterexample `(p, r₁, r₂) = (1/10, 0, 1)` (`non_admissible_counterexample`).
-4. **Spitz parity-inversion identity (`spitz_parity_inversion`, SI Section E.3)**:
+4. **Spitz parity-inversion identity (`spitz_parity_inversion`, SI Section E.1)**:
    Microscopic 3-Bernoulli XOR detector model (`D_a = B_a ⊕ S`, `D_b = B_b ⊕ S`) deriving the
    marginal firing rates `μ_a, μ_b`, covariance `c_ab`, and exact inversion formula for `p_ab`.
 -/

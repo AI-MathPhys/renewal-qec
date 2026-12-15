@@ -13,7 +13,7 @@ import RenewalQEC.MathlibExt.RenewalProcess
 /-!
 # Universal Horizon-Dependent Reversal for Arbitrary-Rate CSS Codes (Main Theorem 2)
 
-This file formalizes **Main Theorem 2** (`thm:css_universal`, Main Eq. (3), SI Section A.5
+This file formalizes **Main Theorem 2** (`thm:css_universal`, Main Eq. (3), SI Section A.3
 `supp:note8`) from *Temporal fault memory and the limits of local noise calibration in quantum
 error correction*.
 

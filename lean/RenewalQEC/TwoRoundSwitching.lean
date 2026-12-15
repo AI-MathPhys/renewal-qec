@@ -11,7 +11,7 @@ Formalizes:
 * Constructive stationary renewal waiting-time laws (`twoRoundWaitingLaw`, `iidGeomLaw`,
   `tableS1RefractoryLaw`, `tableS1PersistentLaw`) realizing arbitrary two-round parameters
   `(p, r₁)` and exact Supplementary Table S1 laws.
-* **Theorem S1 (`thm:switch`, SI Section A.2)**:
+* **Theorem S1 (`thm:switch`, SI Section A.1)**:
   - Exact two-round logical-coset masses `W_I = a^(d-w) c^w + a^w c^(d-w)` and `W_X = 2 b^d`
     on the repeated syndrome record `(H e_S, H e_S)` for odd-distance repetition codes
     `d = 2m + 1 ≥ 3` and support weight `1 ≤ w ≤ m`.

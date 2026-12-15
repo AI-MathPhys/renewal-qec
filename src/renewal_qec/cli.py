@@ -105,7 +105,12 @@ def _cmd_check_css(args: argparse.Namespace) -> int:
 
 
 def _cmd_build_zenodo(args: argparse.Namespace) -> int:
-    summary = build_zenodo_archive(Path(args.repo_root), Path(args.out_dir), version=__version__)
+    summary = build_zenodo_archive(
+        Path(args.repo_root),
+        Path(args.out_dir),
+        version=__version__,
+        tables_dir=Path(args.tables_dir) if args.tables_dir else None,
+    )
     print(json.dumps(summary, indent=2))
     return 0
 
@@ -133,6 +138,7 @@ def _cmd_upload_zenodo(args: argparse.Namespace) -> int:
         sandbox=args.sandbox,
         publish=args.publish,
         deposition_id=args.deposition_id,
+        new_version_of=args.new_version_of,
     )
     print(json.dumps(res, indent=2))
     return 0
@@ -148,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     p_info = sub.add_parser("info", help="Print library version and installed backends")
     p_info.set_defaults(func=_cmd_info)
 
-    p_th = sub.add_parser("verify-theory", help="Verify Theorem 1, Corollary S1, Propositions S1-S2 & Theorems S1 & S3")
+    p_th = sub.add_parser("verify-theory", help="Verify Theorem 1, Corollary S1, Theorem S1, Propositions S2-S3 & Theorem S5")
     p_th.add_argument("--p", type=float, default=1e-3, help="Fault rate for horizon-K check")
     p_th.add_argument("--max-k", type=int, default=4, help="Maximum calibration horizon K")
     p_th.set_defaults(func=_cmd_verify_theory)
@@ -163,9 +169,10 @@ def main(argv: list[str] | None = None) -> int:
     p_css.add_argument("--exact-interior", action="store_true", help="Run exact K=2,3 SOS DP check")
     p_css.set_defaults(func=_cmd_check_css)
 
-    p_zb = sub.add_parser("build-zenodo", help="Build checksummed Zenodo data archive")
+    p_zb = sub.add_parser("build-zenodo", help="Build checksummed Zenodo data, code, tables & Lean 4 archive")
     p_zb.add_argument("--repo-root", default=".", help="Repository root containing results/ & data/")
     p_zb.add_argument("--out-dir", default="zenodo_release", help="Output directory for Zenodo files")
+    p_zb.add_argument("--tables-dir", default=None, help="Optional directory containing pre-generated supplementary tables")
     p_zb.set_defaults(func=_cmd_build_zenodo)
 
     p_zf = sub.add_parser("fetch-zenodo", help="Safely download, verify, and unpack a Zenodo data archive")
@@ -183,6 +190,7 @@ def main(argv: list[str] | None = None) -> int:
     p_zu.add_argument("--sandbox", action="store_true", help="Target sandbox.zenodo.org")
     p_zu.add_argument("--publish", action="store_true", help="Publish deposition and mint DOI")
     p_zu.add_argument("--deposition-id", type=int, default=None, help="Update an existing draft deposition")
+    p_zu.add_argument("--new-version-of", type=int, default=None, help="Create a new version draft from an existing published record ID (e.g. 25070105)")
     p_zu.set_defaults(func=_cmd_upload_zenodo)
 
     args = parser.parse_args(argv)

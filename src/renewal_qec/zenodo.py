@@ -203,13 +203,18 @@ def safe_extract_zenodo_archive(
 def build_zenodo_archive(
     repo_root: Path,
     out_dir: Path,
-    version: str = "1.0.3",
+    version: str = "2.0.0",
+    *,
+    tables_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Build ready-to-upload Zenodo release package with SHA-256 checksums and metadata.
 
-    Packages all generated simulation & processed hardware datasets (excluding
-    multi-gigabyte raw Google Quantum AI binaries already hosted on Zenodo),
-    processed JSON results, manuscript PDF, vector figures, and metadata into:
+    Packages all processed simulation & hardware datasets (excluding multi-gigabyte
+    third-party raw hardware binaries under ``data/raw*`` already hosted on Zenodo),
+    all ``results/*.json`` outputs, pre-generated supplementary tables (``tables/``),
+    finalized vector figures, compiled manuscript PDF, Lean 4 formalization (excluding
+    ``.lake/`` build caches), Python library/experiments/scripts/tests/configs, and
+    metadata into:
 
     - ``renewal-qec-data-v{version}.zip``
     - ``SHA256SUMS.txt``
@@ -220,34 +225,61 @@ def build_zenodo_archive(
     zip_path = out_dir / f"renewal-qec-data-v{version}.zip"
     included: list[str] = []
 
+    skip_dir_names = {".lake", "__pycache__", ".pytest_cache", ".git", ".venv", ".mypy_cache"}
+    skip_suffixes = {".b8", ".part", ".pyc", ".pyo", ".olean", ".ilean"}
+
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         def add_file(path: Path, arcname: str) -> None:
             zf.write(path, arcname)
             included.append(arcname)
 
-        # 1. All processed results/*.json & RESULTS_SUMMARY.md
-        for p in sorted((repo_root / "results").glob("*")):
-            if p.is_file() and p.suffix in (".json", ".md"):
-                add_file(p, f"results/{p.name}")
+        def add_tree(root_dir: Path, arc_prefix: str) -> None:
+            if not root_dir.is_dir():
+                return
+            for p in sorted(root_dir.rglob("*")):
+                if not p.is_file():
+                    continue
+                rel_parts = p.relative_to(root_dir).parts
+                if any(part in skip_dir_names or part.endswith(".egg-info") for part in rel_parts):
+                    continue
+                if p.suffix in skip_suffixes:
+                    continue
+                add_file(p, f"{arc_prefix}/" + "/".join(rel_parts))
 
-        # 2. All processed simulation & hardware data/ subdirectories (skipping raw/ and zenodo/)
+        # 1. All processed results/*.json & RESULTS_SUMMARY.md
+        results_dir = repo_root / "results"
+        if results_dir.is_dir():
+            for p in sorted(results_dir.glob("*")):
+                if p.is_file() and p.suffix in (".json", ".md"):
+                    add_file(p, f"results/{p.name}")
+
+        # 2. All processed simulation & hardware data/ subdirectories (strictly skipping raw*, zenodo)
         data_root = repo_root / "data"
         if data_root.is_dir():
             for sub in sorted(data_root.iterdir()):
-                if not sub.is_dir() or sub.name in ("raw", "zenodo"):
+                if not sub.is_dir() or sub.name in ("raw", "raw_external", "zenodo") or sub.name.startswith("raw_"):
                     continue
-                for p in sorted(sub.rglob("*")):
-                    if p.is_file() and p.suffix not in (".b8", ".part"):
-                        add_file(p, str(p.relative_to(repo_root)))
+                add_tree(sub, f"data/{sub.name}")
 
-        # 3. Vector figures, manuscript PDF, configs, and citation/metadata files
-        for folder in ("figures", "manuscript", "configs"):
-            fdir = repo_root / folder
-            if fdir.is_dir():
-                for p in sorted(fdir.rglob("*")):
-                    if p.is_file():
-                        add_file(p, str(p.relative_to(repo_root)))
-        for meta_fn in ("README.md", "REPRODUCIBILITY.md", "LICENSE", "CITATION.cff", ".zenodo.json", "pyproject.toml"):
+        # 3. Pre-generated supplementary tables (explicit tables_dir or repo_root/tables)
+        tdir = tables_dir if tables_dir is not None else (repo_root / "tables")
+        if tdir.is_dir():
+            add_tree(tdir, "tables")
+
+        # 4. Vector figures, manuscript PDF, configs, source code, experiments, scripts, tests, and Lean 4 proofs
+        for folder in ("figures", "manuscript", "configs", "src", "experiments", "scripts", "tests", "lean"):
+            add_tree(repo_root / folder, folder)
+
+        # 5. Top-level documentation, citation, and lockfile metadata
+        for meta_fn in (
+            "README.md",
+            "REPRODUCIBILITY.md",
+            "LICENSE",
+            "CITATION.cff",
+            ".zenodo.json",
+            "pyproject.toml",
+            "requirements-lock.txt",
+        ):
             mp = repo_root / meta_fn
             if mp.is_file():
                 add_file(mp, meta_fn)
@@ -262,21 +294,26 @@ def build_zenodo_archive(
 
     # Write Zenodo landing README
     readme_txt = (
-        f"# Renewal-QEC Paper Dataset & Results Archive (v{version})\n\n"
-        "Complete processed simulation archives, exact theory outputs, multi-logical CSS/qLDPC "
-        "audits (199 sectors), exact d=3 MacWilliams FWHT Bayesian decoding benchmarks, "
-        "d=3..15 scaling and finite-size scaling sweeps (375,808 circuits), controlled "
-        "memory-length hierarchy batches (40,960 circuits), matched 19-condition replays "
-        "(48,640 circuits), and sequential file-order 72-qubit repetition and 105-qubit Willow "
-        "hardware evaluation summaries accompanying:\n\n"
+        f"# Renewal-QEC Paper Dataset, Code, Tables & Lean 4 Archive (v{version})\n\n"
+        "Complete archival reproducibility package accompanying the finalized 92-page manuscript:\n\n"
         "> **Temporal fault memory and the limits of local noise calibration in quantum error correction**\n"
         "> Aurélien Pélissier (2026)\n\n"
-        "## Companion Software & Raw Experimental Data\n"
+        "## Archive Contents\n"
+        "- `results/`: All 31 structured JSON experiment outputs (Experiments 01–24 & `witness_tolerance_check.py`).\n"
+        "- `data/`: All 10 processed per-batch simulation and hardware subdirectories (excluding multi-GB third-party raw `.b8` archives).\n"
+        "- `tables/`: All 14 finalized supplementary tables (`Tables S1–S14`) in Markdown and LaTeX.\n"
+        "- `figures/`: All 6 main (`fig1`–`fig6`) and 13 supplementary (`S1`–`S13`) finalized vector PDFs (+ `fig1_witness.png`).\n"
+        "- `manuscript/`: Compiled 92-page finalized manuscript PDF.\n"
+        "- `lean/`: Self-contained zero-`sorry` Lean 4.30.0 / Mathlib v4.30.0 formalization + axiom audit.\n"
+        "- `src/`, `experiments/`, `scripts/`, `configs/`, `tests/`, `requirements-lock.txt`: Full Python package, reproduction scripts, figure/table generators, and test suite.\n\n"
+        "## Companion Software & Upstream Raw Hardware Archives\n"
         "- Code & Python library (`pip install renewal-qec`): https://github.com/AI-MathPhys/renewal-qec\n"
-        "- Raw Google Quantum AI 2024 Willow & d=29 repetition data (CC-BY-4.0): "
-        "https://doi.org/10.5281/zenodo.13273331\n"
-        "- Raw Google Quantum AI 2026 RL-control Willow data (CC-BY-4.0): "
-        "https://doi.org/10.5281/zenodo.18896801\n\n"
+        "- Google Quantum AI 2024 Willow & d=29 repetition code: https://doi.org/10.5281/zenodo.13273331\n"
+        "- Google Quantum AI 2025 dynamic surface codes: https://doi.org/10.5281/zenodo.14238907\n"
+        "- Google Quantum AI 2026 RL-control Willow: https://doi.org/10.5281/zenodo.18896801\n"
+        "- Google Quantum AI 2026 paired Willow stability & memory: https://doi.org/10.5281/zenodo.24142014\n"
+        "- IBM Quantum Heron repetition codes: https://doi.org/10.5281/zenodo.20768087\n"
+        "- Rigetti Ankaa-2 stability circuits & IQ readout: https://doi.org/10.5281/zenodo.15364358\n\n"
         "## Integrity Verification & Safe Extraction\n"
         "```bash\n"
         "sha256sum -c SHA256SUMS.txt\n"
@@ -402,11 +439,15 @@ def upload_zenodo_archive(
     sandbox: bool = False,
     publish: bool = False,
     deposition_id: int | None = None,
+    new_version_of: int | None = None,
 ) -> dict[str, Any]:
     """Upload staged files in ``release_dir`` to Zenodo via the bucket PUT REST API.
 
-    Verifies every uploaded file's MD5 digest against Zenodo's response. Set
-    ``publish=True`` to mint the permanent DOI immediately after upload.
+    Verifies every uploaded file's MD5 digest against Zenodo's response. Pass
+    ``new_version_of=<published_record_id>`` (for example ``25070105``) to create a
+    new draft version under the existing concept DOI, clearing any carried-over files
+    from the prior version before uploading. Set ``publish=True`` only when ready to
+    mint the permanent DOI immediately after upload.
     """
     import requests
 
@@ -421,7 +462,28 @@ def upload_zenodo_archive(
     if "metadata" not in meta_payload:
         meta_payload = {"metadata": meta_payload}
 
-    if deposition_id is None:
+    if new_version_of is not None:
+        nv = requests.post(
+            f"{base}/deposit/depositions/{int(new_version_of)}/actions/newversion",
+            headers=headers,
+            timeout=60,
+        )
+        nv.raise_for_status()
+        draft_url_api = nv.json()["links"]["latest_draft"]
+        dr = requests.get(draft_url_api, headers=headers, timeout=60)
+        dr.raise_for_status()
+        dep = dr.json()
+        dep_id = int(dep["id"])
+        # Remove carried-over files from the previous version before uploading fresh release files
+        for old_f in dep.get("files", []):
+            fid = old_f.get("id")
+            if fid:
+                dl = requests.delete(f"{base}/deposit/depositions/{dep_id}/files/{fid}", headers=headers, timeout=60)
+                dl.raise_for_status()
+        r = requests.put(f"{base}/deposit/depositions/{dep_id}", json=meta_payload, headers=headers, timeout=60)
+        r.raise_for_status()
+        dep = r.json()
+    elif deposition_id is None:
         r = requests.post(f"{base}/deposit/depositions", json=meta_payload, headers=headers, timeout=60)
         r.raise_for_status()
         dep = r.json()

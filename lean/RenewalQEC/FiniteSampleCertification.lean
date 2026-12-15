@@ -5,10 +5,10 @@ import RenewalQEC.MathlibExt.FiniteHoeffding
 import RenewalQEC.SyndromeIdentification
 
 /-!
-# Finite-Sample Certified Decision Intervals (Theorem S2 & SI Section B.1)
+# Finite-Sample Certified Decision Intervals (Theorem S5 & SI Section B.2)
 
-This file formalizes **Theorem S2** (`thm:supp_interval`, SI Section B.4 `supp:certification`) and
-the **noiseless Hoeffding calibration budget** (`N ≥ 22,112` at 5% error, SI Section B.1) from
+This file formalizes **Theorem S5** (`thm:supp_interval`, SI Section B.3 `supp:certification`) and
+the **noiseless Hoeffding calibration budget** (`N ≥ 22,112` at 5% error, SI Section B.2) from
 *Temporal fault memory and the limits of local noise calibration in quantum error correction*.
 
 ## Main results
@@ -20,7 +20,7 @@ the **noiseless Hoeffding calibration budget** (`N ≥ 22,112` at 5% error, SI S
   noisy check-change moments `noisyMomentL`, `noisyMomentR`, `noisyCrossMoment`.
 * `isCompact_feasibleSet` & `certBounds_attained`: compactness of `𝒞` and attainment of the
   certified lower/upper margin bounds `L_y = min_{θ ∈ 𝒞} G_y(θ)` and `H_y = max_{θ ∈ 𝒞} G_y(θ)`.
-* `finite_sample_certified_decision_interval` (**Theorem S2**, `thm:supp_interval`):
+* `finite_sample_certified_decision_interval` (**Theorem S5**, `thm:supp_interval`):
   with probability at least `1 - α` over `N ≥ 1` independent calibration shots at Hoeffding radius
   `ε_N = √(2 log (2(T + 2)/α) / N)`, the feasible set `𝒞` contains `θ*` and simultaneously for
   every syndrome record `y`, `L_y ≤ G_y(θ*) ≤ H_y`, so `L_y > 0` certifies class 0 and `H_y < 0`

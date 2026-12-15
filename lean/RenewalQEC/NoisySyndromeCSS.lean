@@ -5,12 +5,13 @@ import Mathlib.Topology.Order.IntermediateValue
 import RenewalQEC.CSSRelativeRisk
 
 /-!
-# Robustness to Imperfect Syndrome Extraction & Joint Noise Scaling (Theorem S6, Corollary S3)
+# Robustness to Imperfect Syndrome Extraction & Joint Noise Scaling (Theorem S2, Corollary S3)
 
-This file formalizes **Theorem S6** (`thm:supp_noisy_css`), **Corollary S3**
-(`cor:supp_joint_scaling_dichotomy`), and the exact asymptotic proportional-noise plateau
-`10 / 71` on the three-qubit repetition code (SI Section F.1 & F.3) from *Temporal fault memory
-and the limits of local noise calibration in quantum error correction*.
+This file formalizes **Theorem S2** (`thm:supp_noisy_css`, original Lean identifier
+`theorem_S6_noisy_relative_minimax`), **Corollary S3** (`cor:supp_joint_scaling_dichotomy`), and
+the exact asymptotic proportional-noise plateau `10 / 71` on the three-qubit repetition code
+(SI Section A.4) from *Temporal fault memory and the limits of local noise calibration in quantum
+error correction*.
 
 ## Main results
 
@@ -19,18 +20,18 @@ and the limits of local noise calibration in quantum error correction*.
    `q ∈ [0, 1/2)` on rounds `1, …, K` with ideal terminal syndrome at round `K + 1` preserve exact
    `K`-round observational indistinguishability for any two fault laws with identical `K`-round
    marginals.
-2. **Mandatory readout-error barrier (`Theorem S6(i)`, `muMin_ge_one`)**: on every admissible
+2. **Mandatory readout-error barrier (`Theorem S2(i)`, `muMin_ge_one`)**: on every admissible
    arbitrary-rate CSS code (`d_X = 2m + 1 ≥ 3`, no weight-1 `X`-stabilizers), every weight-`m`
    support matching the witness terminal syndrome lies in class `ℓ(Lbar)` and satisfies
    `μ_min(C, Lbar) ≥ 1`, so every weight-`m` compatible history suffers at least `K · μ_min ≥ K`
    intermediate readout flips (`O(p^m q^{K μ_min})`).
-3. **Joint scaling limits & unique crossing (`Theorem S6(ii)`, `noisy_witness_leading_limit`,
+3. **Joint scaling limits & unique crossing (`Theorem S2(ii)`, `noisy_witness_leading_limit`,
    `existsUnique_noisy_crossing`)**: along any sequence `(p_j, q_j) → (0⁺, 0⁺)` with
    `q_j^{K μ_min} / p_j → κ ∈ [0, κ_c)`, `p_j^{-(m+1)} W_0 → N_0 (1 - v)^{m+1}`,
    `p_j^{-(m+1)} W_{ℓ(Lbar)} → N_{ℓ(Lbar)} v (1 - v)^m + κ Q_ro(v)`, and all other classes vanish,
    with a unique crossing `v_*(κ) ∈ (0, v_*]` of strictly positive slope.
 4. **Uniform terminal Bayes-risk upper bound & positive relative minimax excess risk
-   (`Theorem S6(iii)`, `noisy_terminal_bayesRisk_le_union`, `theorem_S6_noisy_relative_minimax`)**:
+   (`Theorem S2(iii)`, `noisy_terminal_bayesRisk_le_union`, `theorem_S6_noisy_relative_minimax`)**:
    the terminal minimum-weight decoder satisfies `R_h* ≤ C(n, m+1) (K+1)^{m+1} p^{m+1}` uniformly
    for all `q ∈ [0, 1]`, yielding a strictly positive `liminf` relative minimax excess risk.
 5. **Joint noise-scaling dichotomy & global disappearance (`Corollary S3`)**:

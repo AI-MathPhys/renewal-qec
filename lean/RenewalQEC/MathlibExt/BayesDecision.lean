@@ -23,9 +23,20 @@ and finite nonempty logical-class spaces `L`:
   Bayes optimality (`bayesRisk_le_risk`), nonnegativity & strict-positivity characterization of
   truncation regret (Main Eq. (7), `truncation_regret_nonneg`, `truncation_regret_pos_iff`),
   and exact attainment by a deterministic MAP decoder (`exists_bayesOptimal_decoder`).
-* `max_linear_tradeoff_ge`, `max_linear_tradeoff_eq`, & `minimax_single_record_two_law`: universal
-  randomized minimax lower bound `g_A g_B / (g_A + g_B)` whenever two laws favor distinct classes
-  on a witness record `y₀`, plus exact attainment of `min_{t ∈ [0,1]} max(a t, b (1 - t))`.
+* `max_linear_tradeoff_ge`, `max_linear_tradeoff_eq`, `minimax_single_record_two_law`, &
+  `lemma_S1_asymptotic_relative_risk`: **Lemma S1** (`lem:common_minimax`, SI Section A.1) —
+  universal randomized minimax lower bound `g_A g_B / (g_A + g_B)` whenever two laws favor
+  distinct classes on a witness record `y₀`, exact attainment of
+  `min_{t ∈ [0,1]} max(a t, b (1 - t))`, and the low-rate asymptotic relative minimax lower bound
+  `a b / (B (a + b)) > 0`.
+* `expected_bayes_regret_identity_nonneg`: exact expected Bayes regret identity & nonnegativity
+  (SI Section C.4, `eq:supp_expected_regret`).
+* `theorem_S8_uncertain_risk_paired_event` & `theorem_S8_uncertain_risk_marginal_event`:
+  exact joint-event risk certification inequalities for **Theorem S8** (`thm:supp_uncertain_risk`,
+  SI Section B.5).
+* `prop_S4_reference_disagreement_bound`: model-free reference-decoder disagreement safety bound
+  `R(δ₁) - R(δ₀) ≤ Pr(δ₁(Y) ≠ δ₀(Y))` for **Proposition S4** (`prop:supp_ref_guard`,
+  SI Section B.6, `eq:supp_ref_disagreement`).
 * `exists_min_over_randomizedDecoders`: compactness of the simplex of randomized decoders over
   finite `(Y, L)`, proving exact attainment (`min_δ = inf_δ`) for continuous minimax objectives
   such as worst-case absolute and relative excess risk.
@@ -33,7 +44,8 @@ and finite nonempty logical-class spaces `L`:
 
 namespace RenewalQEC
 
-open scoped BigOperators
+open scoped BigOperators Topology
+open Filter
 
 /-- A (possibly randomized) logical decoder mapping each observed syndrome record `y : Y` to a
 probability distribution `δ y : L → ℝ` over logical classes `L`. -/
@@ -287,6 +299,224 @@ theorem minimax_single_record_two_law {Y L : Type*} [Fintype Y] [Fintype L] [Non
       _ ≤ risk W_B δ - bayesRisk W_B := by
           simpa using sum_recordExcessRisk_subset_le W_B δ {y₀}
   exact le_trans (max_linear_tradeoff_ge hgA hgB) (max_le_max hA_bound hB_bound)
+
+/-- **Lemma S1, asymptotic relative-risk part** (`lem:common_minimax`, SI Section A.1):
+along any low-rate sequence with positive scaling `scale j > 0` (e.g. `scale j = (p j)^γ`),
+if two laws `W_A j, W_B j` exhibit witness-record margins `gA j / scale j → a > 0` and
+`gB j / scale j → b > 0` and satisfy `0 < R_h*(j) ≤ B * scale j` eventually under both laws,
+then for every `ε > 0` eventually EVERY randomized decoder `δ` satisfies
+`max_h ((R_h(δ) - R_h*) / R_h*) ≥ a * b / (B * (a + b)) - ε`. -/
+theorem lemma_S1_asymptotic_relative_risk {Y L : Type*} [Fintype Y] [Fintype L] [Nonempty L]
+    [DecidableEq L]
+    (W_A W_B : ℕ → Y → L → ℝ) (y₀ : Y) (ℓ₀ : L)
+    (scale gA gB : ℕ → ℝ) {a b B : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hB : 0 < B)
+    (hscale : ∀ᶠ j in atTop, 0 < scale j)
+    (hA_margin : ∀ᶠ j in atTop, ∀ ℓ, ℓ ≠ ℓ₀ → gA j ≤ maxClassMass (W_A j) y₀ - W_A j y₀ ℓ)
+    (hB_margin : ∀ᶠ j in atTop, gB j ≤ maxClassMass (W_B j) y₀ - W_B j y₀ ℓ₀)
+    (hgA_lim : Tendsto (fun j => gA j / scale j) atTop (𝓝 a))
+    (hgB_lim : Tendsto (fun j => gB j / scale j) atTop (𝓝 b))
+    (hRA_pos : ∀ᶠ j in atTop, 0 < bayesRisk (W_A j))
+    (hRB_pos : ∀ᶠ j in atTop, 0 < bayesRisk (W_B j))
+    (hRA_ub : ∀ᶠ j in atTop, bayesRisk (W_A j) ≤ B * scale j)
+    (hRB_ub : ∀ᶠ j in atTop, bayesRisk (W_B j) ≤ B * scale j) :
+    ∀ ε > 0, ∀ᶠ j in atTop, ∀ δ : RandomizedDecoder Y L,
+      a * b / (B * (a + b)) - ε ≤
+        max ((risk (W_A j) δ - bayesRisk (W_A j)) / bayesRisk (W_A j))
+            ((risk (W_B j) δ - bayesRisk (W_B j)) / bayesRisk (W_B j)) := by
+  intro ε hε
+  have hab_ne : a + b ≠ 0 := ne_of_gt (add_pos ha hb)
+  have hB_ne : B ≠ 0 := ne_of_gt hB
+  have hratio_lim :
+      Tendsto (fun j => ((gA j / scale j) * (gB j / scale j)) /
+        (B * (gA j / scale j + gB j / scale j)))
+        atTop (𝓝 (a * b / (B * (a + b)))) := by
+    refine Tendsto.div (hgA_lim.mul hgB_lim) (tendsto_const_nhds.mul (hgA_lim.add hgB_lim)) ?_
+    exact mul_ne_zero hB_ne hab_ne
+  have hnear : ∀ᶠ j in atTop,
+      a * b / (B * (a + b)) - ε ≤
+        ((gA j / scale j) * (gB j / scale j)) /
+          (B * (gA j / scale j + gB j / scale j)) := by
+    have hlt : a * b / (B * (a + b)) - ε < a * b / (B * (a + b)) := by linarith
+    filter_upwards [hratio_lim.eventually (lt_mem_nhds hlt)] with j hj
+    exact le_of_lt hj
+  have hgA_pos : ∀ᶠ j in atTop, 0 < gA j / scale j := hgA_lim.eventually (lt_mem_nhds ha)
+  have hgB_pos : ∀ᶠ j in atTop, 0 < gB j / scale j := hgB_lim.eventually (lt_mem_nhds hb)
+  filter_upwards [hscale, hA_margin, hB_margin, hRA_pos, hRB_pos, hRA_ub, hRB_ub,
+    hnear, hgA_pos, hgB_pos]
+    with j hs hAm hBm hRAp hRBp hRAu hRBu hlim hga_r hgb_r δ
+  have hga : 0 < gA j := by
+    have := mul_pos hga_r hs
+    rwa [div_mul_cancel₀ _ (ne_of_gt hs)] at this
+  have hgb : 0 < gB j := by
+    have := mul_pos hgb_r hs
+    rwa [div_mul_cancel₀ _ (ne_of_gt hs)] at this
+  have habs := minimax_single_record_two_law (W_A j) (W_B j) y₀ ℓ₀ hga hgb hAm hBm δ
+  have hscale_ne : scale j ≠ 0 := ne_of_gt hs
+  have hgab_ne : gA j + gB j ≠ 0 := ne_of_gt (add_pos hga hgb)
+  have hrew : ((gA j / scale j) * (gB j / scale j)) /
+      (B * (gA j / scale j + gB j / scale j)) =
+      (gA j * gB j / (gA j + gB j)) / (B * scale j) := by
+    field_simp [hscale_ne, hgab_ne, hB_ne]
+  have hBs_pos : 0 < B * scale j := mul_pos hB hs
+  have hstep1 : (gA j * gB j / (gA j + gB j)) / (B * scale j) ≤
+      max ((risk (W_A j) δ - bayesRisk (W_A j)) / (B * scale j))
+          ((risk (W_B j) δ - bayesRisk (W_B j)) / (B * scale j)) := by
+    rcases le_total (risk (W_A j) δ - bayesRisk (W_A j)) (risk (W_B j) δ - bayesRisk (W_B j)) with h | h
+    · rw [max_eq_right h] at habs
+      exact le_trans (div_le_div_of_nonneg_right habs (le_of_lt hBs_pos)) (le_max_right _ _)
+    · rw [max_eq_left h] at habs
+      exact le_trans (div_le_div_of_nonneg_right habs (le_of_lt hBs_pos)) (le_max_left _ _)
+  have hA_nn : 0 ≤ risk (W_A j) δ - bayesRisk (W_A j) := truncation_regret_nonneg (W_A j) δ
+  have hB_nn : 0 ≤ risk (W_B j) δ - bayesRisk (W_B j) := truncation_regret_nonneg (W_B j) δ
+  have hstep2 :
+      max ((risk (W_A j) δ - bayesRisk (W_A j)) / (B * scale j))
+          ((risk (W_B j) δ - bayesRisk (W_B j)) / (B * scale j)) ≤
+      max ((risk (W_A j) δ - bayesRisk (W_A j)) / bayesRisk (W_A j))
+          ((risk (W_B j) δ - bayesRisk (W_B j)) / bayesRisk (W_B j)) :=
+    max_le_max (div_le_div_of_nonneg_left hA_nn hRAp hRAu)
+               (div_le_div_of_nonneg_left hB_nn hRBp hRBu)
+  linarith [hlim, hrew, hstep1, hstep2]
+
+/-- **Expected Bayes regret identity & nonnegativity** (SI Section C.4, `eq:supp_expected_regret`):
+for any finite candidate family `Θ`, nonnegative posterior weights `π : Θ → ℝ`, and posterior-optimal
+decoder `δ_π` achieving `risk W_bar δ_π = bayesRisk W_bar` under the posterior mixture
+`W_bar y ℓ = ∑ θ, π θ * W θ y ℓ`, the expected excess logical risk equals the nonnegative Jensen gap
+`∑_y (∑_θ π(θ) max_ℓ W_{θ,ℓ}(y) - max_ℓ ∑_θ π(θ) W_{θ,ℓ}(y)) ≥ 0`. -/
+theorem expected_bayes_regret_identity_nonneg {Θ Y L : Type*}
+    [Fintype Θ] [Fintype Y] [Fintype L] [Nonempty L]
+    (π : Θ → ℝ) (hπ : ∀ θ, 0 ≤ π θ) (W : Θ → Y → L → ℝ)
+    (δ_π : RandomizedDecoder Y L)
+    (hopt : risk (fun y ℓ => ∑ θ : Θ, π θ * W θ y ℓ) δ_π =
+            bayesRisk (fun y ℓ => ∑ θ : Θ, π θ * W θ y ℓ)) :
+    (∑ θ : Θ, π θ * (risk (W θ) δ_π - bayesRisk (W θ))) =
+      ∑ y : Y, ((∑ θ : Θ, π θ * maxClassMass (W θ) y) -
+        maxClassMass (fun y ℓ => ∑ θ : Θ, π θ * W θ y ℓ) y) ∧
+    0 ≤ ∑ θ : Θ, π θ * (risk (W θ) δ_π - bayesRisk (W θ)) := by
+  let Wbar : Y → L → ℝ := fun y ℓ => ∑ θ : Θ, π θ * W θ y ℓ
+  have hmix_risk : ∑ θ : Θ, π θ * risk (W θ) δ_π = risk Wbar δ_π := by
+    unfold risk
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun y _ => ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun ℓ _ => ?_
+    simp_rw [Wbar, Finset.sum_mul, mul_assoc]
+  have hmix_tot : ∀ y : Y, ∑ θ : Θ, π θ * (∑ ℓ : L, W θ y ℓ) = ∑ ℓ : L, Wbar y ℓ := by
+    intro y
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+  have hopt' : risk Wbar δ_π = bayesRisk Wbar := hopt
+  have hid : (∑ θ : Θ, π θ * (risk (W θ) δ_π - bayesRisk (W θ))) =
+      ∑ y : Y, ((∑ θ : Θ, π θ * maxClassMass (W θ) y) - maxClassMass Wbar y) := by
+    calc (∑ θ : Θ, π θ * (risk (W θ) δ_π - bayesRisk (W θ)))
+        = (∑ θ : Θ, π θ * risk (W θ) δ_π) - (∑ θ : Θ, π θ * bayesRisk (W θ)) := by
+          simp_rw [mul_sub, Finset.sum_sub_distrib]
+      _ = bayesRisk Wbar - (∑ θ : Θ, π θ * bayesRisk (W θ)) := by rw [hmix_risk, hopt']
+      _ = (∑ y : Y, ((∑ ℓ : L, Wbar y ℓ) - maxClassMass Wbar y)) -
+            (∑ y : Y, ∑ θ : Θ, π θ * ((∑ ℓ : L, W θ y ℓ) - maxClassMass (W θ) y)) := by
+          unfold bayesRisk
+          simp_rw [Finset.mul_sum]
+          rw [Finset.sum_comm (s := (Finset.univ : Finset Θ)) (t := (Finset.univ : Finset Y))]
+      _ = ∑ y : Y, (((∑ ℓ : L, Wbar y ℓ) - maxClassMass Wbar y) -
+            ∑ θ : Θ, π θ * ((∑ ℓ : L, W θ y ℓ) - maxClassMass (W θ) y)) := by
+          rw [← Finset.sum_sub_distrib]
+      _ = ∑ y : Y, ((∑ θ : Θ, π θ * maxClassMass (W θ) y) - maxClassMass Wbar y) := by
+          refine Finset.sum_congr rfl fun y _ => ?_
+          have hpt : (∑ θ : Θ, π θ * ((∑ ℓ : L, W θ y ℓ) - maxClassMass (W θ) y)) =
+              (∑ ℓ : L, Wbar y ℓ) - ∑ θ : Θ, π θ * maxClassMass (W θ) y := by
+            simp_rw [mul_sub, Finset.sum_sub_distrib, hmix_tot y]
+          rw [hpt]
+          ring
+  have hnn : 0 ≤ ∑ θ : Θ, π θ * (risk (W θ) δ_π - bayesRisk (W θ)) :=
+    Finset.sum_nonneg fun θ _ => mul_nonneg (hπ θ) (truncation_regret_nonneg (W θ) δ_π)
+  exact ⟨hid, hnn⟩
+
+/-- **Theorem S8 (joint-event paired inequality)** (`thm:supp_uncertain_risk`, SI Section B.5):
+on the joint event where the true law `θ*` lies in `C_τ`, the simultaneous lower bounds
+`L i k ≤ R i k` and paired difference upper bounds `R i j - R i k ≤ U_pair i j k` hold, and the
+certificate test `U_τ^{pair}(j) ≤ 0` passes, the true excess risk of decoder `j` over the best
+library decoder satisfies `R θ* j - min_k R θ* k ≤ ε_abs + ε_rel * min_k R θ* k`. -/
+theorem theorem_S8_uncertain_risk_paired_event {Θ J : Type*} [Fintype J] [Nonempty J]
+    (R L : Θ → J → ℝ) (U_pair : Θ → J → J → ℝ)
+    (C_tau : Finset Θ) (θstar : Θ) (j : J) {ε_abs ε_rel : ℝ} (hrel_nn : 0 ≤ ε_rel)
+    (hmem : θstar ∈ C_tau)
+    (hL : ∀ k : J, L θstar k ≤ R θstar k)
+    (hU : ∀ k : J, R θstar j - R θstar k ≤ U_pair θstar j k)
+    (hcert : ∀ i ∈ C_tau,
+      Finset.univ.sup' Finset.univ_nonempty (fun k => U_pair i j k) -
+        ε_abs - ε_rel * Finset.univ.inf' Finset.univ_nonempty (fun k => L i k) ≤ 0) :
+    let R_star := Finset.univ.inf' Finset.univ_nonempty (fun k => R θstar k)
+    R θstar j - R_star ≤ ε_abs + ε_rel * R_star := by
+  intro R_star
+  rcases Finset.exists_mem_eq_inf' Finset.univ_nonempty (fun k => R θstar k) with ⟨kstar, _, hkstar⟩
+  have hR_le : R θstar j - R_star ≤
+      Finset.univ.sup' Finset.univ_nonempty (fun k => U_pair θstar j k) := by
+    have hR_eq : R_star = R θstar kstar := hkstar
+    calc R θstar j - R_star
+        = R θstar j - R θstar kstar := by rw [hR_eq]
+      _ ≤ U_pair θstar j kstar := hU kstar
+      _ ≤ Finset.univ.sup' Finset.univ_nonempty (fun k => U_pair θstar j k) :=
+        Finset.le_sup' (fun k => U_pair θstar j k) (Finset.mem_univ kstar)
+  have hL_le : Finset.univ.inf' Finset.univ_nonempty (fun k => L θstar k) ≤ R_star := by
+    refine Finset.le_inf' Finset.univ_nonempty _ fun k _ => ?_
+    exact le_trans (Finset.inf'_le (fun k' => L θstar k') (Finset.mem_univ k)) (hL k)
+  have hc := hcert θstar hmem
+  have hmul : ε_rel * Finset.univ.inf' Finset.univ_nonempty (fun k => L θstar k) ≤
+      ε_rel * R_star := mul_le_mul_of_nonneg_left hL_le hrel_nn
+  linarith
+
+/-- **Theorem S8 (joint-event marginal inequality)** (`thm:supp_uncertain_risk`, SI Section B.5):
+marginal counterpart using simultaneous bounds `L i k ≤ R i k ≤ H i k`. -/
+theorem theorem_S8_uncertain_risk_marginal_event {Θ J : Type*} [Fintype J] [Nonempty J]
+    (R L H : Θ → J → ℝ)
+    (C_tau : Finset Θ) (θstar : Θ) (j : J) {ε_abs ε_rel : ℝ} (hrel_nn : 0 ≤ ε_rel)
+    (hmem : θstar ∈ C_tau)
+    (hL : ∀ k : J, L θstar k ≤ R θstar k)
+    (hH : R θstar j ≤ H θstar j)
+    (hcert : ∀ i ∈ C_tau,
+      (H i j - Finset.univ.inf' Finset.univ_nonempty (fun k => L i k)) -
+        ε_abs - ε_rel * Finset.univ.inf' Finset.univ_nonempty (fun k => L i k) ≤ 0) :
+    let R_star := Finset.univ.inf' Finset.univ_nonempty (fun k => R θstar k)
+    R θstar j - R_star ≤ ε_abs + ε_rel * R_star := by
+  intro R_star
+  have hL_le : Finset.univ.inf' Finset.univ_nonempty (fun k => L θstar k) ≤ R_star := by
+    refine Finset.le_inf' Finset.univ_nonempty _ fun k _ => ?_
+    exact le_trans (Finset.inf'_le (fun k' => L θstar k') (Finset.mem_univ k)) (hL k)
+  have hc := hcert θstar hmem
+  have hmul : ε_rel * Finset.univ.inf' Finset.univ_nonempty (fun k => L θstar k) ≤
+      ε_rel * R_star := mul_le_mul_of_nonneg_left hL_le hrel_nn
+  linarith
+
+/-- **Proposition S4 — Model-free reference-decoder disagreement safety bound**
+(`prop:supp_ref_guard`, SI Section B.6, Eq. `eq:supp_ref_disagreement`):
+under ANY nonnegative joint distribution `W : Y → L → ℝ` (without assuming renewal dynamics or
+library membership), the risk increase of a candidate deterministic decoder `f₁` over a reference
+decoder `f₀` is bounded above by the probability that the two decoders disagree:
+`R(f₁) - R(f₀) ≤ ∑_{y : f₁ y ≠ f₀ y} P(Y = y)`. -/
+theorem prop_S4_reference_disagreement_bound {Y L : Type*} [Fintype Y] [Fintype L] [DecidableEq L]
+    (W : Y → L → ℝ) (hW : ∀ y ℓ, 0 ≤ W y ℓ) (f₀ f₁ : Y → L) :
+    risk W (deterministicDecoder f₁) - risk W (deterministicDecoder f₀) ≤
+      ∑ y : Y, if f₁ y ≠ f₀ y then ∑ ℓ : L, W y ℓ else 0 := by
+  unfold risk deterministicDecoder
+  simp only
+  rw [← Finset.sum_sub_distrib]
+  refine Finset.sum_le_sum fun y _ => ?_
+  have hdet : ∀ f : Y → L,
+      ∑ ℓ : L, W y ℓ * (1 - if ℓ = f y then (1 : ℝ) else 0) = (∑ ℓ : L, W y ℓ) - W y (f y) := by
+    intro f
+    have hpt : ∀ ℓ : L, W y ℓ * (1 - if ℓ = f y then (1 : ℝ) else 0) =
+        W y ℓ - if ℓ = f y then W y ℓ else 0 := by
+      intro ℓ; split_ifs <;> ring
+    simp [hpt, Finset.sum_sub_distrib]
+  rw [hdet f₁, hdet f₀]
+  by_cases h : f₁ y = f₀ y
+  · simp [h]
+  · simp only [h, ne_eq, not_false_eq_true, ↓reduceIte]
+    have h0 : W y (f₀ y) ≤ ∑ ℓ : L, W y ℓ :=
+      Finset.single_le_sum (fun ℓ _ => hW y ℓ) (Finset.mem_univ (f₀ y))
+    have h1 : 0 ≤ W y (f₁ y) := hW y (f₁ y)
+    linarith
 
 /-- **Two-class binary specialization** (`L = Bool`): exact binary Bayes risk `min(W₀, W₁)`. -/
 lemma maxClassMass_bool {Y : Type*} (W : Y → Bool → ℝ) (y : Y) :

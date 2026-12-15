@@ -1,11 +1,12 @@
 import RenewalQEC.NoisySyndromeCSS
 
 /-!
-# Spatially Correlated Background Faults, Combined Noise & Linear-Rate Dichotomy (Theorem S8, Proposition S4)
+# Spatially Correlated Background Faults & Combined Noise (Theorem S4)
 
-This file formalizes **Theorem S8** (`thm:supp_spatial_corr`) and **Proposition S4**
-(`prop:supp_linear_pairs`) in SI Section F.2 of *Temporal fault memory and the limits of local
-noise calibration in quantum error correction*.
+This file formalizes **Theorem S4** (`thm:supp_spatial_corr`, SI Section A.6; original Lean
+identifiers `theorem_S8_*`) from *Temporal fault memory and the limits of local noise calibration
+in quantum error correction*. (Linear-rate correlated pairs, **Proposition S1** /
+`prop:supp_linear_pairs`, are formalized in `LinearCorrelatedPairsCSS.lean`.)
 
 ## Main results
 
@@ -13,11 +14,11 @@ noise calibration in quantum error correction*.
    (`combined_k_round_indistinguishability`): superimposing ANY common (even temporally correlated)
    spatially correlated background fault process `ζ_{1:K+1}` (`z_t^tot = z_t ⊕ ζ_t`) together with
    phenomenological readout noise `q` preserves exact `K`-round observational indistinguishability.
-2. **Dead-time exclusivity inequality (`Theorem S8(i)`, `deadtime_exclusivity_ineq`)**:
+2. **Dead-time exclusivity inequality (`Theorem S4(i)`, `deadtime_exclusivity_ineq`)**:
    `|A^tot ∪ B^tot| + ∑_{t=2}^K |I_t^tot| ≤ |U_ren| + ∑_{t=1}^{K+1} |ζ_t|` for every dead-time
    admissible renewal trajectory `Z` and arbitrary background sequence `ζ`.
 3. **Combined leading polynomials, invariance under weak correlations or `d_X = 3`, and general
-   `d_X = 5` survival (`Theorem S8(i)–(iii)`)**:
+   `d_X = 5` survival (`Theorem S4(i)–(iii)`)**:
    - `theorem_S8_weak_or_d3_invariance`: exact invariance of `(P_0, P_{ℓ(Lbar)}, Q_ro)` whenever
      spatial correlations are weak (`λ_s = 0` for `|s| ≥ 2`) OR `d_X = 3` (arbitrarily large `λ`).
    - `theorem_S8_combined_relative_minimax`: uniform Bayes-risk upper bound `R_h* ≤ B_corr p^{m+1}`

@@ -153,15 +153,19 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
     fake_repo = tmp_path / "repo"
     (fake_repo / "results").mkdir(parents=True)
     (fake_repo / "data" / "sub").mkdir(parents=True)
+    (fake_repo / "data" / "raw_external").mkdir(parents=True)
+    (fake_repo / "lean" / ".lake").mkdir(parents=True)
     (fake_repo / "manuscript").mkdir(parents=True)
     (fake_repo / "results" / "sample.json").write_text('{"ok": true}\n', encoding="utf-8")
     (fake_repo / "data" / "sub" / "batch.txt").write_text("payload\n", encoding="utf-8")
+    (fake_repo / "data" / "raw_external" / "huge.b8").write_text("MUST_NOT_PACK\n", encoding="utf-8")
+    (fake_repo / "lean" / ".lake" / "cache.olean").write_text("MUST_NOT_PACK\n", encoding="utf-8")
     (fake_repo / "manuscript" / "paper.pdf").write_text("OLD_PDF", encoding="utf-8")
     (fake_repo / "LICENSE").write_text("MIT\n", encoding="utf-8")
     (fake_repo / "pyproject.toml").write_text('[project]\nname = "demo"\n', encoding="utf-8")
 
     out_dir = tmp_path / "zenodo_out"
-    summary = rq.build_zenodo_archive(fake_repo, out_dir, version="1.0.3")
+    summary = rq.build_zenodo_archive(fake_repo, out_dir, version="2.0.0")
     assert summary["n_files"] == 5
     assert rq.verify_sha256sums(out_dir)
 

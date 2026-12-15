@@ -8,7 +8,7 @@ import RenewalQEC.CSSNonIdentifiability
 # Fixed-Code Relative Minimax Risk for Arbitrary-Rate CSS Codes (Corollary S2)
 
 This file formalizes **Supplementary Corollary S2** (`cor:css_relative_risk`, Main Eq. (4),
-SI Section A.6 `supp:css_relative_risk`) from *Temporal fault memory and the limits of local noise
+SI Section A.3 `supp:css_relative_risk`) from *Temporal fault memory and the limits of local noise
 calibration in quantum error correction*.
 
 ## Main results

@@ -1,7 +1,7 @@
 {
-  "title": "Data and Reproducible Results for: Temporal fault memory and the limits of local noise calibration in quantum error correction",
+  "title": "Data, Code, Lean 4 Formalization, and Reproducible Results for: Temporal fault memory and the limits of local noise calibration in quantum error correction",
   "upload_type": "dataset",
-  "description": "Complete processed simulation archives, exact rational theory outputs, 199-sector single- and multi-logical CSS/qLDPC non-identifiability verifications, exact distance-three MacWilliams Walsh-Hadamard Bayesian logical-coset decoding benchmarks, controlled 7/8-arm memory-length hierarchy batches (40,960 circuits, d = 3..11), dense near-crossing finite-size scaling and 36-cell paired bootstrap regime-map sweeps (375,808 circuits, d = 5..15), 19-condition matched four-arm surface-code replays (48,640 circuits), phenomenologically hardware-informed burst simulations, and sequential file-order 72-qubit repetition-code and 2024/2026 105-qubit Willow superconducting hardware evaluation summaries (1.57 billion held-out detector decisions) accompanying 'Temporal fault memory and the limits of local noise calibration in quantum error correction' (Pélissier, 2026). Companion Python library (pip install renewal-qec) and full source code are maintained at https://github.com/AI-MathPhys/renewal-qec.",
+  "description": "Complete archival research package accompanying the finalized 92-page manuscript 'Temporal fault memory and the limits of local noise calibration in quantum error correction' (Pélissier, 2026). Includes: (1) all 31 structured JSON experiment outputs covering Experiments 01–24 and witness_tolerance_check.py (exact rational proofs, 199-sector single- and multi-logical CSS/qLDPC audits, exact MacWilliams FWHT noisy-syndrome, terminal-readout, and spatially correlated verifications, exact 80-bit/50-digit Stim circuit-level robustness and spatial-correlation mechanism transitions, exact distance-three Bayesian decoding, controlled 7/8-arm memory-length hierarchy across 40,960 circuits, dense finite-size scaling and 36-cell paired bootstrap regime maps across 375,808 circuits, 19-condition matched replays across 48,640 circuits, decision-oriented adaptive calibration, sequential KL lower bounds, uncertainty-aware paired risk-matrix certification, misspecification stress tests, 46-condition + 9 untouched confirmatory IBM/Rigetti/Google cross-hardware benchmarks across 2.51M+ held-out shots, controlled readout-degradation sweeps across 21 hardware conditions, and budget-matched geometry-aware temporal edge selection across 30 hardware conditions); (2) all 10 processed per-batch simulation and hardware data subdirectories under data/ (excluding multi-GB third-party raw hardware binaries already archived on Zenodo); (3) all 14 pre-generated supplementary tables (Tables S1–S14, Markdown and LaTeX); (4) all 6 main and 13 supplementary finalized vector PDF figures (+ Figure 1 PNG) and the compiled 92-page manuscript PDF; (5) the complete zero-sorry Lean 4 formalization (lean/, Lean 4.30.0 / Mathlib v4.30.0); and (6) the full renewal-qec Python library, experiment scripts, figure/table generators, YAML configs, pinned requirements-lock.txt, and pytest verification suite. Companion repository: https://github.com/AI-MathPhys/renewal-qec (pip install renewal-qec).",
   "creators": [
     {
       "name": "Pélissier, Aurélien",
@@ -17,13 +17,15 @@
     "renewal processes",
     "hidden Markov models",
     "noise calibration",
+    "adaptive calibration",
     "Bayesian decoding",
-    "superconducting qubits"
+    "superconducting qubits",
+    "Lean 4"
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "related_identifiers": [
     {
       "identifier": "https://github.com/AI-MathPhys/renewal-qec",
@@ -41,7 +43,27 @@
       "resource_type": "dataset"
     },
     {
+      "identifier": "10.5281/zenodo.14238907",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
       "identifier": "10.5281/zenodo.18896801",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.24142014",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.20768087",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.15364358",
       "relation": "isDerivedFrom",
       "resource_type": "dataset"
     }
