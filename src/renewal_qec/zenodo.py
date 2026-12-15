@@ -139,6 +139,7 @@ def safe_extract_zenodo_archive(
 
     extract_root.mkdir(parents=True, exist_ok=True)
     extract_root_resolved = extract_root.resolve()
+    extract_root_was_repo_root = _is_repo_root(extract_root_resolved)
 
     extracted: list[str] = []
     skipped_protected: list[str] = []
@@ -152,7 +153,7 @@ def safe_extract_zenodo_archive(
             if data_only and top != "data":
                 skipped_protected.append(info.filename)
                 continue
-            if not data_only and _is_repo_root(extract_root_resolved) and top in PROTECTED_REPO_ENTRIES:
+            if not data_only and extract_root_was_repo_root and top in PROTECTED_REPO_ENTRIES:
                 raise ValueError(f"Refusing to overwrite protected repository entry: {info.filename!r}")
 
             # When extracting data-only into .../data/zenodo, strip redundant leading 'data/'?

@@ -163,10 +163,11 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
     (fake_repo / "manuscript" / "paper.pdf").write_text("OLD_PDF", encoding="utf-8")
     (fake_repo / "LICENSE").write_text("MIT\n", encoding="utf-8")
     (fake_repo / "pyproject.toml").write_text('[project]\nname = "demo"\n', encoding="utf-8")
+    (fake_repo / "requirements-lock.txt").write_text("numpy==2.0.0\n", encoding="utf-8")
 
     out_dir = tmp_path / "zenodo_out"
     summary = rq.build_zenodo_archive(fake_repo, out_dir, version="2.0.0")
-    assert summary["n_files"] == 5
+    assert summary["n_files"] == 6
     assert rq.verify_sha256sums(out_dir)
 
     # Modify tracked manuscript in fake_repo to simulate a newer repo version
@@ -182,8 +183,18 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
         checksums_file=out_dir / "SHA256SUMS.txt",
     )
     assert (fake_repo / "manuscript" / "paper.pdf").read_text(encoding="utf-8") == "NEWER_FINAL_PDF"
-    assert ext["n_extracted"] == 1 and ext["n_skipped_non_data"] == 4
+    assert ext["n_extracted"] == 1 and ext["n_skipped_non_data"] == 5
     assert (tmp_path / "imported_data" / "sub" / "batch.txt").read_text(encoding="utf-8") == "payload\n"
+
+    # Full extraction into a clean archival directory succeeds even when pyproject.toml precedes requirements-lock.txt
+    full_ext = rq.safe_extract_zenodo_archive(
+        zip_path,
+        tmp_path / "clean_full_extract",
+        data_only=False,
+        checksums_file=out_dir / "SHA256SUMS.txt",
+    )
+    assert full_ext["n_extracted"] == 6
+    assert (tmp_path / "clean_full_extract" / "requirements-lock.txt").read_text(encoding="utf-8") == "numpy==2.0.0\n"
 
     # Full extraction directly into a repo root is refused
     with pytest.raises(ValueError, match="Refusing to extract full Zenodo archive"):
