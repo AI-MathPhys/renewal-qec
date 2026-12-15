@@ -117,4 +117,4 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     t14 = (tab_dir / "table_S14.md").read_text(encoding="utf-8")
     assert "26.97" in t14 and "63.90" in t14 and "69.86" in t14
     t30 = (tab_dir / "table_S30.md").read_text(encoding="utf-8")
-    assert "14.08%" in t30 and "11.41%" in t30 and "0.007%" in t30
+    assert "14.08%" in t30 and "11.41%" in t30 and "0.007%" in t30 and "28.52%" in t30 and "28.55%" in t30

@@ -1,5 +1,5 @@
 """Unit tests for noisy syndrome extraction and spatially correlated background
-fault extensions (SI Section F: Theorems S6-S7, Corollary S3, Remark S1, Prop. S4).
+fault extensions (SI Section F: Theorems S6-S8, Corollary S3, Proposition S4).
 """
 
 from __future__ import annotations
@@ -150,7 +150,7 @@ def test_theorem_s6_proportional_plateau_and_corollary_s3_dichotomy() -> None:
     )
     assert st_fixed["minimax_rel_excess"] == 0.0 and st_fixed["n_reversing_records"] == 0
 
-    # Remark S1: destructive terminal data-qubit readout q_data = 3p with q_meas = p survives
+    # Theorem S7: destructive terminal data-qubit readout q_data = 3p with q_meas = p survives
     st_term = rq.exact_minimax_relative_risk(
         *rq.exact_css_noisy_correlated_cosets(rep3.hz, lz3, 2, p, p, q_meas=p, q_data_term=3.0 * p),
         *rq.exact_css_noisy_correlated_cosets(rep3.hz, lz3, 2, p, 0.75, q_meas=p, q_data_term=3.0 * p),
@@ -158,7 +158,9 @@ def test_theorem_s6_proportional_plateau_and_corollary_s3_dichotomy() -> None:
     assert 10.0 < 100.0 * st_term["minimax_rel_excess"] < 14.0
 
 
-def test_proposition_s4_geometric_dichotomy_and_combined_survival() -> None:
+def test_proposition_s4_geometric_dichotomy_and_order_p_counterexample() -> None:
+    rep3 = rq.repetition_code(3)
+    lz3 = rq.logical_z_basis(rep3)[0]
     surf9 = rq.rotated_surface_d3_code()
     lz9 = rq.logical_z_basis(surf9)[0]
     row_pairs = [(0, 1), (1, 2), (3, 4), (4, 5), (6, 7), (7, 8)]
@@ -168,7 +170,7 @@ def test_proposition_s4_geometric_dichotomy_and_combined_survival() -> None:
     assert rq.effective_hyperedge_distance(surf9, row_pairs, max_cost=4) == 2
 
     p = 1e-4
-    # Perpendicular linear pairs + noisy readout q = p survives
+    # Prop. S4(i): Perpendicular linear pairs (d_eff = 3) + noisy readout q = p survives
     st_perp = rq.exact_minimax_relative_risk(
         *rq.exact_css_noisy_correlated_cosets(
             surf9.hz, lz9, 2, p, p, q_meas=p, bg_hyperedges=[(e, p) for e in col_pairs]
@@ -177,7 +179,7 @@ def test_proposition_s4_geometric_dichotomy_and_combined_survival() -> None:
             surf9.hz, lz9, 2, p, 0.75, q_meas=p, bg_hyperedges=[(e, p) for e in col_pairs]
         ),
     )
-    # Parallel linear pairs collapse as O(p)
+    # Prop. S4(ii): Parallel linear pairs at c = 1 (outside (1 - v_B, 1)) collapse as O(p)
     st_par = rq.exact_minimax_relative_risk(
         *rq.exact_css_noisy_correlated_cosets(
             surf9.hz, lz9, 2, p, p, q_meas=0.0, bg_hyperedges=[(e, p) for e in row_pairs]
@@ -189,3 +191,41 @@ def test_proposition_s4_geometric_dichotomy_and_combined_survival() -> None:
     assert 11.0 < 100.0 * st_perp["minimax_rel_excess"] < 12.0
     assert 100.0 * st_par["minimax_rel_excess"] < 0.02
     assert st_par["bayes_risk_a"] > 1e-3  # O(p) instead of O(p^2)
+
+    # Prop. S4(iii): Order-Theta(p) counterexample when 1 - v_B < c < 1 despite d_eff = 2
+    st_rep3_ce = rq.exact_minimax_relative_risk(
+        *rq.exact_css_noisy_correlated_cosets(
+            rep3.hz, lz3, 2, p, p, q_meas=0.0, bg_hyperedges=[((0, 1), 0.5 * p)]
+        ),
+        *rq.exact_css_noisy_correlated_cosets(
+            rep3.hz, lz3, 2, p, 0.75, q_meas=0.0, bg_hyperedges=[((0, 1), 0.5 * p)]
+        ),
+    )
+    assert abs(st_rep3_ce["minimax_abs_excess"] / p - 1.0 / 3.0) < 1e-3
+    assert abs(100.0 * st_rep3_ce["minimax_rel_excess"] - 200.0 / 7.0) < 0.05
+
+    st_surf9_ce = rq.exact_minimax_relative_risk(
+        *rq.exact_css_noisy_correlated_cosets(
+            surf9.hz, lz9, 2, p, p, q_meas=p, bg_hyperedges=[(e, 0.5 * p) for e in row_pairs]
+        ),
+        *rq.exact_css_noisy_correlated_cosets(
+            surf9.hz, lz9, 2, p, 0.75, q_meas=p, bg_hyperedges=[(e, 0.5 * p) for e in row_pairs]
+        ),
+    )
+    assert 28.0 < 100.0 * st_surf9_ce["minimax_rel_excess"] < 29.0
+
+
+def test_theorem_s8_rep5_arbitrarily_large_quadratic_pairs() -> None:
+    rep5 = rq.repetition_code(5)
+    lz5 = rq.logical_z_basis(rep5)[0]
+    adj5 = [(0, 1), (1, 2), (2, 3), (3, 4)]
+    p = 2e-3
+    st = rq.exact_minimax_relative_risk(
+        *rq.exact_css_noisy_correlated_cosets(
+            rep5.hz, lz5, 2, p, p, q_meas=0.0, bg_hyperedges=[(e, 50.0 * p ** 2) for e in adj5]
+        ),
+        *rq.exact_css_noisy_correlated_cosets(
+            rep5.hz, lz5, 2, p, 0.85, q_meas=0.0, bg_hyperedges=[(e, 50.0 * p ** 2) for e in adj5]
+        ),
+    )
+    assert 19.0 < 100.0 * st["minimax_rel_excess"] < 20.5

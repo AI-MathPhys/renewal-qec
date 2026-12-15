@@ -522,7 +522,7 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         rows_s28,
     )
 
-    # Table S30: Exact MacWilliams FWHT verification of Theorems S6-S7, Corollary S3, Proposition S4
+    # Table S30: Exact MacWilliams FWHT verification of Theorems S6-S8, Corollary S3, Proposition S4
     nc = json.loads((results_dir / "noisy_and_correlated_theory.json").read_text())
     pa = nc["part_a_proportional_noisy_readout"]
     pb_nc = nc["part_b_joint_scaling_and_disappearance"]
@@ -542,31 +542,34 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         ("Rep. [[3,1,3]]", "Ideal (c=0)", _row_by(pa["rep3_K2"]["by_c"]["0"], "p", 1e-4), "Survives (2/7)"),
         ("Rep. [[3,1,3]]", "Proportional (c=1)", _row_by(pa["rep3_K2"]["by_c"]["1"], "p", 1e-4), "Survives (10/71)"),
         ("Rep. [[3,1,3]]", "Proportional (c=10)", _row_by(pa["rep3_K2"]["by_c"]["10"], "p", 1e-4), "Survives (10/71)"),
-        ("Rep. [[3,1,3]]", "Terminal readout (c=1, c_data=3)", _row_by(pb_nc["terminal_data_readout"]["rep3_K2"]["rows"], "c_data", 3.0), "Survives"),
-        ("Steane [[7,1,3]]", "Proportional (c=1)", _row_by(pa["steane_K2"]["by_c"]["1"], "p", 1e-4), "Survives"),
+        ("Rep. [[3,1,3]]", "Terminal readout (c=1, c_data=3)", _row_by(pb_nc["terminal_data_readout"]["rep3_K2"]["rows"], "c_data", 3.0), "Survives (Thm. S7)"),
+        ("Steane [[7,1,3]]", "Proportional (c=1)", _row_by(pa["steane_K2"]["by_c"]["1"], "p", 1e-4), "Survives (Thm. S6)"),
         ("Surf. [[9,1,3]]", "Ideal (c=0)", _row_by(pa["surf9_K2"]["by_c"]["0"], "p", 1e-4), "Survives"),
-        ("Surf. [[9,1,3]]", "Proportional (c=1)", _row_by(pa["surf9_K2"]["by_c"]["1"], "p", 1e-4), "Survives"),
-        ("Surf. [[9,1,3]]", "Proportional (c=5)", _row_by(pa["surf9_K2"]["by_c"]["5"], "p", 1e-4), "Survives"),
-        ("Surf. [[9,1,3]]", "Terminal readout (c=1, c_data=3)", _row_by(pb_nc["terminal_data_readout"]["surf9_K2"]["rows"], "c_data", 3.0), "Survives"),
-        ("Rep. [[5,1,5]]", "Proportional (c=1)", _row_by(pa["rep5_K2"]["by_c"]["1"], "p", 2e-3), "Survives"),
+        ("Surf. [[9,1,3]]", "Proportional (c=1)", _row_by(pa["surf9_K2"]["by_c"]["1"], "p", 1e-4), "Survives (Thm. S6)"),
+        ("Surf. [[9,1,3]]", "Proportional (c=5)", _row_by(pa["surf9_K2"]["by_c"]["5"], "p", 1e-4), "Survives (Thm. S6)"),
+        ("Surf. [[9,1,3]]", "Terminal readout (c=1, c_data=3)", _row_by(pb_nc["terminal_data_readout"]["surf9_K2"]["rows"], "c_data", 3.0), "Survives (Thm. S7)"),
+        ("Rep. [[5,1,5]]", "Proportional (c=1)", _row_by(pa["rep5_K2"]["by_c"]["1"], "p", 2e-3), "Survives (Thm. S6)"),
     ]
     panel_b_specs = [
         ("Rep. [[3,1,3]]", "Subcritical (kappa=0.50)", _row_by(pb_nc["kappa_sweeps"]["rep3_K2"]["rows"], "kappa", 0.5), "Survives (kappa<kappa_c)"),
         ("Rep. [[3,1,3]]", "Critical (kappa=1.00)", _row_by(pb_nc["kappa_sweeps"]["rep3_K2"]["rows"], "kappa", 1.0), "Disappears (0 rev.)"),
-        ("Rep. [[3,1,3]]", "Fixed q=0.05", _row_by(pb_nc["fixed_q_collapse"]["rep3_K2_q005"]["rows"], "p", 1e-3), "Disappears (0 rev.)"),
-        ("Steane [[7,1,3]]", "Fixed q=0.25", _row_by(pb_nc["fixed_q_collapse"]["steane_K2_q025"]["rows"], "p", 1e-3), "Disappears (0 rev.)"),
-        ("Rep. [[5,1,5]]", "Fixed q=0.25", _row_by(pb_nc["fixed_q_collapse"]["rep5_K2_q025"]["rows"], "p", 1e-3), "Disappears (0 rev.)"),
-        ("Surf. [[9,1,3]]", "Fixed q=0.25", _row_by(pb_nc["fixed_q_collapse"]["surf9_K2_q025"]["rows"], "p", 1e-3), "Disappears (0 rev.)"),
+        ("Rep. [[3,1,3]]", "Fixed q=0.05", _row_by(pb_nc["fixed_q_collapse"]["rep3_K2_q005"]["rows"], "p", 1e-3), "Global 0 (Cor. S3(iii))"),
+        ("Steane [[7,1,3]]", "Fixed q=0.25", _row_by(pb_nc["fixed_q_collapse"]["steane_K2_q025"]["rows"], "p", 1e-3), "Global 0 (Cor. S3(iii))"),
+        ("Rep. [[5,1,5]]", "Fixed q=0.25", _row_by(pb_nc["fixed_q_collapse"]["rep5_K2_q025"]["rows"], "p", 1e-3), "Global 0 (Cor. S3(iii))"),
+        ("Surf. [[9,1,3]]", "Fixed q=0.25", _row_by(pb_nc["fixed_q_collapse"]["surf9_K2_q025"]["rows"], "p", 1e-3), "Global 0 (Cor. S3(iii))"),
     ]
     panel_c_specs = [
-        ("Surf. [[9,1,3]]", "Weak all-adj. (p2=p^2.5)", _row_by(pc_nc["surf9_weak_p25"]["rows"], "p", 1e-4), "Survives (Thm. S7)"),
-        ("Surf. [[9,1,3]]", "Quad. all-adj. (p2=5p^2)", _row_by(pc_nc["surf9_quad_all_c2_5"]["rows"], "p", 1e-4), "Survives (Thm. S7)"),
-        ("Surf. [[9,1,3]]", "Combined (q=p, p2=5p^2)", _row_by(pc_nc["surf9_combined_q1p_quad5"]["rows"], "p", 1e-4), "Survives (Thm. S7)"),
-        ("Surf. [[9,1,3]]", "Linear perp. (p2=p, d_eff=3)", _row_by(pc_nc["surf9_lin_perp_c2_1"]["rows"], "p", 1e-4), "Survives (Prop. S4)"),
-        ("Surf. [[9,1,3]]", "Combined (q=p, perp. p2=p)", _row_by(pc_nc["surf9_combined_q1p_linperp1"]["rows"], "p", 1e-4), "Survives (Prop. S4)"),
-        ("Surf. [[9,1,3]]", "Linear parallel (p2=p, d_eff=2)", _row_by(pc_nc["surf9_lin_par_c2_1"]["rows"], "p", 1e-4), "Collapses (O(p))"),
-        ("Rep. [[5,1,5]]", "Quad. adj. (p2=2p^2)", _row_by(pc_nc["rep5_quad_adj_c2_2"]["rows"], "p", 2e-3), "Survives (Thm. S7)"),
-        ("Rep. [[5,1,5]]", "Combined (q=p, p2=2p^2)", _row_by(pc_nc["rep5_combined_q1p_quad2"]["rows"], "p", 2e-3), "Survives (Thm. S7)"),
+        ("Surf. [[9,1,3]]", "Weak all-adj. (p2=p^2.5)", _row_by(pc_nc["surf9_weak_p25"]["rows"], "p", 1e-4), "Survives (Thm. S8)"),
+        ("Surf. [[9,1,3]]", "Quad. all-adj. (p2=5p^2)", _row_by(pc_nc["surf9_quad_all_c2_5"]["rows"], "p", 1e-4), "Survives (Thm. S8)"),
+        ("Surf. [[9,1,3]]", "Combined (q=p, p2=5p^2)", _row_by(pc_nc["surf9_combined_q1p_quad5"]["rows"], "p", 1e-4), "Survives (Thm. S8)"),
+        ("Surf. [[9,1,3]]", "Linear perp. (p2=p, d_eff=3)", _row_by(pc_nc["surf9_lin_perp_c2_1"]["rows"], "p", 1e-4), "Survives (Prop. S4(i))"),
+        ("Surf. [[9,1,3]]", "Combined (q=p, perp. p2=p)", _row_by(pc_nc["surf9_combined_q1p_linperp1"]["rows"], "p", 1e-4), "Survives (Prop. S4(i))"),
+        ("Surf. [[9,1,3]]", "Linear parallel (p2=p, d_eff=2)", _row_by(pc_nc["surf9_lin_par_c2_1"]["rows"], "p", 1e-4), "Collapses (O(p), S4(ii))"),
+        ("Surf. [[9,1,3]]", "Linear parallel (p2=0.5p, d_eff=2)", _row_by(pc_nc["surf9_lin_par_c2_050"]["rows"], "p", 1e-4), "Survives (Theta(p), S4(iii))"),
+        ("Surf. [[9,1,3]]", "Combined (q=p, par. p2=0.5p)", _row_by(pc_nc["surf9_combined_q1p_linpar050"]["rows"], "p", 1e-4), "Survives (Theta(p), S4(iii))"),
+        ("Rep. [[3,1,3]]", "Linear pair (0,1) (p2=0.5p, d_eff=2)", _row_by(pc_nc["rep3_lin_single_c2_050"]["rows"], "p", 1e-4), "Survives (2/7, S4(iii))"),
+        ("Rep. [[5,1,5]]", "Quad. adj. (p2=2p^2)", _row_by(pc_nc["rep5_quad_adj_c2_2"]["rows"], "p", 2e-3), "Survives (Thm. S8(iii))"),
+        ("Rep. [[5,1,5]]", "Combined (q=p, p2=2p^2)", _row_by(pc_nc["rep5_combined_q1p_quad2"]["rows"], "p", 2e-3), "Survives (Thm. S8)"),
     ]
     for code_lbl, regime_lbl, r, status in panel_a_specs + panel_b_specs + panel_c_specs:
         q_val = r.get("q", r.get("q_meas", 0.0))
@@ -580,7 +583,7 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
             status,
         ])
     tables["S30"] = (
-        "Exact MacWilliams FWHT verification of Theorems S6-S7, Corollary S3, and Proposition S4 (K=2).",
+        "Exact MacWilliams FWHT verification of Theorems S6-S8, Corollary S3, and Proposition S4 (K=2).",
         "tab:supp_noisy_corr_theory",
         ["Code", "Noise regime", "p", "q", "R_A*", "Rel. minimax", "Status"],
         rows_s30,

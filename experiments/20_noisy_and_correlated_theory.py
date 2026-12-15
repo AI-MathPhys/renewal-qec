@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
 """Experiment 20: Exact verification of noisy-syndrome and spatially correlated
-extensions of logical non-identifiability (SI Section F; Theorems S6-S7,
+extensions of logical non-identifiability (SI Section F; Theorems S6-S8,
 Corollary S3, Proposition S4).
 
 Computes zero-variance exact logical-coset masses via MacWilliams Walsh-Hadamard
 duality (``renewal_qec.noisy_correlated``) across:
 
 - **Part A (Proportional noisy syndrome extraction, q = c * p):**
-  Exact relative minimax excess risk on ``[[3,1,3]]`` (K=2,3,4), ``Steane [[7,1,3]]``
-  (K=2), ``Rotated surface [[9,1,3]]`` (K=2), and ``Repetition [[5,1,5]]`` (K=2),
+  Exact relative minimax excess risk on ``[[3,1,3]]`` (K=2,3,4; exact ``10/71``
+  asymptotic plateau for ``K=2, c >= 1``), ``Steane [[7,1,3]]`` (K=2),
+  ``Rotated surface [[9,1,3]]`` (K=2), and ``Repetition [[5,1,5]]`` (K=2),
   plus a brute-force cross-check of the FWHT engine to <1e-15.
-- **Part B (Joint noise-scaling dichotomy & fixed-q disappearance):**
+- **Part B (Joint noise-scaling dichotomy, fixed-q disappearance, and Theorem S7):**
   Critical scaling ``kappa = q^{K * mu_min} / p`` on ``[[3,1,3]]`` (K=2,3,4;
-  exact boundary ``kappa_c = 1``) and ``[[9,1,3]]`` (K=2), fixed-q collapse
-  (``q = 0.05, 0.25``) to identically zero minimax excess risk, and terminal
-  data-qubit readout error ``q_data = c_data * p``.
-- **Part C (Spatially correlated background faults & combined relaxation):**
-  Weak (``p_2 = p^{2.5}``), critical quadratic (``p_2 = c_2 * p^2``), linear
-  distance-preserving (vertical pairs on ``[[9,1,3]]``, ``d_eff = 3``), linear
-  distance-reducing (horizontal pairs on ``[[9,1,3]]``, ``d_eff = 2``), and
-  combined noisy syndrome extraction + spatially correlated pairs.
+  exact boundary ``kappa_c = 1``) and ``[[9,1,3]]`` (K=2), fixed-q global
+  collapse (``q = 0.05, 0.25``) to identically zero minimax excess risk, and
+  destructive terminal data-qubit readout error ``q_data = c_data * p``
+  (Theorem S7).
+- **Part C (Spatially correlated background faults, combined noise, and Prop. S4):**
+  Weak (``p_2 = p^{2.5}``), critical quadratic (``p_2 = c_2 * p^2``, including
+  arbitrarily large ``c_2`` sweep on ``Rep [[5,1,5]]``), linear distance-preserving
+  (vertical pairs on ``[[9,1,3]]``, ``d_eff = 3``; Prop. S4(i)), linear
+  distance-reducing witness collapse (``c = 1``, ``d_eff = 2``; Prop. S4(ii))
+  AND the order-``Theta(p)`` global survival counterexample for
+  ``1 - v_B < c < 1`` on both ``Rep [[3,1,3]]`` (single & symmetric pairs,
+  approaching ``2/(3K+1) = 2/7``) and ``Surf [[9,1,3]]`` (parallel row pairs at
+  ``c = 0.50``, including combined ``q = p``; Prop. S4(iii)), plus combined noisy
+  syndrome extraction + spatially correlated pairs (Theorem S8).
 - **Part D (CSS code-family noisy witness invariants):**
   Exact ``(d_X, N_0, N_L, v_*, mu_min, Q_ro(0), kappa_c)`` across seven canonical
   CSS codes (open-boundary ``mu_min = 1`` vs. periodic toric ``mu_min = 2``).
@@ -319,11 +326,22 @@ def run_all(quick: bool = False) -> dict[str, Any]:
         ("surf9_quad_all_c2_5", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 5.0 * p ** 2) for e in all_adj_9]),
         ("surf9_lin_perp_c2_1", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 1.0 * p) for e in col_pairs_9]),
         ("surf9_lin_perp_c2_5", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 5.0 * p) for e in col_pairs_9]),
+        ("surf9_lin_par_c2_025", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 0.25 * p) for e in row_pairs_9]),
+        ("surf9_lin_par_c2_050", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 0.50 * p) for e in row_pairs_9]),
+        ("surf9_lin_par_c2_075", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 0.75 * p) for e in row_pairs_9]),
         ("surf9_lin_par_c2_1", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 1.0 * p) for e in row_pairs_9]),
+        ("surf9_combined_q1p_linpar050", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: p, lambda p: [(e, 0.50 * p) for e in row_pairs_9]),
         ("surf9_combined_q1p_quad5", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: p, lambda p: [(e, 5.0 * p ** 2) for e in all_adj_9]),
         ("surf9_combined_q1p_linperp1", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: p, lambda p: [(e, 1.0 * p) for e in col_pairs_9]),
         ("surf9_combined_q1p_linperp5", surf9, lz9, 2, 0.75, p_corr_d3, lambda p: p, lambda p: [(e, 5.0 * p) for e in col_pairs_9]),
         ("rep3_quad_adj_c2_5", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 5.0 * p ** 2) for e in adj3]),
+        ("rep3_lin_single_c2_025", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [((0, 1), 0.25 * p)]),
+        ("rep3_lin_single_c2_050", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [((0, 1), 0.50 * p)]),
+        ("rep3_lin_single_c2_075", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [((0, 1), 0.75 * p)]),
+        ("rep3_lin_single_c2_090", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [((0, 1), 0.90 * p)]),
+        ("rep3_lin_single_c2_100", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [((0, 1), 1.00 * p)]),
+        ("rep3_lin_single_c2_050_q1p", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: p, lambda p: [((0, 1), 0.50 * p)]),
+        ("rep3_lin_adj_c2_050", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 0.50 * p) for e in adj3]),
         ("rep3_lin_adj_c2_1", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: 0.0, lambda p: [(e, 1.0 * p) for e in adj3]),
         ("rep3_combined_q1p_quad5", rep3, lz3, 2, 0.75, p_corr_d3, lambda p: p, lambda p: [(e, 5.0 * p ** 2) for e in adj3]),
         ("rep5_ideal", rep5, lz5, 2, 0.85, p_corr_d5, lambda p: 0.0, lambda p: []),
@@ -344,14 +362,40 @@ def run_all(quick: bool = False) -> dict[str, Any]:
                 "q": q,
                 "bayes_risk_a": st["bayes_risk_a"],
                 "bayes_risk_b": st["bayes_risk_b"],
+                "minimax_abs_excess": st["minimax_abs_excess"],
                 "minimax_rel_excess_pct": 100.0 * st["minimax_rel_excess"],
                 "n_reversing_records": st["n_reversing_records"],
             })
         corr_regimes[rname] = {"code": code.name, "K": K, "v_B": vB, "rows": rows}
 
+    # Distance-five arbitrarily large symmetric quadratic pair sweep (Theorem S8(iii) on Rep [[5,1,5]])
+    rep5_quad_sweep_rows = []
+    p_rep5_sweep = 2e-3
+    for c2 in ([0.0, 1.0, 5.0, 50.0] if quick else [0.0, 0.5, 1.0, 2.0, 5.0, 10.0, 25.0, 50.0]):
+        bg = [(e, c2 * p_rep5_sweep ** 2) for e in adj5] if c2 > 0.0 else []
+        w0a, w1a = rq.exact_css_noisy_correlated_cosets(rep5.hz, lz5, 2, p_rep5_sweep, p_rep5_sweep, q_meas=0.0, bg_hyperedges=bg)
+        w0b, w1b = rq.exact_css_noisy_correlated_cosets(rep5.hz, lz5, 2, p_rep5_sweep, 0.85, q_meas=0.0, bg_hyperedges=bg)
+        st = rq.exact_minimax_relative_risk(w0a, w1a, w0b, w1b)
+        rep5_quad_sweep_rows.append({
+            "c2": c2,
+            "p": p_rep5_sweep,
+            "bayes_risk_a": st["bayes_risk_a"],
+            "bayes_risk_b": st["bayes_risk_b"],
+            "minimax_abs_excess": st["minimax_abs_excess"],
+            "minimax_rel_excess_pct": 100.0 * st["minimax_rel_excess"],
+            "n_reversing_records": st["n_reversing_records"],
+        })
+
     part_c = {
         "effective_distances": deff_summary,
         "regimes": corr_regimes,
+        "rep5_quad_c2_sweep": {
+            "code": rep5.name,
+            "K": 2,
+            "p": p_rep5_sweep,
+            "v_B": 0.85,
+            "rows": rep5_quad_sweep_rows,
+        },
     }
 
     # --- Part D: Exact noisy-witness invariants across 7 canonical CSS codes ---

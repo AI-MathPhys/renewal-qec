@@ -1689,8 +1689,11 @@ def build_figS14(results_dir: Path, out_dir: Path) -> None:
         ax_b.plot(xs, ys, ls=ls, marker=mk, color=col, lw=1.4, ms=3.2, label=lbl)
     ax_b.axvline(1.0, color=CARD["blue"], ls="--", lw=0.95, alpha=0.8)
     ax_b.axvline(2.0, color=CARD["amber"], ls="--", lw=0.95, alpha=0.8)
-    ax_b.text(1.03, 25.0, r"$\kappa_c=1$" + "\n(Rep. 3)", fontsize=6.9, color=CARD["blue"], va="top")
-    ax_b.text(2.03, 18.0, r"$\kappa_c=2$" + "\n(Surf. 9)", fontsize=6.9, color=CARD["amber"], va="top")
+    ax_b.text(1.04, 28.5, r"$\kappa_c=1$" + "\n(Rep. 3)", fontsize=6.7, color=CARD["blue"], va="top")
+    ax_b.text(2.04, 20.0, r"$\kappa_c=2$" + "\n(Surf. 9\nwitness)", fontsize=6.5, color=CARD["amber"], va="top")
+    ax_b.text(0.95, 29.0, "Subcritical: global lower bound\nSupercritical: witness collapse",
+              fontsize=5.9, color=CARD["subtitle"], ha="right", va="top",
+              bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor=CARD["grid"], alpha=0.92, lw=0.6))
     ax_b.set_xlabel(r"Scaling parameter $\kappa = q^K / p$", fontsize=8.0)
     ax_b.set_ylabel("Rel. minimax excess (%)", fontsize=8.0)
     ax_b.set_xlim(-0.04, 2.55)
@@ -1699,29 +1702,30 @@ def build_figS14(results_dir: Path, out_dir: Path) -> None:
                 fontsize=7.0, handlelength=1.6, columnspacing=0.9)
 
     # Panel c: Spatially correlated and combined noise on Rotated Surface [[9,1,3]] (K=2)
-    ax_c = fig.add_axes([0.088, 0.175, 0.386, 0.236], zorder=2)
+    ax_c = fig.add_axes([0.088, 0.178, 0.386, 0.233], zorder=2)
     _style_card_axes(ax_c)
     ax_c.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
     regs = pc["regimes"]
     c_specs = [
+        ("surf9_lin_par_c2_050", "Par. pairs ($p_2{=}0.5p$, $\\Theta(p)$)", CARD["amber"], "-", "v"),
         ("surf9_ideal", "Ideal ($q{=}0, p_2{=}0$)", CARD["slate"], ":", "o"),
         ("surf9_noisy_q1p", "Noisy readout ($q{=}p$)", CARD["blue"], "--", "s"),
         ("surf9_lin_perp_c2_1", "Perp. pairs ($p_2{=}p, d_{\\mathrm{eff}}{=}3$)", CARD["teal"], "-", "^"),
         ("surf9_combined_q1p_linperp1", "Combined ($q{=}p$ + perp. $p_2{=}p$)", "#0B4F6C", "-", "D"),
         ("surf9_combined_q1p_quad5", "Combined ($q{=}p$ + all $p_2{=}5p^2$)", CARD["purple"], "-.", "P"),
-        ("surf9_lin_par_c2_1", "Parallel pairs ($p_2{=}p, d_{\\mathrm{eff}}{=}2$)", CARD["rust"], "-", "x"),
+        ("surf9_lin_par_c2_1", "Par. pairs ($p_2{=}p$, collapse)", CARD["rust"], "-", "x"),
     ]
     for rk, lbl, col, ls, mk in c_specs:
         rows = regs[rk]["rows"]
         ps = [r["p"] for r in rows]
         ys = [r["minimax_rel_excess_pct"] for r in rows]
-        ax_c.semilogx(ps, ys, ls=ls, marker=mk, color=col, lw=1.4, ms=3.8, label=lbl)
+        ax_c.semilogx(ps, ys, ls=ls, marker=mk, color=col, lw=1.35, ms=3.5, label=lbl)
     ax_c.invert_xaxis()
-    ax_c.set_xlabel("Physical fault rate $p$ ([[9,1,3]], $K{=}2$, $v_B{=}0.75$)", fontsize=7.8)
+    ax_c.set_xlabel("Physical fault rate $p$ ([[9,1,3]], $K{=}2$, $v_B{=}0.75$)", fontsize=7.6)
     ax_c.set_ylabel("Rel. minimax excess (%)", fontsize=8.0)
-    ax_c.set_ylim(-0.8, 24.5)
-    ax_c.legend(loc="upper center", bbox_to_anchor=(0.48, -0.26), ncol=2, frameon=False,
-                fontsize=6.4, handlelength=1.4, columnspacing=0.65, labelspacing=0.32)
+    ax_c.set_ylim(-1.0, 31.8)
+    ax_c.legend(loc="upper center", bbox_to_anchor=(0.48, -0.25), ncol=2, frameon=False,
+                fontsize=6.0, handlelength=1.3, columnspacing=0.95, labelspacing=0.25)
 
     # Panel d: Exact CSS noisy-witness invariants table (Theorem S6 & Corollary S3)
     ax_d = fig.add_axes([0.518, 0.026, 0.460, 0.398], zorder=2)
@@ -1773,10 +1777,10 @@ def build_figS14(results_dir: Path, out_dir: Path) -> None:
         ax_d.text(9.20, yr, f"{k3['kappa_c']:.3f}", ha="center", va="center", fontsize=7.5, fontweight=fw, color=tcol)
 
     ax_d.plot([0.05, 9.90], [1.75, 1.75], color=CARD["grid"], lw=0.75)
-    ax_d.text(5.0, 1.18, r"Survival requires $q^{K\mu_{\min}}/p < \kappa_c = N_0 / Q_{\mathrm{ro}}(0)$.",
-              ha="center", va="center", fontsize=7.4, color=CARD["title"])
-    ax_d.text(5.0, 0.48, r"Periodic toric checks yield $\mu_{\min}=2$ ($q^{2K}/p < \kappa_c$). Fixed $q>0 \Rightarrow 0$ risk.",
-              ha="center", va="center", fontsize=7.2, color=CARD["subtitle"])
+    ax_d.text(5.0, 1.18, r"Global lower bound if $q^{K\mu_{\min}}/p < \kappa_c$; witness collapses if $> \kappa_c$.",
+              ha="center", va="center", fontsize=7.1, color=CARD["title"])
+    ax_d.text(5.0, 0.48, r"Toric $\mu_{\min}=2$ ($q^{2K}/p < \kappa_c$). Fixed $q>0$ (Cor. S3(iii)) $\Rightarrow$ global $0$ risk.",
+              ha="center", va="center", fontsize=7.0, color=CARD["subtitle"])
 
     _save(fig, out_dir, "figS14_noisy_and_correlated_theory")
 

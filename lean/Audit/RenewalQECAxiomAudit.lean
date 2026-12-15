@@ -129,3 +129,46 @@ calibration in quantum error correction"* depends strictly on Lean's standard lo
 #print axioms RenewalQEC.finite_sample_certified_noisy_margin
 #print axioms RenewalQEC.hoeffding_threshold_22112
 #print axioms RenewalQEC.noiseless_hoeffding_budget_22112
+
+-- 9. Theorem S6, Three-Level Corollary S3, & Exact 10/71 Plateau (SI Section F.1)
+#print axioms RenewalQEC.noisy_k_round_indistinguishability
+#print axioms RenewalQEC.weightMSupports_class_barL
+#print axioms RenewalQEC.syndrome_ne_S1_of_subset_weightM
+#print axioms RenewalQEC.muMin_ge_one
+#print axioms RenewalQEC.Q_ro_zero_pos
+#print axioms RenewalQEC.existsUnique_noisy_crossing
+#print axioms RenewalQEC.noisy_witness_leading_limit
+#print axioms RenewalQEC.noisy_terminal_bayesRisk_le_union
+#print axioms RenewalQEC.theorem_S6_noisy_relative_minimax
+#print axioms RenewalQEC.corollary_S3_universal_scaling
+#print axioms RenewalQEC.corollary_S3_supercritical_witness_disappearance
+#print axioms RenewalQEC.corollary_S3_fixed_q_global_disappearance
+#print axioms RenewalQEC.rep3_K2_proportional_plateau_10_over_71
+
+-- 10. Theorem S7: Destructive Terminal Data-Qubit Readout Noise (SI Section F.1)
+#print axioms RenewalQEC.noisyTerm_k_round_indistinguishability
+#print axioms RenewalQEC.term_muMin_barrier
+#print axioms RenewalQEC.term_no_interior_at_lead
+#print axioms RenewalQEC.term_lead_class_separation
+#print axioms RenewalQEC.term_boundary_signs
+#print axioms RenewalQEC.term_witness_leading_limit
+#print axioms RenewalQEC.term_bayesRisk_le_union
+#print axioms RenewalQEC.theorem_S7_terminal_readout_relative_minimax
+
+-- 11. Theorem S8: Spatially Correlated Background Faults & Combined Noise (SI Section F.2)
+#print axioms RenewalQEC.combined_k_round_indistinguishability
+#print axioms RenewalQEC.deadtime_exclusivity_ineq
+#print axioms RenewalQEC.theorem_S8_weak_or_d3_invariance
+#print axioms RenewalQEC.theorem_S8_d5_lambdaR_survival
+#print axioms RenewalQEC.combined_bayesRisk_le_union
+#print axioms RenewalQEC.combined_witness_leading_limit
+#print axioms RenewalQEC.theorem_S8_combined_relative_minimax
+#print axioms RenewalQEC.rep5_quadratic_exact_invariance
+
+-- 12. Proposition S4: Linear-Rate Correlated Pair Geometric Trichotomy (SI Section F.2)
+#print axioms RenewalQEC.prop_S4_pair_syndrome_ne_single
+#print axioms RenewalQEC.prop_S4_d_eff3_bayesRisk_le
+#print axioms RenewalQEC.prop_S4_distance_preserving_pairs
+#print axioms RenewalQEC.prop_S4_distance_reducing_witness_collapse
+#print axioms RenewalQEC.prop_S4_distance_reducing_order_p_counterexample
+#print axioms RenewalQEC.rep3_linear_pair_counterexample_exact

@@ -345,7 +345,7 @@ def test_consolidation_experiments_15_to_19_results() -> None:
 
 
 def test_noisy_and_correlated_theory_results() -> None:
-    """SI Section F: Theorems S6-S7, Corollary S3, Remark S1, Proposition S4 (Fig. S14, Table S30)."""
+    """SI Section F: Theorems S6-S8, Corollary S3, Proposition S4 (Fig. S14, Table S30)."""
     d = json.loads((RESULTS / "noisy_and_correlated_theory.json").read_text())
     meta = d["metadata"]
     assert meta["fwht_vs_bruteforce_max_err"] < 1e-14
@@ -372,14 +372,22 @@ def test_noisy_and_correlated_theory_results() -> None:
     tr_rep3 = next(r for r in pb["terminal_data_readout"]["rep3_K2"]["rows"] if abs(r["c_data"] - 3.0) < 1e-12)
     assert abs(tr_rep3["minimax_rel_excess_pct"] - 11.86) < 0.02
 
-    # Part C: spatially correlated & combined noise + d_eff dichotomy
+    # Part C: spatially correlated & combined noise + d_eff dichotomy & order-Theta(p) counterexample
     pc = d["part_c_spatially_correlated_and_combined"]
     assert pc["effective_distances"]["surf9_col_perpendicular"] == 3
     assert pc["effective_distances"]["surf9_row_parallel"] == 2
     r_comb_perp = next(r for r in pc["regimes"]["surf9_combined_q1p_linperp1"]["rows"] if abs(r["p"] - 1e-4) < 1e-12)
     r_lin_par = next(r for r in pc["regimes"]["surf9_lin_par_c2_1"]["rows"] if abs(r["p"] - 1e-4) < 1e-12)
+    r_lin_par_05 = next(r for r in pc["regimes"]["surf9_lin_par_c2_050"]["rows"] if abs(r["p"] - 1e-4) < 1e-12)
+    r_comb_par_05 = next(r for r in pc["regimes"]["surf9_combined_q1p_linpar050"]["rows"] if abs(r["p"] - 1e-4) < 1e-12)
+    r_rep3_05 = next(r for r in pc["regimes"]["rep3_lin_single_c2_050"]["rows"] if abs(r["p"] - 1e-4) < 1e-12)
     assert abs(r_comb_perp["minimax_rel_excess_pct"] - 11.41) < 0.02
     assert r_lin_par["minimax_rel_excess_pct"] < 0.01
+    assert abs(r_lin_par_05["minimax_rel_excess_pct"] - 28.52) < 0.02
+    assert abs(r_comb_par_05["minimax_rel_excess_pct"] - 28.49) < 0.02
+    assert abs(r_rep3_05["minimax_rel_excess_pct"] - 28.55) < 0.02
+    r_rep5_c50 = next(r for r in pc["rep5_quad_c2_sweep"]["rows"] if abs(r["c2"] - 50.0) < 1e-12)
+    assert 19.0 < r_rep5_c50["minimax_rel_excess_pct"] < 20.5
 
     # Part D: 7 canonical CSS codes, Toric [[18,2,3]] has mu_min = 2
     pd_inv = d["part_d_css_noisy_witness_invariants"]
