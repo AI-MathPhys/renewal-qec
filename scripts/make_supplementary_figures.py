@@ -1785,6 +1785,255 @@ def build_figS14(results_dir: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "figS14_noisy_and_correlated_theory")
 
 
+def build_figS15(results_dir: Path, out_dir: Path) -> None:
+    """Supplementary Fig. S15: Exact Stim circuit-level robustness (Exp. 21) and spatial-correlation mechanism transition (Exp. 22)."""
+    cl = json.loads((results_dir / "circuit_level_robustness.json").read_text())
+    sm = json.loads((results_dir / "spatial_mechanism_transition.json").read_text())
+
+    fig = plt.figure(figsize=(9.2, 6.25), facecolor="white")
+    _draw_card(fig, 0.012, 0.514, 0.480, 0.474, "a", "Circuit-level Stim robustness ($p_{\\mathrm{base}} = cp$)", header_h=0.050)
+    _draw_card(fig, 0.508, 0.514, 0.480, 0.474, "b", "Circuit-component ablation ($p = 10^{-5}, K = 2$)", header_h=0.050)
+    _draw_card(fig, 0.012, 0.012, 0.480, 0.488, "c", "Spatial-correlation mechanism transition ($[[9,1,3]]$)", header_h=0.050)
+    _draw_card(fig, 0.508, 0.012, 0.480, 0.488, "d", "Asymptotic scaling-exponent transition", header_h=0.050)
+
+    # Panel a: Full Stim circuit-level low-p plateaus on Surf [[9,1,3]] (full Z+X, K=2) & Rep [[3,1,3]] (std K=2)
+    ax_a = fig.add_axes([0.086, 0.678, 0.388, 0.224], zorder=2)
+    _style_card_axes(ax_a)
+    ax_a.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    sw_surf = cl["sweeps"]["surf_d3_K2_term_all"]["by_c"]
+    sw_rep = cl["sweeps"]["rep_d3_K2_std"]["by_c"]
+    c_map_surf = {round(r["c_ratio"], 2): r["points"] for r in sw_surf}
+    c_map_rep = {round(r["c_ratio"], 2): r["points"] for r in sw_rep}
+    panel_a_curves = [
+        (c_map_surf[0.0], "Surf. $c{=}0$ (ideal)", CARD["slate"], ":", "o"),
+        (c_map_surf[0.1], "Surf. $c{=}0.1$ (Z+X)", CARD["blue"], "-", "o"),
+        (c_map_surf[0.5], "Surf. $c{=}0.5$ (Z+X)", CARD["teal"], "-", "s"),
+        (c_map_surf[1.0], "Surf. $c{=}1.0$ (Z+X)", CARD["amber"], "-", "D"),
+        (c_map_surf[2.0], "Surf. $c{=}2.0$ (Z+X)", CARD["rust"], "-", "^"),
+        (c_map_rep[0.5], "Rep. $c{=}0.5$ (std.)", CARD["purple"], "--", "v"),
+        (c_map_rep[1.0], "Rep. $c{=}1.0$ (std.)", "#1B4F72", "--", "P"),
+    ]
+    for pts, lbl, col, ls, mk in panel_a_curves:
+        ps = [x["p"] for x in pts]
+        ys = [x["minimax_rel_excess_pct"] for x in pts]
+        ax_a.semilogx(ps, ys, ls=ls, marker=mk, color=col, lw=1.35, ms=3.3, label=lbl)
+    ax_a.invert_xaxis()
+    ax_a.set_xlabel("Renewal fault rate $p$ ($v_B{=}0.75, K{=}2$)", fontsize=7.8)
+    ax_a.set_ylabel("Rel. minimax excess (%)", fontsize=8.0)
+    ax_a.set_ylim(-0.6, 23.5)
+    ax_a.legend(loc="upper center", bbox_to_anchor=(0.48, -0.26), ncol=2, frameon=False,
+                fontsize=6.3, handlelength=1.45, columnspacing=0.8, labelspacing=0.26)
+
+    # Panel b: Component ablation vs background ratio c at p=1e-5
+    ax_b = fig.add_axes([0.582, 0.678, 0.388, 0.224], zorder=2)
+    _style_card_axes(ax_b)
+    ax_b.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    ab_rep = cl["component_ablation"]["rep_d3_K2_std"]["mechanisms"]
+    ab_surf = cl["component_ablation"]["surf_d3_K2_term_z"]["mechanisms"]
+    c_ticks = [0.0, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0]
+    x_pos = np.arange(len(c_ticks))
+    for src, key, lbl, col, ls, mk in [
+        (ab_rep, "meas_only", "Rep. meas. only (10/71)", CARD["blue"], ":", "o"),
+        (ab_rep, "meas_plus_term_data", "Rep. meas. + term. M", CARD["teal"], "--", "s"),
+        (ab_rep, "gates_only", "Rep. gates only (CX)", CARD["amber"], "-.", "^"),
+        (ab_rep, "full_circuit", "Rep. full circuit", CARD["rust"], "-", "D"),
+        (ab_surf, "gates_only", "Surf. gates only (CX/H)", CARD["purple"], "--", "v"),
+        (ab_surf, "full_circuit", "Surf. full circuit", "#1B4F72", "-", "P"),
+    ]:
+        by_c = {round(x["c_ratio"], 2): x["minimax_rel_excess_pct"] for x in src[key]}
+        ys = [by_c[c] for c in c_ticks]
+        ax_b.plot(x_pos, ys, ls=ls, marker=mk, color=col, lw=1.35, ms=3.5, label=lbl)
+    ax_b.set_xticks(x_pos)
+    ax_b.set_xticklabels([f"{c:g}" for c in c_ticks], fontsize=7.6)
+    ax_b.set_xlabel("Background-to-renewal ratio $c = p_{\\mathrm{base}} / p$", fontsize=7.8)
+    ax_b.set_ylabel("Rel. minimax excess (%)", fontsize=8.0)
+    ax_b.set_ylim(-0.8, 30.8)
+    ax_b.legend(loc="upper center", bbox_to_anchor=(0.48, -0.26), ncol=2, frameon=False,
+                fontsize=6.3, handlelength=1.45, columnspacing=0.8, labelspacing=0.26)
+
+    # Panel c: Spatial-correlation mechanism transition across lambda = p_pair / p on Surf [[9,1,3]]
+    ax_c = fig.add_axes([0.086, 0.180, 0.388, 0.232], zorder=2)
+    _style_card_axes(ax_c)
+    ax_c.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    f_par = sm["families"]["surf9_parallel_pairs"]["dense_lambda_sweep"]
+    f_perp = sm["families"]["surf9_perp_pairs_control"]["dense_lambda_sweep"]
+    lams = [r["lambda"] for r in f_par]
+    ax_c.axvspan(0.25, 1.0, color="#FEF5E7", alpha=0.85, zorder=0)
+    ax_c.axvline(0.25, color=CARD["amber"], ls="--", lw=0.9, alpha=0.85)
+    ax_c.axvline(1.00, color=CARD["amber"], ls="--", lw=0.9, alpha=0.85)
+    ax_c.plot(lams, [r["global_rel_excess_pct"] for r in f_par], "-", color=CARD["blue"], lw=1.6, ms=3.0, marker="o", label="Global ($d_{\\mathrm{eff}}{=}2$ par.)")
+    ax_c.plot(lams, [r["new_records_standalone_rel_pct"] for r in f_par], "--", color=CARD["amber"], lw=1.45, label="New $\\Theta(p)$ records only")
+    ax_c.plot(lams, [r["orig_witness_standalone_rel_pct"] for r in f_par], ":", color=CARD["rust"], lw=1.45, marker="x", ms=3.5, label="Orig. $O(p^2)$ witness only")
+    ax_c.plot([r["lambda"] for r in f_perp], [r["global_rel_excess_pct"] for r in f_perp], "-.", color=CARD["teal"], lw=1.35, label="Control ($d_{\\mathrm{eff}}{=}3$ perp.)")
+    ax_c.text(0.625, 33.1, r"$\Theta(p)$ window $(1-v_B, 1)$", ha="center", va="top", fontsize=6.6, color="#935116", fontweight="bold")
+    ax_c.set_xlabel(r"Linear pair-fault ratio $\lambda = p_{\mathrm{pair}} / p$ ($p{=}10^{-4}$)", fontsize=7.6)
+    ax_c.set_ylabel("Rel. minimax excess (%)", fontsize=8.0)
+    ax_c.set_xlim(-0.03, 1.53)
+    ax_c.set_ylim(-0.9, 34.4)
+    ax_c.legend(loc="upper center", bbox_to_anchor=(0.48, -0.25), ncol=2, frameon=False,
+                fontsize=6.4, handlelength=1.45, columnspacing=0.8, labelspacing=0.28)
+
+    # Panel d: Scaling exponents alpha_Bayes and alpha_minimax vs lambda
+    ax_d = fig.add_axes([0.582, 0.180, 0.388, 0.232], zorder=2)
+    _style_card_axes(ax_d)
+    ax_d.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    sc_par = sm["families"]["surf9_parallel_pairs"]["scaling_exponents"]
+    sc_perp = sm["families"]["surf9_perp_pairs_control"]["scaling_exponents"]
+    xs_e = np.arange(len(sc_par))
+    ax_d.axvspan(2.5, 6.5, color="#FEF5E7", alpha=0.85, zorder=0)
+    ax_d.plot(xs_e, [r["exponent_bayes_a"] for r in sc_par], "-s", color=CARD["slate"], lw=1.45, ms=4.2, label=r"$\alpha(R_A^*)$, $d_{\mathrm{eff}}{=}2$")
+    ax_d.plot(xs_e, [r["exponent_global_abs_minimax"] for r in sc_par], "-o", color=CARD["blue"], lw=1.6, ms=4.5, label=r"$\alpha(\Delta_{\mathrm{abs}})$, $d_{\mathrm{eff}}{=}2$")
+    ax_d.plot(xs_e, [r["exponent_orig_witness_abs"] if r["exponent_orig_witness_abs"] is not None else np.nan for r in sc_par],
+              ":^", color=CARD["rust"], lw=1.35, ms=4.0, label=r"$\alpha(\Delta_{\mathrm{orig}})$, $d_{\mathrm{eff}}{=}2$")
+    ax_d.plot(xs_e, [r["exponent_global_abs_minimax"] for r in sc_perp], "--D", color=CARD["teal"], lw=1.35, ms=3.5, label=r"$\alpha(\Delta_{\mathrm{abs}})$, $d_{\mathrm{eff}}{=}3$ ctrl.")
+    ax_d.set_xticks(xs_e)
+    ax_d.set_xticklabels([f"{r['lambda']:g}" for r in sc_par], fontsize=7.2)
+    ax_d.set_yticks([1.0, 1.5, 2.0])
+    ax_d.set_ylim(0.78, 2.24)
+    ax_d.set_xlabel(r"Linear pair-fault ratio $\lambda = p_{\mathrm{pair}} / p$", fontsize=7.8)
+    ax_d.set_ylabel("Power-law exponent in $p$", fontsize=8.0)
+    ax_d.text(4.5, 1.52, r"$\Delta_{\mathrm{abs}} \sim \Theta(p)$" + "\n(global revives)", ha="center", va="center", fontsize=6.6, color="#935116", fontweight="bold")
+    ax_d.legend(loc="upper center", bbox_to_anchor=(0.48, -0.25), ncol=2, frameon=False,
+                fontsize=6.4, handlelength=1.45, columnspacing=0.8, labelspacing=0.28)
+
+    _save(fig, out_dir, "figS15_circuit_and_spatial_transition")
+
+
+def build_figS16(results_dir: Path, out_dir: Path) -> None:
+    """Supplementary Fig. S16: Controlled hardware readout degradation (Exp. 23) and geometry-aware edge selection (Exp. 24)."""
+    rd = json.loads((results_dir / "hardware_readout_degradation.json").read_text())
+    gs = json.loads((results_dir / "hardware_geometry_selection.json").read_text())
+
+    fig = plt.figure(figsize=(9.2, 6.35), facecolor="white")
+    _draw_card(fig, 0.012, 0.514, 0.480, 0.474, "a", "Readout degradation: reset double dissociation", header_h=0.050)
+    _draw_card(fig, 0.508, 0.514, 0.480, 0.474, "b", "IBM Heron decay under readout noise", header_h=0.050)
+    _draw_card(fig, 0.012, 0.012, 0.480, 0.488, "c", "Geometry-aware vs. statistical indicators", header_h=0.050)
+    _draw_card(fig, 0.508, 0.012, 0.480, 0.488, "d", "Budget-matched edge selection (IBM Heron)", header_h=0.050)
+
+    q_vals = [r["q_add_pct"] for r in rd["summary"]["ibm_o3_curve"]]
+    xq = np.arange(len(q_vals))
+    q_labels = [f"{v:g}%" for v in q_vals]
+
+    # Panel a: Vendor-level double dissociation across Rigetti (no-reset vs reset), IBM Heron, Google Willow
+    ax_a = fig.add_axes([0.086, 0.678, 0.388, 0.224], zorder=2)
+    _style_card_axes(ax_a)
+    ax_a.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    ax_a.axhline(0.0, color="#666666", ls="--", lw=0.8)
+    s_rd = rd["summary"]
+    y_rno = [r["mean_gain_pp"] for r in s_rd["rigetti_no_reset_curve"]]
+    y_ryes = [r["mean_gain_pp"] for r in s_rd["rigetti_with_reset_curve"]]
+    y_ibm3 = [r["mean_gain_pp"] for r in s_rd["ibm_o3_curve"]]
+    y_goog = [r["mean_gain_pp"] for r in s_rd["google_curve"]]
+    ax_a.fill_between(xq, y_ryes, y_rno, color="#FDEDEC", alpha=0.72, zorder=0)
+    ax_a.plot(xq, y_rno, "-o", color=CARD["rust"], lw=1.6, ms=3.8, label="Rigetti no-reset (native $\\Delta t{=}2$)")
+    ax_a.plot(xq, y_ibm3, "-s", color=CARD["blue"], lw=1.45, ms=3.5, label="IBM Heron order-3 (reset)")
+    ax_a.plot(xq, y_ryes, "--D", color=CARD["teal"], lw=1.35, ms=3.3, label="Rigetti w/ reset (native $\\Delta t{=}1$)")
+    ax_a.plot(xq, y_goog, ":^", color=CARD["slate"], lw=1.3, ms=3.4, label="Google Willow (reset)")
+    ax_a.annotate(
+        r"$\Delta_{\mathrm{reset}}$: $+1.02 \to +4.17$ pp",
+        xy=(5.4, 2.35), xytext=(2.4, 2.95),
+        fontsize=6.3, color=CARD["rust"], fontweight="bold",
+        arrowprops={"arrowstyle": "->", "color": CARD["rust"], "lw": 0.9},
+    )
+    ax_a.set_xticks(xq)
+    ax_a.set_xticklabels(q_labels, fontsize=7.3)
+    ax_a.set_xlabel(r"Injected intermediate readout error $q_{\mathrm{add}}$", fontsize=7.8)
+    ax_a.set_ylabel("Mean logical gain (pp)", fontsize=7.9)
+    ax_a.set_ylim(-0.45, 4.60)
+    ax_a.legend(loc="upper center", bbox_to_anchor=(0.48, -0.26), ncol=2, frameon=False,
+                fontsize=6.1, handlelength=1.45, columnspacing=0.65, labelspacing=0.26)
+
+    # Panel b: Per-device IBM Heron decay under intermediate readout degradation (order-3 vs order-1)
+    ax_b = fig.add_axes([0.582, 0.678, 0.388, 0.224], zorder=2)
+    _style_card_axes(ax_b)
+    ax_b.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    ax_b.axhline(0.0, color="#666666", ls="--", lw=0.8)
+    ibm_map = {c["condition_id"]: c for c in rd["ibm_conditions"]}
+    ibm_specs = [
+        ("ibm_kingston_d9_r9", "Kingston $d{=}9, r{=}9$", CARD["blue"], "-", "o"),
+        ("ibm_pittsburgh_d7_r7", "Pittsburgh $d{=}7, r{=}7$", CARD["teal"], "-", "s"),
+        ("ibm_kingston_d7_r7", "Kingston $d{=}7, r{=}7$", CARD["amber"], "--", "D"),
+        ("ibm_pittsburgh_d9_r9", "Pittsburgh $d{=}9, r{=}9$", CARD["purple"], "-.", "^"),
+        ("ibm_fez_d7_r7", "Fez $d{=}7, r{=}7$", CARD["rust"], ":", "v"),
+    ]
+    for cid, lbl, col, ls, mk in ibm_specs:
+        ys = [r["order3_vs_order1"]["gain_pp"] for r in ibm_map[cid]["by_q_add"]]
+        ax_b.plot(xq, ys, ls=ls, marker=mk, color=col, lw=1.4, ms=3.5, label=lbl)
+    ax_b.set_xticks(xq)
+    ax_b.set_xticklabels(q_labels, fontsize=7.3)
+    ax_b.set_xlabel(r"Injected intermediate readout error $q_{\mathrm{add}}$", fontsize=7.8)
+    ax_b.set_ylabel("Order-3 vs. lag-1 gain (pp)", fontsize=7.9)
+    ax_b.set_ylim(-0.18, 1.05)
+    ax_b.legend(loc="upper center", bbox_to_anchor=(0.48, -0.26), ncol=2, frameon=False,
+                fontsize=6.2, handlelength=1.45, columnspacing=0.75, labelspacing=0.25)
+
+    # Panel c: Part A — Global (30c) vs Within-IBM (12c) indicator Spearman rho
+    ax_c = fig.add_axes([0.168, 0.168, 0.306, 0.244], zorder=2)
+    _style_card_axes(ax_c)
+    ax_c.grid(axis="x", linestyle=":", color=CARD["grid"], lw=0.75)
+    ax_c.axvline(0.0, color="#555555", ls="--", lw=0.8)
+    pa_g = gs["part_a_indicator_correlations"]["global_all_30c_gain_pp"]
+    pa_i = gs["part_a_indicator_correlations"]["within_ibm_12c_gain_pp"]
+    ind_specs = [
+        ("unlab_decision_flip_pct", "Unlab. decision flip"),
+        ("decision_weighted_corr", "Decision-wtd. corr."),
+        ("sim_logical_regret_pp", "Circuit log. regret"),
+        ("ll_gain_mnats", "Detector log-loss"),
+        ("total_higher_lag_corr", r"Total lag-$\geq 2$ corr."),
+        ("abs_r2", r"Lag-2 corr. $|r(2)|$"),
+    ]
+    yc = np.arange(len(ind_specs))[::-1]
+    vg = [pa_g[k]["spearman_rho"] for k, _ in ind_specs]
+    vi = [pa_i[k]["spearman_rho"] for k, _ in ind_specs]
+    ax_c.barh(yc + 0.17, vg, height=0.31, color=CARD["blue"], alpha=0.92, label="Global (30 conds.)")
+    ax_c.barh(yc - 0.17, vi, height=0.31, color=CARD["amber"], alpha=0.92, label="Within-IBM (12 conds.)")
+    ax_c.text(vi[0] + 0.03, yc[0] - 0.17, r"$+0.46$ ($r{=}+0.65^*$)", va="center", ha="left", fontsize=5.9, color="#935116", fontweight="bold")
+    ax_c.text(vi[-1] - 0.03, yc[-1] - 0.17, r"$-0.11$", va="center", ha="right", fontsize=5.9, color="#935116")
+    ax_c.set_yticks(yc)
+    ax_c.set_yticklabels([lbl for _, lbl in ind_specs], fontsize=6.6)
+    ax_c.set_xlabel(r"Spearman $\rho$ with held-out gain (pp)", fontsize=7.6)
+    ax_c.set_xlim(-0.38, 1.05)
+    ax_c.legend(loc="upper center", bbox_to_anchor=(0.45, -0.23), ncol=2, frameon=False,
+                fontsize=6.4, handlelength=1.2, columnspacing=0.8)
+
+    # Panel d: Part B — Budget-matched temporal edge selection on IBM Heron (5 swept configs)
+    ax_d = fig.add_axes([0.582, 0.178, 0.388, 0.234], zorder=2)
+    _style_card_axes(ax_d)
+    ax_d.grid(axis="y", linestyle=":", color=CARD["grid"], lw=0.75)
+    b_ibm = gs["part_b_aggregate_budget_curves"]["ibm_5_swept_configs"]
+    f_keys = ["10pct", "20pct", "30pct", "50pct", "75pct", "100pct"]
+    xf = [10, 20, 30, 50, 75, 100]
+    for mk, lbl, col, ls, mkr in [
+        ("unlab_loo_decision", "Unlabeled decision-LOO", CARD["blue"], "-", "o"),
+        ("val_labeled_decision", "Val.-labeled decision", CARD["teal"], "--", "s"),
+        ("strongest_corr", "Strongest corr. (stat.)", CARD["amber"], "-.", "^"),
+        ("random_matched", "Random matched ctrl.", CARD["slate"], ":", "D"),
+    ]:
+        ys = [b_ibm[fk][mk]["mean_gain_pp"] for fk in f_keys]
+        ax_d.plot(xf, ys, ls=ls, marker=mkr, color=col, lw=1.5, ms=3.8, label=lbl)
+    full_mean = b_ibm["100pct"]["unlab_loo_decision"]["mean_gain_pp"]
+    ax_d.axhline(full_mean, color="#555555", ls=":", lw=0.85, alpha=0.7)
+    adv10 = b_ibm["10pct"]["mean_unlab_loo_adv_over_corr_pp"]
+    adv20 = b_ibm["20pct"]["mean_unlab_loo_adv_over_corr_pp"]
+    ax_d.annotate(
+        f"10\u201320% budget:\n+{adv10:.3f} to +{adv20:.3f} pp vs. corr.\n(5/5 IBM configs)",
+        xy=(20, b_ibm["20pct"]["unlab_loo_decision"]["mean_gain_pp"] - 0.015),
+        xytext=(50, 0.06),
+        fontsize=6.1, color=CARD["blue"], fontweight="bold",
+        bbox={"boxstyle": "round,pad=0.24", "facecolor": "#EBF5FB", "edgecolor": CARD["blue"], "lw": 0.6},
+        arrowprops={"arrowstyle": "->", "color": CARD["blue"], "lw": 0.9, "connectionstyle": "arc3,rad=-0.15"},
+    )
+    ax_d.set_xticks(xf)
+    ax_d.set_xticklabels([f"{v}%" for v in xf], fontsize=7.4)
+    ax_d.set_xlabel("Added temporal-edge budget (% of candidates)", fontsize=7.7)
+    ax_d.set_ylabel("Mean held-out gain (pp)", fontsize=7.9)
+    ax_d.set_ylim(0.0, full_mean * 1.15)
+    ax_d.legend(loc="upper center", bbox_to_anchor=(0.48, -0.25), ncol=2, frameon=False,
+                fontsize=6.3, handlelength=1.45, columnspacing=0.75, labelspacing=0.26)
+
+    _save(fig, out_dir, "figS16_hardware_readout_and_geometry")
+
+
 BUILDERS = {
     "S1": build_figS1,
     "S2": build_figS2,
@@ -1800,6 +2049,8 @@ BUILDERS = {
     "S12": build_figS12,
     "S13": build_figS13,
     "S14": build_figS14,
+    "S15": build_figS15,
+    "S16": build_figS16,
 }
 
 
@@ -1807,7 +2058,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
-    ordered = [f"S{i}" for i in range(1, 15)]
+    ordered = [f"S{i}" for i in range(1, 17)]
     parser.add_argument("--figures", nargs="*", choices=ordered, default=ordered)
     args = parser.parse_args()
 

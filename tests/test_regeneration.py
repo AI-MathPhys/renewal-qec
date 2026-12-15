@@ -100,6 +100,8 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
         "figS12_hardware_transfer.pdf",
         "figS13_experimental_robustness.pdf",
         "figS14_noisy_and_correlated_theory.pdf",
+        "figS15_circuit_and_spatial_transition.pdf",
+        "figS16_hardware_readout_and_geometry.pdf",
     ]
     for fname in expected_figs:
         fpath = fig_dir / fname
@@ -108,6 +110,7 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     expected_tables = (
         "S2", "S3", "S4", "S6", "S7", "S8", "S9",
         "S12", "S13", "S14", "S15", "S17", "S18", "S20", "S21", "S23", "S25", "S28", "S30",
+        "S31", "S32", "S33",
     )
     for tid in expected_tables:
         assert (tab_dir / f"table_{tid}.md").is_file()

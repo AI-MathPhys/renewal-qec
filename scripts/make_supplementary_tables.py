@@ -588,6 +588,134 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         ["Code", "Noise regime", "p", "q", "R_A*", "Rel. minimax", "Status"],
         rows_s30,
     )
+
+    # Table S31: Experiment 21 — Exact Stim circuit-level robustness & component ablation
+    cl_path = results_dir / "circuit_level_robustness.json"
+    if cl_path.is_file():
+        cl = json.loads(cl_path.read_text())
+        rows_s31: list[list[str]] = []
+        sweep_specs = [
+            ("rep_d3_K2_std", "Rep. [[3,1,3]] (std.)", "2"),
+            ("rep_d3_K3_std", "Rep. [[3,1,3]] (std.)", "3"),
+            ("rep_d3_K4_std", "Rep. [[3,1,3]] (std.)", "4"),
+            ("rep_d3_K2_term", "Rep. [[3,1,3]] (term.)", "2"),
+            ("surf_d3_K2_term_all", "Surf. [[9,1,3]] (term., full Z+X)", "2"),
+            ("surf_d3_K2_term_z", "Surf. [[9,1,3]] (term., Z-marg.)", "2"),
+            ("surf_d3_K3_term_z", "Surf. [[9,1,3]] (term., Z-marg.)", "3"),
+            ("surf_d3_K4_term_z", "Surf. [[9,1,3]] (term., Z-marg.)", "4"),
+            ("surf_d3_K2_std_z", "Surf. [[9,1,3]] (std., Z-marg.)", "2"),
+            ("surf_d3_K3_std_z", "Surf. [[9,1,3]] (std., Z-marg.)", "3"),
+        ]
+        for sk, lbl, k_str in sweep_specs:
+            sw = cl["sweeps"][sk]
+            by_c = {round(r["c_ratio"], 2): r["points"][-1]["minimax_rel_excess_pct"] for r in sw["by_c"]}
+            rows_s31.append([
+                lbl,
+                k_str,
+                f"{by_c[0.0]:.2f}%",
+                f"{by_c[0.1]:.2f}%",
+                f"{by_c[0.5]:.2f}%",
+                f"{by_c[1.0]:.2f}%",
+                f"{by_c[2.0]:.3f}%" if by_c[2.0] < 1.0 else f"{by_c[2.0]:.2f}%",
+                f"{by_c[5.0]:.3f}%",
+                f"{sw['max_k_round_indist_err']:.1e}",
+            ])
+        tables["S31"] = (
+            "Exact Stim circuit-level robustness (p_base = c*p, p = 1e-5, v_B = 0.75, 80-bit FWHT).",
+            "tab:supp_circuit_level_robustness",
+            ["Circuit family", "K", "c=0", "c=0.1", "c=0.5", "c=1.0", "c=2.0", "c=5.0", "Max K-indist."],
+            rows_s31,
+        )
+
+    # Table S32: Experiment 22 — Spatial-correlation mechanism transition & asymptotic scaling exponents
+    sm_path = results_dir / "spatial_mechanism_transition.json"
+    if sm_path.is_file():
+        sm = json.loads(sm_path.read_text())
+        rows_s32: list[list[str]] = []
+        sm_specs = [
+            ("rep3_single_pair", "Rep. [[3,1,3]] pair {0,1} (d_eff=2)", [0.0, 0.1, 0.25, 0.35, 0.5, 0.75, 1.0]),
+            ("surf9_parallel_pairs", "Surf. [[9,1,3]] parallel (d_eff=2)", [0.0, 0.1, 0.25, 0.35, 0.5, 0.75, 1.0]),
+            ("surf9_parallel_pairs_q1p", "Surf. [[9,1,3]] par. + q=p (d_eff=2)", [0.0, 0.25, 0.5, 0.75, 1.0]),
+            ("surf9_perp_pairs_control", "Surf. [[9,1,3]] perp. ctrl (d_eff=3)", [0.0, 0.25, 0.5, 1.0]),
+        ]
+        for fk, flbl, lams in sm_specs:
+            sc_map = {round(r["lambda"], 2): r for r in sm["families"][fk]["scaling_exponents"]}
+            for lam in lams:
+                r = sc_map[round(lam, 2)]
+                eo = f"{r['exponent_orig_witness_abs']:.2f}" if r["exponent_orig_witness_abs"] is not None else "--"
+                rows_s32.append([
+                    flbl,
+                    f"{lam:.2f}",
+                    f"{r['rel_pct_at_p1e5']:.3f}%" if r["rel_pct_at_p1e5"] < 0.1 else f"{r['rel_pct_at_p1e5']:.2f}%",
+                    f"{r['orig_rel_pct_at_p1e5']:.3f}%" if r["orig_rel_pct_at_p1e5"] < 0.1 else f"{r['orig_rel_pct_at_p1e5']:.2f}%",
+                    f"{r['new_rel_pct_at_p1e5']:.3f}%" if r["new_rel_pct_at_p1e5"] < 0.1 else f"{r['new_rel_pct_at_p1e5']:.2f}%",
+                    f"{r['exponent_bayes_a']:.2f}",
+                    f"{r['exponent_global_abs_minimax']:.2f}",
+                    eo,
+                ])
+        tables["S32"] = (
+            "Spatial-correlation mechanism transition (p_pair = lambda*p, K=2, v_B=0.75, p=1e-5) and scaling exponents.",
+            "tab:supp_spatial_transition",
+            ["Code & pair geometry", "lambda", "Global rel.", "Orig. witness", "New Theta(p)", "alpha(R_A*)", "alpha(Delta_abs)", "alpha(Delta_orig)"],
+            rows_s32,
+        )
+
+    # Table S33: Experiments 23-24 — Controlled hardware readout degradation & geometry-aware edge selection
+    rd_path = results_dir / "hardware_readout_degradation.json"
+    gs_path = results_dir / "hardware_geometry_selection.json"
+    if rd_path.is_file() and gs_path.is_file():
+        rd = json.loads(rd_path.read_text())
+        gs = json.loads(gs_path.read_text())
+        rows_s33: list[list[str]] = []
+        s_rd = rd["summary"]
+        for lbl, key in [
+            ("IBM Heron order-3 (5 reset configs)", "ibm_o3_curve"),
+            ("IBM Heron order-2 (5 reset configs)", "ibm_o2_curve"),
+            ("Rigetti w/ resets (5 configs, r=8..24)", "rigetti_with_reset_curve"),
+            ("Rigetti w/o resets (5 configs, r=8..24)", "rigetti_no_reset_curve"),
+            ("Google Willow (6 reset circuits)", "google_curve"),
+        ]:
+            by_q = {round(r["q_add_pct"], 2): r for r in s_rd[key]}
+            rows_s33.append([
+                "Readout degr.",
+                lbl,
+                f"{by_q[0.0]['mean_gain_pp']:+.3f} pp",
+                f"{by_q[1.0]['mean_gain_pp']:+.3f} pp",
+                f"{by_q[5.0]['mean_gain_pp']:+.3f} pp",
+                f"{by_q[10.0]['mean_gain_pp']:+.3f} pp",
+            ])
+        inter_q = {round(r["q_add_pct"], 2): r["delta_reset_pp"] for r in s_rd["rigetti_reset_interaction_curve"]}
+        rows_s33.append([
+            "Readout degr.",
+            "Rigetti interaction Delta_reset(q_add)",
+            f"{inter_q[0.0]:+.3f} pp",
+            f"{inter_q[1.0]:+.3f} pp",
+            f"{inter_q[5.0]:+.3f} pp",
+            f"{inter_q[10.0]:+.3f} pp",
+        ])
+        b_ibm = gs["part_b_aggregate_budget_curves"]["ibm_5_swept_configs"]
+        for mk, mlbl in [
+            ("unlab_loo_decision", "Unlabeled decision-LOO (IBM 5 configs)"),
+            ("unlab_add_decision", "Unlabeled decision-Add (IBM 5 configs)"),
+            ("val_labeled_decision", "Validation-labeled decision (IBM 5 configs)"),
+            ("strongest_corr", "Strongest correlation (IBM 5 configs)"),
+            ("random_matched", "Random matched control (IBM 5 configs)"),
+        ]:
+            rows_s33.append([
+                "Edge budget",
+                mlbl,
+                f"{b_ibm['10pct'][mk]['mean_gain_pp']:+.3f} pp",
+                f"{b_ibm['20pct'][mk]['mean_gain_pp']:+.3f} pp",
+                f"{b_ibm['50pct'][mk]['mean_gain_pp']:+.3f} pp",
+                f"{b_ibm['100pct'][mk]['mean_gain_pp']:+.3f} pp",
+            ])
+        tables["S33"] = (
+            "Controlled hardware readout degradation (Exp. 23: q_add = 0, 1, 5, 10%) and budget-matched temporal edge selection (Exp. 24: 10, 20, 50, 100% budget).",
+            "tab:supp_hw_readout_geometry",
+            ["Experiment", "Arm / selector", "0% / 10% bud.", "1% / 20% bud.", "5% / 50% bud.", "10% / 100% bud."],
+            rows_s33,
+        )
+
     return tables
 
 

@@ -21,7 +21,7 @@ to its exact verification script, Lean 4 formalization, archived JSON summary (`
   The test suite explicitly separates:
   1. **Library API & safety tests** (`tests/test_library_api.py`): pure library invariants, paired FSS bootstrap, and safe Zenodo extraction / checksum checks.
   2. **Archived-result validation** (`tests/test_paper_reproduction.py`): verifies numerical consistency of all tracked `results/*.json` archives against published manuscript headlines.
-  3. **Live regeneration tests** (`tests/test_regeneration.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, and all 20 figures (`fig1`–`fig6`, `figS1`–`figS14`) + 19 supplementary tables into a temporary directory without relying on cached figure files.
+  3. **Live regeneration tests** (`tests/test_regeneration.py`, `tests/test_followup_experiments.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, circuit-exact 50-digit Decimal / direct XOR-convolution audits, and all 22 figures (`fig1`–`fig6`, `figS1`–`figS16`) + 22 supplementary tables into a temporary directory without relying on cached figure files.
   A ready-to-enable GitHub Actions workflow separating these three jobs is provided in [`scripts/ci_workflow.yml`](scripts/ci_workflow.yml) (copy to `.github/workflows/ci.yml` to enable automated CI on GitHub).
 - **Archival per-batch datasets (`data/`):** Hosted on Zenodo under concept DOI `10.5281/zenodo.25070104` (release record `25070105`, 8.40 MB, containing all 9 processed simulation & hardware subdirectories under `data/`). Download safely into a dedicated archival folder without overwriting tracked repository files:
   ```bash
@@ -82,9 +82,9 @@ python scripts/make_main_figures.py --out-dir figures_reproduced
 
 ---
 
-## 4. Supplementary Figures (`figures/figS1`–`figS14`)
+## 4. Supplementary Figures (`figures/figS1`–`figS16`)
 
-Regenerate all 14 supplementary figures directly from `results/*.json`:
+Regenerate all 16 supplementary figures directly from `results/*.json`:
 ```bash
 python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 ```
@@ -105,6 +105,8 @@ python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 | **Fig. S12** (`figS12_hardware_transfer.pdf`) | `results/hardware_joint_temporal.json`, `results/extended_hardware_summary.json`, `results/hardware_transfer_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
 | **Fig. S13** (`figS13_experimental_robustness.pdf`) | `results/extended_hardware_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
 | **Fig. S14** (`figS14_noisy_and_correlated_theory.pdf`) | `results/noisy_and_correlated_theory.json` | `experiments/20_noisy_and_correlated_theory.py` |
+| **Fig. S15** (`figS15_circuit_and_spatial_transition.pdf`) | `results/circuit_level_robustness.json`, `results/spatial_mechanism_transition.json` | `experiments/21_circuit_level_robustness.py`, `experiments/22_spatial_mechanism_transition.py` |
+| **Fig. S16** (`figS16_hardware_readout_and_geometry.pdf`) | `results/hardware_readout_degradation.json`, `results/hardware_geometry_selection.json` | `experiments/23_hardware_readout_degradation.py`, `experiments/24_hardware_geometry_selection.py` |
 
 ---
 
@@ -144,6 +146,9 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 | **Table S28** | Conditional cross-hardware prediction (pooled, vendor-demeaned, LOPO, LOCFO, incremental $\Delta R^2$) | `results/conditional_hardware_prediction.json`, `results/cross_hardware_validation.json` | `python experiments/19_conditional_hardware_prediction.py` |
 | **Table S29** | Scope and generality summary across noise mechanisms & decoder architectures | — | Synthesized from Sections A–G |
 | **Table S30** | Exact MacWilliams FWHT verification of Theorems S6–S8, Corollary S3, and Proposition S4(i)–(iii) ($K=2$) | `results/noisy_and_correlated_theory.json` | `python experiments/20_noisy_and_correlated_theory.py` |
+| **Table S31** | Exact Stim circuit-level robustness ($p_{\mathrm{base}}=cp$, $K=2,3,4$, $p=10^{-5}$) & component ablations | `results/circuit_level_robustness.json` | `python experiments/21_circuit_level_robustness.py` |
+| **Table S32** | Spatial-correlation mechanism transition ($p_{\mathrm{pair}}=\lambda p$) & asymptotic scaling exponents | `results/spatial_mechanism_transition.json` | `python experiments/22_spatial_mechanism_transition.py` |
+| **Table S33** | Hardware intermediate readout degradation ($q_{\mathrm{add}}\in[0\%,10\%]$), geometry-aware indicators & budget-matched edge selection | `results/hardware_readout_degradation.json`, `results/hardware_geometry_selection.json` | `python experiments/23_hardware_readout_degradation.py`, `python experiments/24_hardware_geometry_selection.py` |
 
 ---
 
