@@ -67,6 +67,7 @@ The second column gives the source location or interpretation. The third lists p
 | C.1 | Capped renewal and stationary projection | Methods.Age.exact_mixture Methods.Age.pair_marginals Methods.Age.pair_nonneg Methods.Markov.preserves | Exact finite-word contraction and stationary block laws. |
 | C.2 | Binary minimax program | Methods.LP.optimal Methods.LP.subset_bound Methods.LP.nonadditive | Both global oracle risks positive. |
 | E.1 | Microscopic parity | spitz_parity_inversion | Three independent binary mechanisms. |
+| F.2–3 | Logarithmic expansions | Distance.Expansion.log_coefficient Distance.Expansion.log_remainder Distance.Expansion.ratio_quadratic Distance.Expansion.ratio_remainder | The p^(3/2) coefficient for the negative log affinity is −w√(3w)/2. |
 | F.2 | Uniform repetition estimate | Distance.uniform_bound Distance.uniform_convergence Distance.joint_penalty | Same inequalities via a constructive alternative decoder. |
 | F.3 | Joint and iterated limits | Distance.joint_equivalent Distance.joint_crossover Distance.fixed_ratio Distance.low_first Distance.odd_distance_first | Positive rates tending to zero at arbitrary speed. |
 | F.4 | Explicit noisy test | Distance.Numerical.sampling_base Distance.Numerical.moment Distance.Numerical.moment_test Distance.Numerical.exponent_test | Exact real inequalities. |
@@ -75,7 +76,6 @@ The second column gives the source location or interpretation. The third lists p
 ## Scope and open checks
 
 - The general CSS proof of Proposition S1(iii) uses the final boundary record. Its initial-boundary counterpart requires a separate proof. The three-site model uses both boundaries. For every constant strictly below 1/6 for a single record or 1/3 for both, the corresponding multiple of p is an eventual absolute floor uniformly over all randomized rules. A literal finite-rate lower bound needs additional control of the remainder.
-- The slope in F.2 has a limit proof. The stated order of the remainder requires a stronger estimate.
 - B.2 describes constrained maximum likelihood at a boundary. The local normal approximation, tangent-cone limit and Fisher efficiency calculations are outside the finite-sample coverage proof.
 - The source uses probability masses. The sequential results cover discrete observations. They do not extend to arbitrary continuous observation densities by this proof.
 - Circuit extraction, graph fitting, run times, numerical precision, simulation and hardware outcomes are empirical or implementation claims. They are not certified by a theorem over abstract tables. See [the reproduction guide](../REPRODUCIBILITY.md).

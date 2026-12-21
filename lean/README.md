@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 118 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 120 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,11 +31,11 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 773 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 786 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
-The 67 Supplement F modules contain 451 audited declarations in `RenewalQEC.Distance`. Supplement A reuses this framework in six plateau modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
+The 69 Supplement F modules contain 464 audited declarations in `RenewalQEC.Distance`. Supplement A reuses this framework in six plateau modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
 
 ### Model and conventions
 
@@ -49,6 +49,7 @@ The 67 Supplement F modules contain 451 audited declarations in `RenewalQEC.Dist
 | --- | --- | --- |
 | F.1, S9 | At $d=2m+1$, the limit of the full relative minimax risk is $10/(21K-7)$ for $m=1$ and $4r/[(K-1)4^r+2r+2K+4]$ for $r=m+1$ otherwise. | [Classification](RenewalQEC/DistanceConflict.lean), [counting](RenewalQEC/DistanceIndex.lean), [split coefficients](RenewalQEC/DistanceSplitLimit.lean), [negligible tails](RenewalQEC/DistanceSmall.lean), [uniform singleton records](RenewalQEC/DistanceUniformRows.lean), [mixture risks](RenewalQEC/DistanceMixture.lean), [minimax bounds](RenewalQEC/DistanceDual.lean), [S9](RenewalQEC/DistanceReduction.lean) |
 | F.2, Proposition S5 | For disjoint checks, the full-table excess is at most $\eta^M/s^d$ and tends to zero when $M/d$ diverges. | [Endpoint law](RenewalQEC/DistanceEndpoints.lean), [logical support pairing](RenewalQEC/DistanceReadoutTable.lean), [block distribution](RenewalQEC/DistanceDisjoint.lean), [finite bound](RenewalQEC/DistanceSpatial.lean), [family limit](RenewalQEC/DistanceTheorems.lean) |
+| F.2–3, logarithmic expansions | For fixed $w$, the next coefficient of $-\log\eta$ after $3wp/8$ is $-w\sqrt{3w}/2$ at order $p^{3/2}$. For $0<p\le 1/(2K+2)$, $0\le\log(h/a)-p/4\le (K+1)p^2$. | [Endpoint identities](RenewalQEC/DistanceExpansion.lean), [remainder estimates](RenewalQEC/DistanceRemainder.lean) |
 | F.2, uniform ideal bound | `uniform_bound` gives both displayed inequalities for the full minimax risk. `uniform_convergence` quantifies over every $0<p\le 1/(K+17)$ after a single distance cutoff. `joint_penalty` permits any sequence tending to zero from above. | [Orbit classification](RenewalQEC/DistanceOrbit.lean), [common decoder](RenewalQEC/DistanceShared.lean), [marked sum](RenewalQEC/DistanceMarked.lean), [exact partition](RenewalQEC/DistancePartition.lean), [interior loss](RenewalQEC/DistanceInterior.lean), [binomial tails](RenewalQEC/DistanceMaj.lean), [normalization](RenewalQEC/DistanceEnvelope.lean), [uniform bound](RenewalQEC/DistanceUniform.lean) |
 | F.3, S10 | The exact oracle and matched Markov risk roots converge to $H(P)$ and $2\sqrt{hp}$. The strict gap is equivalent to $v\ne p/(h+p)$. `exact_B_log_ratio` proves the logarithmic ratio under B. | [Overlap](RenewalQEC/DistanceOverlap.lean), [one-site maximum](RenewalQEC/DistanceSiteLaw.lean), [ideal likelihood](RenewalQEC/DistanceIdeal.lean), [fractional moments](RenewalQEC/DistanceScore.lean), [root limits](RenewalQEC/DistanceTiltedSite.lean) |
 | F.3, joint limit | For every positive sequence $p_m$ tending to zero, `joint_equivalent` proves that $(R_{\rm M}/R^*-1)/[2(h/a)^m/(K-1)]$ tends to one. `joint_crossover` gives the exponential crossover when $(2m+1)p_m$ has a finite limit. | [Endpoint majorities](RenewalQEC/DistanceMajorities.lean), [two-majority probability](RenewalQEC/DistanceEndpointLoss.lean), [oracle endpoint bound](RenewalQEC/DistanceAxisBound.lean), [finite estimates](RenewalQEC/DistanceRateBounds.lean), [exact risks](RenewalQEC/DistanceExactRisks.lean), [normalized limits](RenewalQEC/DistanceVanishing.lean), [joint theorem](RenewalQEC/DistanceJoint.lean) |
@@ -69,7 +70,7 @@ The [explicit S12 interval](RenewalQEC/DistanceNumericalGap.lean) holds for ever
 
 ### Limits of coverage
 
-* S5 uses the stated geometry. The library does not extract a CSS code from a Stim circuit or verify its check coloring. The asymptotic slope calculation gives the leading coefficient without an explicit remainder constant.
+* S5 uses the stated geometry. The library does not extract a CSS code from a Stim circuit or verify its check coloring.
 * Experiment 25 evaluates the circuit instances using Python and Stim. Lean proves the mathematical transform and policy identities without certifying the circuit extraction, the executable implementation or the individual entries of Table S15.
 
 ## Architecture
@@ -169,14 +170,14 @@ lean/
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
 │   ├── Methods*.lean                       # C.1–4 and A.6, acquisition and absolute floors
 │   ├── Sequential*.lean                    # S5–S8, Proposition S4, calibration and validation
-│   ├── Distance*.lean                      # 67 Supplement F modules and 11 for Supplement A
+│   ├── Distance*.lean                      # 69 Supplement F modules and 11 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 773 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 786 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 118 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 120 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

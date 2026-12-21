@@ -1008,3 +1008,20 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.PairFloors.one_record
 #print axioms RenewalQEC.Methods.PairFloors.single
 #print axioms RenewalQEC.Methods.PairFloors.both
+
+-- Supplement F, DistanceExpansion
+#print axioms RenewalQEC.Distance.Expansion.endpoints
+#print axioms RenewalQEC.Distance.Expansion.origin
+#print axioms RenewalQEC.Distance.Expansion.smooth
+#print axioms RenewalQEC.Distance.Expansion.separation
+
+-- Supplement F, DistanceRemainder
+#print axioms RenewalQEC.Distance.Expansion.to_zero
+#print axioms RenewalQEC.Distance.Expansion.sqrt_zero
+#print axioms RenewalQEC.Distance.Expansion.next_term
+#print axioms RenewalQEC.Distance.Expansion.log_error
+#print axioms RenewalQEC.Distance.Expansion.log_negligible
+#print axioms RenewalQEC.Distance.Expansion.log_coefficient
+#print axioms RenewalQEC.Distance.Expansion.log_remainder
+#print axioms RenewalQEC.Distance.Expansion.ratio_quadratic
+#print axioms RenewalQEC.Distance.Expansion.ratio_remainder
