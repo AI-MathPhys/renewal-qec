@@ -148,6 +148,12 @@ import RenewalQEC.MethodsPairSlope
 import RenewalQEC.MethodsPairDerivative
 import RenewalQEC.MethodsPairStrict
 
+import RenewalQEC.MethodsPairApprox
+import RenewalQEC.MethodsPairPolicy
+import RenewalQEC.MethodsPairSector
+import RenewalQEC.MethodsPairGlobal
+import RenewalQEC.MethodsPairAbsolute
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

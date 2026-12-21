@@ -1060,3 +1060,36 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.PairFloors.strict_gap
 #print axioms RenewalQEC.Methods.PairFloors.below_single
 #print axioms RenewalQEC.Methods.PairFloors.below_both
+
+-- Supplement A.6, MethodsPairApprox
+#print axioms RenewalQEC.Methods.PairFloors.path_error
+#print axioms RenewalQEC.Methods.PairFloors.table_error
+#print axioms RenewalQEC.Methods.PairFloors.one_sum
+
+-- Supplement A.6, MethodsPairPolicy
+#print axioms RenewalQEC.Methods.PairFloors.valid
+#print axioms RenewalQEC.Methods.PairFloors.ambiguous
+#print axioms RenewalQEC.Methods.PairFloors.other
+#print axioms RenewalQEC.Methods.PairFloors.cell
+
+-- Supplement A.6, MethodsPairSector
+#print axioms RenewalQEC.Methods.PairFloors.read_sum
+#print axioms RenewalQEC.Methods.PairFloors.reduced_loss
+#print axioms RenewalQEC.Methods.PairFloors.middle_value
+#print axioms RenewalQEC.Methods.PairFloors.off_sign
+#print axioms RenewalQEC.Methods.PairFloors.contrast_sum
+#print axioms RenewalQEC.Methods.PairFloors.exact_cost
+#print axioms RenewalQEC.Methods.PairFloors.cost_bound
+
+-- Supplement A.6, MethodsPairGlobal
+#print axioms RenewalQEC.Methods.PairFloors.row_bound
+#print axioms RenewalQEC.Methods.PairFloors.discrepancy_limit
+#print axioms RenewalQEC.Methods.PairFloors.normalized_bound
+#print axioms RenewalQEC.Methods.PairFloors.below_global
+
+-- Supplement A.6, MethodsPairAbsolute
+#print axioms RenewalQEC.Methods.PairFloors.attained
+#print axioms RenewalQEC.Methods.PairFloors.sandwich
+#print axioms RenewalQEC.Methods.PairFloors.scale_abs
+#print axioms RenewalQEC.Methods.PairFloors.absolute_limit
+#print axioms RenewalQEC.Methods.PairFloors.strict_minimax
