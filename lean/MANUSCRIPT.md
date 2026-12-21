@@ -9,7 +9,7 @@ Run `python scripts/check_manuscript.py` here to check the index against the axi
 | Source label | Reference | Audited declarations | Coverage |
 | --- | --- | --- | --- |
 | thm:general_d | Theorem 1 | horizon_k_theorem1_waitingTimeLaws horizon_k_indistinguishable horizon_bayesRisk_asymptotics horizon_k_minimax_relative_risk horizon_exists_minimax_decoder | Arbitrary calibration horizon on the three-site model. |
-| thm:css_universal | Theorem 2 | CSSCode.exists_witnessPartition cssWitnessMass_uniform_expansion css_universal_crossing css_universal_reversal | CSS quotient and witness hypotheses as specified in the model. |
+| thm:css_universal | Theorem 2 | CSSCode.exists_witnessPartition cssWitnessMass_uniform_expansion css_universal_crossing css_universal_reversal | Crossing and reversal proved. The proof in A.3 needs the corrected compact-interval estimate below. |
 | lem:common_minimax | Lemma S1 | minimax_single_record_two_law lemma_S1_asymptotic_relative_risk | Randomized rules, single-record floor and relative limit. |
 | cor:minimax_regret | Corollary S1 | witnessLaws_two_round_identical witnessLaws_allZero_exact_values three_round_minimax_regret_floor | Exact rational three-round floor. |
 | thm:switch | Theorem S1 | existsUnique_two_round_switch_threshold two_round_switch_sign_regime switchThreshold_small_p_asymptotic switchThreshold_half_distance_tendsto theorem_S1_waitingTimeLaw_realization splitBurstThreshold_tendsto table_S1_exact_rational_examples | Thresholds, realizations and examples. |
@@ -62,6 +62,7 @@ The second column gives the source location or interpretation. The third lists p
 | eq:supp_ref_disagreement | Validation | Sequential.S4_deployment | Exact upper tail inversion. |
 | eq:supp_cost_model eq:supp_acquisition | Acquisition | Methods.Acquisition.unchanged Methods.Acquisition.no_gain Methods.Acquisition.batch_zero Methods.Acquisition.gain_identity Methods.Acquisition.decision_value Methods.Acquisition.best_action | A finite batch has positive gain exactly when some record has no common optimal class across its possible posterior tables. Costs are supplied positive numbers. |
 | eq:supp_delta_reset | Empirical definition | - | Difference of measured gains. |
+| A.3 | Compact-interval correction | rep5_leading_pairs Methods.CompactCSS.peak_expansion Methods.CompactCSS.corrected Methods.CompactCSS.counts Methods.CompactCSS.endpoint_test Methods.CompactCSS.peak_limit Methods.CompactCSS.refutation | Original estimate refuted on the five-site repetition code. Corrected estimate proved for arbitrary admissible CSS codes. |
 | A.6 | Finite-rate qualification | Methods.PairFloors.advantage_deriv Methods.PairFloors.below_single Methods.PairFloors.below_both | For K = 2, q = √p, a common randomized rule beats the literal per-record and combined boundary floors for all sufficiently small positive p. |
 | A.6 | Global absolute minimax excess | Methods.PairFloors.absolute_limit Methods.PairFloors.below_global Methods.PairFloors.strict_minimax | Exact leading coefficient 1/3 for all fixed K ≥ 2. The full-table optimum approaches it strictly from below along K = 2, q = √p. |
 | A.7 | Proportional plateau | Distance.Plateau.all_records Distance.Plateau.group_counts Distance.Plateau.proportional_plateau | All 64 records for c ≥ 1. The next row refines the 12 collisions. |
@@ -88,6 +89,8 @@ The second column gives the source location or interpretation. The third lists p
 | F.5 | Fractional tradeoff | Methods.AuditF.sorted_plan Methods.AuditF.crossing_value Methods.AuditF.best Methods.AuditF.realized Methods.AuditF.lower Methods.AuditF.sorted_optimal Methods.AuditF.sorted_exists Methods.AuditF.no_conflict Methods.AuditF.compress Methods.AuditF.grouped_optimal | Positive oracle risks, strict disagreements and arbitrary tied priorities. Grouped version assumes proportional margins. |
 
 ## Scope and open checks
+
+- In the [proof of Theorem 2, line 862](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/34331a371ab058a03533dc44b3c4fe2241761f93/main.tex#L862), the leading constant is too large. For distance five, both multiplicities are one and the threshold is 1/2. At ε = 0.1 and v = 0.9 the limiting maximum is 0.009, strictly below 0.0729. No fixed O(p) allowance closes this gap. With A and B the two multiplicities, use ε^m AB/(A+B) − Mp instead. This is eventually positive and suffices for the crossing proof.
 
 - In the three-site example of Proposition S1(iii), interpret the two absolute floors as leading coefficients. For every constant strictly below 1/6 for a single record or 1/3 for both, the corresponding multiple of p is an eventual absolute floor uniformly over all randomized rules. The literal per-record and global inequalities fail even arbitrarily close to zero. For the global absolute minimax excess the precise replacement is p/3 + o(p).
 - B.2 uses iid observed records, the two specified sources and positive model probabilities. Full empirical support and existence of a global maximizer hold with probability tending to one. Finite-difference efficiency estimates and the numerical optimizer are outside this proof.

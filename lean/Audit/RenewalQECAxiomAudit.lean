@@ -139,6 +139,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.combined_bayesRisk_le_union
 #print axioms RenewalQEC.combined_witness_leading_limit
 #print axioms RenewalQEC.theorem_S8_combined_relative_minimax
+#print axioms RenewalQEC.rep5_leading_pairs
 #print axioms RenewalQEC.rep5_quadratic_exact_invariance
 
 -- 10. Proposition S1 (prop:supp_linear_pairs): Linear-Rate Correlated Pair Geometric Trichotomy (SI Section A.6)
@@ -1691,3 +1692,15 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.AuditF.compress
 #print axioms RenewalQEC.Methods.AuditF.mean_const
 #print axioms RenewalQEC.Methods.AuditF.grouped_optimal
+
+-- Supplement A.3, MethodsCompact
+#print axioms RenewalQEC.Methods.CompactCSS.positive
+#print axioms RenewalQEC.Methods.CompactCSS.envelope
+#print axioms RenewalQEC.Methods.CompactCSS.peak_expansion
+#print axioms RenewalQEC.Methods.CompactCSS.corrected
+
+-- Supplement A.3, MethodsRep5
+#print axioms RenewalQEC.Methods.CompactCSS.counts
+#print axioms RenewalQEC.Methods.CompactCSS.endpoint_test
+#print axioms RenewalQEC.Methods.CompactCSS.peak_limit
+#print axioms RenewalQEC.Methods.CompactCSS.refutation

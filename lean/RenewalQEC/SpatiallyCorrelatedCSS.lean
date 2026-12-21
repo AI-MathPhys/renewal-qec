@@ -2902,16 +2902,10 @@ def rep5AdjLam (c₂ : ℝ) (s : Finset (Fin 5)) : ℝ :=
   else if s = {0, 1} ∨ s = {1, 2} ∨ s = {2, 3} ∨ s = {3, 4} then c₂
   else 0
 
-/-- **Theorem S8(iii) — Exact closed-form `Rep [[5,1,5]]` invariance under arbitrarily large
-symmetric quadratic adjacent pair rates `c₂ ≥ 0`**:
-`P_0(v; c₂) = (1 - v) ((1 - v)² + c₂)` and `P_{ℓ(Lbar)}(v; c₂) = v ((1 - v)² + c₂)`,
-keeping the exact crossing point `v_* = 1 / 2` completely invariant for ALL `c₂ ≥ 0`! -/
-theorem rep5_quadratic_exact_invariance (c₂ v : ℝ) :
-    P0_corr rep5CSSCode rep5WitnessPartition (rep5AdjLam c₂) v = (1 - v) * ((1 - v) ^ 2 + c₂) ∧
-    PL_corr rep5CSSCode rep5WitnessPartition (rep5AdjLam c₂) v = v * ((1 - v) ^ 2 + c₂) ∧
-    (0 ≤ c₂ → 0 < v → v < 1 →
-      (P0_corr rep5CSSCode rep5WitnessPartition (rep5AdjLam c₂) v <
-        PL_corr rep5CSSCode rep5WitnessPartition (rep5AdjLam c₂) v ↔ 1 / 2 < v)) := by
+/-- A.3 and A.6 use the same two singleton families of leading pairs. -/
+theorem rep5_leading_pairs :
+    leadBoundaryPairs rep5CSSCode rep5WitnessPartition rep5CSSCode.zeroClass = {({0, 1}, {2})} ∧
+    leadBoundaryPairs rep5CSSCode rep5WitnessPartition rep5CSSCode.barLClass = {({2, 3, 4}, {2})} := by
   -- Helper: on `rep5CSSCode`, `inKer s ↔ s = ∅ ∨ s = Finset.univ`
   have hker_iff : ∀ s : Finset (Fin 5), rep5CSSCode.inKer s ↔ s = ∅ ∨ s = Finset.univ := by
     intro s
@@ -2996,6 +2990,19 @@ theorem rep5_quadratic_exact_invariance (c₂ v : ℝ) :
         rw [CSSCode.barLClass, rep5CSSCode.classOf_eq_iff, hsd]
         change symmDiff (Finset.univ : Finset (Fin 5)) Finset.univ ∈ ({∅} : Finset (Finset (Fin 5)))
         decide
+  exact ⟨hlead0,hleadL⟩
+
+/-- **Theorem S8(iii) — Exact closed-form `Rep [[5,1,5]]` invariance under arbitrarily large
+symmetric quadratic adjacent pair rates `c₂ ≥ 0`**:
+`P_0(v; c₂) = (1 - v) ((1 - v)² + c₂)` and `P_{ℓ(Lbar)}(v; c₂) = v ((1 - v)² + c₂)`,
+keeping the exact crossing point `v_* = 1 / 2` completely invariant for ALL `c₂ ≥ 0`! -/
+theorem rep5_quadratic_exact_invariance (c₂ v : ℝ) :
+    P0_corr rep5CSSCode rep5WitnessPartition (rep5AdjLam c₂) v = (1 - v) * ((1 - v) ^ 2 + c₂) ∧
+    PL_corr rep5CSSCode rep5WitnessPartition (rep5AdjLam c₂) v = v * ((1 - v) ^ 2 + c₂) ∧
+    (0 ≤ c₂ → 0 < v → v < 1 →
+      (P0_corr rep5CSSCode rep5WitnessPartition (rep5AdjLam c₂) v <
+        PL_corr rep5CSSCode rep5WitnessPartition (rep5AdjLam c₂) v ↔ 1 / 2 < v)) := by
+  obtain ⟨hlead0,hleadL⟩ := rep5_leading_pairs
   have hP0 : P0_corr rep5CSSCode rep5WitnessPartition (rep5AdjLam c₂) v = (1 - v) * ((1 - v) ^ 2 + c₂) := by
     unfold P0_corr
     rw [hlead0, Finset.sum_singleton]
