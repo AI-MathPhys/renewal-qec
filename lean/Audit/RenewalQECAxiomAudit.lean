@@ -145,6 +145,9 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.prop_S4_pair_syndrome_ne_single
 #print axioms RenewalQEC.prop_S4_d_eff3_bayesRisk_le
 #print axioms RenewalQEC.prop_S4_distance_preserving_pairs
+#print axioms RenewalQEC.linearPairs_bayesRisk_linear
+#print axioms RenewalQEC.single_round_flip_floor
+#print axioms RenewalQEC.linearPairs_collapse_rate
 #print axioms RenewalQEC.prop_S4_distance_reducing_witness_collapse
 #print axioms RenewalQEC.prop_S4_distance_reducing_order_p_counterexample
 #print axioms RenewalQEC.rep3_linear_pair_counterexample_exact
