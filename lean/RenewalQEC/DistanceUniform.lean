@@ -76,15 +76,13 @@ theorem roomA : 16*p ≤ quietMass K p p := by unfold quietMass; nlinarith [G.ro
 theorem orderAB : quietMass K p p ≤ quietMass K p (3/4) := by
   unfold quietMass; nlinarith [G.small,G.hp]
 
-theorem geometric :
-    0 ≤ idealPenalty K m p ∧ idealPenalty K m p ≤ envelope m (9/10) := by
+theorem ratio_bound :
+    markedRho K p / (2*Real.sqrt (p*quietMass K p p)) ≤ 9/10 := by
   have hp := G.hp
   have ha := G.roomA
   have h1 : 2*p < quietMass K p p := by linarith
   have h2 : 2*p < quietMass K p (3/4) := h1.trans_le G.orderAB
   have hp' : p < 1 := by linarith [G.small]
-  have h := uniform_bound G.hk G.hd hp hp' (lt_min h1 h2)
-  rw [min_eq_left G.orderAB] at h
   let P := finiteLaw G.hk G.hd hp hp hp' h1
   let Q := finiteLaw G.hk G.hd hp (by norm_num : (0:ℝ)<3/4) (by norm_num) h2
   have hu : markedU p ≤ p := P.u_le Q (by change p*(1-p)+p*p = p; ring)
@@ -105,11 +103,19 @@ theorem geometric :
     have hw := mul_le_mul_of_nonneg_right (show p*(1-p) ≤ p by nlinarith)
       (show 0 ≤ quietMass K p (3/4) by linarith)
     nlinarith [mul_le_mul_of_nonneg_left hb hp.le]
-  refine ⟨h.1,h.2.1.trans (h.2.2.trans (envelope_mono m ?_ ?_))⟩
-  · unfold markedRho markedU; positivity
-  · rw [div_le_iff₀ (by positivity)]
-    unfold markedRho
-    linarith
+  rw [div_le_iff₀ (by positivity)]
+  unfold markedRho
+  linarith
+
+theorem geometric :
+    0 ≤ idealPenalty K m p ∧ idealPenalty K m p ≤ envelope m (9/10) := by
+  have hp := G.hp
+  have h1 : 2*p < quietMass K p p := by linarith [G.roomA]
+  have h := uniform_bound G.hk G.hd hp (by linarith [G.small])
+    (lt_min h1 (h1.trans_le G.orderAB))
+  rw [min_eq_left G.orderAB] at h
+  exact ⟨h.1,h.2.1.trans (h.2.2.trans (envelope_mono m
+    (by unfold markedRho markedU; positivity) G.ratio_bound))⟩
 
 end Regime
 

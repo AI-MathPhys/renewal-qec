@@ -669,6 +669,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Regime.small
 #print axioms RenewalQEC.Distance.Regime.roomA
 #print axioms RenewalQEC.Distance.Regime.orderAB
+#print axioms RenewalQEC.Distance.Regime.ratio_bound
 #print axioms RenewalQEC.Distance.Regime.geometric
 #print axioms RenewalQEC.Distance.uniform_convergence
 #print axioms RenewalQEC.Distance.joint_penalty
@@ -1295,3 +1296,22 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Plateau.scale_mix
 #print axioms RenewalQEC.Distance.Plateau.average_limit
 #print axioms RenewalQEC.Distance.Plateau.average_strict
+
+-- Supplement F, DistanceClassPenalty
+#print axioms RenewalQEC.Distance.Law.damage_symm
+#print axioms RenewalQEC.Distance.Law.mix_damage
+#print axioms RenewalQEC.Distance.Law.full_mass
+
+-- Supplement F, DistanceClassCharge
+#print axioms RenewalQEC.Distance.Law.winner_nn
+#print axioms RenewalQEC.Distance.Law.cost_nn
+#print axioms RenewalQEC.Distance.Law.cost_sum
+#print axioms RenewalQEC.Distance.Law.live_winner
+#print axioms RenewalQEC.Distance.Law.cost_disputed
+#print axioms RenewalQEC.Distance.Law.damage_sum
+
+-- Supplement F, DistanceClassUniform
+#print axioms RenewalQEC.Distance.Law.average_relative
+#print axioms RenewalQEC.Distance.average_bound
+#print axioms RenewalQEC.Distance.Regime.average_geometric
+#print axioms RenewalQEC.Distance.average_uniform

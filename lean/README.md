@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 162 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 165 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,11 +31,11 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 972 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 986 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
-The 69 Supplement F modules contain 464 audited declarations in `RenewalQEC.Distance`. Supplement A reuses this framework in ten plateau, collision and policy modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
+The 72 Supplement F modules contain 478 audited declarations in `RenewalQEC.Distance`. Supplement A reuses this framework in ten plateau, collision and policy modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
 
 ### Model and conventions
 
@@ -62,7 +62,7 @@ The S9 proof evaluates the Bayes risk of each nonnegative mixture using the full
 
 For S5, `Geometry` states the code properties explicitly. The measured blocks are disjoint, their endpoint statistics are observable, and the logical support admits a quiet history and a simultaneous interior pulse with the same observations and different labels. No independence between the support and the selected checks is required. `checkerboard_injective` checks the disjoint square coordinates. [DistanceSlopes](RenewalQEC/DistanceSlopes.lean) proves the first-order coefficient $3w/8$ of $-\log\eta$ at ideal readout. [DistancePatch](RenewalQEC/DistancePatch.lean) proves convergence with $\lfloor(d-1)/2\rfloor^2$ such checks if $dp/\log(1/p)$ diverges as $p$ decreases to zero.
 
-The F.2 proof uses a different common rule at disagreements. It compares the best individual history supporting each law's optimal decision. Each additional mistake then has an opposite-class witness of at least equal mass. Both rules agree on interior pairs and on histories with a quiet endpoint, so only pairs involving a double fault enter the marked sum. The bound concerns existence of a common decoder. It gives no runtime guarantee.
+F.2 now includes both constructions. The manuscript's equal-prior decoder maximizes the sum of the two class masses. [Class margins](RenewalQEC/DistanceClassPenalty.lean) and the [sum over opposite winning histories](RenewalQEC/DistanceClassCharge.lean) give the [finite inequalities and uniform convergence](RenewalQEC/DistanceClassUniform.lean) for that rule directly. The other construction compares the best individual history supporting each oracle decision at a disagreement. Both proofs use the same endpoint count. Neither establishes a runtime guarantee.
 
 The joint proof evaluates the two risks on the same full experiment. The interior losses cancel exactly. On the endpoint histories, the Markov decision is the XOR of two majorities. Weighting each history by two to the number of last-endpoint faults bounds the simultaneous-majority probability by $2(15/16)^m$ times the leading term whenever $h \ge 16p$. This avoids any fixed-rate approximation inside the joint limit.
 
@@ -175,14 +175,14 @@ lean/
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
 │   ├── Methods*.lean                       # A.6, B.2 and C.1–4
 │   ├── Sequential*.lean                    # S5–S8, Proposition S4, calibration and validation
-│   ├── Distance*.lean                      # 69 Supplement F modules and 11 for Supplement A
+│   ├── Distance*.lean                      # 72 Supplement F modules and 15 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 972 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 986 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 162 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 165 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

@@ -75,7 +75,7 @@ The second column gives the source location or interpretation. The third lists p
 | C.2 | Binary minimax program | Methods.LP.optimal Methods.LP.subset_bound Methods.LP.nonadditive | Both global oracle risks positive. |
 | E.1 | Microscopic parity | spitz_parity_inversion | Three independent binary mechanisms. |
 | F.2–3 | Logarithmic expansions | Distance.Expansion.log_coefficient Distance.Expansion.log_remainder Distance.Expansion.ratio_quadratic Distance.Expansion.ratio_remainder | The p^(3/2) coefficient for the negative log affinity is −w√(3w)/2. |
-| F.2 | Uniform repetition estimate | Distance.uniform_bound Distance.uniform_convergence Distance.joint_penalty | Same inequalities via a constructive alternative decoder. |
+| F.2 | Uniform repetition estimate | Distance.uniform_bound Distance.uniform_convergence Distance.joint_penalty Distance.Law.mix_damage Distance.Law.damage_sum Distance.average_bound Distance.average_uniform | Both inequalities hold for the manuscript’s equal-prior rule and hence for minimax. |
 | F.3 | Joint and iterated limits | Distance.joint_equivalent Distance.joint_crossover Distance.fixed_ratio Distance.low_first Distance.odd_distance_first | Positive rates tending to zero at arbitrary speed. |
 | F.4 | Explicit noisy test | Distance.Numerical.sampling_base Distance.Numerical.moment Distance.Numerical.moment_test Distance.Numerical.exponent_test | Exact real inequalities. |
 | A.7/F.5 | Mixture versus minimax | Distance.Plateau.average_limit Distance.Plateau.average_strict | For every fixed c ≥ 1, equal-prior worst-case relative excess tends to 5/18 and minimax excess to 10/71. |
