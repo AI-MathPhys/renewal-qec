@@ -479,6 +479,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.dual_upper
 
 -- Supplement F, DistanceReduction
+#print axioms RenewalQEC.Distance.dual_filter
 #print axioms RenewalQEC.Distance.dual_limit
 #print axioms RenewalQEC.Distance.scale_relative
 #print axioms RenewalQEC.Distance.coeff_pos
@@ -837,3 +838,41 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Plateau.individual
 #print axioms RenewalQEC.Distance.Plateau.charge
 #print axioms RenewalQEC.Distance.Plateau.proportional_plateau
+
+-- Supplement A, DistancePairModel
+#print axioms RenewalQEC.Distance.LinearPair.state_inj
+#print axioms RenewalQEC.Distance.LinearPair.single_rate
+#print axioms RenewalQEC.Distance.LinearPair.atomic_law
+#print axioms RenewalQEC.Distance.LinearPair.exhaustive
+#print axioms RenewalQEC.Distance.LinearPair.pair_empty
+#print axioms RenewalQEC.Distance.LinearPair.pair_single
+
+-- Supplement A, DistancePairLeading
+#print axioms RenewalQEC.Distance.LinearPair.factorized
+#print axioms RenewalQEC.Distance.LinearPair.amplitude_limit
+#print axioms RenewalQEC.Distance.LinearPair.read_limit
+#print axioms RenewalQEC.Distance.LinearPair.emission_limit
+#print axioms RenewalQEC.Distance.LinearPair.contribution
+#print axioms RenewalQEC.Distance.LinearPair.leading
+
+-- Supplement A, DistancePairSupport
+#print axioms RenewalQEC.Distance.LinearPair.regular_choice
+#print axioms RenewalQEC.Distance.LinearPair.distinct
+#print axioms RenewalQEC.Distance.LinearPair.selected_record
+#print axioms RenewalQEC.Distance.LinearPair.one_fault
+#print axioms RenewalQEC.Distance.LinearPair.competitor
+#print axioms RenewalQEC.Distance.LinearPair.conflict_sum
+#print axioms RenewalQEC.Distance.LinearPair.other_sum
+
+-- Supplement A, DistancePairRisk
+#print axioms RenewalQEC.Distance.LinearPair.table_nn
+#print axioms RenewalQEC.Distance.LinearPair.mix_nn
+#print axioms RenewalQEC.Distance.LinearPair.mix_entry
+#print axioms RenewalQEC.Distance.LinearPair.loss_sum
+#print axioms RenewalQEC.Distance.LinearPair.mixture_risk
+
+-- Supplement A, DistancePairLimit
+#print axioms RenewalQEC.Distance.LinearPair.individual
+#print axioms RenewalQEC.Distance.LinearPair.charge
+#print axioms RenewalQEC.Distance.LinearPair.bayes_limits
+#print axioms RenewalQEC.Distance.LinearPair.pair_limit

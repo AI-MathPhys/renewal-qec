@@ -9,14 +9,14 @@ variable {K n : ℕ}
 
 variable {Y : Type} [Fintype Y]
 
-theorem dual_limit (A B : ℝ → Y → Bool → ℝ) {a b h s : ℝ}
+theorem dual_filter {ι : Type} {l : Filter ι} (A B : ι → Y → Bool → ℝ) {a b h s : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hs : 0 < s)
-    (hA : Tendsto (fun p => bayesRisk (A p)) (𝓝[>] 0) (𝓝 a))
-    (hB : Tendsto (fun p => bayesRisk (B p)) (𝓝[>] 0) (𝓝 b))
-    (hh : Tendsto (fun p => surcharge (A p) (B p) s 1) (𝓝[>] 0) (𝓝 h))
-    (hu : Tendsto (fun p => surcharge (A p) (B p) (2*s) 1) (𝓝[>] 0) (𝓝 h))
-    (hv : Tendsto (fun p => surcharge (A p) (B p) s 2) (𝓝[>] 0) (𝓝 h)) :
-    Tendsto (fun p => minimax (A p) (B p)) (𝓝[>] 0) (𝓝 (h/(s*a+b))) := by
+    (hA : Tendsto (fun p => bayesRisk (A p)) l (𝓝 a))
+    (hB : Tendsto (fun p => bayesRisk (B p)) l (𝓝 b))
+    (hh : Tendsto (fun p => surcharge (A p) (B p) s 1) l (𝓝 h))
+    (hu : Tendsto (fun p => surcharge (A p) (B p) (2*s) 1) l (𝓝 h))
+    (hv : Tendsto (fun p => surcharge (A p) (B p) s 2) l (𝓝 h)) :
+    Tendsto (fun p => minimax (A p) (B p)) l (𝓝 (h/(s*a+b))) := by
   let t := s*a/(s*a+b)
   have ht : 0 ≤ t := by unfold t; positivity
   have ht' : t ≤ 1 := (div_le_one (by positivity)).mpr (by linarith)
@@ -38,6 +38,16 @@ theorem dual_limit (A B : ℝ → Y → Bool → ℝ) {a b h s : ℝ}
     exact dual_lower _ _ hs hx hy
   · filter_upwards [hA.eventually (lt_mem_nhds ha),hB.eventually (lt_mem_nhds hb)] with p hx hy
     exact dual_upper _ _ hs ht ht' hx hy
+
+theorem dual_limit (A B : ℝ → Y → Bool → ℝ) {a b h s : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hs : 0 < s)
+    (hA : Tendsto (fun p => bayesRisk (A p)) (𝓝[>] 0) (𝓝 a))
+    (hB : Tendsto (fun p => bayesRisk (B p)) (𝓝[>] 0) (𝓝 b))
+    (hh : Tendsto (fun p => surcharge (A p) (B p) s 1) (𝓝[>] 0) (𝓝 h))
+    (hu : Tendsto (fun p => surcharge (A p) (B p) (2*s) 1) (𝓝[>] 0) (𝓝 h))
+    (hv : Tendsto (fun p => surcharge (A p) (B p) s 2) (𝓝[>] 0) (𝓝 h)) :
+    Tendsto (fun p => minimax (A p) (B p)) (𝓝[>] 0) (𝓝 (h/(s*a+b))) :=
+  dual_filter A B ha hb hs hA hB hh hu hv
 
 theorem scale_relative (A B : Y → Bool → ℝ) {c : ℝ} (hc : 0 < c) :
     minimax (fun y l => A y l / c) (fun y l => B y l / c) = minimax A B := by

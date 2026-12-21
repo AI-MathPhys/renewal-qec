@@ -107,6 +107,12 @@ import RenewalQEC.DistancePlateauLimits
 import RenewalQEC.DistancePlateauRows
 import RenewalQEC.DistancePlateau
 
+import RenewalQEC.DistancePairModel
+import RenewalQEC.DistancePairLeading
+import RenewalQEC.DistancePairSupport
+import RenewalQEC.DistancePairRisk
+import RenewalQEC.DistancePairLimit
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 
