@@ -28,6 +28,11 @@
   "version": "2.0.0",
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25506464",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://github.com/AI-MathPhys/renewal-qec",
       "relation": "isSupplementedBy",
       "resource_type": "software"

@@ -67,6 +67,7 @@ renewal-qec = "renewal_qec.cli:main"
 [project.urls]
 Homepage = "https://github.com/AI-MathPhys/renewal-qec"
 Repository = "https://github.com/AI-MathPhys/renewal-qec"
+Preprint = "https://doi.org/10.5281/zenodo.25506464"
 Dataset = "https://doi.org/10.5281/zenodo.25070104"
 Issues = "https://github.com/AI-MathPhys/renewal-qec/issues"
 

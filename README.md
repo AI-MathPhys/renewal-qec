@@ -1,7 +1,8 @@
 # Renewal Quantum Error Correction
 
 [![PyPI](https://img.shields.io/pypi/v/renewal-qec.svg)](https://pypi.org/project/renewal-qec/)
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070104.svg)](https://doi.org/10.5281/zenodo.25070104)
+[![Zenodo preprint](https://img.shields.io/badge/Zenodo-Preprint-1B365D.svg)](https://doi.org/10.5281/zenodo.25506464)
+[![Zenodo data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070104.svg)](https://doi.org/10.5281/zenodo.25070104)
 [![Lean 4](https://img.shields.io/badge/Lean_4-Formalized-blueviolet.svg)](https://github.com/AI-MathPhys/renewal-qec/tree/main/lean)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/AI-MathPhys/renewal-qec/blob/main/LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/AI-MathPhys/renewal-qec/blob/main/pyproject.toml)
@@ -23,7 +24,7 @@ The repository provides exact rational verification of analytical results, machi
 
 > **Accompanying Paper, Formalization & Archival Data**  
 > **Temporal fault memory and the limits of local noise calibration in quantum error correction** — Aurélien Pélissier (repository revision)
-> [Manuscript PDF](https://github.com/AI-MathPhys/renewal-qec/blob/main/manuscript/renewal_qec_manuscript.pdf) · [Reproducibility Map](https://github.com/AI-MathPhys/renewal-qec/blob/main/REPRODUCIBILITY.md) · [Lean 4 Proofs (`lean/`)](https://github.com/AI-MathPhys/renewal-qec/tree/main/lean) · [Zenodo Data Archive (`10.5281/zenodo.25070104`)](https://doi.org/10.5281/zenodo.25070104) · [PyPI Package](https://pypi.org/project/renewal-qec/)
+> [Read the preprint on Zenodo](https://doi.org/10.5281/zenodo.25506464) · [Manuscript PDF](https://github.com/AI-MathPhys/renewal-qec/blob/main/manuscript/renewal_qec_manuscript.pdf) · [Reproducibility Map](https://github.com/AI-MathPhys/renewal-qec/blob/main/REPRODUCIBILITY.md) · [Lean 4 Proofs (`lean/`)](https://github.com/AI-MathPhys/renewal-qec/tree/main/lean) · [Zenodo Data Archive (`10.5281/zenodo.25070104`)](https://doi.org/10.5281/zenodo.25070104) · [PyPI Package](https://pypi.org/project/renewal-qec/)
 
 ---
 
@@ -177,11 +178,14 @@ renewal-qec/
 Released under the [MIT License](LICENSE). Machine-readable citation metadata is in [`CITATION.cff`](CITATION.cff).
 
 ```bibtex
-@article{pelissier2026renewalqec,
+@misc{pelissier2026renewalqec,
   title   = {Temporal fault memory and the limits of local noise calibration in quantum error correction},
   author  = {P{\'e}lissier, Aur{\'e}lien},
   year    = {2026},
-  url     = {https://github.com/AI-MathPhys/renewal-qec}
+  publisher = {Zenodo},
+  note    = {Preprint},
+  doi     = {10.5281/zenodo.25506464},
+  url     = {https://doi.org/10.5281/zenodo.25506464}
 }
 
 @dataset{pelissier2026renewalqec_data,

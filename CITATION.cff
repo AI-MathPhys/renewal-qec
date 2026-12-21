@@ -29,6 +29,10 @@ keywords:
   - Lean 4 formalization
 preferred-citation:
   type: article
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25506464"
+  url: "https://doi.org/10.5281/zenodo.25506464"
   title: "Temporal fault memory and the limits of local noise calibration in quantum error correction"
   authors:
     - family-names: "Pélissier"
