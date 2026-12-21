@@ -1253,3 +1253,17 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.half_mass
 #print axioms RenewalQEC.Methods.Fit.Shots.constrained
 #print axioms RenewalQEC.Methods.Fit.Shots.boundary_mle
+
+-- Supplement B.2, MethodsResidual
+#print axioms RenewalQEC.Methods.Fit.interior_score
+#print axioms RenewalQEC.Methods.Fit.slope_path
+#print axioms RenewalQEC.Methods.Fit.residual_path
+
+-- Supplement B.2, MethodsActive
+#print axioms RenewalQEC.Methods.Fit.uniform_score
+#print axioms RenewalQEC.Methods.Fit.local_side
+#print axioms RenewalQEC.Methods.Fit.sign_control
+
+-- Supplement B.2, MethodsHits
+#print axioms RenewalQEC.Methods.Fit.Shots.sign_approx
+#print axioms RenewalQEC.Methods.Fit.Shots.hit_limit
