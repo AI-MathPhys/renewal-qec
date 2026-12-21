@@ -339,7 +339,7 @@ def exact_64bin_probs(
 ) -> np.ndarray:
     """Exact 64-bin probability distribution over 3-round observed noisy syndromes ``(L1,R1,L2,R2,L3,R3)``.
 
-    Matches Theorem S1 (noisy intermediate rounds 1-2 with ideal terminal round 3 by default,
+    Matches the C.2 likelihood model (noisy intermediate rounds 1-2 with ideal terminal round 3 by default,
     or independent readout noise on all 3 rounds when ``all_three_noisy=True``).
     """
     w = _three_round_word_weights(p, r1, r2)

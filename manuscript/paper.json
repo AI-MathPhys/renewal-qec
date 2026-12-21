@@ -1,0 +1,636 @@
+{
+  "latex_commit": "716ae6d742ca446e3d4888a2927dcb7ea997f3ab",
+  "labels": {
+    "fig:witness": {
+      "number": "1",
+      "page": 3
+    },
+    "eq:rev_three_round_witness_weights": {
+      "number": "1",
+      "page": 3
+    },
+    "thm:general_d": {
+      "number": "1",
+      "page": 4
+    },
+    "eq:horizon_k_minimax": {
+      "number": "2",
+      "page": 4
+    },
+    "thm:css_universal": {
+      "number": "2",
+      "page": 4
+    },
+    "eq:css_threshold": {
+      "number": "3",
+      "page": 4
+    },
+    "fig:general_theory": {
+      "number": "2",
+      "page": 5
+    },
+    "eq:css_relative_risk_main": {
+      "number": "4",
+      "page": 5
+    },
+    "eq:main_joint_noise_scaling": {
+      "number": "5",
+      "page": 6
+    },
+    "thm:distance_separation": {
+      "number": "3",
+      "page": 7
+    },
+    "eq:rev_truncation_regret": {
+      "number": "6",
+      "page": 8
+    },
+    "fig:memory_hierarchy": {
+      "number": "3",
+      "page": 9
+    },
+    "fig:scaling_phase": {
+      "number": "4",
+      "page": 10
+    },
+    "eq:main_decision_regret": {
+      "number": "7",
+      "page": 11
+    },
+    "eq:main_stop": {
+      "number": "8",
+      "page": 11
+    },
+    "eq:main_cost_bound": {
+      "number": "9",
+      "page": 11
+    },
+    "fig:decision_calibration": {
+      "number": "5",
+      "page": 13
+    },
+    "fig:hardware": {
+      "number": "6",
+      "page": 15
+    },
+    "tab:experimental_data_sources": {
+      "number": "1",
+      "page": 21
+    },
+    "lem:common_minimax": {
+      "number": "S1",
+      "page": 27
+    },
+    "eq:common_minimax": {
+      "number": "S1",
+      "page": 28
+    },
+    "cor:minimax_regret": {
+      "number": "S1",
+      "page": 28
+    },
+    "eq:minimax_floor": {
+      "number": "S2",
+      "page": 28
+    },
+    "thm:switch": {
+      "number": "S1",
+      "page": 28
+    },
+    "eq:cubic_switch": {
+      "number": "S3",
+      "page": 28
+    },
+    "fig:supp_recurrence_switching": {
+      "number": "S1",
+      "page": 29
+    },
+    "cor:css_relative_risk": {
+      "number": "S2",
+      "page": 34
+    },
+    "eq:css_absolute_risk": {
+      "number": "S14",
+      "page": 34
+    },
+    "eq:css_relative_risk_bound": {
+      "number": "S15",
+      "page": 34
+    },
+    "eq:common_terminal_risk": {
+      "number": "S16",
+      "page": 34
+    },
+    "eq:supp_phenom_syndrome": {
+      "number": "S17",
+      "page": 35
+    },
+    "eq:supp_noisy_witness_rec": {
+      "number": "S18",
+      "page": 35
+    },
+    "eq:supp_mu_min": {
+      "number": "S19",
+      "page": 35
+    },
+    "eq:supp_Q_ro": {
+      "number": "S20",
+      "page": 35
+    },
+    "thm:supp_noisy_css": {
+      "number": "S2",
+      "page": 35
+    },
+    "eq:supp_kappa_subcrit": {
+      "number": "S21",
+      "page": 36
+    },
+    "eq:supp_noisy_leading": {
+      "number": "S22",
+      "page": 36
+    },
+    "eq:supp_noisy_rel_minimax": {
+      "number": "S23",
+      "page": 36
+    },
+    "eq:supp_term_bayes_ub": {
+      "number": "S24",
+      "page": 37
+    },
+    "cor:supp_joint_scaling_dichotomy": {
+      "number": "S3",
+      "page": 37
+    },
+    "eq:supp_fixed_q_zero": {
+      "number": "S25",
+      "page": 37
+    },
+    "thm:supp_terminal_readout": {
+      "number": "S3",
+      "page": 38
+    },
+    "eq:supp_term_witness_rec": {
+      "number": "S26",
+      "page": 38
+    },
+    "eq:supp_term_leading": {
+      "number": "S27",
+      "page": 38
+    },
+    "eq:supp_term_boundary_signs": {
+      "number": "S28",
+      "page": 38
+    },
+    "eq:supp_term_data_bayes_ub": {
+      "number": "S29",
+      "page": 38
+    },
+    "eq:supp_term_data_rel_minimax": {
+      "number": "S30",
+      "page": 39
+    },
+    "eq:supp_bg_superposition": {
+      "number": "S31",
+      "page": 39
+    },
+    "eq:supp_bg_critical": {
+      "number": "S32",
+      "page": 39
+    },
+    "eq:supp_corr_polys": {
+      "number": "S33",
+      "page": 40
+    },
+    "thm:supp_spatial_corr": {
+      "number": "S4",
+      "page": 40
+    },
+    "eq:supp_deadtime_exclusivity": {
+      "number": "S34",
+      "page": 40
+    },
+    "eq:supp_corr_limits": {
+      "number": "S35",
+      "page": 40
+    },
+    "eq:supp_rep5_quad_invariance": {
+      "number": "S36",
+      "page": 41
+    },
+    "prop:supp_linear_pairs": {
+      "number": "S1",
+      "page": 42
+    },
+    "eq:supp_linear_pair_window": {
+      "number": "S37",
+      "page": 42
+    },
+    "eq:supp_linear_pair_order_p": {
+      "number": "S38",
+      "page": 42
+    },
+    "eq:supp_linear_pair_rel_minimax": {
+      "number": "S39",
+      "page": 42
+    },
+    "fig:supp_css_verification": {
+      "number": "S2",
+      "page": 46
+    },
+    "tab:supp_multilogical_css": {
+      "number": "S1",
+      "page": 47
+    },
+    "fig:supp_noisy_correlated": {
+      "number": "S3",
+      "page": 49
+    },
+    "fig:supp_circuit_spatial": {
+      "number": "S4",
+      "page": 51
+    },
+    "thm:distance_count": {
+      "number": "S5",
+      "page": 53
+    },
+    "prop:distance_css": {
+      "number": "S2",
+      "page": 54
+    },
+    "thm:distance_exponent": {
+      "number": "S6",
+      "page": 55
+    },
+    "thm:noisy_compare": {
+      "number": "S7",
+      "page": 57
+    },
+    "thm:noisy_gap": {
+      "number": "S8",
+      "page": 57
+    },
+    "tab:distance_policies": {
+      "number": "S2",
+      "page": 59
+    },
+    "eq:parity_moments": {
+      "number": "S40",
+      "page": 61
+    },
+    "eq:moment_inversion": {
+      "number": "S41",
+      "page": 61
+    },
+    "prop:identification": {
+      "number": "S3",
+      "page": 61
+    },
+    "eq:supp_inclusion_exclusion": {
+      "number": "S42",
+      "page": 61
+    },
+    "prop:noisy_readout": {
+      "number": "S4",
+      "page": 61
+    },
+    "eq:noisy_cancellation": {
+      "number": "S43",
+      "page": 62
+    },
+    "eq:supp_renewal_cone": {
+      "number": "S44",
+      "page": 62
+    },
+    "tab:supp_calibration_ladder": {
+      "number": "S3",
+      "page": 63
+    },
+    "fig:supp_calibration_reliability": {
+      "number": "S5",
+      "page": 64
+    },
+    "thm:supp_interval": {
+      "number": "S9",
+      "page": 65
+    },
+    "thm:supp_sequential_cert": {
+      "number": "S10",
+      "page": 65
+    },
+    "eq:supp_eprocess": {
+      "number": "S45",
+      "page": 65
+    },
+    "eq:supp_conf_set": {
+      "number": "S46",
+      "page": 66
+    },
+    "eq:supp_risk_bound": {
+      "number": "S47",
+      "page": 66
+    },
+    "thm:supp_cost_lb": {
+      "number": "S11",
+      "page": 67
+    },
+    "eq:supp_cost_lb": {
+      "number": "S48",
+      "page": 67
+    },
+    "thm:supp_uncertain_risk": {
+      "number": "S12",
+      "page": 67
+    },
+    "eq:supp_uncertain_risk_bound": {
+      "number": "S49",
+      "page": 67
+    },
+    "eq:supp_alpha_total": {
+      "number": "S50",
+      "page": 68
+    },
+    "prop:supp_ref_guard": {
+      "number": "S5",
+      "page": 68
+    },
+    "eq:supp_ref_disagreement": {
+      "number": "S51",
+      "page": 68
+    },
+    "eq:supp_posterior_decoder": {
+      "number": "S52",
+      "page": 71
+    },
+    "eq:supp_expected_regret": {
+      "number": "S53",
+      "page": 72
+    },
+    "eq:supp_cost_model": {
+      "number": "S54",
+      "page": 72
+    },
+    "eq:supp_acquisition": {
+      "number": "S55",
+      "page": 72
+    },
+    "tab:supp_exact_bayes": {
+      "number": "S4",
+      "page": 77
+    },
+    "tab:supp_memory_hierarchy": {
+      "number": "S5",
+      "page": 78
+    },
+    "tab:memory_hierarchy": {
+      "number": "S5",
+      "page": 78
+    },
+    "tab:supp_fss": {
+      "number": "S6",
+      "page": 79
+    },
+    "fig:supp_threshold_robustness": {
+      "number": "S6",
+      "page": 80
+    },
+    "fig:supp_all4_layouts": {
+      "number": "S7",
+      "page": 81
+    },
+    "fig:supp_matched_replay": {
+      "number": "S8",
+      "page": 83
+    },
+    "tab:supp_adaptive_rep": {
+      "number": "S7",
+      "page": 85
+    },
+    "tab:supp_adaptive_surface": {
+      "number": "S8",
+      "page": 86
+    },
+    "tab:supp_kl_bounds": {
+      "number": "S9",
+      "page": 87
+    },
+    "tab:supp_risk_matrix": {
+      "number": "S10",
+      "page": 87
+    },
+    "tab:supp_robust_and_bounds": {
+      "number": "S11",
+      "page": 88
+    },
+    "fig:supp_adaptive_robustness": {
+      "number": "S9",
+      "page": 89
+    },
+    "fig:supp_robust_and_bounds": {
+      "number": "S10",
+      "page": 90
+    },
+    "tab:supp_xhw_nested": {
+      "number": "S12",
+      "page": 93
+    },
+    "eq:supp_delta_reset": {
+      "number": "S56",
+      "page": 94
+    },
+    "tab:supp_rigetti_mechanisms": {
+      "number": "S13",
+      "page": 95
+    },
+    "tab:supp_hw_readout_geometry": {
+      "number": "S14",
+      "page": 96
+    },
+    "fig:supp_hw_readout_geometry": {
+      "number": "S11",
+      "page": 97
+    },
+    "tab:supp_hardware_summary": {
+      "number": "S15",
+      "page": 99
+    },
+    "tab:hardware_summary": {
+      "number": "S15",
+      "page": 99
+    },
+    "fig:supp_google_hardware": {
+      "number": "S12",
+      "page": 101
+    },
+    "fig:supp_cross_hardware": {
+      "number": "S13",
+      "page": 102
+    }
+  },
+  "figures": {
+    "fig:witness": {
+      "file": "figures/fig1_witness.pdf",
+      "uses": 1
+    },
+    "fig:general_theory": {
+      "file": "figures/fig2_general_theory.pdf",
+      "uses": 1
+    },
+    "fig:memory_hierarchy": {
+      "file": "figures/fig3_memory_hierarchy.pdf",
+      "uses": 1
+    },
+    "fig:scaling_phase": {
+      "file": "figures/fig4_scaling_phase_diagram.pdf",
+      "uses": 1
+    },
+    "fig:decision_calibration": {
+      "file": "figures/fig5_decision_calibration.pdf",
+      "uses": 1
+    },
+    "fig:hardware": {
+      "file": "figures/fig6_experimental_hardware.pdf",
+      "uses": 1
+    },
+    "fig:supp_recurrence_switching": {
+      "file": "figures/figS1_recurrence_switching.pdf",
+      "uses": 1
+    },
+    "fig:supp_css_verification": {
+      "file": "figures/figS2_css_verification.pdf",
+      "uses": 1
+    },
+    "fig:supp_noisy_correlated": {
+      "file": "figures/figS14_noisy_and_correlated_theory.pdf",
+      "uses": 1
+    },
+    "fig:supp_circuit_spatial": {
+      "file": "figures/figS15_circuit_and_spatial_transition.pdf",
+      "uses": 1
+    },
+    "fig:supp_calibration_reliability": {
+      "file": "figures/figS3_calibration_reliability.pdf",
+      "uses": 1
+    },
+    "fig:supp_threshold_robustness": {
+      "file": "figures/figS4_threshold_robustness.pdf",
+      "uses": 1
+    },
+    "fig:supp_all4_layouts": {
+      "file": "figures/figS5_geometry_and_suppression.pdf",
+      "uses": 1
+    },
+    "fig:supp_matched_replay": {
+      "file": "figures/figS6_matched_memory_models.pdf",
+      "uses": 1
+    },
+    "fig:supp_adaptive_robustness": {
+      "file": "figures/figS9_calibration_reliability_and_robustness.pdf",
+      "uses": 1
+    },
+    "fig:supp_robust_and_bounds": {
+      "file": "figures/figS10_calibration_cost_and_risk_bounds.pdf",
+      "uses": 1
+    },
+    "fig:supp_hw_readout_geometry": {
+      "file": "figures/figS16_hardware_readout_and_geometry.pdf",
+      "uses": 1
+    },
+    "fig:supp_google_hardware": {
+      "file": "figures/fig5_hardware_transfer.pdf",
+      "uses": 1
+    },
+    "fig:supp_cross_hardware": {
+      "file": "figures/figS11_cross_hardware_characterization.pdf",
+      "uses": 1
+    }
+  },
+  "tables": {
+    "tab:experimental_data_sources": "manuscript/tables/table_1.tex",
+    "tab:supp_multilogical_css": "manuscript/tables/table_S1.tex",
+    "tab:distance_policies": "manuscript/tables/table_S2.tex",
+    "tab:supp_calibration_ladder": "manuscript/tables/table_S3.tex",
+    "tab:supp_exact_bayes": "manuscript/tables/table_S4.tex",
+    "tab:supp_memory_hierarchy": "manuscript/tables/table_S5.tex",
+    "tab:supp_fss": "manuscript/tables/table_S6.tex",
+    "tab:supp_adaptive_rep": "manuscript/tables/table_S7.tex",
+    "tab:supp_adaptive_surface": "manuscript/tables/table_S8.tex",
+    "tab:supp_kl_bounds": "manuscript/tables/table_S9.tex",
+    "tab:supp_risk_matrix": "manuscript/tables/table_S10.tex",
+    "tab:supp_robust_and_bounds": "manuscript/tables/table_S11.tex",
+    "tab:supp_xhw_nested": "manuscript/tables/table_S12.tex",
+    "tab:supp_rigetti_mechanisms": "manuscript/tables/table_S13.tex",
+    "tab:supp_hw_readout_geometry": "manuscript/tables/table_S14.tex",
+    "tab:supp_hardware_summary": "manuscript/tables/table_S15.tex"
+  },
+  "sha256": {
+    "manuscript/renewal_qec_manuscript.pdf": "2d563bdcedb28e5f952e56940580e1c01e83c8acc1a81908d02b296b9076984f",
+    "figures/fig1_witness.pdf": "9cbfe5baf465e5029eaaa07bc51328f4b5199939804ae2d10bcc67ca998aaef1",
+    "figures/fig2_general_theory.pdf": "15ee39400a6047f3a66979b027b9bc400b5c1729bea17c6f52c22eff65bb9f4f",
+    "figures/fig3_memory_hierarchy.pdf": "090dc51d6b568ed054c36fa8322bd2de70b695054555705cfdab54f3e1dd637e",
+    "figures/fig4_scaling_phase_diagram.pdf": "5422f0954cbca015404026cee37ed3803c5e7c78fa547609cd20a4041723524b",
+    "figures/fig5_decision_calibration.pdf": "b635745760f3c0c84487d8c5d1bb4d5916ab89081c596859993774ecc420ab40",
+    "figures/fig6_experimental_hardware.pdf": "c0297f1b8eef5512cd4a90f4d2f4bb5a33aeaf36107d6cc5ab6dd1c22cc8fe89",
+    "figures/figS1_recurrence_switching.pdf": "bcf5e0cc682b42b87adf147c17febeca6d0e86c1d527ed129081830861135294",
+    "figures/figS2_css_verification.pdf": "afa0ee410cd17cad277e126ebb795637dbf5042c96d9fd0998f15c64504ffe64",
+    "figures/figS14_noisy_and_correlated_theory.pdf": "58e3def0e7eb2ec4313f143c8781a2c7fd1c194f9bff3e72cc8dbec063421d75",
+    "figures/figS15_circuit_and_spatial_transition.pdf": "3a1a3a37ab28dcf3ecd1b581fb7e3c48237637118a0adb273d8d19d3826e40f3",
+    "figures/figS3_calibration_reliability.pdf": "4f50446b955027d3040e5fc28d3d8dac09684906400a7d1b9a0efbcd8c5ff51c",
+    "figures/figS4_threshold_robustness.pdf": "46f779ace24289f70960dd3017c9bc3614c7fd251b3d32c61885b2b8bd13eaf3",
+    "figures/figS5_geometry_and_suppression.pdf": "35cf6c1108e8c54fd674f56038ce6ccbd020bab724ff52f8ff990d30b5c3013f",
+    "figures/figS6_matched_memory_models.pdf": "b02bfc2d3c0518150a23aee2edf135354045e2b25ae13f7f50b160961f99c58e",
+    "figures/figS9_calibration_reliability_and_robustness.pdf": "ba2860bed2909a50d733e45fb1395b64d0eafbf2aebec512fcb0ba2a56ec4a3c",
+    "figures/figS10_calibration_cost_and_risk_bounds.pdf": "4966fceb83049545b0b7cd5812f6a4c93f5b9b1345e6aaa2a1e97cbc7bedba95",
+    "figures/figS16_hardware_readout_and_geometry.pdf": "94b79b12c49e6963ff43a807e4e445ae449c7133316fc931a8943e9305c8bc8a",
+    "figures/fig5_hardware_transfer.pdf": "cecef05dd9bba6402f7b47040c57b3487e07953ef7916ee0a488e68750c442da",
+    "figures/figS11_cross_hardware_characterization.pdf": "4292b4b26ff426a87c312d13936d73e316bf3103bc810c29b0ba7f2da78cbc83",
+    "manuscript/tables/table_1.tex": "8036e46c851c5c00e56fa8ed647f69cc2862289885222394921d0dc16ac4aba3",
+    "manuscript/tables/table_S1.tex": "ebbafd2b4b099084dd1d7527b28fc101aea659401c20019eb8e299b42dcfb8e4",
+    "manuscript/tables/table_S2.tex": "e69d7efc3ae3ee390cef70be5497b2f5fd03a359495302be3b103da61fa8c9a6",
+    "manuscript/tables/table_S3.tex": "1e1e2b28832068d51dd8daaf0c7efc33fcb7592d402c81741685d474b07d7ced",
+    "manuscript/tables/table_S4.tex": "eaa938e6e22ab6ebe42864884e215aefe27255806ae2491443452b295c266a3c",
+    "manuscript/tables/table_S5.tex": "1f8c3098bbe4b705bbae85b44e30aa4a88134b7548acbc71075dd75ec7a829e2",
+    "manuscript/tables/table_S6.tex": "ef6d6ac1b433fccbf475f590dc48209f8cab5920163bc872394f28ee77734651",
+    "manuscript/tables/table_S7.tex": "770610d58ead77b3ebbe1ab093db763f24dd7552523a106b778d1201e8b17033",
+    "manuscript/tables/table_S8.tex": "661c8bbbb5225596469763c09ce0c3c056be8603e2816b04770da9eae96f65d4",
+    "manuscript/tables/table_S9.tex": "d374be9b02fcad888700aadf18954e5788d5d7f8fc42c03891cdd02b09bb6c14",
+    "manuscript/tables/table_S10.tex": "b05f21224581e43d6d2be76bc7c2f7d98f44e40d5eb227bcd04859c1f9467cb0",
+    "manuscript/tables/table_S11.tex": "96d161f371007cdb30f644d908b3ad28855b672f073f99405b14d143d5fee94b",
+    "manuscript/tables/table_S12.tex": "fcde2c6f0979334b378708d43975ac76b7322277d0f7337791381a3b3e023629",
+    "manuscript/tables/table_S13.tex": "a0d25ddadbe8cb718d7da2decd8c26b105368393f16c28a8e22716c2db3be7ce",
+    "manuscript/tables/table_S14.tex": "e6b6115b04ff07c6bf7fcb7ba542137ee70e94bc3bb9b47012c8b30cfc7bc5f7",
+    "manuscript/tables/table_S15.tex": "784960b46fda3f1c2152d273e174027509b1bd6f03bb8fb728dd4711369c2569",
+    "results/adaptive_hardware.json": "14ef7a6f12cfb1ba0357e9ab605f9cad6f3506c073c8597c8a89f1021ef6ffad",
+    "results/adaptive_repetition.json": "bfad60f5c97db3adf9cd815024d83551759b8f5f002ccae56ea89470bba59c7d",
+    "results/adaptive_robustness.json": "076379f7444d375a8b7f1795bc44355685edd5b90902ae893a5c774bcbc8f635",
+    "results/adaptive_surface_code.json": "ec21a03b89f0d31c4eb176c0cd56a200c459f6dda17efddd98aeb6d61d832fb3",
+    "results/circuit_level_robustness.json": "863b408b26e3ca8be350eefe29699c089ed065c9e6c5e0859bb5e176e774bbf4",
+    "results/conditional_hardware_prediction.json": "9983c2efbb9d25f076b81596a0238c6b280e9b472348026bf0336c7ee36fb716",
+    "results/cross_hardware_validation.json": "6e6fe36347c413e9b4a0c6b6c6f92beea3082520a69b19f5bb4b6c5b2a6c08e2",
+    "results/distance_readout.json": "4f86825e1a111718be0c79bc326d9fe10e27a669dd7e6d0dc11f0528aa26928b",
+    "results/exact_bayes_d3_validation.json": "381768efad8e5f877095f9f99c9f2002892b38d9abdd0b04a9dbe24ee97bc0ad",
+    "results/exact_theory_verification.json": "3e569e58ed482e16946d150e6afdcb7b6c3775bc6d168c9a3a247791f4bdde3b",
+    "results/expanded_replay_summary.json": "6009a2e12b23c58b2c78088f182efd71865a6bd70fcb2de60b7c067182b9804b",
+    "results/extended_hardware_summary.json": "dffe315052dc49beb73064427bdeb1b6c06e928bc77bfa8f6d440dc3691ce727",
+    "results/extended_theory_summary.json": "595c0f53d961700a0a3b20e5fd02c219034816d03660445fe8f230425e733698",
+    "results/general_theory_and_calibration.json": "d20aaa15132a81e36036dc727c551bf62a2e6e5f8a4b56359463c1aae1da967e",
+    "results/hardware_geometry_selection.json": "178ec49beb5b362af47e3f0d84b98332ae08c8364b5ec71634a21821ec1991ef",
+    "results/hardware_joint_temporal.json": "0a1d3b54c6418e80decd712e3133902fd56837747af667b3031e6ba5ccec1890",
+    "results/hardware_readout_degradation.json": "9849534206dfa753f9182440293516a2f8030e0484ae21e8506a1de47a80ff5b",
+    "results/hardware_transfer_summary.json": "52a13af7d35a546199694fb8fbd2c2c2426c968838d8f693b35320d66328b542",
+    "results/matched_replay_summary.json": "badeb915236ce1f45be410fb99eca1f6e76e4fcdd41733e59833d621274a186b",
+    "results/memory_hierarchy_summary.json": "8842598c476477b3184ff76aa12598f9eecba512d67a3bb4fc55c8a26061e69d",
+    "results/multilogical_css_qldpc.json": "8598d5ffc923759f136dee652cc997f2389d9394b2dbee7a54403e4e73f3a379",
+    "results/nested_cross_hardware.json": "9ca67cb92487dff800c3c1a16879a5dfbff46a23312dbbcfbf517b56b6623a19",
+    "results/noisy_and_correlated_theory.json": "f5b1f811ed75472f9c04300ca7cdd2e4e3bbd908f18ed3b0f64405acb181c56e",
+    "results/rigetti_reset_intervention.json": "864145c513ab3793b27cb9350c9eb014a0c72cc225abfaf2fe82d574300a6c09",
+    "results/risk_matrix_and_info_bounds.json": "99cf33ce383564c3553527c088fb51726db5712a7f1790fe3a8d13d1befff6f7",
+    "results/robust_adaptive_calibration.json": "47abf1ca00b62122f78744a6380e8e31245e74b1ba1e42aa882cc25e1e466a83",
+    "results/scaling_phase_diagram.json": "8d583b92486f8b49b0159688093ab53372e216a3b3436e89b490645c8ad3c9a9",
+    "results/scaling_summary.json": "12aac225627387c99470f4981638cba01aca1e0ed1c63ea92d0ac7c39b5dfbdd",
+    "results/spatial_mechanism_transition.json": "699f001e5da71d2c337904e3506236080605dc84890cca3f1ae8406996283735",
+    "results/threshold_fss_validation.json": "66f7497eb67974b3855fa110c15ab7a64e6fe7b183c393f943ad46f9160f6b53",
+    "results/validation_css_burst_bootstrap.json": "7611da1b3b9e183af6ef1628d6882e2a3ba6b9ade5cdb3e05a83c3e302070461",
+    "results/witness_tolerance_check.json": "adfb43f20486ecca4ac07f17e15d7ce52ef5331bab0b9ca107b7c6a915675c13",
+    "results/truncation_risks.csv": "b343437238a5b6639bf8c049c9d3279086c23bd62c24957d791c18f726ed4810"
+  }
+}

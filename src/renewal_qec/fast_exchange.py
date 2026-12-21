@@ -681,7 +681,7 @@ def fit_syndrome_only_renewal_and_hmm(
 ) -> tuple[dict[int, BlockHMM], dict[int, BlockHMM], dict[str, Any]]:
     """Strictly unlabeled syndrome-only parity-moment calibration on a 2D rotated surface code.
 
-    Generalizes Proposition S1 to arbitrary 2D stabilizer overlap masks ``(width, u, v, k)``:
+    Generalizes Proposition S3 to arbitrary 2D stabilizer overlap masks ``(width, u, v, k)``:
     for any two interior detectors ``(d1, t)`` and ``(d2, t+k)`` overlapping on a subset of
     independent blocks, exact block-spin ratios ``E[chi_B(u,t) chi_B(v,t+k)] / (E[chi_B(u)] E[chi_B(v)])``
     cancel all non-overlapping blocks and isolate ``(p, h, theta)`` from unlabeled syndromes alone.

@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Circuit-native and soft-readout controls in Rigetti stability circuits.} Gains are percentage points. Hard columns use 50,000 held-out shots per reset-free circuit, and report lag-one minus order-two error, lag-one minus circuit-native error, and their ratio. The final four columns use matched 20,000-shot subsets per circuit; they report the incremental lag-two improvement with hard or soft readout in each reset arm. The $r=26$ circuit has no matched reset arm.}
+\label{tab:supp_rigetti_mechanisms}
+\drntable{\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Rounds & Hard full & Native & Share (\%) & Hard no reset & Soft no reset & Hard reset & Soft reset \\
+\midrule
+8 & 0.638 & 0.414 & 64.9 & 0.425 & $-0.850$ & $-0.030$ & 0.030 \\
+12 & 1.040 & 0.862 & 82.9 & 1.125 & $-0.280$ & 0.200 & $-0.175$ \\
+16 & 1.106 & 1.004 & 90.8 & 1.490 & $-0.540$ & 0.205 & 0.070 \\
+20 & 1.260 & 1.156 & 91.7 & 1.200 & 0.030 & 0.305 & $-0.175$ \\
+24 & 1.590 & 1.450 & 91.2 & 1.245 & 0.170 & 0.085 & $-0.090$ \\
+\midrule
+Matched mean & 1.127 & 0.977 & 86.7 & 1.097 & $-0.294$ & 0.153 & $-0.068$ \\
+26 & 1.384 & 1.382 & 99.9 & 1.425 & $-0.075$ & --- & --- \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\footnotesize The share on the mean row is the ratio of pooled gains, not the mean of per-duration ratios. Paired uncertainty estimates and the independently resampled reset interactions are in the corresponding archived analysis and Fig.~\ref{fig:hardware}(b),(d).
+\end{table}

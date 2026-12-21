@@ -1,7 +1,7 @@
 """Anytime-valid sequential likelihood-ratio certification for adaptive QEC calibration.
 
-Extends the finite-sample decision certificate of Supplementary Theorem S3 to
-adaptive stopping times (Supplementary Theorem S4) via the sequential mixture
+Extends the finite-sample decision certificate of Supplementary Theorem S9 to
+adaptive stopping times (Supplementary Theorem S10) via the sequential mixture
 likelihood-ratio e-process:
 
     E_t(theta) = [sum_j pi_0(j) L_t(theta_j)] / L_t(theta),
@@ -475,13 +475,13 @@ class LowDimAdequacyGuard:
 
 
 # =============================================================================
-# Model-Free Reference-Decoder Disagreement Safety Guard (Proposition S3)
+# Model-Free Reference-Decoder Disagreement Safety Guard (Proposition S5)
 # =============================================================================
 
 
 @dataclass
 class ReferenceDecoderSafetyGuard:
-    """Model-free reference-decoder safety bound (Proposition S3).
+    """Model-free reference-decoder safety bound (Proposition S5).
 
     For logical block-error loss and ANY physical noise distribution P,
         R_P(delta_1) - R_P(delta_0) <= P(delta_1(Y) != delta_0(Y)).

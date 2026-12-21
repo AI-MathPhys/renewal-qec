@@ -154,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     p_info = sub.add_parser("info", help="Print library version and installed backends")
     p_info.set_defaults(func=_cmd_info)
 
-    p_th = sub.add_parser("verify-theory", help="Verify Theorem 1, Corollary S1, Theorem S1, Propositions S2-S3 & Theorem S5")
+    p_th = sub.add_parser("verify-theory", help="Verify Theorem 1, Corollary S1, Theorem S1, Propositions S3-S4 & Theorem S9")
     p_th.add_argument("--p", type=float, default=1e-3, help="Fault rate for horizon-K check")
     p_th.add_argument("--max-k", type=int, default=4, help="Maximum calibration horizon K")
     p_th.set_defaults(func=_cmd_verify_theory)

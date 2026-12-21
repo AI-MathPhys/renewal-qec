@@ -23,3 +23,6 @@ data/
 
 # Generated Zenodo upload staging archive
 zenodo_release/
+/figures_reproduced/
+/tables_reproduced/
+/tables/

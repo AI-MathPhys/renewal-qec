@@ -212,7 +212,7 @@ def _eval_ibm_nested_job(job: tuple[str, str, bool, int]) -> dict[str, Any]:
             r2 = abs(float(ts["spectrum"].get("2", 0.0)))
             r3 = abs(float(ts["spectrum"].get("3", 0.0)))
             if ll_gt1_mnats > 1.5:
-                # Choose order 3 if lag-3 correlation retains >70% of lag-2 strength and is >= 0.05, else order 2
+                # Choose order 3 if lag-3 correlation retains >=70% of lag-2 strength and is >= 0.05, else order 2
                 ord_unlab = 3 if (r3 >= 0.70 * r2 and r3 >= 0.05 and t_len >= 4) else 2
             else:
                 ord_unlab = 1

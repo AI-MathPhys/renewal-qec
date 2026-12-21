@@ -7,6 +7,7 @@ This document maps every analytical theorem, lemma, proposition, corollary, main
 
 to the available proof, verification script, archived result or reproduction command. The scope of the Lean 4 formalization is indicated separately.
 
+The [paper index](manuscript/INDEX.md) gives compiled numbers and pages, including exact manuscript tables and the differences from analysis exports.
 ---
 
 ## 1. Environment & Data Provenance
@@ -21,9 +22,9 @@ to the available proof, verification script, archived result or reproduction com
   The test suite explicitly separates:
   1. **Library API & safety tests** (`tests/test_library_api.py`, `tests/test_adaptive_calibration.py`, `tests/test_sequential_certification.py`, `tests/test_robust_and_bounds.py`, `tests/test_noisy_correlated.py`): pure library invariants, paired FSS bootstrap, sequential certification, noisy/correlated theory, and safe Zenodo packaging/extraction.
   2. **Archived-result validation** (`tests/test_paper_reproduction.py`, `tests/test_followup_experiments.py`): verifies numerical consistency of all 31 tracked `results/*.json` archives against finalized manuscript headlines.
-  3. **Live regeneration tests** (`tests/test_regeneration.py`, `tests/test_followup_experiments.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, circuit-exact 50-digit Decimal / direct XOR-convolution audits, and all 19 finalized vector PDF figures (+ `fig1_witness.png`) and 14 supplementary tables (`S1`–`S14`) into a temporary directory without relying on cached figure files.
+  3. **Live regeneration tests** (`tests/test_regeneration.py`, `tests/test_followup_experiments.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, circuit-exact 50-digit Decimal / direct XOR-convolution audits, and all 19 finalized vector PDF figures (+ `fig1_witness.png`) and 15 analysis tables (`S1`–`S15`) into a temporary directory without relying on cached figure files.
   A ready-to-enable GitHub Actions workflow separating these jobs is provided in [`scripts/ci_workflow.yml`](scripts/ci_workflow.yml) (copy to `.github/workflows/ci.yml` to enable automated CI on GitHub).
-- **Archival per-batch datasets (`data/`):** Hosted on Zenodo under concept DOI `10.5281/zenodo.25070104` (containing all 10 processed simulation & hardware subdirectories under `data/`, all 31 `results/*.json`, pre-generated Tables `S1`–`S14`, finalized figures, 92-page manuscript PDF, and Lean 4 formalization). Download safely into a dedicated archival folder without overwriting tracked repository files:
+- The [v1.0.0 record](https://doi.org/10.5281/zenodo.25070105) contains 2,138 processed files in nine data directories. Its earlier figures, manuscript and summaries are superseded here. Use its processed data for the older batch experiments only.
   ```bash
   renewal-qec fetch-zenodo --record-id 25070105 --dest data/zenodo --import-data-dir data
   ```
@@ -37,18 +38,18 @@ to the available proof, verification script, archived result or reproduction com
 
 ## 2. Analytical results and scope of verification
 
-### Distance and noisy readout (Supplement F, repository revision)
+### Distance and noisy readout (Supplement B, repository revision)
 
-Section F and experiment 25 postdate the original Zenodo archive. Use the checked-out source and the tracked JSON and CSV below. They do not require hardware data. The four new theorems and Proposition S5 have mathematical proofs in the [manuscript](manuscript/renewal_qec_manuscript.pdf#page=91). The [Lean proof map](lean/README.md#supplement-f) covers Theorems S9–S12 and Proposition S5, including the counting argument, noisy likelihoods and disjoint-check geometry. It also identifies the unnumbered estimates and the scope of the formal model. The formal Walsh and policy identities apply to supplied detector masks. The checks below independently exercise the numerical implementation and specific circuits.
+The [main theorem](lean/RenewalQEC/DistanceSeparation.lean) formalizes both limits in one statement. Section B and experiment 25 postdate the original Zenodo archive. The [Lean proof map](lean/README.md#supplement-b) covers Theorems S5–S8 and Proposition S2. The Walsh and policy proofs assume supplied detector masks. Python checks the specific circuits.
 
 | Reference | Question | Evidence |
 | --- | --- | --- |
-| F.1, Theorem S9 | Exact low-rate minimax penalty for odd repetition distances | [Leading coefficients](experiments/check_leading_terms.py) for 21 cases |
-| F.2, Proposition S5 | Independent spatial evidence from disjoint noisy checks | Proof by pairing histories and testing the active law |
-| F.2, uniform ideal repetition bound | Both finite bounds and uniform convergence for the equal-prior rule and minimax | [Class sums](lean/RenewalQEC/DistanceClassUniform.lean) and [minimax](lean/RenewalQEC/DistanceUniform.lean) |
-| F.3, Theorem S10 | Oracle and matched Markov error exponents, joint limit | [Joint limit](lean/RenewalQEC/DistanceJoint.lean), [order of limits](lean/RenewalQEC/DistanceOrders.lean), [finite-distance verifier](experiments/check_truncation.py) and [CSV](results/truncation_risks.csv) |
-| F.4, Theorems S11–S12 | Transfer bound and positive exponent gap at weak readout noise | [Explicit S12 interval](lean/RenewalQEC/DistanceNumericalGap.lean) and [transfer matrix and moment checks](src/renewal_qec/distance_readout.py) |
-| F.5, Table S15 | Select one law or average both on the same detector record | [Experiment 25](experiments/25_distance_readout.py) and [complete population risks](results/distance_readout.json) |
+| B.1, Theorem S5 | Exact low-rate minimax penalty for odd repetition distances | [Leading coefficients](experiments/check_leading_terms.py) for 21 cases |
+| B.2, Proposition S2 | Independent spatial evidence from disjoint noisy checks | Proof by pairing histories and testing the active law |
+| B.2, uniform ideal repetition bound | Both finite bounds and uniform convergence for the equal-prior rule and minimax | [Class sums](lean/RenewalQEC/DistanceClassUniform.lean) and [minimax](lean/RenewalQEC/DistanceUniform.lean) |
+| B.3, Theorem S6 | Oracle and matched Markov error exponents, joint limit | [Joint limit](lean/RenewalQEC/DistanceJoint.lean), [order of limits](lean/RenewalQEC/DistanceOrders.lean), [finite-distance verifier](experiments/check_truncation.py) and [CSV](results/truncation_risks.csv) |
+| B.4, Theorems S7–S8 | Transfer bound and positive exponent gap at weak readout noise | [Explicit S8 interval](lean/RenewalQEC/DistanceNumericalGap.lean) and [transfer matrix and moment checks](src/renewal_qec/distance_readout.py) |
+| B.5, Table S2 | Select one law or average both on the same detector record | [Experiment 25](experiments/25_distance_readout.py) and [complete population risks](results/distance_readout.json) |
 
 Run in the repository root after installing the local package with circuit and test dependencies. The first two scripts use the Python standard library only. To regenerate separate copies:
 
@@ -57,26 +58,27 @@ python experiments/check_leading_terms.py
 python experiments/check_truncation.py > reproduced.csv
 python -c "from renewal_qec.distance_readout import readout_bounds; print(readout_bounds())"
 python experiments/25_distance_readout.py --out reproduced.json
-python scripts/make_supplementary_tables.py --tables S15 --out-dir tables_reproduced --latex
+python scripts/make_supplementary_tables.py --tables S2 --out-dir tables_reproduced --latex
 python -m pytest -q tests/test_distance_readout.py
 ```
 
-The table generator reads the tracked JSON. Compare the regenerated JSON to that file before replacing it. The CSV reports the Markov/oracle ratio under B and minimax **relative excess** over A and B. The JSON uses probabilities for all risks and unit fractions for fields ending in `_excess`. Table S15 multiplies excess by 100. An entry printed as 0.00 can be a rounded positive number.
+The table generator reads the tracked JSON. Compare the regenerated JSON to that file before replacing it. The CSV reports the Markov/oracle ratio under B and minimax **relative excess** over A and B. The JSON uses probabilities for all risks and unit fractions for fields ending in `_excess`. Table S2 multiplies excess by 100. An entry printed as 0.00 can be a rounded positive number.
 
 The experiment uses the terminal construction with K = 2, p = 0.03, vA = 0.03, vB = 0.75 and a matched Markov return of 3/97. For each of four codes it covers ideal extraction, intermediate flips at 0.002 and 0.02, and full circuit background at 0.002. All detector strings and both logical classes are included. The selector uses the larger record likelihood, breaking ties toward A. The mixture maximizes the sum of the two joint masses with equal law priors. All class ties favor zero. Both use two models, while the oracle and Markov control each use one. There is no equal-runtime claim.
 
 The integer Walsh implementation preserves categorical channels and includes the inverse transform factor in its denominator. This comparison is exponential in detector count. For the original paired circuit API on platforms without extended long-double precision, eligible small circuits use the integer transform before rounding. The direct-convolution and decimal audits retain their original tolerances.
 
-The cross-law transfer test in F.4 certifies vanishing relative excess at q = 0.0001 for the example. The separate fractional-moment proof of a Markov exponent gap gives a very conservative existence interval. It does not certify the exponent at the readout rates in the circuit table. The finite-circuit comparison is descriptive, with no Monte Carlo sampling uncertainty or fitted threshold.
+The cross-law transfer test in B.4 certifies vanishing relative excess at q = 0.0001 for the example. The separate fractional-moment proof of a Markov exponent gap gives a very conservative existence interval. It does not certify the exponent at the readout rates in the circuit table. The finite-circuit comparison is descriptive, with no Monte Carlo sampling uncertainty or fitted threshold.
 
-### Earlier results and Lean scope
+### Theorem references and Lean scope
 
-The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 1525 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
+The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 1527 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
 
 | Finalized Paper Reference | SI Section | Summary | Python Script & Result JSON | Lean 4 Module *(original identifiers preserved)* |
 | :--- | :---: | :--- | :--- | :--- |
 | **Theorem 1** (`thm:general_d`) | A.2 | Arbitrary-horizon $K$ non-identifiability & minimax relative excess risk $\frac{10}{21K-7}$ | `experiments/02_general_theory_and_mle.py` → `results/general_theory_and_calibration.json` | `lean/RenewalQEC/HorizonNonIdentifiability.lean` |
 | **Theorem 2** (`thm:css_universal`) | A.3 | Universal arbitrary-rate CSS & qLDPC finite-horizon reversal ($v_* = N_0/(N_0+N_{\ell(\bar L)})$) | `experiments/03_css_and_qldpc_verification.py` → `results/multilogical_css_qldpc.json`, `results/validation_css_burst_bootstrap.json` | `lean/RenewalQEC/CSSNonIdentifiability.lean`, [uniform mass bound](lean/RenewalQEC/MethodsCompact.lean) |
+| **Theorem 3** (`thm:distance_separation`) | B.2, B.3 | Two limits at fixed p over odd distances | `experiments/check_truncation.py` → `results/truncation_risks.csv` (illustrative points only) | [Both limits and positivity](lean/RenewalQEC/DistanceSeparation.lean) |
 | **Lemma S1** (`lem:common_minimax`) | A.1 | Single-record two-law minimax lower bound $\frac{g_A g_B}{g_A+g_B}$ & low-rate relative minimax bound $\frac{ab}{B(a+b)} > 0$ | `renewal_qec.exact` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`minimax_single_record_two_law`, `lemma_S1_asymptotic_relative_risk`) |
 | **Corollary S1** (`cor:minimax_regret`) | A.1 | Three-round witness (`Law A` vs `Law B`, $29/45$ vs $1024/1755$) & minimax floor $3809/469476$ ($0.8113$ pp) | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/ThreeRoundWitness.lean` |
 | **Theorem S1** (`thm:switch`) | A.1 | Two-round switching boundary ($2b^d > a^{d-w}c^w + a^w c^{d-w}$), split-syndrome reversal & excess risk $1/24$ | `experiments/01_exact_theory_and_witness.py`, `experiments/02_general_theory_and_mle.py` | `lean/RenewalQEC/TwoRoundSwitching.lean` |
@@ -85,12 +87,12 @@ The following map distinguishes exact rational/FWHT arithmetic in Python (`renew
 | **Theorem S3** (`thm:supp_terminal_readout`) | A.5 | Robustness under destructive terminal data-qubit readout noise $q_{\mathrm{data}} = c_{\mathrm{data}} p$ simultaneously with $q^K = o(p)$ | `experiments/20_noisy_and_correlated_theory.py` → `results/noisy_and_correlated_theory.json` | `lean/RenewalQEC/TerminalReadoutCSS.lean` (`theorem_S7_terminal_readout_relative_minimax`) |
 | **Theorem S4** (`thm:supp_spatial_corr`) | A.6 | Combined robustness under weak ($p_e = o(p^{|e|})$) & critical ($p_e = c_e p^{|e|}$) spatially correlated background faults plus noisy syndrome extraction, $d_X=5$ arbitrarily large pair-rate survival ($\lambda_R > 0$), and exact $[[5,1,5]]$ threshold invariance | `experiments/20_noisy_and_correlated_theory.py` → `results/noisy_and_correlated_theory.json` | `lean/RenewalQEC/SpatiallyCorrelatedCSS.lean` (`theorem_S8_*`, `rep5_quadratic_exact_invariance`) |
 | **Proposition S1** (`prop:supp_linear_pairs`) | A.6 | Geometric trichotomy under linear-rate correlated pairs ($p_e = c_e p$): (i) $d_{\mathrm{eff}}=3$ invariance, (ii) $d_{\mathrm{eff}}=2$ collapse of the original $O(p^2)$ witness, and (iii) $d_{\mathrm{eff}}=2$ order-$\Theta(p)$ global obstruction ($M_{\mathrm{single}}(1-v_{\mathrm B}) < C_{\mathrm{pair}} < M_{\mathrm{single}}$). On $[[3,1,3]]$ the relative limit is $2/(3K+1)$, equal to $2/7$ at $K=2$. The leading absolute excess is $p/6$ on either boundary record and $p/3$ on both or the full table. | `experiments/20_noisy_and_correlated_theory.py`, `experiments/22_spatial_mechanism_transition.py` → `results/noisy_and_correlated_theory.json`, `results/spatial_mechanism_transition.json` | `lean/RenewalQEC/LinearCorrelatedPairsCSS.lean` (`prop_S4_*`, `rep3_linear_pair_counterexample_exact`, [relative limit](lean/RenewalQEC/DistancePairLimit.lean)), [boundary limits](lean/RenewalQEC/MethodsBoundaryExcess.lean), [full absolute limit](lean/RenewalQEC/MethodsPairAbsolute.lean) |
-| **Propositions S2–S3** (`prop:identification`, `prop:noisy_readout`) | B.1 | Overlapping-check renewal identification (noiseless & unknown unequal readout rates $q_L, q_R$) | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/SyndromeIdentification.lean` |
-| **Theorem S5** (`thm:supp_interval`) | B.3 | Finite-sample certified decision margins via outward interval arithmetic & Hoeffding concentration | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/FiniteSampleCertification.lean` (`finite_sample_certified_decision_interval`) and [the sufficient noisy budget](lean/RenewalQEC/SequentialNoisyBudget.lean) |
-| **Theorem S6** (`thm:supp_sequential_cert`) | B.3 | Anytime-valid sequential logical-risk certificate via mixture likelihood-ratio e-process | `src/renewal_qec/sequential_certification.py`, `experiments/13_adaptive_robustness.py` → `results/adaptive_robustness.json` | [Lean proof](lean/RenewalQEC/SequentialCoverage.lean) and 9,000 adaptive-stopping replicates (`tests/test_sequential_certification.py`) |
-| **Theorem S7** (`thm:supp_cost_lb`) | B.4 | [Lean proof](lean/RenewalQEC/SequentialCalibration.lean) of the sequential KL information lower bound on decision-oriented calibration cost ($\alpha=\beta=0.05$) | `experiments/16_risk_matrix_and_info_lower_bound.py`, `experiments/witness_tolerance_check.py` → `results/risk_matrix_and_info_bounds.json`, `results/witness_tolerance_check.json` | Verified in `tests/test_robust_and_bounds.py` |
-| **Theorem S8** (`thm:supp_uncertain_risk`) | B.5 | Uncertainty-aware paired & marginal cross-decoding risk-matrix certification | `experiments/16_risk_matrix_and_info_lower_bound.py` → `results/risk_matrix_and_info_bounds.json` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`theorem_S8_uncertain_risk_*`) and [anytime certificates from counts](lean/RenewalQEC/SequentialCertificates.lean) + `tests/test_robust_and_bounds.py` |
-| **Proposition S4** (`prop:supp_ref_guard`) | B.6 | Model-free reference-decoder disagreement safety bound $R(\delta_1)-R(\delta_0)\le\Pr(\delta_1(Y)\ne\delta_0(Y))$ | `experiments/15_robust_adaptive_calibration.py` → `results/robust_adaptive_calibration.json` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`prop_S4_reference_disagreement_bound`) and [independent validation](lean/RenewalQEC/SequentialValidation.lean) + `tests/test_robust_and_bounds.py` |
+| **Propositions S3–S4** (`prop:identification`, `prop:noisy_readout`) | C.1 | Overlapping-check renewal identification (noiseless & unknown unequal readout rates $q_L, q_R$) | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/SyndromeIdentification.lean` |
+| **Theorem S9** (`thm:supp_interval`) | C.3 | Finite-sample certified decision margins via outward interval arithmetic & Hoeffding concentration | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/FiniteSampleCertification.lean` (`finite_sample_certified_decision_interval`) and [the sufficient noisy budget](lean/RenewalQEC/SequentialNoisyBudget.lean) |
+| **Theorem S10** (`thm:supp_sequential_cert`) | C.3 | Anytime-valid sequential logical-risk certificate via mixture likelihood-ratio e-process | `src/renewal_qec/sequential_certification.py`, `experiments/13_adaptive_robustness.py` → `results/adaptive_robustness.json` | [Lean proof](lean/RenewalQEC/SequentialCoverage.lean) and 9,000 adaptive-stopping replicates (`tests/test_sequential_certification.py`) |
+| **Theorem S11** (`thm:supp_cost_lb`) | C.4 | [Lean proof](lean/RenewalQEC/SequentialCalibration.lean) of the sequential KL information lower bound on decision-oriented calibration cost ($\alpha=\beta=0.05$) | `experiments/16_risk_matrix_and_info_lower_bound.py`, `experiments/witness_tolerance_check.py` → `results/risk_matrix_and_info_bounds.json`, `results/witness_tolerance_check.json` | Verified in `tests/test_robust_and_bounds.py` |
+| **Theorem S12** (`thm:supp_uncertain_risk`) | C.5 | Uncertainty-aware paired & marginal cross-decoding risk-matrix certification | `experiments/16_risk_matrix_and_info_lower_bound.py` → `results/risk_matrix_and_info_bounds.json` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`theorem_S8_uncertain_risk_*`) and [anytime certificates from counts](lean/RenewalQEC/SequentialCertificates.lean) + `tests/test_robust_and_bounds.py` |
+| **Proposition S5** (`prop:supp_ref_guard`) | C.6 | Model-free reference-decoder disagreement safety bound $R(\delta_1)-R(\delta_0)\le\Pr(\delta_1(Y)\ne\delta_0(Y))$ | `experiments/15_robust_adaptive_calibration.py` → `results/robust_adaptive_calibration.json` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`prop_S4_reference_disagreement_bound`) and [independent validation](lean/RenewalQEC/SequentialValidation.lean) + `tests/test_robust_and_bounds.py` |
 
 To verify all Lean 4 proofs and axioms from scratch:
 ```bash
@@ -102,7 +104,7 @@ python3 scripts/check_manuscript.py
 
 ## 3. Main Figures (`figures/fig1`–`fig6`)
 
-Regenerate all 6 main figures directly from `results/*.json` into a chosen output directory:
+Replot all six main figures from `results/*.json` and `results/truncation_risks.csv` into a chosen output directory:
 ```bash
 python scripts/make_main_figures.py --out-dir figures_reproduced
 ```
@@ -111,7 +113,7 @@ python scripts/make_main_figures.py --out-dir figures_reproduced
 | :--- | :--- | :--- | :--- |
 | **Fig. 1** (`fig1_witness.pdf`, `.png`) | `scripts/make_main_figures.py --figures 1` | `results/exact_theory_verification.json` (+ `renewal_qec.exact`) | `experiments/01_exact_theory_and_witness.py` |
 | **Fig. 2** (`fig2_general_theory.pdf`) | `scripts/make_main_figures.py --figures 2` | `results/general_theory_and_calibration.json`, `results/noisy_and_correlated_theory.json`, `results/spatial_mechanism_transition.json`, `results/circuit_level_robustness.json` | `experiments/02_general_theory_and_mle.py`, `experiments/20_noisy_and_correlated_theory.py`, `experiments/21_circuit_level_robustness.py`, `experiments/22_spatial_mechanism_transition.py` |
-| **Fig. 3** (`fig3_memory_hierarchy.pdf`) | `scripts/make_main_figures.py --figures 3` | `results/exact_bayes_d3_validation.json`, `results/memory_hierarchy_summary.json` | `experiments/04_exact_bayes_d3_surface.py`, `experiments/05_memory_hierarchy.py` |
+| **Fig. 3** (`fig3_memory_hierarchy.pdf`) | `scripts/make_main_figures.py --figures 3` | `results/truncation_risks.csv` (a,b), `results/exact_bayes_d3_validation.json`, `results/memory_hierarchy_summary.json` | `experiments/check_truncation.py`, `experiments/04_exact_bayes_d3_surface.py`, `experiments/05_memory_hierarchy.py` |
 | **Fig. 4** (`fig4_scaling_phase_diagram.pdf`) | `scripts/make_main_figures.py --figures 4` | `results/scaling_phase_diagram.json`, `results/threshold_fss_validation.json` | `experiments/06_scaling_and_fss_thresholds.py` |
 | **Fig. 5** (`fig5_decision_calibration.pdf`) | `scripts/make_main_figures.py --figures 5` | `results/adaptive_repetition.json`, `results/robust_adaptive_calibration.json`, `results/adaptive_surface_code.json`, `results/risk_matrix_and_info_bounds.json` | `experiments/10_adaptive_repetition.py`, `experiments/11_adaptive_surface_code.py`, `experiments/15_robust_adaptive_calibration.py`, `experiments/16_risk_matrix_and_info_lower_bound.py` |
 | **Fig. 6** (`fig6_experimental_hardware.pdf`) | `scripts/make_main_figures.py --figures 6` | `results/nested_cross_hardware.json`, `results/rigetti_reset_intervention.json`, `results/hardware_readout_degradation.json`, `results/hardware_geometry_selection.json` | `experiments/17_nested_cross_hardware.py`, `experiments/18_rigetti_reset_intervention.py`, `experiments/23_hardware_readout_degradation.py`, `experiments/24_hardware_geometry_selection.py` |
@@ -128,10 +130,10 @@ python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 | Supplementary Figure | Tracked PDF Filename | Result JSON(s) | Upstream Experiment Script |
 | :--- | :--- | :--- | :--- |
 | **Fig. S1** | `figS1_recurrence_switching.pdf` | `results/general_theory_and_calibration.json` (+ `renewal_qec.exact`) | `experiments/02_general_theory_and_mle.py` |
-| **Fig. S2** | `figS2_css_verification.pdf` | `results/validation_css_burst_bootstrap.json`, `results/multilogical_css_qldpc.json`, `results/general_theory_and_calibration.json` | `experiments/03_css_and_qldpc_verification.py` |
+| **Fig. S2** | `figS2_css_verification.pdf` | `results/validation_css_burst_bootstrap.json`, `results/multilogical_css_qldpc.json`, `results/general_theory_and_calibration.json` | `experiments/03_css_and_qldpc_verification.py`, `experiments/02_general_theory_and_mle.py` |
 | **Fig. S3** | `figS14_noisy_and_correlated_theory.pdf` | `results/noisy_and_correlated_theory.json` | `experiments/20_noisy_and_correlated_theory.py` |
 | **Fig. S4** | `figS15_circuit_and_spatial_transition.pdf` | `results/circuit_level_robustness.json`, `results/spatial_mechanism_transition.json` | `experiments/21_circuit_level_robustness.py`, `experiments/22_spatial_mechanism_transition.py` |
-| **Fig. S5** | `figS3_calibration_reliability.pdf` | `results/validation_css_burst_bootstrap.json`, `results/general_theory_and_calibration.json` | `experiments/02_general_theory_and_mle.py` |
+| **Fig. S5** | `figS3_calibration_reliability.pdf` | `results/validation_css_burst_bootstrap.json`, `results/general_theory_and_calibration.json` | `experiments/02_general_theory_and_mle.py`, `experiments/03_css_and_qldpc_verification.py` |
 | **Fig. S6** | `figS4_threshold_robustness.pdf` | `results/threshold_fss_validation.json` | `experiments/06_scaling_and_fss_thresholds.py` |
 | **Fig. S7** | `figS5_geometry_and_suppression.pdf` | `results/scaling_phase_diagram.json`, `results/threshold_fss_validation.json` | `experiments/06_scaling_and_fss_thresholds.py` |
 | **Fig. S8** | `figS6_matched_memory_models.pdf` | `results/expanded_replay_summary.json` | `experiments/07_matched_replay_and_mismatch.py` |
@@ -145,29 +147,29 @@ python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 
 ## 5. Finalized Quantitative Tables (`Table 1`, `Table S1`–`Table S15`)
 
-Regenerate all 15 supplementary tables (`S1`–`S15`) in Markdown and LaTeX directly from `results/*.json`:
+Generate the supplementary analysis tables in Markdown and LaTeX from the result summaries. For the exact typeset rows see [the source extracts](manuscript/tables). The index explains the different subsets and additional diagnostics.
 ```bash
 python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 ```
 
 | Table | LaTeX Label | Content | Source JSON | Reproduction Command |
 | :--- | :--- | :--- | :--- | :--- |
-| **Table 1** (main) | `tab:experimental_data_sources` | Six public superconducting hardware archives across Google, IBM, and Rigetti | `results/cross_hardware_validation.json` | `python experiments/14_cross_hardware_benchmark.py` |
-| **Table S1** | `tab:supp_multilogical_css` | 12 canonical multi-logical CSS & qLDPC codes (72 multi-logical / 199 total sectors, Theorem 2) | `results/multilogical_css_qldpc.json` | `python experiments/03_css_and_qldpc_verification.py` |
-| **Table S2** | `tab:supp_calibration_ladder` | Noisy-readout calibration sample sizes (`195 / 395` MLE vs `66.2M` Hoeffding; Propositions S2–S3) | `results/general_theory_and_calibration.json`, `results/extended_theory_summary.json` | `python experiments/02_general_theory_and_mle.py` |
-| **Table S3** | `tab:supp_exact_bayes` | Exact Bayesian vs. FastExchange decoding on `[[9,1,3]]` (16,384 paired shots + exact $T=5$) | `results/exact_bayes_d3_validation.json` | `python experiments/04_exact_bayes_d3_surface.py` |
-| **Table S4** | `tab:supp_memory_hierarchy` | Controlled 7/8-arm memory-length hierarchy across distances (40,960 paired circuits) | `results/memory_hierarchy_summary.json` | `python experiments/05_memory_hierarchy.py --summarize-only` |
-| **Table S5** | `tab:supp_fss` | Sensitivity of the effective decoding crossover to finite-size fitting (`Log.-quad`, `Poly.-quad`, $\Lambda=1$) | `results/threshold_fss_validation.json` | `python experiments/06_scaling_and_fss_thresholds.py --summarize-only` |
-| **Table S6** | `tab:supp_adaptive_rep` | Exact 3-qubit repetition-code adaptive calibration ($T=6$, 300 reps) & conventional stopping baselines | `results/adaptive_repetition.json`, `results/robust_adaptive_calibration.json` | `python experiments/10_adaptive_repetition.py`, `python experiments/15_robust_adaptive_calibration.py` |
-| **Table S7** | `tab:supp_adaptive_surface` | Adaptive calibration in exact $d=3$ FWHT (Stage A) & scalable $d=5$–$11$ `FastExchange` (Stage B) | `results/adaptive_surface_code.json` | `python experiments/11_adaptive_surface_code.py --distances 3 5 7 9 11` |
-| **Table S8** | `tab:supp_kl_bounds` | Sequential information lower bounds at matched logical-risk tolerances (Theorem S7, $\alpha=\beta=0.05$) | `results/risk_matrix_and_info_bounds.json`, `results/witness_tolerance_check.json` | `python experiments/16_risk_matrix_and_info_lower_bound.py`, `python experiments/witness_tolerance_check.py` |
-| **Table S9** | `tab:supp_risk_matrix` | Uncertainty-aware library certification at $d=5, 7$ (`2k`, `8k`, `32k` risk shots; Theorem S8) | `results/risk_matrix_and_info_bounds.json` | `python experiments/16_risk_matrix_and_info_lower_bound.py` |
-| **Table S10** | `tab:supp_robust_and_bounds` | Misspecification stress tests & reference fallback across `V0`–`V3` (Proposition S4, 200 reps/generator) | `results/robust_adaptive_calibration.json` | `python experiments/15_robust_adaptive_calibration.py` |
-| **Table S11** | `tab:supp_xhw_nested` | Nested 40/20/40 cross-hardware evaluation & nine untouched IBM Heron benchmarks | `results/nested_cross_hardware.json` | `python experiments/17_nested_cross_hardware.py` |
-| **Table S12** | `tab:supp_rigetti_mechanisms` | Circuit-native (86.7% share) & matched 20k soft-readout controls in Rigetti Ankaa-2 stability circuits | `results/rigetti_reset_intervention.json` | `python experiments/18_rigetti_reset_intervention.py` |
-| **Table S13** | `tab:supp_hw_readout_geometry` | Paired advantage of unlabeled decision-sensitive edge selection on IBM (10% & 20% budget, snapshot-cluster 95% CIs) | `results/hardware_geometry_selection.json` | `python experiments/24_hardware_geometry_selection.py` |
-| **Table S14** | `tab:supp_hardware_summary` | Summary of matched Google logical decoding contrasts (72Q rep, 2024/2026 Willow, $2\times 2$ factorial) | `results/validation_css_burst_bootstrap.json`, `results/extended_hardware_summary.json` | `python experiments/08_hardware_transfer_and_bursts.py --summarize-only` |
-| **Table S15** | `tab:distance_policies` | Relative excess for selection, mixture and matched Markov policies under each law | `results/distance_readout.json` | `python experiments/25_distance_readout.py` |
+| **Table 1** (main) | `tab:experimental_data_sources` | Six public superconducting hardware archives across Google, IBM, and Rigetti | [Six DOIs in Table 1](manuscript/tables/table_1.tex) | `experiments/14_cross_hardware_benchmark.py` uses these records |
+| **Table S1** | `tab:supp_multilogical_css` | Seven named codes and 60 random codes in print, 12 canonical codes in the export (72 multi-logical / 199 total sectors, Theorem 2) | `results/multilogical_css_qldpc.json` | `python experiments/03_css_and_qldpc_verification.py` |
+| **Table S2** | `tab:distance_policies` | Relative excess for selection, mixture and matched Markov policies under each law | `results/distance_readout.json` | `python experiments/25_distance_readout.py` |
+| **Table S3** | `tab:supp_calibration_ladder` | Noisy-readout calibration sample sizes (`195 / 395` MLE vs `66.2M` Hoeffding; Propositions S3–S4) | `results/general_theory_and_calibration.json` | `python experiments/02_general_theory_and_mle.py` |
+| **Table S4** | `tab:supp_exact_bayes` | Exact Bayesian vs. FastExchange decoding on `[[9,1,3]]` (16,384 paired shots + exact $T=5$) | `results/exact_bayes_d3_validation.json` | `python experiments/04_exact_bayes_d3_surface.py` |
+| **Table S5** | `tab:supp_memory_hierarchy` | Controlled 7/8-arm memory-length hierarchy across distances (40,960 paired circuits) | `results/memory_hierarchy_summary.json` | `python experiments/05_memory_hierarchy.py --summarize-only` |
+| **Table S6** | `tab:supp_fss` | Sensitivity of the effective decoding crossover to finite-size fitting (`Log.-quad`, `Poly.-quad`, $\Lambda=1$) | `results/threshold_fss_validation.json` | `python experiments/06_scaling_and_fss_thresholds.py --summarize-only` |
+| **Table S7** | `tab:supp_adaptive_rep` | Exact 3-qubit repetition-code adaptive calibration ($T=6$, 300 reps) with and without readout nuisance | `results/adaptive_repetition.json` | `python experiments/10_adaptive_repetition.py` |
+| **Table S8** | `tab:supp_adaptive_surface` | Adaptive calibration in exact $d=3$ FWHT (Stage A) & scalable $d=5$–$11$ `FastExchange` (Stage B) | `results/adaptive_surface_code.json` | `python experiments/11_adaptive_surface_code.py --distances 3 5 7 9 11` |
+| **Table S9** | `tab:supp_kl_bounds` | Sequential information lower bounds at matched logical-risk tolerances (Theorem S11, $\alpha=\beta=0.05$) | `results/risk_matrix_and_info_bounds.json`, `results/witness_tolerance_check.json` | `python experiments/16_risk_matrix_and_info_lower_bound.py`, `python experiments/witness_tolerance_check.py` |
+| **Table S10** | `tab:supp_risk_matrix` | Uncertainty-aware library certification at $d=5, 7$ (`2k`, `8k`, `32k` risk shots; Theorem S12) | `results/risk_matrix_and_info_bounds.json` | `python experiments/16_risk_matrix_and_info_lower_bound.py` |
+| **Table S11** | `tab:supp_robust_and_bounds` | Misspecification stress tests & reference fallback across `V0`–`V3` (Proposition S5, 200 reps/generator) | `results/robust_adaptive_calibration.json` | `python experiments/15_robust_adaptive_calibration.py` |
+| **Table S12** | `tab:supp_xhw_nested` | Nested 40/20/40 cross-hardware evaluation & nine untouched IBM Heron benchmarks | `results/nested_cross_hardware.json` | `python experiments/17_nested_cross_hardware.py` |
+| **Table S13** | `tab:supp_rigetti_mechanisms` | Circuit-native (86.7% share) & matched 20k soft-readout controls in Rigetti Ankaa-2 stability circuits | `results/rigetti_reset_intervention.json` | `python experiments/18_rigetti_reset_intervention.py` |
+| **Table S14** | `tab:supp_hw_readout_geometry` | Paired advantage of unlabeled decision-sensitive edge selection on IBM (10% & 20% budget, snapshot-cluster 95% CIs) | `results/hardware_geometry_selection.json` | `python experiments/24_hardware_geometry_selection.py` |
+| **Table S15** | `tab:supp_hardware_summary` | Summary of matched Google logical decoding contrasts (72Q rep, 2024/2026 Willow, $2\times 2$ factorial) | `results/validation_css_burst_bootstrap.json`, `results/extended_hardware_summary.json` | `python experiments/08_hardware_transfer_and_bursts.py --summarize-only` |
 
 ---
 
@@ -175,8 +177,33 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 
 1. **Exact Bayesian decomposition fields (`results/exact_bayes_d3_validation.json`):**
    - `fe_share_intrinsic_pct` stores $100 \times \Delta_{\mathrm{FE}} / \Delta_{\mathrm{Bayes}}$ (for example, $22.26\%$ on `lag2_indep_z_t4_q002`, where $\Delta_{\mathrm{FE}}=0.4395$ pp and $\Delta_{\mathrm{Bayes}}=1.97426$ pp).
-   - Both definitions of the full-prior inference gap are stored unambiguously: `fe_minus_bayes_full_pop_pp` (and rounded `fe_minus_bayes_full_pop_table_s5_pp`, matching Table S3's final column $\widehat{R}_P(\delta_{\mathrm{FE},P}) - R_P(\delta_P^*)$) and `paired_inference_gap_full_pp` (equal to `fe_approx_gap_full["delta_pp"]`, the paired-shot contrast $\widehat{R}_P(\delta_{\mathrm{FE},P}) - \widehat{R}_P(\delta_P^*)$ evaluated on identical sampled shots).
+   - Both definitions of the full-prior inference gap are stored unambiguously: `fe_minus_bayes_full_pop_pp` (and rounded `fe_minus_bayes_full_pop_table_s5_pp`, matching Table S4's final column $\widehat{R}_P(\delta_{\mathrm{FE},P}) - R_P(\delta_P^*)$) and `paired_inference_gap_full_pp` (equal to `fe_approx_gap_full["delta_pp"]`, the paired-shot contrast $\widehat{R}_P(\delta_{\mathrm{FE},P}) - \widehat{R}_P(\delta_P^*)$ evaluated on identical sampled shots).
 
 2. **Paired joint-shot FSS bootstrap (`src/renewal_qec/scaling.py`, `experiments/06_scaling_and_fss_thresholds.py`):**
    - `paired_bootstrap_fss` and `paired_bootstrap_lambda_crossing` resample the 4-outcome `(c00, c10, c01, c11)` multinomial jointly on every shared `(d, p)` Sweep-A point and draw independent binomials on arm-specific dense near-crossing points within a single replicate-aligned RNG stream.
-   - On the original raw shot archives (`paired_joint_bootstrap_audit` inside `results/threshold_fss_validation.json`), the coupled-$X$ FSS fitting windows `[0.025, 0.045]` (Markov-1) and `[0.055, 0.080]` (full renewal) are disjoint (`0` overlapping points), while the independent-$Z$ FSS windows overlap only at the boundary point `p = 0.060` (`corr(p_c^M1, p_c^full) = -0.03`). Joint multinomial resampling confirms every reported Table S5 / Fig. S6 ratio interval to within bootstrap Monte Carlo error (e.g., independent-$Z$ $d=5$–$15$: `1.97x [1.89, 2.06]` vs. `[1.90, 2.06]`).
+   - Figure 4, Figure S6 and Table S6 read the paired ratio intervals from `paired_joint_bootstrap_audit` in `results/threshold_fss_validation.json`. The earlier arm-wise fields give slightly different endpoints. For example, independent Z at distances 5 to 15 gives 1.97 [1.89, 2.06] with paired resampling and 1.97 [1.90, 2.06] with the earlier calculation. Experiment 06 now exports the paired ratios under the same key.
+
+## 7. Checking a release
+
+Run these commands from the companion repository with the Python environment above. The first check works offline from the ZIP. The second also compares the pinned LaTeX source files, exact table blocks, artwork and committed PDF if that checkout is available.
+
+```bash
+python scripts/check_paper.py
+python scripts/check_paper.py --latex ../renewal-quantum-error-latex
+```
+
+The [paper index](manuscript/INDEX.md) defines the numerical coverage for every table. In particular, Table S9 uses the 2% witness tolerance sweep for the four acquisition costs, not the earlier sanity-check costs. For Table S10 the final budget is 32,768 risk shots at distance five and 8,192 at distance seven. In Table S13 the unmatched 26-round control is outside the matched average. The historical JSON key `fe_minus_bayes_full_pop_table_s5_pp` refers to what is now Table S4.
+
+The release preserves two differences between the printed tables and the analysis. [Table S8](manuscript/INDEX.md#table-s8-fixed-full-cost) reports 960 instead of 640 rounds for the fixed-full median in one row. [Table S14](manuscript/INDEX.md#table-s14-precision) reports 0.091 instead of 0.090 percentage points from unrounded inputs. Neither difference is silently substituted into the printed extracts.
+
+For a future paper revision, build the LaTeX project including `main.aux`, review and update the Lean mapping, then copy the approved reference PDFs. Run `python scripts/check_paper.py --latex PATH --refresh FULL_LATEX_COMMIT` with that compiled directory. Inspect the diff before committing. This regenerates the page index, source extracts and SHA-256 inventory. Text digests normalize CRLF to LF. PDF digests are bytewise.
+
+### Preparing the Zenodo update
+
+Use a clean Git checkout of this release and the original [v1.0.0 deposit](https://doi.org/10.5281/zenodo.25070105). The command takes only the processed `data/` tree from the SHA-256 pinned ZIP. It generates the analysis exports from the tracked results, checks the paper, and verifies every archived data and source file. Git metadata, local caches and raw device files stay outside the distribution.
+
+```bash
+python scripts/prepare_zenodo.py --prior-archive renewal-qec-data-v1.0.0.zip --out-dir zenodo_release
+```
+
+This is a local build. Use a new version of [the existing deposit](https://doi.org/10.5281/zenodo.25070104) to retain its concept DOI. The three deposit files are `renewal-qec-data-v2.0.0.zip`, `ZENODO_README.md` and `SHA256SUMS.txt`. The separate `zenodo_metadata.json` is a metadata template for the deposit. The concept DOI covers all versions. The old version DOI continues to refer to v1.0.0.

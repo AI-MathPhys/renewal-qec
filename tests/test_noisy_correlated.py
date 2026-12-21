@@ -1,5 +1,5 @@
 """Unit tests for noisy syndrome extraction and spatially correlated background
-fault extensions (SI Section F: Theorems S6-S8, Corollary S3, Proposition S4).
+fault extensions (SI Sections A.4-A.6: Theorems S2-S4, Corollary S3, Proposition S1).
 """
 
 from __future__ import annotations
@@ -150,7 +150,7 @@ def test_theorem_s6_proportional_plateau_and_corollary_s3_dichotomy() -> None:
     )
     assert st_fixed["minimax_rel_excess"] == 0.0 and st_fixed["n_reversing_records"] == 0
 
-    # Theorem S7: destructive terminal data-qubit readout q_data = 3p with q_meas = p survives
+    # Theorem S3: destructive terminal data-qubit readout q_data = 3p with q_meas = p survives
     st_term = rq.exact_minimax_relative_risk(
         *rq.exact_css_noisy_correlated_cosets(rep3.hz, lz3, 2, p, p, q_meas=p, q_data_term=3.0 * p),
         *rq.exact_css_noisy_correlated_cosets(rep3.hz, lz3, 2, p, 0.75, q_meas=p, q_data_term=3.0 * p),
@@ -170,7 +170,7 @@ def test_proposition_s4_geometric_dichotomy_and_order_p_counterexample() -> None
     assert rq.effective_hyperedge_distance(surf9, row_pairs, max_cost=4) == 2
 
     p = 1e-4
-    # Prop. S4(i): Perpendicular linear pairs (d_eff = 3) + noisy readout q = p survives
+    # Prop. S1(i): Perpendicular linear pairs (d_eff = 3) + noisy readout q = p survives
     st_perp = rq.exact_minimax_relative_risk(
         *rq.exact_css_noisy_correlated_cosets(
             surf9.hz, lz9, 2, p, p, q_meas=p, bg_hyperedges=[(e, p) for e in col_pairs]
@@ -179,7 +179,7 @@ def test_proposition_s4_geometric_dichotomy_and_order_p_counterexample() -> None
             surf9.hz, lz9, 2, p, 0.75, q_meas=p, bg_hyperedges=[(e, p) for e in col_pairs]
         ),
     )
-    # Prop. S4(ii): Parallel linear pairs at c = 1 (outside (1 - v_B, 1)) collapse as O(p)
+    # Prop. S1(ii): Parallel linear pairs at c = 1 (outside (1 - v_B, 1)) collapse as O(p)
     st_par = rq.exact_minimax_relative_risk(
         *rq.exact_css_noisy_correlated_cosets(
             surf9.hz, lz9, 2, p, p, q_meas=0.0, bg_hyperedges=[(e, p) for e in row_pairs]
@@ -192,7 +192,7 @@ def test_proposition_s4_geometric_dichotomy_and_order_p_counterexample() -> None
     assert 100.0 * st_par["minimax_rel_excess"] < 0.02
     assert st_par["bayes_risk_a"] > 1e-3  # O(p) instead of O(p^2)
 
-    # Prop. S4(iii): Order-Theta(p) counterexample when 1 - v_B < c < 1 despite d_eff = 2
+    # Prop. S1(iii): Order-Theta(p) counterexample when 1 - v_B < c < 1 despite d_eff = 2
     st_rep3_ce = rq.exact_minimax_relative_risk(
         *rq.exact_css_noisy_correlated_cosets(
             rep3.hz, lz3, 2, p, p, q_meas=0.0, bg_hyperedges=[((0, 1), 0.5 * p)]

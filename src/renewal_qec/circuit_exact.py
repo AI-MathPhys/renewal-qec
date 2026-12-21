@@ -1,6 +1,6 @@
 """Exact circuit-level Stim FWHT engine preserving mutually exclusive Pauli channels.
 
-Supports Experiment 21 (Supplementary Section G.1): superimposing two K-round
+Supports Experiment 21 (Supplementary Section A.7): superimposing two K-round
 indistinguishable dead-time renewal fault laws on full Stim syndrome-extraction
 circuits (single- and two-qubit gate depolarization, ancilla reset/initialization
 flips, intermediate syndrome measurement flips, and terminal data-qubit readout
@@ -151,7 +151,7 @@ def extract_stim_circuit_spec(
         - ``"terminal_K"``: ``K`` ancilla extraction rounds (``z_0..z_{K-1}``
           before each round) plus final renewal fault ``z_K`` before destructive
           terminal data-qubit readout ``M`` (exact circuit realization of the
-          ``K``-intermediate + terminal-round model in Theorems S6--S7).
+          ``K``-intermediate + terminal-round model in Theorems S2--S3).
         - ``"standard_K_plus_1"``: standard Stim ``rounds = K + 1`` memory circuit
           with ``z_0..z_K`` placed at the ``K + 1`` ``before_round_data_depolarization``
           slots, followed by terminal data readout.

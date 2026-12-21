@@ -1,0 +1,28 @@
+\begin{table}[!tbp]
+\centering
+\caption{\textbf{Sensitivity of the effective decoding crossover to finite-size fitting.} Entries give estimates in percent with 95\% bootstrap intervals. Log.-quad and Poly.-quad use logistic- and polynomial-quadratic scaling; the $\Lambda=1$ estimates exclude saturated points ($p_L\geq0.40$). Bootstrap budgets are 500, 250 and 2,000, respectively. Ratio intervals for the logistic-quadratic and $\Lambda=1$ fits use joint resampling where fault realizations are shared and independent resampling otherwise. The seven-parameter irrelevant correction is weakly constrained (coupled $X$, $d=5$--15: $4.91\%$ vs. $8.37\%$, ratio 1.71).}
+\label{tab:supp_fss}
+\drntable{%
+  \setlength{\tabcolsep}{3pt}%
+  \renewcommand{\arraystretch}{1.02}%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \textbf{Regime} & \textbf{\shortstack[c]{Model\\($d$ range)}} & \textbf{M1 (\%)} & \textbf{\shortstack[c]{$\chi^2$\\/dof}} & \textbf{Full (\%)} & \textbf{\shortstack[c]{$\chi^2$\\/dof}} & \textbf{\shortstack[c]{Ratio\\(95\% CI)}} \\
+    \midrule
+    \texttt{Indep.\ Z} & Log.-quad ($5$--$15$) & \shortstack[c]{$4.08$\\$[3.95,4.25]$} & $1.80$ & \shortstack[c]{$8.06$\\$[7.90,8.25]$} & $0.77$ & \shortstack[c]{$1.97$\\$[1.89,2.06]$} \\
+    \texttt{Indep.\ Z} & Log.-quad ($7$--$15$) & \shortstack[c]{$4.26$\\$[4.07,4.49]$} & $1.60$ & \shortstack[c]{$8.14$\\$[7.90,8.38]$} & $0.83$ & \shortstack[c]{$1.91$\\$[1.80,2.01]$} \\
+    \texttt{Indep.\ Z} & Log.-quad ($9$--$15$) & \shortstack[c]{$4.23$\\$[3.95,4.61]$} & $1.70$ & \shortstack[c]{$8.33$\\$[7.97,8.68]$} & $0.77$ & \shortstack[c]{$1.97$\\$[1.79,2.15]$} \\
+    \texttt{Indep.\ Z} & $\Lambda = 1$ ($5$--$15$) & \shortstack[c]{$4.25$\\$[3.50,4.49]$} & --- & \shortstack[c]{$8.13$\\$[7.74,8.35]$} & --- & \shortstack[c]{$1.91$\\$[1.76,2.33]$} \\
+    \texttt{Indep.\ Z} & $\Lambda = 1$ ($7$--$15$) & \shortstack[c]{$4.16$\\$[3.50,4.71]$} & --- & \shortstack[c]{$8.23$\\$[7.70,8.50]$} & --- & \shortstack[c]{$1.98$\\$[1.71,2.35]$} \\
+    \texttt{Indep.\ Z} & $\Lambda = 1$ ($9$--$15$) & \shortstack[c]{$4.21$\\$[3.27,4.65]$} & --- & \shortstack[c]{$7.89$\\$[7.58,8.98]$} & --- & \shortstack[c]{$1.87$\\$[1.70,2.54]$} \\
+    \midrule
+    \texttt{Shared X} & Log.-quad ($5$--$15$) & \shortstack[c]{$3.51$\\$[3.35,3.71]$} & $1.19$ & \shortstack[c]{$7.16$\\$[6.98,7.38]$} & $1.93$ & \shortstack[c]{$2.04$\\$[1.91,2.16]$} \\
+    \texttt{Shared X} & Log.-quad ($7$--$15$) & \shortstack[c]{$3.85$\\$[3.56,4.14]$} & $0.89$ & \shortstack[c]{$7.65$\\$[7.38,7.95]$} & $1.60$ & \shortstack[c]{$1.99$\\$[1.81,2.17]$} \\
+    \texttt{Shared X} & Log.-quad ($9$--$15$) & \shortstack[c]{$4.59$\\$[4.11,5.30]$} & $0.72$ & \shortstack[c]{$7.80$\\$[7.35,8.38]$} & $1.67$ & \shortstack[c]{$1.70$\\$[1.44,1.95]$} \\
+    \texttt{Shared X} & $\Lambda = 1$ ($5$--$15$) & \shortstack[c]{$3.34$\\$[3.16,3.95]$} & --- & \shortstack[c]{$7.36$\\$[6.60,7.55]$} & --- & \shortstack[c]{$2.21$\\$[1.73,2.31]$} \\
+    \texttt{Shared X} & $\Lambda = 1$ ($7$--$15$) & \shortstack[c]{$3.99$\\$[3.34,4.24]$} & --- & \shortstack[c]{$7.77$\\$[6.69,7.94]$} & --- & \shortstack[c]{$1.95$\\$[1.63,2.33]$} \\
+    \texttt{Shared X} & $\Lambda = 1$ ($9$--$15$) & \shortstack[c]{$4.18$\\$[2.48,4.80]$} & --- & \shortstack[c]{$7.46$\\$[6.49,7.71]$} & --- & \shortstack[c]{$1.79$\\$[1.44,2.99]$} \\
+    \bottomrule
+  \end{tabular}%
+}
+\end{table}

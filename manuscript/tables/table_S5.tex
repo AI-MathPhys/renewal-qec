@@ -1,0 +1,31 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Logical error across temporal model orders, recurrence regimes and code distances (40,960 paired circuits).}
+Representative distances from the full 20-cell sweep; rates in percent (16 calibration batches of 128 test circuits per cell). Ind. and Spat. denote independent and spatial-only priors; M1--M3 denote Markov orders; Ren. and HMM denote fitted models; Mod. or. uses the true prior with the same approximate decoder. The inference schedule is specified in Section~\ref{supp:approx_algorithm}. The final column gives paired gains with 95\% intervals.}
+\label{tab:supp_memory_hierarchy}
+\label{tab:memory_hierarchy}
+\drntable{%
+  \setlength{\tabcolsep}{3pt}%
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+    \textbf{\shortstack[c]{Regime\\($d$)}} & \textbf{Ind.} & \textbf{Spat.} & \textbf{M1} & \textbf{M2} & \textbf{M3} & \textbf{Ren.} & \textbf{HMM} & \textbf{\shortstack[c]{Mod.\\or.}} & \textbf{\shortstack[c]{M1 $-$ Mod. or.\\(pp)}} \\
+    \midrule
+    \texttt{Lag-2 Sh.\ X} (3) & $8.35$ & $8.79$ & $8.40$ & $7.37$ & --- & $7.32$ & $7.37$ & $7.37$ & \shortstack[c]{$+1.03$\\$[+0.42,+1.63]$} \\
+    \texttt{Lag-2 Sh.\ X} (7) & $11.72$ & $9.03$ & $8.74$ & $3.81$ & --- & $3.66$ & $3.81$ & $3.81$ & \shortstack[c]{$+4.93$\\$[+3.35,+6.51]$} \\
+    \texttt{Lag-2 Sh.\ X} (11) & $11.57$ & $8.64$ & $8.89$ & $1.90$ & --- & $1.86$ & $1.86$ & $1.90$ & \shortstack[c]{$+6.98$\\$[+5.92,+8.04]$} \\
+    \midrule
+    \texttt{Lag-2 In.\ X} (3) & $5.91$ & --- & $5.91$ & $5.27$ & --- & $5.27$ & $5.27$ & $5.27$ & \shortstack[c]{$+0.63$\\$[+0.13,+1.14]$} \\
+    \texttt{Lag-2 In.\ X} (7) & $4.93$ & --- & $5.03$ & $1.03$ & --- & $1.03$ & $1.07$ & $1.03$ & \shortstack[c]{$+4.00$\\$[+3.22,+4.79]$} \\
+    \texttt{Lag-2 In.\ X} (11) & $3.52$ & --- & $3.32$ & $0.29$ & --- & $0.29$ & $0.29$ & $0.29$ & \shortstack[c]{$+3.03$\\$[+2.14,+3.91]$} \\
+    \midrule
+    \texttt{Lag-3 Sh.\ X} (3) & $11.87$ & $12.21$ & $12.11$ & $12.01$ & $10.30$ & $10.25$ & $10.30$ & $10.30$ & \shortstack[c]{$+1.81$\\$[+1.10,+2.52]$} \\
+    \texttt{Lag-3 Sh.\ X} (7) & $14.89$ & $11.18$ & $11.23$ & $11.33$ & $4.10$ & $4.20$ & $4.15$ & $4.10$ & \shortstack[c]{$+7.13$\\$[+5.63,+8.63]$} \\
+    \texttt{Lag-3 Sh.\ X} (11) & $16.16$ & $11.67$ & $11.43$ & $11.43$ & $2.05$ & $1.90$ & $2.00$ & $2.05$ & \shortstack[c]{$+9.38$\\$[+8.30,+10.45]$} \\
+    \midrule
+    \texttt{Nom.\ Sh.\ X} (3) & $12.26$ & $11.87$ & $12.06$ & $11.96$ & --- & $11.96$ & $11.82$ & $11.96$ & \shortstack[c]{$+0.10$\\$[-0.04,+0.24]$} \\
+    \texttt{Nom.\ Sh.\ X} (7) & $15.04$ & $12.70$ & $9.38$ & $9.08$ & --- & $9.03$ & $9.08$ & $9.08$ & \shortstack[c]{$+0.29$\\$[-0.11,+0.69]$} \\
+    \texttt{Nom.\ Sh.\ X} (11) & $14.65$ & $10.89$ & $6.05$ & $5.86$ & --- & $6.01$ & $5.96$ & $5.86$ & \shortstack[c]{$+0.20$\\$[-0.19,+0.58]$} \\
+    \bottomrule
+  \end{tabular}%
+}
+\end{table}

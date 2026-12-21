@@ -1,0 +1,32 @@
+\begin{table}[!tbp]
+\centering
+\caption{\textbf{Exact Bayesian and approximate logical-coset decoding on the distance-three rotated surface code.} Exact population error rates under Markov-1 and the full prior are evaluated under the true generating law $P$; FastExchange rates use 16,384 paired shots per condition. Differences are in percentage points. The final column reports $\widehat R_P(\delta_{\mathrm{FE},P})-R_P(\delta_P^*)$, the sampled full-prior FastExchange error rate minus the exact population Bayes error rate, computed from the displayed rounded rates. This descriptive difference includes Monte Carlo error and is not a paired-sample contrast. The lower rows report the exact noiseless $T=5$ comparison, including Markov-2. See Section~\ref{supp:exact_algorithm} for conventions and numerical checks.}
+\label{tab:supp_exact_bayes}
+\drntable{%
+  \setlength{\tabcolsep}{3pt}%
+  \renewcommand{\arraystretch}{1.02}%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{\shortstack[c]{Condition\\($d{=}3$, $p$, $q_{\mathrm{meas}}$)}} & \textbf{\shortstack[c]{Bayes\\M1 / Full}} & \textbf{Ratio} & \textbf{\shortstack[c]{FE\\M1 / Full}} & \textbf{$\Delta_{\mathrm{Bayes}}$} & \textbf{$\Delta_{\mathrm{FE}}$} & \textbf{\shortstack[c]{FE $-$ Bayes\\(Full)}} \\
+    \midrule
+    \shortstack[l]{\texttt{Lag-2 Sh.\ X}\\($T{=}3, .03, 0$)} & $7.44 / 6.51$ & $1.14\times$ & $7.57 / 6.98$ & $+0.92$ & $+0.59$ & $+0.47$ \\
+    \shortstack[l]{\texttt{Lag-2 Sh.\ X}\\($T{=}3, .03, .002$)} & $7.70 / 6.74$ & $1.14\times$ & $7.80 / 7.18$ & $+0.96$ & $+0.62$ & $+0.44$ \\
+    \shortstack[l]{\texttt{Lag-2 Sh.\ X}\\($T{=}3, .03, .010$)} & $8.74 / 7.28$ & $1.20\times$ & $8.41 / 7.56$ & $+1.46$ & $+0.85$ & $+0.28$ \\
+    \shortstack[l]{\texttt{Lag-2 Sh.\ X}\\($T{=}4, .03, .002$)} & $6.40 / 4.36$ & $1.47\times$ & $6.45 / 4.84$ & $+2.03$ & $+1.61$ & $+0.48$ \\
+    \shortstack[l]{\texttt{Lag-2 Sh.\ X}\\($T{=}4, .05, .002$)} & $11.72 / 7.35$ & $1.60\times$ & $10.94 / 8.24$ & $+4.37$ & $+2.70$ & $+0.89$ \\
+    \shortstack[l]{\texttt{Lag-2 In.\ X}\\($T{=}3, .03, .002$)} & $2.98 / 2.05$ & $1.46\times$ & $3.02 / 2.84$ & $+0.94$ & $+0.17$ & $+0.79$ \\
+    \shortstack[l]{\texttt{Lag-2 In.\ Z}\\($T{=}3, .03, .002$)} & $2.98 / 2.05$ & $1.46\times$ & $3.09 / 2.92$ & $+0.94$ & $+0.18$ & $+0.87$ \\
+    \shortstack[l]{\texttt{Lag-2 In.\ Z}\\($T{=}4, .03, .002$)} & $2.93 / 0.95$ & $3.07\times$ & $2.97 / 2.53$ & $+1.97$ & $+0.44$ & $+1.58$ \\
+    \shortstack[l]{\texttt{Lag-2 In.\ Z}\\($T{=}4, .06, .002$)} & $8.91 / 3.24$ & $2.75\times$ & $8.72 / 7.79$ & $+5.68$ & $+0.93$ & $+4.55$ \\
+    \shortstack[l]{\texttt{Lag-3 Sh.\ X}\\($T{=}4, .03, .002$)} & $11.71 / 10.76$ & $1.09\times$ & $12.52 / 11.87$ & $+0.95$ & $+0.65$ & $+1.11$ \\
+    \shortstack[l]{\texttt{Nom.\ Sh.\ X}\\($T{=}3, .03, .002$)} & $7.88 / 7.77$ & $1.01\times$ & $9.36 / 9.34$ & $+0.11$ & $+0.01$ & $+1.57$ \\
+    \midrule
+    \textbf{\shortstack[c]{Exact $T{=}5$\\($2^{45}$ hist., $q{=}0$)}} & \textbf{M1 (\%)} & \textbf{M2 (\%)} & \textbf{Full (\%)} & \textbf{M1$-$Full} & \textbf{M1/Full} & --- \\
+    \midrule
+    \shortstack[l]{\texttt{Lag-2 Sh.\ X}\\($p{=}0.03$)} & $8.33$ & $6.65$ & $6.65$ & $+1.68$ & $1.25\times$ & --- \\
+    \shortstack[l]{\texttt{Lag-2 In.\ Z}\\($p{=}0.03$)} & $3.10$ & $1.77$ & $1.77$ & $+1.33$ & $1.75\times$ & --- \\
+    \shortstack[l]{\texttt{Lag-3 Sh.\ X}\\($p{=}0.03$)} & $10.14$ & $10.06$ & $8.24$ & $+1.90$ & $1.23\times$ & --- \\
+    \bottomrule
+  \end{tabular}%
+}
+\end{table}

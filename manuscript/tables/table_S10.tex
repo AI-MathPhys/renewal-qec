@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Uncertainty-aware library certification.} Observed certification rates (\%) under the 10\% relative criterion, 40 calibration repetitions per target, using simulated risk-estimation splits of the indicated size. Marginal and paired policies use $\alpha_{\rm cal}=\alpha_R=0.025$; plug-in stopping uses $\alpha_{\rm cal}=0.05$ without accounting for risk-matrix error. The last column is the median calibration rounds for the paired policy at the largest tested risk-sample size.}
+\label{tab:supp_risk_matrix}
+\drntable{\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Distance & Regime & Plug-in (2k) & Marginal (all) & Paired (2k) & Paired (8k) & Paired (32k) & Rounds \\
+\midrule
+5 & Nominal shared & 100 & 0 & 0 & 0 & 100 & 448 \\
+5 & Lag 2 independent & 100 & 0 & 0 & 100 & 100 & 640 \\
+5 & Lag 2 shared & 100 & 0 & 0 & 100 & 100 & 576 \\
+5 & Lag 3 shared & 97.5 & 0 & 0 & 100 & 100 & 768 \\
+7 & Nominal shared & 100 & 0 & 0 & 0 & --- & $59,968^*$ \\
+7 & Lag 2 independent & 100 & 0 & 0 & 100 & --- & 576 \\
+7 & Lag 2 shared & 100 & 0 & 0 & 100 & --- & 736 \\
+7 & Lag 3 shared & 100 & 0 & 100 & 97.5 & --- & 768 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\footnotesize $^*$Budget exhausted. A separate pure absolute 0.5~pp criterion is also evaluated; at $d=7$, 2,048 risk shots support 100\% observed certification for two of four regimes. This is not a combined absolute-plus-relative adaptive run.
+\end{table}

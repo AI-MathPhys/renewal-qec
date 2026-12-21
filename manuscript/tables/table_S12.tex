@@ -1,0 +1,31 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Nested $40/20/40$ cross-hardware evaluation and previously untouched IBM benchmarks.} IBM intervals use whole-snapshot cluster bootstrapping except for Fez confirmatory configurations (two snapshots each; reported block-bootstrap fallback). Positive values favor the candidate relative to matched lag-one MWPM. Oracle selects on final test outcomes.}
+\label{tab:supp_xhw_nested}
+\drntable{%
+  \setlength{\tabcolsep}{3.1pt}%
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    \textbf{Suite / config} & \textbf{Snaps / shots} & \textbf{Lag-1} & \textbf{Fix.\ o2} & \textbf{Fix.\ o3} & \textbf{Frozen unlab.\ (95\% CI)} & \textbf{Frozen val-lab.\ (95\% CI)} & \textbf{Oracle} \\
+    \midrule
+    \multicolumn{8}{@{}l}{\textit{Untouched confirmatory IBM Heron configurations ($9$ configs, $54$ snapshots, $966{,}868$ final test shots):}} \\
+    \texttt{kingston d9\_r7} & $6\ /\ 147\text{k}$ & $1.59\%$ & $+0.464$ & $+0.753$ & $+0.512$ $[+0.118,+1.118]$ & $+0.723$ $[+0.120,+1.707]$ & $+0.753$ \\
+    \texttt{kingston d11\_r7} & $9\ /\ 156\text{k}$ & $1.21\%$ & $+0.274$ & $+0.376$ & $+0.287$ $[+0.078,+0.724]$ & $+0.376$ $[+0.101,+0.969]$ & $+0.376$ \\
+    \texttt{kingston d11\_r9} & $9\ /\ 156\text{k}$ & $1.73\%$ & $+0.663$ & $+0.896$ & $+0.635$ $[+0.232,+1.036]$ & $+0.847$ $[+0.228,+1.444]$ & $+0.896$ \\
+    \texttt{pittsburgh d9\_r7} & $7\ /\ 159\text{k}$ & $0.94\%$ & $+0.150$ & $+0.189$ & $+0.137$ $[+0.057,+0.206]$ & $+0.148$ $[+0.030,+0.236]$ & $+0.189$ \\
+    \texttt{pittsburgh d11\_r7} & $8\ /\ 151\text{k}$ & $0.56\%$ & $+0.141$ & $+0.156$ & $+0.146$ $[+0.028,+0.313]$ & $+0.117$ $[+0.000,+0.317]$ & $+0.156$ \\
+    \texttt{pittsburgh d11\_r9} & $9\ /\ 152\text{k}$ & $1.08\%$ & $+0.270$ & $+0.362$ & $+0.295$ $[+0.135,+0.469]$ & $+0.322$ $[+0.066,+0.635]$ & $+0.362$ \\
+    \texttt{fez d9\_r7} & $2\ /\ 18,040$ & $1.75\%$ & --- & --- & $-0.116$ $[-0.222,-0.017]^*$ & $-0.017$ $[-0.067,+0.022]^*$ & $0.000$ \\
+    \texttt{fez d11\_r7} & $2\ /\ 13,120$ & $0.63\%$ & --- & --- & $+0.023$ $[-0.038,+0.100]^*$ & $0.000$ $[0,0]^*$ & $+0.046$ \\
+    \texttt{fez d11\_r9} & $2\ /\ 14,760$ & $1.14\%$ & --- & --- & $-0.054$ $[-0.186,+0.090]^*$ & $0.000$ $[0,0]^*$ & $0.000$ \\
+    \midrule
+    \multicolumn{8}{@{}l}{\textit{Nested suite means across all three vendors (pp):}} \\
+    IBM nested orig.\ ($12$ configurations) & $1.82\text{M}$ & --- & $+0.255$ & $+0.340$ & $+0.220$ ($8/12$ CI $>0$) & $+0.309$ ($8/12$ CI $>0$) & $+0.369$ \\
+    IBM untouched conf.\ ($9$ configurations) & $967\text{k}$ & --- & $+0.214$ & $+0.260$ & $+0.207$ ($6/9$ CI $>0$) & $\mathbf{+0.280}$ ($5/9$ CI $>0$) & $+0.309$ \\
+    Rigetti no-reset / reset & $10$c & --- & $+1.147 / +0.107$ & --- & $+1.147 / +0.000$ & $+1.117 / +0.090$ & $+1.147 / +0.142$ \\
+    Google nested ($16$c) & $296\text{k}$ & --- & $-0.130$ (Spitz) & --- & $\mathbf{+0.001}$ (disagreement gate) & $-0.000$ & --- \\
+    \bottomrule
+  \end{tabular}%
+}
+\par\smallskip\footnotesize $^*$Block-bootstrap fallback; only two snapshots per Fez condition. Zero contrasts for a retained reference are not evidence of equivalence of other decoders. The individual fixed-order Fez contrasts are available in the archived nested results; their original three-configuration means are $-0.013$ and $-0.130$~pp for orders two and three.
+\end{table}

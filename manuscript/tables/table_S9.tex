@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Sequential information bounds at matched logical-risk tolerances.} Bounds recomputed from archived action information rates for $\alpha=\beta=0.05$. Costs are measurement rounds. Witness results use a 2\% relative tolerance and fixed-full three-round acquisition; multi-lag rows use decision-oriented (DO) acquisition. No cost comparison is asserted for the separate 5\%-tolerance runs. Multi-lag rows use the 10\% criterion for both the bound and adaptive episodes. Means include the recorded calibration episodes; ratios are descriptive and conditional on the error/abstention requirements in Theorem~\ref{thm:supp_cost_lb}.}
+\label{tab:supp_kl_bounds}
+\drntable{\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Setting & True law / disjoint rival & Max. KL/round & Lower bound & Policy mean & Policy median \\
+\midrule
+Witness ideal & A vs. B & 0.088107 & 26.97 & 112.64 & 96 \\
+ & B vs. A & 0.073714 & 32.24 & 110.08 & 96 \\
+Witness noisy & A vs. B & 0.037184 & 63.90 & 169.60 & 144 \\
+ & B vs. A & 0.034706 & 68.47 & 173.44 & 192 \\
+Witness ($T=2$ only) & either direction & 0 & $\infty$ & --- & --- \\
+\midrule
+$p=0.005$ & lag 3 vs. weaker lag 3 & 0.005787 & 410.64 & 1368.75 & 1280 \\
+ & lag 5 vs. memoryless & 0.009577 & 248.12 & 888.32 & 768 \\
+$p=0.010$ & lag 3 vs. weaker lag 3 & 0.011526 & 206.15 & 742.40 & 768 \\
+ & lag 5 vs. memoryless & 0.016659 & 142.64 & 654.93 & 384 \\
+$p=0.030$ & lag 3 vs. weaker lag 3 & 0.034016 & 69.86 & 258.99 & 192 \\
+ & lag 5 vs. memoryless & 0.038836 & 61.19 & 262.19 & 192 \\
+$p=0.050$ & lag 3 vs. weaker lag 3 & 0.055731 & 42.64 & 216.32 & 192 \\
+ & lag 5 vs. memoryless & 0.056940 & 41.73 & 243.20 & 192 \\
+\bottomrule
+\end{tabular}}
+\end{table}

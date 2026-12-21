@@ -109,14 +109,14 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     for tid in expected_tables:
         assert (tab_dir / f"table_{tid}.md").is_file()
         assert (tab_dir / f"table_{tid}.tex").is_file()
-    t3 = (tab_dir / "table_S3.md").read_text(encoding="utf-8")
-    assert "22.26%" in t3 and "+1.58" in t3 and "+1.55" in t3
-    t8 = (tab_dir / "table_S8.md").read_text(encoding="utf-8")
-    assert "26.97" in t8 and "63.90" in t8 and "69.86" in t8
-    t12 = (tab_dir / "table_S12.md").read_text(encoding="utf-8")
-    assert "86.7" in t12 and "1.127" in t12 and "-0.294" in t12
+    t4 = (tab_dir / "table_S4.md").read_text(encoding="utf-8")
+    assert "22.26%" in t4 and "+1.58" in t4 and "+1.55" in t4
+    t9 = (tab_dir / "table_S9.md").read_text(encoding="utf-8")
+    assert "26.97" in t9 and "63.90" in t9 and "69.86" in t9
     t13 = (tab_dir / "table_S13.md").read_text(encoding="utf-8")
-    assert "0.427" in t13 and "0.336" in t13 and "0.465" in t13 and "0.362" in t13
+    assert "86.7" in t13 and "1.127" in t13 and "-0.294" in t13
+    t14 = (tab_dir / "table_S14.md").read_text(encoding="utf-8")
+    assert "0.427" in t14 and "0.336" in t14 and "0.465" in t14 and "0.362" in t14
 
-    t15 = (tab_dir / "table_S15.md").read_text(encoding="utf-8")
-    assert "| R7 | Circuit | 0.00 | 5.66 | 6.90 | 174.25 | 26.17 | 18.46 |" in t15
+    t2 = (tab_dir / "table_S2.md").read_text(encoding="utf-8")
+    assert "| R7 | Circuit | 0.00 | 5.66 | 6.90 | 174.25 | 26.17 | 18.46 |" in t2

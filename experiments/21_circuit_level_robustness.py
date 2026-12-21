@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Experiment 21: Exact circuit-level Stim robustness of finite-horizon non-identifiability.
 
-Bridges the phenomenological proofs of Supplementary Section F to full Stim
+Bridges the phenomenological proofs of Supplementary Sections A.4-A.6 to full Stim
 syndrome-extraction circuits by superimposing the two K-round indistinguishable
 dead-time renewal fault laws (v_A = p, v_B = 0.75) on realistic circuit-level
 noise scaled proportionally to the renewal fault rate (p_base = c * p):

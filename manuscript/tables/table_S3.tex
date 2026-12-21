@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Calibration sample sizes under distinct statistical criteria.} Laws~A and~B use $q_L=0.05,q_R=0.10$; the respective margins are $1000G_y=-16.95$ and $+10.32$. Distribution-free (FS) sufficient budgets and local asymptotic normal/Fisher scales address different criteria. The $950\times$ and $1{,}590\times$ comparisons use the same asymptotic criterion.}
+\label{tab:supp_calibration_ladder}
+\drntable{%
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    \textbf{Estimator} & \textbf{Criterion} & \textbf{A ($5\%$ err.)} & \textbf{A ($95\%$ cert.)} & \textbf{B ($5\%$ err.)} & \textbf{B ($95\%$ cert.)} \\
+    \midrule
+    Hoeffding 5-mom.\ box & Dist.-free FS & --- & $66{,}228{,}968$ & --- & $66{,}228{,}968$ \\
+    \midrule
+    5-moment plug-in & Asymp.\ CLT & $185{,}293$ & $889{,}961$ & $627{,}852$ & $3{,}015{,}568$ \\
+    64-bin MLE (3 rds noisy) & Asymp.\ CRLB & $294$ & $1{,}410$ & $529$ & $2{,}539$ \\
+    64-bin MLE (2 rds noisy) & Asymp.\ CRLB & $\mathbf{195}$ & $\mathbf{934}$ & $\mathbf{395}$ & $\mathbf{1{,}894}$ \\
+    \bottomrule
+  \end{tabular}%
+}
+\end{table}

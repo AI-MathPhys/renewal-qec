@@ -2,7 +2,7 @@
 """Experiment 23: Controlled intermediate readout degradation on experimental hardware records.
 
 Tests the qualitative experimental counterpart of the joint noise-scaling principle
-(Theorem S6 & Corollary S3) across IBM Heron, Rigetti Ankaa-2, and Google Willow
+(Theorem S2 & Corollary S3) across IBM Heron, Rigetti Ankaa-2, and Google Willow
 superconducting quantum processors without acquiring new hardware data.
 
 Protocol:

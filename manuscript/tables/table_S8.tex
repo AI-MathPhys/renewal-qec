@@ -1,0 +1,39 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Adaptive calibration in exact $d=3$ FWHT (Stage~A, $T=4$, 12 laws) and plug-in $d=5$--$11$ \texttt{FastExchange} (Stage~B, $T=d$, 8 laws), with 40 replicates, $\alpha=0.05$ and 10\% relative tolerance.} Costs are median physical syndrome rounds. For Stage~B, held-out logical error rates are evaluated on an independent $2{,}048$-shot test split relative to the best decoder in the $8$-law library (\texttt{Best}).}
+\label{tab:supp_adaptive_surface}
+\drntable{%
+  \setlength{\tabcolsep}{3.3pt}%
+  \begin{tabular}{@{}llrrrrrrrrr@{}}
+    \toprule
+    \textbf{Code / stage} & \textbf{True regime} & \textbf{\texttt{DO}} & \textbf{\texttt{FF}} & \textbf{\texttt{IG$_{\mathrm{stat}}$}} & \textbf{\texttt{Short}} & \textbf{\texttt{DO} cov.} & \textbf{Best err.} & \textbf{\texttt{DO} err.} & \textbf{\texttt{Short} err.} & \textbf{$H(\pi)$} \\
+    \midrule
+    \multirow{4}{*}{\shortstack[l]{Exact $d{=}3$\\($p{=}0.01, q{=}0.002$)}} & \texttt{nominal\_coupled} & $480$ & $448$ & $1{,}456$ & $320$ & $97.5\%$ & --- & $+0.75\%^*$ & --- & $0.58$ \\
+     & \texttt{lag1\_v50\_coupled} & $352$ & $384$ & $2{,}320$ & $352$ & $100.0\%$ & --- & $+0.43\%^*$ & --- & $0.75$ \\
+     & \texttt{lag2\_v75\_indep} & $\mathbf{128}$ & $128$ & $992$ & $40{,}000^\dagger$ & $100.0\%$ & --- & $+0.68\%^*$ & --- & $0.92$ \\
+     & \texttt{lag2\_v75\_coupled} & $\mathbf{128}$ & $128$ & $1{,}072$ & $384$ & $100.0\%$ & --- & $+0.12\%^*$ & --- & $0.90$ \\
+    \midrule
+    \multirow{2}{*}{\shortstack[l]{Exact $d{=}3$\\($p{=}0.03, q{=}0.002$)}} & \texttt{nominal\_coupled} & $192$ & $256$ & $784$ & $128$ & $100.0\%$ & --- & $+0.62\%^*$ & --- & $0.59$ \\
+     & \texttt{lag2\_v75\_indep} & $\mathbf{96}$ & $128$ & $448$ & $40{,}000^\dagger$ & $97.5\%$ & --- & $+0.34\%^*$ & --- & $0.68$ \\
+    \midrule
+    \multirow{3}{*}{FE $d{=}5$ ($T{=}5$)} & \texttt{nominal\_shared} & $\mathbf{448}$ & $320$ & $3{,}008$ & $512$ & $97.5\%$ & $7.71\%$ & $7.76\%$ & $7.71\%$ & $0.62$ \\
+     & \texttt{lag2\_indep} & $576$ & $960$ & $544$ & $35{,}008^\dagger$ & $100.0\%$ & $2.88\%$ & $2.88\%$ & $7.67\%$ & $0.01$ \\
+     & \texttt{lag3\_shared} & $640$ & $640$ & $672$ & $29{,}312^\dagger$ & $100.0\%$ & $7.32\%$ & $7.32\%$ & $7.66\%$ & $0.07$ \\
+    \midrule
+    \multirow{3}{*}{FE $d{=}7$ ($T{=}7$)} & \texttt{nominal\_shared} & $\mathbf{448}$ & $320$ & $3{,}456$ & $640$ & $100.0\%$ & $5.32\%$ & $5.62\%$ & $5.62\%$ & $0.70$ \\
+     & \texttt{lag2\_indep} & $\mathbf{448}$ & $640$ & $512$ & $32{,}320^\dagger$ & $100.0\%$ & $0.73\%$ & $0.73\%$ & $1.18\%$ & $0.02$ \\
+     & \texttt{lag3\_shared} & $768$ & $640$ & $576$ & $59{,}904^\dagger$ & $100.0\%$ & $4.49\%$ & $4.49\%$ & $8.76\%$ & $0.01$ \\
+    \midrule
+    \multirow{3}{*}{FE $d{=}9$ ($T{=}9$)} & \texttt{nominal\_shared} & $\mathbf{800}$ & $640$ & $2{,}944$ & $896$ & $100.0\%$ & $4.00\%$ & $4.11\%$ & $4.03\%$ & $0.40$ \\
+     & \texttt{lag2\_indep} & $\mathbf{512}$ & $640$ & $480$ & $41{,}088^\dagger$ & $100.0\%$ & $0.68\%$ & $0.68\%$ & $0.95\%$ & $0.01$ \\
+     & \texttt{lag3\_shared} & $672$ & $640$ & $576$ & $59{,}904^\dagger$ & $100.0\%$ & $3.32\%$ & $3.32\%$ & $8.46\%$ & $0.02$ \\
+    \midrule
+    \multirow{4}{*}{FE $d{=}11$ ($T{=}11$)} & \texttt{nominal\_shared} & $\mathbf{640}$ & $640$ & $4{,}480$ & $1{,}024$ & $97.5\%$ & $4.10\%$ & $4.27\%$ & $4.15\%$ & $0.47$ \\
+     & \texttt{lag2\_indep} & $\mathbf{608}$ & $960$ & $512$ & $59{,}904^\dagger$ & $100.0\%$ & $0.29\%$ & $0.29\%$ & $5.85\%$ & $0.01$ \\
+     & \texttt{lag2\_shared} & $\mathbf{640}$ & $960$ & $640$ & $59{,}904^\dagger$ & $97.5\%$ & $1.51\%$ & $1.58\%$ & $4.00\%$ & $0.02$ \\
+     & \texttt{lag3\_shared} & $\mathbf{576}$ & $640$ & $640$ & $33{,}472^\dagger$ & $100.0\%$ & $2.10\%$ & $2.10\%$ & $12.24\%$ & $0.01$ \\
+    \bottomrule
+  \end{tabular}%
+}
+\par\vspace{2pt}\raggedright{\footnotesize $^*$Mean true relative excess logical risk $(R_{\theta^*}(\delta)-R_{\theta^*}^*)/R_{\theta^*}^*$ from exact FWHT evaluation. $^\dagger$\texttt{Short} ($T=2$) fails certification on delayed lags ($0\%$--$2\%$ in Stage~A; $18\%$--$82\%$ in Stage~B at $d=11$), Stage~B stopping uses estimated risks and does not establish a rigorous certificate; the DO coverage column measures inclusion of the generating law.}
+\end{table}

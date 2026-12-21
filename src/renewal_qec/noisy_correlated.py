@@ -1,18 +1,18 @@
-"""Noisy syndrome extraction and spatially correlated background extensions (SI Section F).
+"""Noisy syndrome extraction and spatially correlated background extensions (SI Sections A.4-A.6).
 
 Implements exact MacWilliams Walsh-Hadamard (FWHT) logical-coset evaluation and
 combinatorial witness-invariant analysis for:
 
-- **Theorem S6** (phenomenological noisy intermediate syndrome extraction with
+- **Theorem S2** (phenomenological noisy intermediate syndrome extraction with
   ideal terminal syndrome under joint noise scaling ``q^{K * mu_min} / p -> kappa < kappa_c``,
   including proportional scaling ``q = c * p`` and ``q^K = o(p)``).
 - **Corollary S3** (joint noise-scaling dichotomy, global disappearance under fixed
   intermediate readout noise ``q in (0, 1/2)`` on even-stabilizer odd-distance
-  single-logical CSS codes, and terminal data-qubit readout error ``q_data = c_data * p``).
-- **Theorem S7** (superimposed independent common spatially correlated background
+  single-logical CSS codes, and Theorem S3 on terminal data-qubit readout error ``q_data = c_data * p``).
+- **Theorem S4** (superimposed independent common spatially correlated background
   fault processes — weak ``p_e = o(p^{|e|})`` and critical ``p_e = c_e * p^{|e|}`` —
   simultaneously with noisy syndrome extraction).
-- **Proposition S4** (generalized hyperedge fault distance ``d_eff`` governing
+- **Proposition S1** (generalized hyperedge fault distance ``d_eff`` governing
   survival vs. collapse under linear-rate correlated pairs ``p_2 = c_2 * p``).
 """
 
@@ -303,7 +303,7 @@ def noisy_witness_invariants(
                 elif w == mu_min:
                     min_pairs.append((u_set, frozenset(e_sub)))
 
-    assert mu_min >= 1, f"Theorem S6 violation: mu_min={mu_min} < 1 for {code.name}"
+    assert mu_min >= 1, f"Theorem S2 violation: mu_min={mu_min} < 1 for {code.name}"
 
     valid_by_u: dict[tuple[int, ...], list[frozenset[int]]] = {}
     for u_set, e_sub in min_pairs:
@@ -368,7 +368,7 @@ def effective_hyperedge_distance(
     linear_hyperedges: Sequence[Sequence[int]],
     max_cost: int = 5,
 ) -> int:
-    """Compute exact generalized fault distance ``d_eff(C, E_lin)`` (Proposition S4).
+    """Compute exact generalized fault distance ``d_eff(C, E_lin)`` (Proposition S1).
 
     Each elementary cost-1 event is either a single physical qubit ``{j}`` or a
     linear-rate correlated hyperedge ``e in linear_hyperedges``. Returns the minimum

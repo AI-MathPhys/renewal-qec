@@ -38,7 +38,7 @@ import renewal_qec as rq
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESULTS_DIR = ROOT / "results"
-DEFAULT_OUT_DIR = ROOT / "figures"
+DEFAULT_OUT_DIR = ROOT / "figures_reproduced"
 
 mpl.rcParams.update({
     "font.family": "sans-serif",
@@ -425,7 +425,7 @@ def build_figS5_cal(results_dir: Path, out_dir: Path) -> None:
     ax_d.set_ylabel("Shots for 5% sign error", fontsize=7.9)
     ax_d.set_ylim(80, 660)
 
-    # Panel e: Recover memory from shared checks schematic (Propositions S2-S3)
+    # Panel e: Recover memory from shared checks schematic (Propositions S3-S4)
     ax_e = fig.add_axes([0.024, 0.024, 0.456, 0.256], zorder=2)
     ax_e.set_xlim(0.0, 10.0)
     ax_e.set_ylim(0.0, 6.2)
@@ -446,7 +446,7 @@ def build_figS5_cal(results_dir: Path, out_dir: Path) -> None:
             ax_e.scatter([xq], [y_r], s=260, facecolor="white", edgecolor=c_q, lw=1.3, zorder=3)
             ax_e.text(xq, y_r, f"$S_{j}$", ha="center", va="center", fontsize=7.8, color=c_q, zorder=4)
     ax_e.text(5.0, 1.05, r"$C_k / M = \mathbb{E}[S_{2,t} S_{2,t+k}]$", ha="center", va="center", fontsize=8.2, color=CARD["title"])
-    ax_e.text(5.0, 0.35, r"Noisy readout: $C_k / C_0$ cancels attenuation (Prop. S2--S3)",
+    ax_e.text(5.0, 0.35, r"Noisy readout: $C_k / C_0$ cancels attenuation (Prop. S3--S4)",
               ha="center", va="center", fontsize=7.4, color=CARD["subtitle"])
 
     # Panel f: Local calibration sample scales (Full likelihood vs 5 moments)
@@ -475,7 +475,7 @@ def build_figS5_cal(results_dir: Path, out_dir: Path) -> None:
 
 
 def build_figS4(results_dir: Path, out_dir: Path) -> None:
-    """Supplementary Fig. S4: Scaling collapses and sensitivity across code distances and fitting models."""
+    """Supplementary Fig. S6: Scaling collapses and sensitivity across code distances and fitting models."""
     fss_d = json.loads((results_dir / "threshold_fss_validation.json").read_text())
     fig = plt.figure(figsize=(8.6, 7.2), facecolor="white")
     cards = [
@@ -548,7 +548,7 @@ def build_figS4(results_dir: Path, out_dir: Path) -> None:
         (+0.12, "indep_z", "Independent Z", CARD["blue"], "o"),
         (-0.12, "shared_x", "Coupled X", CARD["teal"], "s"),
     ]:
-        rv = fss_d["regimes"][reg]["fss"]["ratio"]
+        rv = fss_d["paired_joint_bootstrap_audit"]["regimes"][reg]["fss_logistic_quad"]
         pts = [rv[t]["pt"] for t in tags]
         lo = [rv[t]["pt"] - rv[t]["ci95"][0] for t in tags]
         hi = [rv[t]["ci95"][1] - rv[t]["pt"] for t in tags]
@@ -573,15 +573,16 @@ def build_figS4(results_dir: Path, out_dir: Path) -> None:
         (-0.13, "shared_x", CARD["teal"], "s"),
     ]:
         rv = fss_d["regimes"][reg]
-        f_lq = rv["fss"]["ratio"]["d5_15"]
+        paired = fss_d["paired_joint_bootstrap_audit"]["regimes"][reg]
+        f_lq = paired["fss_logistic_quad"]["d5_15"]
         f_pq_pt = rv["fss"]["full_renewal"]["d5_15"]["poly_quad"]["p_c"] / rv["fss"]["markov_1"]["d5_15"]["poly_quad"]["p_c"]
         f_ir_pt = rv["fss"]["full_renewal"]["d5_15"]["logistic_quad_irrel"]["p_c"] / rv["fss"]["markov_1"]["d5_15"]["logistic_quad_irrel"]["p_c"]
-        l_un = rv["lambda_ratios"]["d5_15"]
+        l_un = paired["lambda_unweighted"]["d5_15"]
         ax_d.errorbar([f_lq["pt"]], [3.0 + off], xerr=[[f_lq["pt"] - f_lq["ci95"][0]], [f_lq["ci95"][1] - f_lq["pt"]]],
                       fmt=mk, color=col, ms=4.3, lw=1.2, capsize=2.0)
         ax_d.scatter([f_pq_pt], [2.0 + off], marker=mk, facecolors="none", edgecolors=col, s=24, lw=1.15)
-        ax_d.errorbar([l_un["unweighted_pt"]], [1.0 + off],
-                      xerr=[[l_un["unweighted_pt"] - l_un["unweighted_ci95"][0]], [l_un["unweighted_ci95"][1] - l_un["unweighted_pt"]]],
+        ax_d.errorbar([l_un["pt"]], [1.0 + off],
+                      xerr=[[l_un["pt"] - l_un["ci95"][0]], [l_un["ci95"][1] - l_un["pt"]]],
                       fmt=mk, color=col, ms=4.3, lw=1.2, capsize=2.0)
         ax_d.scatter([f_ir_pt], [0.0 + off], marker=mk, facecolors="none", edgecolors=col, s=24, lw=1.15)
     ax_d.set_yticks(yd)
@@ -596,7 +597,7 @@ def build_figS4(results_dir: Path, out_dir: Path) -> None:
 
 
 def build_figS5(results_dir: Path, out_dir: Path) -> None:
-    """Supplementary Fig. S5: All 4 layout/basis combinations (a-d) and 36-cell Lambda heatmaps (e, f)."""
+    """Supplementary Fig. S7: All 4 layout/basis combinations (a-d) and 36-cell Lambda heatmaps (e, f)."""
     sp = json.loads((results_dir / "scaling_phase_diagram.json").read_text())["sweep_d_all_4_layouts_p040"]
     ph = json.loads((results_dir / "threshold_fss_validation.json").read_text())["phase_diagram_bootstrap"]
 
@@ -660,7 +661,7 @@ def build_figS5(results_dir: Path, out_dir: Path) -> None:
 
 
 def build_figS6(results_dir: Path, out_dir: Path) -> None:
-    """Supplementary Fig. S6: Expanded 19-condition matched replay (48,640 circuits, Bonferroni-3 CIs)."""
+    """Supplementary Fig. S8: Expanded 19-condition matched replay (48,640 circuits, Bonferroni-3 CIs)."""
     exp = json.loads((results_dir / "expanded_replay_summary.json").read_text())["conditions"]
     keys = list(exp.keys())
 

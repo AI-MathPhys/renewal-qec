@@ -16,7 +16,7 @@ import RenewalQEC.TerminalReadoutCSS
 import RenewalQEC.SpatiallyCorrelatedCSS
 import RenewalQEC.LinearCorrelatedPairsCSS
 
--- Growing distance and noisy checks (Supplement F)
+-- Growing distance and noisy checks (Supplement B)
 import RenewalQEC.DistanceDecision
 import RenewalQEC.DistanceCounts
 import RenewalQEC.DistanceExponents
@@ -77,6 +77,8 @@ import RenewalQEC.DistancePartition
 import RenewalQEC.DistanceInterior
 import RenewalQEC.DistanceEnvelope
 import RenewalQEC.DistanceUniform
+import RenewalQEC.DistanceSeparation
+import RenewalQEC.OrderSelection
 
 import RenewalQEC.DistanceAxisBound
 
@@ -282,11 +284,11 @@ retain their original names for backward compatibility.
   renewal equation, constructive dead-time waiting-time distributions, finite-set Möbius inversion,
   and exact inclusion–exclusion finite-horizon word laws.
 * `RenewalQEC.MathlibExt.BayesDecision`: randomized and deterministic decoders, Bayes risk,
-  nonnegative truncation regret (Main Eq. (7)), Bayes-optimal decoder existence, **Lemma S1**
+  nonnegative truncation regret (Main Eq. (6)), Bayes-optimal decoder existence, **Lemma S1**
   (`lem:common_minimax`, SI Section A.1: exact single-record two-law minimax tradeoff and
-  low-rate asymptotic relative minimax bound), expected Bayes regret identity (SI Section C.4),
-  **Theorem S8** (`thm:supp_uncertain_risk`, SI Section B.5: joint-event paired & marginal
-  risk-matrix certification bounds), and **Proposition S4** (`prop:supp_ref_guard`, SI Section B.6:
+  low-rate asymptotic relative minimax bound), expected Bayes regret identity (SI Section D.4),
+  **Theorem S12** (`thm:supp_uncertain_risk`, SI Section C.5: joint-event paired & marginal
+  risk-matrix certification bounds), and **Proposition S5** (`prop:supp_ref_guard`, SI Section C.6:
   model-free reference-decoder disagreement safety bound).
 * `RenewalQEC.MathlibExt.FiniteHoeffding`: measure-theoretic one-sided and two-sided Hoeffding
   concentration for `[-1, 1]`-valued independent shots, simultaneous multi-moment union bounds,
@@ -328,14 +330,16 @@ retain their original names for backward compatibility.
   (under a common logical coset for matching pairs). On `[[3,1,3]]`,
   `Methods.PairFloors.boundary_limits` gives the absolute excess coefficients
   `1/6` for one record and `1/3` for two or all records. The relative limit is `2 / (3K + 1)`.
-* `RenewalQEC.SyndromeIdentification` — Supplementary **Propositions S2 & S3**
-  (`prop:identification`, `prop:noisy_readout`, Main Eqs. (5)–(6), SI Section B.1), SI Section B.2
-  exact three-round renewal admissibility cone & counterexample, and SI Section E.1 Spitz parity
+* `RenewalQEC.SyndromeIdentification` — Supplementary **Propositions S3–S4**
+  (`prop:identification`, `prop:noisy_readout`, Eqs. (S40)–(S43), SI Section C.1), SI Section C.2
+  exact three-round renewal admissibility cone & counterexample, and SI Section F.1 Spitz parity
   inversion identity.
-* `RenewalQEC.FiniteSampleCertification` — Supplementary **Theorem S5** (`thm:supp_interval`,
-  SI Section B.3), general finite-horizon renewal word positivity for arbitrary `WaitingTimeLaw`,
-  and SI Section B.2 sharp noiseless Hoeffding budget `N ≥ 22,112`.
-* `RenewalQEC.Distance` — Supplement F. See `RenewalQEC.Distance.S9` (file `DistanceReduction.lean`)
+* `RenewalQEC.FiniteSampleCertification` — Supplementary **Theorem S9** (`thm:supp_interval`,
+  SI Section C.3), general finite-horizon renewal word positivity for arbitrary `WaitingTimeLaw`,
+  and SI Section C.2 sharp noiseless Hoeffding budget `N ≥ 22,112`.
+* `RenewalQEC.Distance.distance_separation` — Main Theorem 3 (`thm:distance_separation`),
+  with the joint conclusions at the same fixed rate and on the same odd-distance sequence.
+* `RenewalQEC.Distance` — Supplement B. See `RenewalQEC.Distance.S9` (file `DistanceReduction.lean`)
   and `DistanceTheorems.lean` for the principal results. The scope table in `lean/README.md`
   identifies the statements and the separate numerical checks.
 -/

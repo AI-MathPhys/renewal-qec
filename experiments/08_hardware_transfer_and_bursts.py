@@ -2,8 +2,8 @@
 """Experiment 08: Experimental superconducting hardware evaluation across 1.57B+
 held-out detector decisions (Google Quantum AI Willow 2024 d=29 repetition code,
 2024 d=5/7 surface codes, and 2026 RL surface codes), stratified block-bootstrap
-subgroup and block-length sensitivity analyses (Supplementary Fig. S8e and
-Tables S15-S18), matched 2x2 factorial (static BP hyperedges vs. sequential rate
+subgroup and block-length sensitivity analyses (Supplementary Fig. S12 and
+Table S15), matched 2x2 factorial (static BP hyperedges vs. sequential rate
 tracking using preceding records in file order), and phenomenologically
 hardware-informed Markov-modulated burst simulations (d = 5..11).
 
@@ -233,7 +233,7 @@ def summarize_hardware_and_bursts(
         },
         "per_memory": per_memory_fac,
         "pooled_contrasts_by_block": fac_by_block,
-        # Convenience alias matching primary b=512 Table S18 reporting
+        # Convenience alias matching primary b=512 Table S15 reporting
         "pooled_contrasts_b512": fac_by_block["b512"],
     }
 

@@ -1,4 +1,4 @@
-"""Exact finite-circuit comparison for Supplement F (experiment 25).
+"""Exact finite-circuit comparison for Section B.5 (experiment 25).
 
 Use one joint Walsh transform over the detectors and one logical bit. All
 intermediate numerators are Python integers. No thresholds for near-ties.

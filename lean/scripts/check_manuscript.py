@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA256 = {
-    "distance_readout.tex": "2a77e44fd8b68a5098e9f049fbfb92a3b23e255afaf9916f4fe635269e6220a0",
-    "main.tex": "2754457fc6cbca66b956444c89c37a735ec1e527aa90c83917cec3db02c697d8",
+    "references.bib": "11f323e3ea9d8a7ed05ea6bbb3e730c5b14e466f781c1f0da68cb0e522dd8ea5",
+    "main.tex": "b6248739125e1b1c273d006892fc40db8ae6eab35a045f8bc0a0f8bc6c0ebbe9",
     "structure.tex": "8b53d9b145f9ec536208b35c0752a95c97db9c96e058f964c92c0a41dc58d4e7",
 }
 START = re.compile(r"\\begin\{(theorem|lemma|corollary|proposition)\}")
@@ -22,8 +22,8 @@ DISPLAY = re.compile(
     r"\\begin\{(equation\*?|align\*?|gather\*?|multline\*?|displaymath)\}"
     r".*?\\end\{\1\}|(?<!\\)\\\[.*?\\\]|\$\$.*?\$\$", re.S
 )
-DISPLAY_PREFIX = {"main.tex": "M", "distance_readout.tex": "F", "structure.tex": "S"}
-POSITION = re.compile(r"[MFS]\d+$")
+DISPLAY_PREFIX = {"main.tex": "M", "structure.tex": "S"}
+POSITION = re.compile(r"[MS]\d+$")
 
 
 def unlabelled(file: str, content: str) -> list[str]:
@@ -71,6 +71,8 @@ def compare(folder: Path, labels: Counter[str]) -> None:
         source = (folder / file).read_text(encoding="utf-8")
         if hashlib.sha256(source.encode()).hexdigest() != expected:
             changed.append(file)
+        if file.endswith(".bib"):
+            continue
         content = re.sub(r"(?<!\\)%[^\n]*", "", source)
         count += len(START.findall(content))
         actual.update(LABEL.findall(content))
@@ -90,7 +92,7 @@ def main() -> None:
     results = sum(k.split(":")[0] in PREFIX for k in labels)
     equations = sum(k.startswith("eq:") for k in labels)
     positions = sum(bool(POSITION.fullmatch(k)) for k in labels)
-    require((results, equations, positions) == (23, 55, 68),
+    require((results, equations, positions) == (24, 55, 70),
             f"Check counts {results}, {equations}, {positions}")
     print(f"Index contains {results} numbered results, {equations} equation labels, "
           f"{positions} unlabelled displays "

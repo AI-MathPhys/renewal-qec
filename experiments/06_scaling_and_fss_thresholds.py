@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Experiment 06: Rotated surface-code distance scaling (d = 3..15), dense
 near-crossing threshold sweeps, paired-bootstrap binomial-MLE finite-size scaling
-(FSS) collapse across all Table S7 model families (logistic-quadratic,
+(FSS) collapse across all Table S6 model families (logistic-quadratic,
 polynomial-quadratic, 7-parameter irrelevant-scaling correction, unweighted and
 inverse-variance-weighted Lambda=1 crossings, and consecutive-distance pairwise
 crossings), 2D (p, v) suppression regime map, and fixed-distance duration decay.
@@ -220,7 +220,7 @@ def summarize_fss(
     write_json: bool = False,
     data_dir: Path | None = None,
 ) -> dict:
-    """Recompute all Table S7 FSS models, paired Lambda=1 ratios, and pairwise crossings."""
+    """Recompute all Table S6 FSS models, paired Lambda=1 ratios, and pairwise crossings."""
     t0 = time.time()
     scaling_cache = (data_dir / "scaling_phase") if data_dir else SCALING_CACHE
     dense_cache = (data_dir / "dense_thresholds") if data_dir else DENSE_CACHE
@@ -265,7 +265,7 @@ def summarize_fss(
                 "weighted_ci95": r_wt["ratio_ci95"],
             }
 
-            # All three Table S7 FSS model families with paired joint bootstrap
+            # All three Table S6 FSS model families with paired joint bootstrap
             f_log = rq.paired_bootstrap_fss(
                 ps_m1, c_m1, m1_win, ps_fu, c_fu, fu_win, ds_sub,
                 joint_counts=joint, model="logistic_quad", n_boot=n_boot_fss, seed=300 + dmin,
@@ -315,6 +315,22 @@ def summarize_fss(
             },
             "fss": fss_out,
         }
+
+    # The original archive keeps the joint resampling audit separate from
+    # the historical arm-wise intervals. Current fits are paired already.
+    out["paired_joint_bootstrap_audit"] = {
+        "description": "Joint multinomial bootstrap on shared shots, independent elsewhere.",
+        "regimes": {
+            reg: {
+                "fss_logistic_quad": values["fss"]["ratio"],
+                "lambda_unweighted": {
+                    tag: {"pt": row["unweighted_pt"], "ci95": row["unweighted_ci95"]}
+                    for tag, row in values["lambda_ratios"].items()
+                },
+            }
+            for reg, values in out["regimes"].items()
+        },
+    }
 
     # Duration decay fit at fixed d=7
     r_m1 = [_load_err_vec(scaling_cache, f"C_d07_T{T:02d}", "e1").mean() for T in SWEEP_C_T]

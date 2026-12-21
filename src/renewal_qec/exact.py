@@ -1,17 +1,17 @@
 """Exact rational-arithmetic verification for the three-qubit repetition code.
 
 Implements:
-- Theorem S1 & Table S1: Two-round logical decision switching condition and exact
+- Theorem S1: Two-round logical decision switching condition and exact
   64-history risk comparison (excess risk 1/24 for ignoring renewal memory).
-- Proposition S1 & Figure 1: Finite-horizon identification of fault rate p and
+- Proposition S3 & Figure 1: Finite-horizon identification of fault rate p and
   return probabilities r_k from overlapping check-change moments (M, C_k), plus
   the three-round all-zero syndrome ambiguity between Law A ({2: 2/3, 5: 1/3})
   and Law B ({2: 8/9, 11: 1/9}).
 - Corollary S1: Minimax excess logical risk floor 3809/469476 (~0.8113 pp) when
   lag-two cross-check correlation is omitted.
-- Proposition S2: Exact cancellation of unknown intermediate readout error rates
+- Proposition S4: Exact cancellation of unknown intermediate readout error rates
   (q_L, q_R) from interior check-change ratios.
-- Theorem S2: Outward dyadic rational interval arithmetic (Band) for finite-sample
+- Theorem S9: Outward dyadic rational interval arithmetic (Band) for finite-sample
   certified logical decision margins.
 - Theorem 1: Arbitrary finite calibration horizon K minimax relative excess risk.
 """
@@ -100,7 +100,7 @@ def bayes_risk(truth, rule):
 
 
 def render_proof_table(independent, renewal):
-    """Render LaTeX Table 3 (proof_table.tex) from exact 2-round rational masses."""
+    """Render a diagnostic LaTeX table (proof_table.tex) from exact 2-round rational masses."""
     lines = [
         r"\begin{tabular}{lrrr}\toprule",
         r"Difference representatives & Records & Independent & Renewal\\\midrule",
@@ -167,7 +167,7 @@ def verify_two_round_switch():
 
 
 # ---------------------------------------------------------------------------
-# Finite-horizon identification & 3-round ambiguity (Proposition S1 & Corollary S1)
+# Finite-horizon identification & 3-round ambiguity (Proposition S3 & Corollary S1)
 # ---------------------------------------------------------------------------
 
 def stationary_words(gap_law, rounds):
@@ -211,7 +211,7 @@ def implied_word(word, p, returns):
 
 
 def verify_three_round_identification(gaps, expected_c2, expected_winner, expected_posterior):
-    """Enumerate all 512 3-qubit 3-round histories and verify Proposition S1."""
+    """Enumerate all 512 3-qubit 3-round histories and verify Proposition S3."""
     words = stationary_words(gaps, 3)
     marginals = [defaultdict(F), defaultdict(F)]
     terminal = defaultdict(F)
@@ -290,7 +290,7 @@ def witness_figure_values(gaps):
 
 
 # ---------------------------------------------------------------------------
-# Corollary S1, Proposition S2 & Theorem S2: Noisy readout & interval bounds
+# Corollary S1, Proposition S4 & Theorem S9: Noisy readout & interval bounds
 # ---------------------------------------------------------------------------
 
 def observed_sign(ideal_bits, flip_rates):
@@ -318,7 +318,7 @@ def all_zero_class(path):
 
 
 def audit_noisy_law(gaps, rates):
-    """Verify Proposition S2 moment inversion and exact all-zero raw-record margin."""
+    """Verify Proposition S4 moment inversion and exact all-zero raw-record margin."""
     words = stationary_words(gaps, 3)
     moments = [F(0)] * 5  # M_L, M_R, C_0, C_1, C_2
     masses = [F(0), F(0)]
@@ -403,7 +403,7 @@ def word_band(word, p, returns):
 
 
 def outer_margin(means, radius):
-    """Enclose the Theorem S2 decision interval on the all-zero raw record."""
+    """Enclose the Theorem S9 decision interval on the all-zero raw record."""
     left, right, c0, c1, c2 = [Band(m - radius, m + radius) for m in means]
     try:
         m_sq = ((left * right) / c0).unit()
@@ -430,7 +430,7 @@ def outer_margin(means, radius):
 
 
 def verify_calibration_and_regret():
-    """Verify Corollary S1 regret floor, Proposition S2 noisy inversion, and Theorem S2 bounds."""
+    """Verify Corollary S1 regret floor, Proposition S4 noisy inversion, and Theorem S9 bounds."""
     _, ideal_a = audit_noisy_law(LAW_A, (F(0), F(0)))
     _, ideal_b = audit_noisy_law(LAW_B, (F(0), F(0)))
     a, b = -ideal_a, ideal_b

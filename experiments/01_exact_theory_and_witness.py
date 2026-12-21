@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Experiment 01: Exact rational verification of Corollary S1 (three-round witness
 and minimax excess-risk floor 3809/469476), Theorem S1 (two-round switching),
-Propositions S1-S2 (noiseless and noisy-readout identification), Theorem S2
+Propositions S3-S4 (noiseless and noisy-readout identification), Theorem S9
 (finite-sample interval bounds), and the complete 8x8 two-round transition matrix.
 
 Reproduces ``results/exact_theory_verification.json`` using ``renewal_qec.exact``.

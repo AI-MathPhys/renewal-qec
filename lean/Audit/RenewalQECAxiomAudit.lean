@@ -5,10 +5,10 @@ import RenewalQEC
 
 Each command prints the transitive axiom dependencies of a declaration.
 The allowed set is propext, Classical.choice and Quot.sound. For the scope
-of Supplement F, including hypotheses of conditional results, see lean/README.md.
+of Supplement B, including hypotheses of conditional results, see lean/README.md.
 -/
 
--- 1. Reusable foundations (MathlibExt): RenewalProcess, BayesDecision (Lemma S1, Thm. S8, Prop. S4), FiniteHoeffding
+-- 1. Reusable foundations (MathlibExt): RenewalProcess, BayesDecision (Lemma S1, Thm. S12, Prop. S5), FiniteHoeffding
 #print axioms RenewalQEC.sum_mobiusWord_filter_subset
 #print axioms RenewalQEC.sum_wordProb_filter_subset
 #print axioms RenewalQEC.wordProb_deadTime_horizon
@@ -157,7 +157,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.prop_S4_distance_reducing_order_p_counterexample
 #print axioms RenewalQEC.rep3_linear_pair_counterexample_exact
 
--- 11. Propositions S2 & S3 (SI Section B.1), SI Section B.2 Admissibility, & SI Section E.1 Spitz Identity
+-- 11. Propositions S3–S4 (SI Section C.1), SI Section C.2 Admissibility, & SI Section F.1 Spitz Identity
 #print axioms RenewalQEC.prop_identification
 #print axioms RenewalQEC.prop_identification_unique
 #print axioms RenewalQEC.witnessLaws_lag2_moments
@@ -168,7 +168,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.non_admissible_counterexample
 #print axioms RenewalQEC.spitz_parity_inversion
 
--- 12. Theorem S5 (thm:supp_interval, SI Section B.3) & SI Section B.2 Sharp Budget (22,112)
+-- 12. Theorem S9 (thm:supp_interval, SI Section C.3) & SI Section C.2 Sharp Budget (22,112)
 #print axioms RenewalQEC.forwardMoments_eq_noisyMoments
 #print axioms RenewalQEC.wordProb_eq_exactRenewalSetPMF
 #print axioms RenewalQEC.wordProb_nonneg_of_waitingTimeLaw
@@ -185,7 +185,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.hoeffding_threshold_22112
 #print axioms RenewalQEC.noiseless_hoeffding_budget_22112
 
--- Supplement F, DistanceDecision
+-- Supplement B, DistanceDecision
 #print axioms RenewalQEC.Distance.minimax_le
 #print axioms RenewalQEC.Distance.paired_floor
 #print axioms RenewalQEC.Distance.affinity_lt
@@ -198,7 +198,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.disjoint_limit
 #print axioms RenewalQEC.Distance.square_checks_grow
 
--- Supplement F, DistanceCounts
+-- Supplement B, DistanceCounts
 #print axioms RenewalQEC.Distance.leading_objective
 #print axioms RenewalQEC.Distance.leading_minimax
 #print axioms RenewalQEC.Distance.S9_three
@@ -207,7 +207,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.sandwich
 #print axioms RenewalQEC.Distance.split_limit
 
--- Supplement F, DistanceExponents
+-- Supplement B, DistanceExponents
 #print axioms RenewalQEC.Distance.affinity_deficit
 #print axioms RenewalQEC.Distance.base_gap_iff
 #print axioms RenewalQEC.Distance.markov_exception
@@ -215,7 +215,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.lawB_log_ratio
 #print axioms RenewalQEC.Distance.low_rate_then_distance
 
--- Supplement F, DistanceTransfer
+-- Supplement B, DistanceTransfer
 #print axioms RenewalQEC.Distance.cross_oracle
 #print axioms RenewalQEC.Distance.cross_minimax
 #print axioms RenewalQEC.Distance.walk_nonneg
@@ -225,14 +225,14 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.edge_sum
 #print axioms RenewalQEC.Distance.walk_edge_sum
 
--- Supplement F, DistanceCertificate
+-- Supplement B, DistanceCertificate
 #print axioms RenewalQEC.Distance.cross4_enclosure
 #print axioms RenewalQEC.Distance.kernel4_bound
 #print axioms RenewalQEC.Distance.kernel4_step
 #print axioms RenewalQEC.Distance.oracle4_lower
 #print axioms RenewalQEC.Distance.certified_decay
 
--- Supplement F, DistanceMoments
+-- Supplement B, DistanceMoments
 #print axioms RenewalQEC.Distance.fractional_sum
 #print axioms RenewalQEC.Distance.fractional_product
 #print axioms RenewalQEC.Distance.iid_moment
@@ -243,16 +243,16 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.clean_loss
 #print axioms RenewalQEC.Distance.moment_decay
 
--- Supplement F, DistanceTilt
+-- Supplement B, DistanceTilt
 #print axioms RenewalQEC.Distance.moment_below_one
 #print axioms RenewalQEC.Distance.common_tilt
 #print axioms RenewalQEC.Distance.small_readout
 
--- Supplement F, DistanceGap
+-- Supplement B, DistanceGap
 #print axioms RenewalQEC.Distance.exponential_gap
 #print axioms RenewalQEC.Distance.tilted_gap
 
--- Supplement F, DistanceBoundary
+-- Supplement B, DistanceBoundary
 #print axioms RenewalQEC.Distance.sample_one
 #print axioms RenewalQEC.Distance.sample_pos
 #print axioms RenewalQEC.Distance.endpoint_signs
@@ -262,14 +262,14 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.clean_mass
 #print axioms RenewalQEC.Distance.lawB_noisy_gap
 
--- Supplement F, DistanceHistories
+-- Supplement B, DistanceHistories
 #print axioms RenewalQEC.Distance.readout_floor
 #print axioms RenewalQEC.Distance.hidden_root
 #print axioms RenewalQEC.Distance.cross_histories
 #print axioms RenewalQEC.Distance.readout_edge
 #print axioms RenewalQEC.Distance.oracle_paths
 
--- Supplement F, DistanceOverlap
+-- Supplement B, DistanceOverlap
 #print axioms RenewalQEC.Distance.overlap_upper
 #print axioms RenewalQEC.Distance.tilt_norm
 #print axioms RenewalQEC.Distance.tilt_swap
@@ -280,7 +280,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.overlap_root
 #print axioms RenewalQEC.Distance.oracle_root
 
--- Supplement F, DistanceChain
+-- Supplement B, DistanceChain
 #print axioms RenewalQEC.Distance.mx_cancel
 #print axioms RenewalQEC.Distance.terminal_flip
 #print axioms RenewalQEC.Distance.diff_sum
@@ -293,7 +293,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.channel_sum
 #print axioms RenewalQEC.Distance.odd_nn
 
--- Supplement F, DistancePairing
+-- Supplement B, DistancePairing
 #print axioms RenewalQEC.Distance.bond_factor
 #print axioms RenewalQEC.Distance.channel_affinity
 #print axioms RenewalQEC.Distance.prior_affinity
@@ -301,14 +301,14 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.path_recursion
 #print axioms RenewalQEC.Distance.chain_transfer
 
--- Supplement F, DistanceChainFloor
+-- Supplement B, DistanceChainFloor
 #print axioms RenewalQEC.Distance.constant_diff
 #print axioms RenewalQEC.Distance.chain_floor
 #print axioms RenewalQEC.Distance.oracle_positive
 #print axioms RenewalQEC.Distance.oracle_eventual
 #print axioms RenewalQEC.Distance.chain_oracle_upper
 
--- Supplement F, DistanceSiteLaw
+-- Supplement B, DistanceSiteLaw
 #print axioms RenewalQEC.Distance.flat_ne
 #print axioms RenewalQEC.Distance.interior_ends
 #print axioms RenewalQEC.Distance.interior_not_flat
@@ -321,7 +321,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.affinity_max
 #print axioms RenewalQEC.Distance.ideal_oracle_root
 
--- Supplement F, DistanceDecoder
+-- Supplement B, DistanceDecoder
 #print axioms RenewalQEC.Distance.terminal_recover
 #print axioms RenewalQEC.Distance.clean_channel
 #print axioms RenewalQEC.Distance.relative_channel
@@ -333,7 +333,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.class_competitor
 #print axioms RenewalQEC.Distance.class_forces_error
 
--- Supplement F, DistanceMarkov
+-- Supplement B, DistanceMarkov
 #print axioms RenewalQEC.Distance.boundary_injective
 #print axioms RenewalQEC.Distance.boundary_B
 #print axioms RenewalQEC.Distance.markov_nn
@@ -343,7 +343,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.classify_even
 #print axioms RenewalQEC.Distance.noisy_markov_gap
 
--- Supplement F, DistanceFourState
+-- Supplement B, DistanceFourState
 #print axioms RenewalQEC.Distance.single_four
 #print axioms RenewalQEC.Distance.four_formula
 #print axioms RenewalQEC.Distance.cross_four
@@ -351,7 +351,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.four_floor
 #print axioms RenewalQEC.Distance.four_state_convergence
 
--- Supplement F, DistanceSpectral
+-- Supplement B, DistanceSpectral
 #print axioms RenewalQEC.Distance.walk_vector
 #print axioms RenewalQEC.Distance.walk_norm
 #print axioms RenewalQEC.Distance.gelfand_bound
@@ -365,13 +365,13 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.common_spectral
 #print axioms RenewalQEC.Distance.spectral_decay
 
--- Supplement F, DistanceIdeal
+-- Supplement B, DistanceIdeal
 #print axioms RenewalQEC.Distance.noiseless
 #print axioms RenewalQEC.Distance.ideal_score
 #print axioms RenewalQEC.Distance.ideal_loss_sum
 #print axioms RenewalQEC.Distance.ideal_union
 
--- Supplement F, DistanceScore
+-- Supplement B, DistanceScore
 #print axioms RenewalQEC.Distance.score_sum
 #print axioms RenewalQEC.Distance.ratio_power
 #print axioms RenewalQEC.Distance.reciprocal_test
@@ -380,7 +380,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.score_bound
 #print axioms RenewalQEC.Distance.markov_upper
 
--- Supplement F, DistanceTiltedSite
+-- Supplement B, DistanceTiltedSite
 #print axioms RenewalQEC.Distance.tiltedSite_one
 #print axioms RenewalQEC.Distance.tiltedSite_pos
 #print axioms RenewalQEC.Distance.general_signs
@@ -391,7 +391,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.markov_root
 #print axioms RenewalQEC.Distance.exact_B_log_ratio
 
--- Supplement F, DistanceEndpoints
+-- Supplement B, DistanceEndpoints
 #print axioms RenewalQEC.Distance.mid_injective
 #print axioms RenewalQEC.Distance.mid_sum
 #print axioms RenewalQEC.Distance.endpoint_law
@@ -403,7 +403,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.block_indicator
 #print axioms RenewalQEC.Distance.block_endpoint
 
--- Supplement F, DistanceReadoutTable
+-- Supplement B, DistanceReadoutTable
 #print axioms RenewalQEC.Distance.joint_nn
 #print axioms RenewalQEC.Distance.joint_push
 #print axioms RenewalQEC.Distance.joint_loss
@@ -413,20 +413,20 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.join_left
 #print axioms RenewalQEC.Distance.join_right
 
--- Supplement F, DistanceDisjoint
+-- Supplement B, DistanceDisjoint
 #print axioms RenewalQEC.Distance.raw_nn
 #print axioms RenewalQEC.Distance.block_split
 #print axioms RenewalQEC.Distance.block_push
 #print axioms RenewalQEC.Distance.support_floor
 
--- Supplement F, DistanceSpatial
+-- Supplement B, DistanceSpatial
 #print axioms RenewalQEC.Distance.source_pulse
 #print axioms RenewalQEC.Distance.endpoint_probability
 #print axioms RenewalQEC.Distance.source_regime
 #print axioms RenewalQEC.Distance.spatial_bound
 #print axioms RenewalQEC.Distance.checkerboard_injective
 
--- Supplement F, DistancePatterns
+-- Supplement B, DistancePatterns
 #print axioms RenewalQEC.Distance.two_prod
 #print axioms RenewalQEC.Distance.mixed_prod
 #print axioms RenewalQEC.Distance.moved_score
@@ -436,18 +436,18 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.mixed_scores
 #print axioms RenewalQEC.Distance.penalty_equivalent
 
--- Supplement F, DistanceSplitLimit
+-- Supplement B, DistanceSplitLimit
 #print axioms RenewalQEC.Distance.split_coeff
 #print axioms RenewalQEC.Distance.split_AB
 
--- Supplement F, DistanceIndex
+-- Supplement B, DistanceIndex
 #print axioms RenewalQEC.Distance.singleOn_unique
 #print axioms RenewalQEC.Distance.split_index
 #print axioms RenewalQEC.Distance.mixed_single
 #print axioms RenewalQEC.Distance.split_injective
 #print axioms RenewalQEC.Distance.split_count
 
--- Supplement F, DistanceConflict
+-- Supplement B, DistanceConflict
 #print axioms RenewalQEC.Distance.odd_subset
 #print axioms RenewalQEC.Distance.odd_complement
 #print axioms RenewalQEC.Distance.odd_single
@@ -459,34 +459,34 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.majority_case
 #print axioms RenewalQEC.Distance.conflict_exhaustion
 
--- Supplement F, DistanceSmall
+-- Supplement B, DistanceSmall
 #print axioms RenewalQEC.Distance.single_scale
 #print axioms RenewalQEC.Distance.heavy_mass
 #print axioms RenewalQEC.Distance.negligible
 
--- Supplement F, DistanceUniformRows
+-- Supplement B, DistanceUniformRows
 #print axioms RenewalQEC.Distance.two_single
 #print axioms RenewalQEC.Distance.uni_injective
 #print axioms RenewalQEC.Distance.uni_disjoint
 #print axioms RenewalQEC.Distance.frac_limit
 #print axioms RenewalQEC.Distance.two_limit
 
--- Supplement F, DistanceGroups
+-- Supplement B, DistanceGroups
 #print axioms RenewalQEC.Distance.sum_frac
 #print axioms RenewalQEC.Distance.sum_groups
 #print axioms RenewalQEC.Distance.combo_nn
 
--- Supplement F, DistanceMixture
+-- Supplement B, DistanceMixture
 #print axioms RenewalQEC.Distance.combo_limit
 
--- Supplement F, DistanceDual
+-- Supplement B, DistanceDual
 #print axioms RenewalQEC.Distance.reg_nn
 #print axioms RenewalQEC.Distance.mix_diff
 #print axioms RenewalQEC.Distance.dual_lower
 #print axioms RenewalQEC.Distance.blend_reg
 #print axioms RenewalQEC.Distance.dual_upper
 
--- Supplement F, DistanceReduction
+-- Supplement B, DistanceReduction
 #print axioms RenewalQEC.Distance.dual_filter
 #print axioms RenewalQEC.Distance.dual_limit
 #print axioms RenewalQEC.Distance.scale_relative
@@ -496,7 +496,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.full_limit
 #print axioms RenewalQEC.Distance.S9
 
--- Supplement F, DistanceWaiting
+-- Supplement B, DistanceWaiting
 #print axioms RenewalQEC.Distance.faults_injective
 #print axioms RenewalQEC.Distance.support_injective
 #print axioms RenewalQEC.Distance.boundary_support
@@ -504,21 +504,21 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.word_law
 #print axioms RenewalQEC.Distance.waiting_source
 
--- Supplement F, DistanceTheorems
+-- Supplement B, DistanceTheorems
 #print axioms RenewalQEC.Distance.H_max
 #print axioms RenewalQEC.Distance.S10
 #print axioms RenewalQEC.Distance.S11
 #print axioms RenewalQEC.Distance.S12
 #print axioms RenewalQEC.Distance.S5
 
--- Supplement F, DistanceWalsh
+-- Supplement B, DistanceWalsh
 #print axioms RenewalQEC.Distance.char_flip
 #print axioms RenewalQEC.Distance.char_kernel
 #print axioms RenewalQEC.Distance.char_mask
 #print axioms RenewalQEC.Distance.exact_transform
 #print axioms RenewalQEC.Distance.categorical_factor
 
--- Supplement F, DistancePolicies
+-- Supplement B, DistancePolicies
 #print axioms RenewalQEC.Distance.policy_loss
 #print axioms RenewalQEC.Distance.optimal_zero
 #print axioms RenewalQEC.Distance.average_optimal
@@ -527,12 +527,12 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.risk_from_numerators
 #print axioms RenewalQEC.Distance.selector_excess
 
--- Supplement F, DistancePersistence
+-- Supplement B, DistancePersistence
 #print axioms RenewalQEC.Distance.split_ratio
 #print axioms RenewalQEC.Distance.enduring_disagreement
 #print axioms RenewalQEC.Distance.distance_first
 
--- Supplement F, DistanceSlopes
+-- Supplement B, DistanceSlopes
 #print axioms RenewalQEC.Distance.slope_right
 #print axioms RenewalQEC.Distance.endpoint_slope
 #print axioms RenewalQEC.Distance.eta_slope
@@ -541,13 +541,13 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.ratio_slope
 #print axioms RenewalQEC.Distance.crossover_base
 
--- Supplement F, DistancePatch
+-- Supplement B, DistancePatch
 #print axioms RenewalQEC.Distance.small_floor
 #print axioms RenewalQEC.Distance.eta_positive
 #print axioms RenewalQEC.Distance.patch_rate
 #print axioms RenewalQEC.Distance.sparse_patch
 
--- Supplement F, DistanceOrbit
+-- Supplement B, DistanceOrbit
 #print axioms RenewalQEC.Distance.Law.posA
 #print axioms RenewalQEC.Distance.Law.posK
 #print axioms RenewalQEC.Distance.Law.prob_nn
@@ -565,7 +565,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.alt_single
 #print axioms RenewalQEC.Distance.orbit_cases
 
--- Supplement F, DistanceSpoke
+-- Supplement B, DistanceSpoke
 #print axioms RenewalQEC.Distance.product_by_set
 #print axioms RenewalQEC.Distance.spoke_prod
 #print axioms RenewalQEC.Distance.not_complement
@@ -585,7 +585,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Law.pow_gap
 #print axioms RenewalQEC.Distance.Law.spoke_error
 
--- Supplement F, DistanceEdgeRows
+-- Supplement B, DistanceEdgeRows
 #print axioms RenewalQEC.Distance.free_not_mixed
 #print axioms RenewalQEC.Distance.move_odd
 #print axioms RenewalQEC.Distance.move_even
@@ -598,7 +598,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Law.edge_flip
 #print axioms RenewalQEC.Distance.Law.edge_same
 
--- Supplement F, DistanceFree
+-- Supplement B, DistanceFree
 #print axioms RenewalQEC.Distance.axis_rep
 #print axioms RenewalQEC.Distance.bits_product
 #print axioms RenewalQEC.Distance.bits_not
@@ -612,7 +612,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Law.opt_can
 #print axioms RenewalQEC.Distance.Law.disputed
 
--- Supplement F, DistanceShared
+-- Supplement B, DistanceShared
 #print axioms RenewalQEC.Distance.decision_sum
 #print axioms RenewalQEC.Distance.boundary_inj
 #print axioms RenewalQEC.Distance.opposite_edges
@@ -622,7 +622,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Law.common_tracks
 #print axioms RenewalQEC.Distance.Law.competing
 
--- Supplement F, DistanceMarked
+-- Supplement B, DistanceMarked
 #print axioms RenewalQEC.Distance.marked_sum
 #print axioms RenewalQEC.Distance.Law.charge_nn
 #print axioms RenewalQEC.Distance.Law.charge_le_total
@@ -630,7 +630,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Law.fee_symm
 #print axioms RenewalQEC.Distance.Law.common_excess
 
--- Supplement F, DistanceMaj
+-- Supplement B, DistanceMaj
 #print axioms RenewalQEC.Distance.rows_pos
 #print axioms RenewalQEC.Distance.central_max
 #print axioms RenewalQEC.Distance.central_lower
@@ -639,7 +639,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.top_le_maj
 #print axioms RenewalQEC.Distance.maj_le_top
 
--- Supplement F, DistancePartition
+-- Supplement B, DistancePartition
 #print axioms RenewalQEC.Distance.losing_iff
 #print axioms RenewalQEC.Distance.index_ne
 #print axioms RenewalQEC.Distance.index_recover
@@ -649,13 +649,13 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Law.partition_loss
 #print axioms RenewalQEC.Distance.Law.index_loss
 
--- Supplement F, DistanceInterior
+-- Supplement B, DistanceInterior
 #print axioms RenewalQEC.Distance.minority_bound
 #print axioms RenewalQEC.Distance.Law.split_risk
 #print axioms RenewalQEC.Distance.Law.split_bayes
 #print axioms RenewalQEC.Distance.Law.floor
 
--- Supplement F, DistanceEnvelope
+-- Supplement B, DistanceEnvelope
 #print axioms RenewalQEC.Distance.envelope_zero
 #print axioms RenewalQEC.Distance.envelope_mono
 #print axioms RenewalQEC.Distance.normalized_fee
@@ -664,7 +664,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Law.u_le
 #print axioms RenewalQEC.Distance.Law.uniform_ideal
 
--- Supplement F, DistanceUniform
+-- Supplement B, DistanceUniform
 #print axioms RenewalQEC.Distance.uniform_bound
 #print axioms RenewalQEC.Distance.distance_grows
 #print axioms RenewalQEC.Distance.joint_regime
@@ -677,19 +677,19 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.uniform_convergence
 #print axioms RenewalQEC.Distance.joint_penalty
 
--- Supplement F, DistanceAxisBound
+-- Supplement B, DistanceAxisBound
 #print axioms RenewalQEC.Distance.sum_maj
 #print axioms RenewalQEC.Distance.pair_sqrt_bound
 #print axioms RenewalQEC.Distance.Law.mixed_oracle
 #print axioms RenewalQEC.Distance.Law.boundary_oracle
 
--- Supplement F, DistanceMajorities
+-- Supplement B, DistanceMajorities
 #print axioms RenewalQEC.Distance.bit_order
 #print axioms RenewalQEC.Distance.constant_bit
 #print axioms RenewalQEC.Distance.Law.factored
 #print axioms RenewalQEC.Distance.Law.markov_decision
 
--- Supplement F, DistanceEndpointLoss
+-- Supplement B, DistanceEndpointLoss
 #print axioms RenewalQEC.Distance.end_symm
 #print axioms RenewalQEC.Distance.end_nn
 #print axioms RenewalQEC.Distance.marginal
@@ -698,7 +698,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.both_chernoff
 #print axioms RenewalQEC.Distance.endpoint_risk
 
--- Supplement F, DistanceRateBounds
+-- Supplement B, DistanceRateBounds
 #print axioms RenewalQEC.Distance.tail_twice
 #print axioms RenewalQEC.Distance.minority_small
 #print axioms RenewalQEC.Distance.both_small
@@ -706,13 +706,13 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Law.self_rho
 #print axioms RenewalQEC.Distance.Law.boundary_small
 
--- Supplement F, DistanceExactRisks
+-- Supplement B, DistanceExactRisks
 #print axioms RenewalQEC.Distance.near_low
 #print axioms RenewalQEC.Distance.Low.space
 #print axioms RenewalQEC.Distance.Low.positive
 #print axioms RenewalQEC.Distance.Low.identities
 
--- Supplement F, DistanceVanishing
+-- Supplement B, DistanceVanishing
 #print axioms RenewalQEC.Distance.tail_equiv
 #print axioms RenewalQEC.Distance.bases_one
 #print axioms RenewalQEC.Distance.normalized_zero
@@ -722,11 +722,11 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.oracle_joint
 #print axioms RenewalQEC.Distance.excess_joint
 
--- Supplement F, DistanceJoint
+-- Supplement B, DistanceJoint
 #print axioms RenewalQEC.Distance.joint_equivalent
 #print axioms RenewalQEC.Distance.joint_crossover
 
--- Supplement F, DistanceCoincidence
+-- Supplement B, DistanceCoincidence
 #print axioms RenewalQEC.Distance.endpoint_source
 #print axioms RenewalQEC.Distance.active_ends
 #print axioms RenewalQEC.Distance.both_leading
@@ -734,7 +734,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.both_pointwise
 #print axioms RenewalQEC.Distance.both_fixed
 
--- Supplement F, DistanceOrders
+-- Supplement B, DistanceOrders
 #print axioms RenewalQEC.Distance.fixed_tail
 #print axioms RenewalQEC.Distance.fixed_minor
 #print axioms RenewalQEC.Distance.fixed_markov
@@ -944,14 +944,14 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Sequential.Run.paired_counts
 #print axioms RenewalQEC.Sequential.Run.marginal_counts
 
--- Supplement F, DistanceNumericalTilt
+-- Supplement B, DistanceNumericalTilt
 #print axioms RenewalQEC.Distance.Numerical.log32
 #print axioms RenewalQEC.Distance.Numerical.t_bounds
 #print axioms RenewalQEC.Distance.Numerical.change_negative
 #print axioms RenewalQEC.Distance.Numerical.sampling_base
 #print axioms RenewalQEC.Distance.Numerical.oracle_lt
 
--- Supplement F, DistanceNumericalRate
+-- Supplement B, DistanceNumericalRate
 #print axioms RenewalQEC.Distance.Numerical.cutoff_pos
 #print axioms RenewalQEC.Distance.Numerical.cutoff_le
 #print axioms RenewalQEC.Distance.Numerical.decimal_power
@@ -959,7 +959,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Numerical.moment_test
 #print axioms RenewalQEC.Distance.Numerical.exponent_test
 
--- Supplement F, DistanceNumericalShifts
+-- Supplement B, DistanceNumericalShifts
 #print axioms RenewalQEC.Distance.Numerical.ν_pos
 #print axioms RenewalQEC.Distance.Numerical.ν_one
 #print axioms RenewalQEC.Distance.Numerical.pow_bounds
@@ -967,7 +967,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Numerical.quiet_gap
 #print axioms RenewalQEC.Distance.Numerical.moment
 
--- Supplement F, DistanceNumericalGap
+-- Supplement B, DistanceNumericalGap
 #print axioms RenewalQEC.Distance.Numerical.H_pos
 #print axioms RenewalQEC.Distance.Numerical.affinity_bound
 #print axioms RenewalQEC.Distance.Numerical.S12_explicit
@@ -1015,13 +1015,13 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.PairFloors.single
 #print axioms RenewalQEC.Methods.PairFloors.both
 
--- Supplement F, DistanceExpansion
+-- Supplement B, DistanceExpansion
 #print axioms RenewalQEC.Distance.Expansion.endpoints
 #print axioms RenewalQEC.Distance.Expansion.origin
 #print axioms RenewalQEC.Distance.Expansion.smooth
 #print axioms RenewalQEC.Distance.Expansion.separation
 
--- Supplement F, DistanceRemainder
+-- Supplement B, DistanceRemainder
 #print axioms RenewalQEC.Distance.Expansion.to_zero
 #print axioms RenewalQEC.Distance.Expansion.sqrt_zero
 #print axioms RenewalQEC.Distance.Expansion.next_term
@@ -1098,11 +1098,11 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.PairFloors.absolute_limit
 #print axioms RenewalQEC.Methods.PairFloors.strict_minimax
 
--- Supplement B.2, MethodsTangent
+-- Supplement C.2, MethodsTangent
 #print axioms RenewalQEC.Methods.Fit.neighborhood
 #print axioms RenewalQEC.Methods.Fit.tangent
 
--- Supplement B.2, MethodsProjection
+-- Supplement C.2, MethodsProjection
 #print axioms RenewalQEC.Methods.Fit.MetricData.normal_positive
 #print axioms RenewalQEC.Methods.Fit.MetricData.coordinate
 #print axioms RenewalQEC.Methods.Fit.MetricData.in_half
@@ -1112,22 +1112,22 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.MetricData.unique_min
 #print axioms RenewalQEC.Methods.Fit.MetricData.stability
 
--- Supplement B.2, MethodsBoundaryLaw
+-- Supplement C.2, MethodsBoundaryLaw
 #print axioms RenewalQEC.Methods.Fit.gaussian_half
 #print axioms RenewalQEC.Methods.Fit.projected_atom
 #print axioms RenewalQEC.Methods.Fit.active_limit
 
--- Supplement B.2, MethodsFitLimit
+-- Supplement C.2, MethodsFitLimit
 #print axioms RenewalQEC.Methods.Fit.close
 #print axioms RenewalQEC.Methods.Fit.fit_limit
 #print axioms RenewalQEC.Methods.Fit.active_iff
 
--- Supplement B.2, MethodsScoreCLT
+-- Supplement C.2, MethodsScoreCLT
 #print axioms RenewalQEC.Methods.Fit.directions
 #print axioms RenewalQEC.Methods.Fit.score_clt
 #print axioms RenewalQEC.Methods.Fit.iid_fit
 
--- Supplement B.2, MethodsCells
+-- Supplement C.2, MethodsCells
 #print axioms RenewalQEC.Methods.Fit.sum_classes
 #print axioms RenewalQEC.Methods.Fit.expect
 #print axioms RenewalQEC.Methods.Fit.sum_flips
@@ -1135,32 +1135,32 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.normalized
 #print axioms RenewalQEC.Methods.Fit.smooth_cell
 
--- Supplement B.2, MethodsBoundaryMoments
+-- Supplement C.2, MethodsBoundaryMoments
 #print axioms RenewalQEC.Methods.Fit.attenuation
 #print axioms RenewalQEC.Methods.Fit.left_value
 #print axioms RenewalQEC.Methods.Fit.cross_value
 #print axioms RenewalQEC.Methods.Fit.identities
 
--- Supplement B.2, MethodsRecover
+-- Supplement C.2, MethodsRecover
 #print axioms RenewalQEC.Methods.Fit.formulas
 #print axioms RenewalQEC.Methods.Fit.recover
 #print axioms RenewalQEC.Methods.Fit.open_box
 #print axioms RenewalQEC.Methods.Fit.smooth_inverse
 #print axioms RenewalQEC.Methods.Fit.injective_derivative
 
--- Supplement B.2, MethodsSupport
+-- Supplement C.2, MethodsSupport
 #print axioms RenewalQEC.Methods.Fit.realize
 #print axioms RenewalQEC.Methods.Fit.at_source
 #print axioms RenewalQEC.Methods.Fit.raw_positive
 #print axioms RenewalQEC.Methods.Fit.positive
 
--- Supplement B.2, MethodsFisher
+-- Supplement C.2, MethodsFisher
 #print axioms RenewalQEC.Methods.Fit.definite
 #print axioms RenewalQEC.Methods.Fit.invertible
 #print axioms RenewalQEC.Methods.Fit.solve_eq
 #print axioms RenewalQEC.Methods.Fit.uniform
 
--- Supplement B.2, MethodsInfluence
+-- Supplement C.2, MethodsInfluence
 #print axioms RenewalQEC.Methods.Fit.cell_deriv
 #print axioms RenewalQEC.Methods.Fit.score_value
 #print axioms RenewalQEC.Methods.Fit.zero_mean
@@ -1170,7 +1170,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.inverse_covariance
 #print axioms RenewalQEC.Methods.Fit.local_variance
 
--- Supplement B.2, MethodsScores
+-- Supplement C.2, MethodsScores
 #print axioms RenewalQEC.Methods.Fit.Shots.integral
 #print axioms RenewalQEC.Methods.Fit.Shots.mean
 #print axioms RenewalQEC.Methods.Fit.Shots.moment
@@ -1178,12 +1178,12 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.positive_variance
 #print axioms RenewalQEC.Methods.Fit.three_round_fit
 
--- Supplement B.2, MethodsLocalExpansion
+-- Supplement C.2, MethodsLocalExpansion
 #print axioms RenewalQEC.Methods.Fit.derivative_path
 #print axioms RenewalQEC.Methods.Fit.delta_path
 #print axioms RenewalQEC.Methods.Fit.log_path
 
--- Supplement B.2, MethodsLikelihood
+-- Supplement C.2, MethodsLikelihood
 #print axioms RenewalQEC.Methods.Fit.location_cont
 #print axioms RenewalQEC.Methods.Fit.pairing
 #print axioms RenewalQEC.Methods.Fit.completed
@@ -1191,25 +1191,25 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.decompose
 #print axioms RenewalQEC.Methods.Fit.expansion
 
--- Supplement B.2, MethodsUniformLikelihood
+-- Supplement C.2, MethodsUniformLikelihood
 #print axioms RenewalQEC.Methods.Fit.on_compact
 #print axioms RenewalQEC.Methods.Fit.uniform_expansion
 #print axioms RenewalQEC.Methods.Fit.continuous_projected
 #print axioms RenewalQEC.Methods.Fit.shrink
 
--- Supplement B.2, MethodsDeviance
+-- Supplement C.2, MethodsDeviance
 #print axioms RenewalQEC.Methods.Fit.dev_upper
 #print axioms RenewalQEC.Methods.Fit.dev_lower
 #print axioms RenewalQEC.Methods.Fit.dev_contrast
 
--- Supplement B.2, MethodsTableBound
+-- Supplement C.2, MethodsTableBound
 #print axioms RenewalQEC.Methods.Fit.full_cells
 #print axioms RenewalQEC.Methods.Fit.full_near
 #print axioms RenewalQEC.Methods.Fit.full_frequencies
 #print axioms RenewalQEC.Methods.Fit.div_bound
 #print axioms RenewalQEC.Methods.Fit.table_bound
 
--- Supplement B.2, MethodsLocalize
+-- Supplement C.2, MethodsLocalize
 #print axioms RenewalQEC.Methods.Fit.center_ok
 #print axioms RenewalQEC.Methods.Fit.at_center
 #print axioms RenewalQEC.Methods.Fit.near_ok
@@ -1218,26 +1218,26 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.unscale
 #print axioms RenewalQEC.Methods.Fit.bounded
 
--- Supplement B.2, MethodsOptimizer
+-- Supplement C.2, MethodsOptimizer
 #print axioms RenewalQEC.Methods.Fit.rescaled_half
 #print axioms RenewalQEC.Methods.Fit.local_region
 #print axioms RenewalQEC.Methods.Fit.attained
 #print axioms RenewalQEC.Methods.Fit.optimal_close
 
--- Supplement B.2, MethodsFrequencies
+-- Supplement C.2, MethodsFrequencies
 #print axioms RenewalQEC.Methods.Fit.step_pos
 #print axioms RenewalQEC.Methods.Fit.step_limit
 #print axioms RenewalQEC.Methods.Fit.observed_eq
 #print axioms RenewalQEC.Methods.Fit.location_dev
 #print axioms RenewalQEC.Methods.Fit.fluctuation_score
 
--- Supplement B.2, MethodsTight
+-- Supplement C.2, MethodsTight
 #print axioms RenewalQEC.Methods.Fit.Shots.entry_mean
 #print axioms RenewalQEC.Methods.Fit.Shots.entry_lp
 #print axioms RenewalQEC.Methods.Fit.Shots.chebyshev
 #print axioms RenewalQEC.Methods.Fit.Shots.tight
 
--- Supplement B.2, MethodsMLE
+-- Supplement C.2, MethodsMLE
 #print axioms RenewalQEC.Methods.Fit.relative
 #print axioms RenewalQEC.Methods.Fit.optimal_iff
 #print axioms RenewalQEC.Methods.Fit.mle_selects
@@ -1246,29 +1246,29 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.Shots.attainment
 #print axioms RenewalQEC.Methods.Fit.Shots.approximation
 
--- Supplement B.2, MethodsGaussian
+-- Supplement C.2, MethodsGaussian
 #print axioms RenewalQEC.Methods.Fit.gaussian_cont
 #print axioms RenewalQEC.Methods.Fit.form_sum
 #print axioms RenewalQEC.Methods.Fit.gaussian_law
 
--- Supplement B.2, MethodsConstrained
+-- Supplement C.2, MethodsConstrained
 #print axioms RenewalQEC.Methods.Fit.Shots.clt
 #print axioms RenewalQEC.Methods.Fit.gaussian_atom
 #print axioms RenewalQEC.Methods.Fit.half_mass
 #print axioms RenewalQEC.Methods.Fit.Shots.constrained
 #print axioms RenewalQEC.Methods.Fit.Shots.boundary_mle
 
--- Supplement B.2, MethodsResidual
+-- Supplement C.2, MethodsResidual
 #print axioms RenewalQEC.Methods.Fit.interior_score
 #print axioms RenewalQEC.Methods.Fit.slope_path
 #print axioms RenewalQEC.Methods.Fit.residual_path
 
--- Supplement B.2, MethodsActive
+-- Supplement C.2, MethodsActive
 #print axioms RenewalQEC.Methods.Fit.uniform_score
 #print axioms RenewalQEC.Methods.Fit.local_side
 #print axioms RenewalQEC.Methods.Fit.sign_control
 
--- Supplement B.2, MethodsHits
+-- Supplement C.2, MethodsHits
 #print axioms RenewalQEC.Methods.Fit.Shots.sign_approx
 #print axioms RenewalQEC.Methods.Fit.Shots.hit_limit
 
@@ -1294,18 +1294,18 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Sequential.Tape.no_false_positive
 #print axioms RenewalQEC.Sequential.S7_zero
 
--- Supplement F.5, DistanceAverageGap
+-- Supplement B.5, DistanceAverageGap
 #print axioms RenewalQEC.Distance.Plateau.mix_control
 #print axioms RenewalQEC.Distance.Plateau.scale_mix
 #print axioms RenewalQEC.Distance.Plateau.average_limit
 #print axioms RenewalQEC.Distance.Plateau.average_strict
 
--- Supplement F, DistanceClassPenalty
+-- Supplement B, DistanceClassPenalty
 #print axioms RenewalQEC.Distance.Law.damage_symm
 #print axioms RenewalQEC.Distance.Law.mix_damage
 #print axioms RenewalQEC.Distance.Law.full_mass
 
--- Supplement F, DistanceClassCharge
+-- Supplement B, DistanceClassCharge
 #print axioms RenewalQEC.Distance.Law.winner_nn
 #print axioms RenewalQEC.Distance.Law.cost_nn
 #print axioms RenewalQEC.Distance.Law.cost_sum
@@ -1313,7 +1313,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Law.cost_disputed
 #print axioms RenewalQEC.Distance.Law.damage_sum
 
--- Supplement F, DistanceClassUniform
+-- Supplement B, DistanceClassUniform
 #print axioms RenewalQEC.Distance.Law.average_relative
 #print axioms RenewalQEC.Distance.average_bound
 #print axioms RenewalQEC.Distance.Regime.average_geometric
@@ -1660,12 +1660,12 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Acquisition.example_valid
 #print axioms RenewalQEC.Methods.Acquisition.two_shots
 
--- Supplement F.5, MethodsHistogram
+-- Supplement B.5, MethodsHistogram
 #print axioms RenewalQEC.Methods.AuditF.fiber_size
 #print axioms RenewalQEC.Methods.AuditF.slot_bijective
 #print axioms RenewalQEC.Methods.AuditF.histogram_count
 
--- Supplement F.5, MethodsRecordCounts
+-- Supplement B.5, MethodsRecordCounts
 #print axioms RenewalQEC.Methods.AuditF.flip_hist
 #print axioms RenewalQEC.Methods.AuditF.free
 #print axioms RenewalQEC.Methods.AuditF.same_record
@@ -1673,12 +1673,12 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.AuditF.record_count
 #print axioms RenewalQEC.Methods.AuditF.overlap_iff
 
--- Supplement F.5, MethodsCrossing
+-- Supplement B.5, MethodsCrossing
 #print axioms RenewalQEC.Methods.AuditF.crossing_value
 #print axioms RenewalQEC.Methods.AuditF.sorted_plan
 #print axioms RenewalQEC.Methods.AuditF.best
 
--- Supplement F.5, MethodsTradeoff
+-- Supplement B.5, MethodsTradeoff
 #print axioms RenewalQEC.Methods.AuditF.gap_pos
 #print axioms RenewalQEC.Methods.AuditF.valid
 #print axioms RenewalQEC.Methods.AuditF.outside
@@ -1689,7 +1689,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.AuditF.sorted_exists
 #print axioms RenewalQEC.Methods.AuditF.no_conflict
 
--- Supplement F.5, MethodsGrouped
+-- Supplement B.5, MethodsGrouped
 #print axioms RenewalQEC.Methods.AuditF.bucket_pos
 #print axioms RenewalQEC.Methods.AuditF.mean_bounds
 #print axioms RenewalQEC.Methods.AuditF.compress
@@ -1708,23 +1708,23 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.CompactCSS.peak_limit
 #print axioms RenewalQEC.Methods.CompactCSS.refutation
 
--- Supplement F.4, MethodsBase
+-- Supplement B.4, MethodsBase
 #print axioms RenewalQEC.Methods.TiltB.base_pos
 #print axioms RenewalQEC.Methods.TiltB.log_change
 #print axioms RenewalQEC.Methods.TiltB.exp_entropy
 #print axioms RenewalQEC.Methods.TiltB.half
 #print axioms RenewalQEC.Methods.TiltB.lower_root
 
--- Supplement F.4, MethodsChange
+-- Supplement B.4, MethodsChange
 #print axioms RenewalQEC.Methods.TiltB.finite_lower
 #print axioms RenewalQEC.Methods.TiltB.unit_risk
 #print axioms RenewalQEC.Methods.TiltB.liminf_bound
 
--- Supplement F.4, MethodsTest
+-- Supplement B.4, MethodsTest
 #print axioms RenewalQEC.Methods.TiltB.small_noise
 #print axioms RenewalQEC.Methods.TiltB.numerical_bound
 
--- Supplements A.2 and F.1, MethodsRight
+-- Supplements A.2 and B.1, MethodsRight
 #print axioms RenewalQEC.Methods.Rate.of_meromorphic
 #print axioms RenewalQEC.Methods.Rate.sign
 #print axioms RenewalQEC.Methods.Rate.Germ.sub
@@ -1735,17 +1735,17 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Rate.Germ.max
 #print axioms RenewalQEC.Methods.Rate.sum
 
--- Supplements A.2 and F.1, MethodsRemovable
+-- Supplements A.2 and B.1, MethodsRemovable
 #print axioms RenewalQEC.Methods.Rate.remove
 #print axioms RenewalQEC.Methods.Rate.Germ.extend
 #print axioms RenewalQEC.Methods.Rate.Germ.linear
 
--- Supplements A.2 and F.1, MethodsPrice
+-- Supplements A.2 and B.1, MethodsPrice
 #print axioms RenewalQEC.Methods.Rate.price_le
 #print axioms RenewalQEC.Methods.Rate.price_hit
 #print axioms RenewalQEC.Methods.Rate.dual_price
 
--- Supplements A.2 and F.1, MethodsFinite
+-- Supplements A.2 and B.1, MethodsFinite
 #print axioms RenewalQEC.Methods.Rate.Germ.add
 #print axioms RenewalQEC.Methods.Rate.Germ.mul
 #print axioms RenewalQEC.Methods.Rate.Germ.abs
@@ -1756,7 +1756,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Rate.stable
 #print axioms RenewalQEC.Methods.Rate.minimax_germ
 
--- Supplements A.2 and F.1, MethodsCodeRate
+-- Supplements A.2 and B.1, MethodsCodeRate
 #print axioms RenewalQEC.Methods.Rate.point
 #print axioms RenewalQEC.Methods.Rate.experiment_regular
 #print axioms RenewalQEC.Methods.Rate.penalty_germ
@@ -1766,11 +1766,11 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Rate.horizon_pos
 #print axioms RenewalQEC.Methods.Rate.horizon_linear
 
--- Supplements A.2 and F.1, MethodsSix
+-- Supplements A.2 and B.1, MethodsSix
 #print axioms RenewalQEC.Methods.Rate.split_limit
 #print axioms RenewalQEC.Methods.Rate.gaps
 
--- Supplements A.2 and F.1, MethodsSplitRisk
+-- Supplements A.2 and B.1, MethodsSplitRisk
 #print axioms RenewalQEC.Methods.Rate.complementary
 #print axioms RenewalQEC.Methods.Rate.charge
 #print axioms RenewalQEC.Methods.Rate.uniform
@@ -1877,7 +1877,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Spatial.independent
 #print axioms RenewalQEC.Methods.Spatial.critical
 
--- Supplements F.3 and B.4, MethodsOverlapPair
+-- Supplements B.3 and C.4, MethodsOverlapPair
 #print axioms RenewalQEC.Methods.Overlap.capped
 #print axioms RenewalQEC.Methods.Overlap.cross_min
 #print axioms RenewalQEC.Methods.Overlap.opposite
@@ -1885,37 +1885,37 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Overlap.cap_loss
 #print axioms RenewalQEC.Methods.Overlap.sandwich
 
--- Supplements F.3 and B.4, MethodsOverlapTilt
+-- Supplements B.3 and C.4, MethodsOverlapTilt
 #print axioms RenewalQEC.Methods.Overlap.centered
 #print axioms RenewalQEC.Methods.Overlap.scalar
 #print axioms RenewalQEC.Methods.Overlap.exact_tilt
 #print axioms RenewalQEC.Methods.Overlap.zero
 
--- Supplements F.3 and B.4, MethodsOverlapWindow
+-- Supplements B.3 and C.4, MethodsOverlapWindow
 #print axioms RenewalQEC.Methods.Overlap.concentrate
 #print axioms RenewalQEC.Methods.Overlap.weak_law
 
--- Supplements F.3 and B.4, MethodsTwoEnds
+-- Supplements B.3 and C.4, MethodsTwoEnds
 #print axioms RenewalQEC.Methods.Ends.nonneg
 #print axioms RenewalQEC.Methods.Ends.moment
 #print axioms RenewalQEC.Methods.Ends.bound
 #print axioms RenewalQEC.Methods.Ends.marginal
 #print axioms RenewalQEC.Methods.Ends.xor_loss
 
--- Supplements F.3 and B.4, MethodsTwoTail
+-- Supplements B.3 and C.4, MethodsTwoTail
 #print axioms RenewalQEC.Methods.Ends.base
 #print axioms RenewalQEC.Methods.Ends.geometric
 #print axioms RenewalQEC.Methods.Ends.vanishes
 #print axioms RenewalQEC.Methods.Ends.renewal_weight
 #print axioms RenewalQEC.Methods.Ends.markov_loss
 
--- Supplements F.3 and B.4, MethodsDiverging
+-- Supplements B.3 and C.4, MethodsDiverging
 #print axioms RenewalQEC.Methods.LargeProduct.log_scale
 #print axioms RenewalQEC.Methods.LargeProduct.scale_top
 #print axioms RenewalQEC.Methods.LargeProduct.equivalent
 #print axioms RenewalQEC.Methods.LargeProduct.diverges
 
--- Supplements F.3 and B.4, MethodsUpdate
+-- Supplements B.3 and C.4, MethodsUpdate
 #print axioms RenewalQEC.Methods.Update.partial_mass
 #print axioms RenewalQEC.Methods.Update.candidate
 #print axioms RenewalQEC.Methods.Update.mixture
@@ -2002,3 +2002,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.PairFloors.restricted_bounds
 #print axioms RenewalQEC.Methods.PairFloors.restricted_limit
 #print axioms RenewalQEC.Methods.PairFloors.boundary_limits
+
+-- Main Theorem 3 and the selection rule in F.1
+#print axioms RenewalQEC.Distance.distance_separation
+#print axioms RenewalQEC.Methods.Scores.order_spec

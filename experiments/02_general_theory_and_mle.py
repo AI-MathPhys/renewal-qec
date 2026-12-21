@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Experiment 02: Generalized odd-d weight-w refractory boundaries, arbitrary
 calibration horizon K minimax risk (Theorem 1), 64-bin Fisher/CRLB efficiency
-(Proposition S2 & Table S3), and finite-sample constrained vs. unconstrained MLE
-validation with Wald coverage near the r_1 = 0 renewal-cone boundary (Table S4).
+(Proposition S4 & Table S3), and finite-sample constrained vs. unconstrained MLE
+validation with Wald coverage near the r_1 = 0 renewal-cone boundary (Fig. S5).
 
 Uses ``renewal_qec.exact``, ``renewal_qec.calibration``, and ``renewal_qec.stats``.
 """
@@ -72,7 +72,7 @@ def run_mle_calibration(
     seed: int = 202612,
     ns_grid: tuple[int, ...] = (100, 200, 300, 500, 750, 1000, 1500, 2000),
 ) -> dict:
-    """Reproduce Table S3/S4 64-bin CRLB, interior r_1 sensitivity, and constrained vs. unconstrained MLE."""
+    """Reproduce Table S3 and Fig. S5 64-bin CRLB, interior r_1 sensitivity, and constrained vs. unconstrained MLE."""
     p0, ql0, qr0 = 1.0 / 3.0, 0.05, 0.10
     crlb: dict[str, dict] = {}
     interior_r1_crlb: dict[str, dict] = {}
@@ -154,7 +154,7 @@ def run_mle_calibration(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--trials", type=int, default=600, help="Discrete MLE trials per shot budget (Table S4: 600)")
+    parser.add_argument("--trials", type=int, default=600, help="Discrete MLE trials per shot budget (Fig. S5: 600)")
     parser.add_argument("--quick", action="store_true", help="Fast smoke run (20 trials at N in {200, 500, 1000})")
     parser.add_argument("--out", default=None, help="Optional JSON output path")
     args = parser.parse_args()
@@ -167,7 +167,7 @@ def main() -> None:
     )
     payload = {"theory": res_th, "mle_calibration": res_mle, "elapsed_s": round(time.time() - t0, 2)}
 
-    print("Experiment 02 — General Theory (Theorem 1) & 64-Bin MLE Calibration (Table S4)")
+    print("Experiment 02 — General Theory (Theorem 1) & 64-Bin MLE Calibration (Fig. S5)")
     print(f"  d=15, p=0.01 near-half-distance u*/p = {res_th['weight_w_refractory']['0.01']['15']['wm_u_over_p']:.4f}")
     for K in ("2", "3", "4", "5", "6"):
         r1e3 = [x for x in res_th["horizon_k_minimax"][K] if abs(x["p"] - 1e-3) < 1e-9][0]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Experiment 20: Exact verification of noisy-syndrome and spatially correlated
-extensions of logical non-identifiability (SI Section F; Theorems S6-S8,
-Corollary S3, Proposition S4).
+extensions of logical non-identifiability (SI Sections A.4-A.6; Theorems S2-S4,
+Corollary S3, Proposition S1).
 
 Computes zero-variance exact logical-coset masses via MacWilliams Walsh-Hadamard
 duality (``renewal_qec.noisy_correlated``) across:
@@ -11,22 +11,22 @@ duality (``renewal_qec.noisy_correlated``) across:
   asymptotic plateau for ``K=2, c >= 1``), ``Steane [[7,1,3]]`` (K=2),
   ``Rotated surface [[9,1,3]]`` (K=2), and ``Repetition [[5,1,5]]`` (K=2),
   plus a brute-force cross-check of the FWHT engine to <1e-15.
-- **Part B (Joint noise-scaling dichotomy, fixed-q disappearance, and Theorem S7):**
+- **Part B (Joint noise-scaling dichotomy, fixed-q disappearance, and Theorem S3):**
   Critical scaling ``kappa = q^{K * mu_min} / p`` on ``[[3,1,3]]`` (K=2,3,4;
   exact boundary ``kappa_c = 1``) and ``[[9,1,3]]`` (K=2), fixed-q global
   collapse (``q = 0.05, 0.25``) to identically zero minimax excess risk, and
   destructive terminal data-qubit readout error ``q_data = c_data * p``
-  (Theorem S7).
-- **Part C (Spatially correlated background faults, combined noise, and Prop. S4):**
+  (Theorem S3).
+- **Part C (Spatially correlated background faults, combined noise, and Prop. S1):**
   Weak (``p_2 = p^{2.5}``), critical quadratic (``p_2 = c_2 * p^2``, including
   arbitrarily large ``c_2`` sweep on ``Rep [[5,1,5]]``), linear distance-preserving
-  (vertical pairs on ``[[9,1,3]]``, ``d_eff = 3``; Prop. S4(i)), linear
-  distance-reducing witness collapse (``c = 1``, ``d_eff = 2``; Prop. S4(ii))
+  (vertical pairs on ``[[9,1,3]]``, ``d_eff = 3``; Prop. S1(i)), linear
+  distance-reducing witness collapse (``c = 1``, ``d_eff = 2``; Prop. S1(ii))
   AND the order-``Theta(p)`` global survival counterexample for
   ``1 - v_B < c < 1`` on both ``Rep [[3,1,3]]`` (single & symmetric pairs,
   approaching ``2/(3K+1) = 2/7``) and ``Surf [[9,1,3]]`` (parallel row pairs at
-  ``c = 0.50``, including combined ``q = p``; Prop. S4(iii)), plus combined noisy
-  syndrome extraction + spatially correlated pairs (Theorem S8).
+  ``c = 0.50``, including combined ``q = p``; Prop. S1(iii)), plus combined noisy
+  syndrome extraction + spatially correlated pairs (Theorem S4).
 - **Part D (CSS code-family noisy witness invariants):**
   Exact ``(d_X, N_0, N_L, v_*, mu_min, Q_ro(0), kappa_c)`` across seven canonical
   CSS codes (open-boundary ``mu_min = 1`` vs. periodic toric ``mu_min = 2``).
@@ -368,7 +368,7 @@ def run_all(quick: bool = False) -> dict[str, Any]:
             })
         corr_regimes[rname] = {"code": code.name, "K": K, "v_B": vB, "rows": rows}
 
-    # Distance-five arbitrarily large symmetric quadratic pair sweep (Theorem S8(iii) on Rep [[5,1,5]])
+    # Distance-five arbitrarily large symmetric quadratic pair sweep (Theorem S4(iii) on Rep [[5,1,5]])
     rep5_quad_sweep_rows = []
     p_rep5_sweep = 2e-3
     for c2 in ([0.0, 1.0, 5.0, 50.0] if quick else [0.0, 0.5, 1.0, 2.0, 5.0, 10.0, 25.0, 50.0]):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import shutil
 from typing import Any
@@ -212,7 +213,7 @@ def build_zenodo_archive(
 
     Packages all processed simulation & hardware datasets (excluding multi-gigabyte
     third-party raw hardware binaries under ``data/raw*`` already hosted on Zenodo),
-    all ``results/*.json`` outputs, pre-generated supplementary tables (``tables/``),
+    all JSON and CSV result files, pre-generated supplementary tables (``tables/``),
     finalized vector figures, compiled manuscript PDF, Lean 4 formalization (excluding
     ``.lake/`` build caches), Python library/experiments/scripts/tests/configs, and
     metadata into:
@@ -237,21 +238,19 @@ def build_zenodo_archive(
         def add_tree(root_dir: Path, arc_prefix: str) -> None:
             if not root_dir.is_dir():
                 return
-            for p in sorted(root_dir.rglob("*")):
-                if not p.is_file():
-                    continue
-                rel_parts = p.relative_to(root_dir).parts
-                if any(part in skip_dir_names or part.endswith(".egg-info") for part in rel_parts):
-                    continue
-                if p.suffix in skip_suffixes:
-                    continue
-                add_file(p, f"{arc_prefix}/" + "/".join(rel_parts))
+            for base, dirs, files in os.walk(root_dir):
+                dirs[:] = sorted(d for d in dirs if d not in skip_dir_names and not d.endswith(".egg-info"))
+                for name in sorted(files):
+                    p = Path(base) / name
+                    if p.is_symlink() or p.suffix in skip_suffixes:
+                        continue
+                    add_file(p, f"{arc_prefix}/" + p.relative_to(root_dir).as_posix())
 
-        # 1. All processed results/*.json & RESULTS_SUMMARY.md
+        # 1. All tracked JSON and CSV results and optional summaries
         results_dir = repo_root / "results"
         if results_dir.is_dir():
             for p in sorted(results_dir.glob("*")):
-                if p.is_file() and p.suffix in (".json", ".md"):
+                if p.is_file() and p.suffix in (".json", ".md", ".csv"):
                     add_file(p, f"results/{p.name}")
 
         # 2. All processed simulation & hardware data/ subdirectories (strictly skipping raw*, zenodo)
@@ -275,6 +274,7 @@ def build_zenodo_archive(
         for meta_fn in (
             "README.md",
             "REPRODUCIBILITY.md",
+            "RELEASE.json",
             "LICENSE",
             "CITATION.cff",
             ".zenodo.json",
@@ -293,20 +293,31 @@ def build_zenodo_archive(
         wrapped = raw_meta if "metadata" in raw_meta else {"metadata": raw_meta}
         zmeta_dst.write_text(json.dumps(wrapped, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Write Zenodo landing README
+    # Count the payload rather than inheriting the inventory of a prior release.
+    def count(folder: str, suffix: str = "") -> int:
+        return sum(p.startswith(folder + "/") and p.endswith(suffix) for p in included)
+
     readme_txt = (
-        f"# Renewal-QEC Paper Dataset, Code, Tables & Lean 4 Archive (v{version})\n\n"
-        "Complete archival reproducibility package accompanying the finalized 92-page manuscript:\n\n"
-        "> **Temporal fault memory and the limits of local noise calibration in quantum error correction**\n"
-        "> Aurélien Pélissier (2026)\n\n"
-        "## Archive Contents\n"
-        "- `results/`: All 31 structured JSON experiment outputs (Experiments 01–24 & `witness_tolerance_check.py`).\n"
-        "- `data/`: All 10 processed per-batch simulation and hardware subdirectories (excluding multi-GB third-party raw `.b8` archives).\n"
-        "- `tables/`: All 14 finalized supplementary tables (`Tables S1–S14`) in Markdown and LaTeX.\n"
-        "- `figures/`: All 6 main (`fig1`–`fig6`) and 13 supplementary (`S1`–`S13`) finalized vector PDFs (+ `fig1_witness.png`).\n"
-        "- `manuscript/`: Compiled 92-page finalized manuscript PDF.\n"
-        "- `lean/`: Self-contained zero-`sorry` Lean 4.30.0 / Mathlib v4.30.0 formalization + axiom audit.\n"
-        "- `src/`, `experiments/`, `scripts/`, `configs/`, `tests/`, `requirements-lock.txt`: Full Python package, reproduction scripts, figure/table generators, and test suite.\n\n"
+        f"# Renewal-QEC data and reproducibility archive v{version}\n\n"
+        "**Temporal fault memory and the limits of local noise calibration in quantum error correction**\n\n"
+        "Aurélien Pélissier (2026)\n\n"
+        "## Using the archive\n\n"
+        "Start with `manuscript/INDEX.md` for page links and `REPRODUCIBILITY.md` for commands. "
+        "Run `python scripts/check_paper.py` in the extracted directory. "
+        "See `RELEASE.json` for the source commits and prior data digest.\n\n"
+        f"- `results/` contains {count('results', '.json')} JSON results and {count('results', '.csv')} CSV files.\n"
+        f"- `data/` contains {count('data'):,} processed files. The six raw device archives are linked below.\n"
+        f"- `manuscript/` includes the compiled paper and {count('manuscript/tables', '.tex')} original table extracts.\n"
+        f"- `tables/` gives {count('tables', '.tex')} supplementary analysis tables in LaTeX and Markdown. "
+        "Table S8 gives 960 rounds for the d=11 shared lag-two fixed-full median. The archive gives 640. "
+        "Table S14 prints 0.091 pp in the 10% mean "
+        "contrast column. The export gives 0.090 pp from unrounded measurements.\n"
+        f"- `figures/` contains {count('figures', '.pdf')} reference PDFs. Replots can differ in typography and layout.\n"
+        "- `lean/` includes proof sources and audits. Lean and Mathlib require separate installation. "
+        "The proofs cover the mathematics. Experimental results are checked separately.\n"
+        "- Python library, experiment scripts, configuration, tests and dependency files are included.\n\n"
+        "Data are licensed under CC BY 4.0. Code is licensed under MIT. "
+        "Third-party archives retain their own terms.\n\n"
         "## Companion Software & Upstream Raw Hardware Archives\n"
         "- Code & Python library (`pip install renewal-qec`): https://github.com/AI-MathPhys/renewal-qec\n"
         "- Google Quantum AI 2024 Willow & d=29 repetition code: https://doi.org/10.5281/zenodo.13273331\n"
@@ -318,7 +329,7 @@ def build_zenodo_archive(
         "## Integrity Verification & Safe Extraction\n"
         "```bash\n"
         "sha256sum -c SHA256SUMS.txt\n"
-        f"unzip renewal-qec-data-v{version}.zip -d data/zenodo\n"
+        f"unzip renewal-qec-data-v{version}.zip -d renewal-qec-v{version}\n"
         "```\n"
     )
     readme_dst = out_dir / "ZENODO_README.md"
