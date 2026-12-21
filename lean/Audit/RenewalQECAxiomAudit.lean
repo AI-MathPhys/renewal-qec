@@ -672,3 +672,46 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.pair_sqrt_bound
 #print axioms RenewalQEC.Distance.Law.mixed_oracle
 #print axioms RenewalQEC.Distance.Law.boundary_oracle
+
+-- Supplement F, DistanceMajorities
+#print axioms RenewalQEC.Distance.bit_order
+#print axioms RenewalQEC.Distance.constant_bit
+#print axioms RenewalQEC.Distance.Law.factored
+#print axioms RenewalQEC.Distance.Law.markov_decision
+
+-- Supplement F, DistanceEndpointLoss
+#print axioms RenewalQEC.Distance.end_symm
+#print axioms RenewalQEC.Distance.end_nn
+#print axioms RenewalQEC.Distance.marginal
+#print axioms RenewalQEC.Distance.majority_xor
+#print axioms RenewalQEC.Distance.exp_marginal
+#print axioms RenewalQEC.Distance.both_chernoff
+#print axioms RenewalQEC.Distance.endpoint_risk
+
+-- Supplement F, DistanceRateBounds
+#print axioms RenewalQEC.Distance.tail_twice
+#print axioms RenewalQEC.Distance.minority_small
+#print axioms RenewalQEC.Distance.both_small
+#print axioms RenewalQEC.Distance.oracleCost_zero
+#print axioms RenewalQEC.Distance.Law.self_rho
+#print axioms RenewalQEC.Distance.Law.boundary_small
+
+-- Supplement F, DistanceExactRisks
+#print axioms RenewalQEC.Distance.near_low
+#print axioms RenewalQEC.Distance.Low.space
+#print axioms RenewalQEC.Distance.Low.positive
+#print axioms RenewalQEC.Distance.Low.identities
+
+-- Supplement F, DistanceVanishing
+#print axioms RenewalQEC.Distance.tail_equiv
+#print axioms RenewalQEC.Distance.bases_one
+#print axioms RenewalQEC.Distance.normalized_zero
+#print axioms RenewalQEC.Distance.simultaneous_small
+#print axioms RenewalQEC.Distance.minority_negligible
+#print axioms RenewalQEC.Distance.oracle_remainder
+#print axioms RenewalQEC.Distance.oracle_joint
+#print axioms RenewalQEC.Distance.excess_joint
+
+-- Supplement F, DistanceJoint
+#print axioms RenewalQEC.Distance.joint_equivalent
+#print axioms RenewalQEC.Distance.joint_crossover

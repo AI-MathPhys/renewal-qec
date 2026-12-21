@@ -80,6 +80,13 @@ import RenewalQEC.DistanceUniform
 
 import RenewalQEC.DistanceAxisBound
 
+import RenewalQEC.DistanceMajorities
+import RenewalQEC.DistanceEndpointLoss
+import RenewalQEC.DistanceRateBounds
+import RenewalQEC.DistanceExactRisks
+import RenewalQEC.DistanceVanishing
+import RenewalQEC.DistanceJoint
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

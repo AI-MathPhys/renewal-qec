@@ -22,17 +22,17 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 71 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 77 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 ```
 
 ---
 
-The audit covers 531 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 562 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
-The 55 `Distance*.lean` files contain 386 audited declarations in `RenewalQEC.Distance`. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
+The 61 `Distance*.lean` files contain 417 audited declarations in `RenewalQEC.Distance`. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
 
 ### Model and conventions
 
@@ -48,6 +48,7 @@ The 55 `Distance*.lean` files contain 386 audited declarations in `RenewalQEC.Di
 | F.2, Proposition S5 | For disjoint checks, the full-table excess is at most $\eta^M/s^d$ and tends to zero when $M/d$ diverges. | [Endpoint law](RenewalQEC/DistanceEndpoints.lean), [logical support pairing](RenewalQEC/DistanceReadoutTable.lean), [block distribution](RenewalQEC/DistanceDisjoint.lean), [finite bound](RenewalQEC/DistanceSpatial.lean), [family limit](RenewalQEC/DistanceTheorems.lean) |
 | F.2, uniform ideal bound | `uniform_bound` gives both displayed inequalities for the full minimax risk. `uniform_convergence` quantifies over every $0<p\le 1/(K+17)$ after a single distance cutoff. `joint_penalty` permits any sequence tending to zero from above. | [Orbit classification](RenewalQEC/DistanceOrbit.lean), [common decoder](RenewalQEC/DistanceShared.lean), [marked sum](RenewalQEC/DistanceMarked.lean), [exact partition](RenewalQEC/DistancePartition.lean), [interior loss](RenewalQEC/DistanceInterior.lean), [binomial tails](RenewalQEC/DistanceMaj.lean), [normalization](RenewalQEC/DistanceEnvelope.lean), [uniform bound](RenewalQEC/DistanceUniform.lean) |
 | F.3, S10 | The exact oracle and matched Markov risk roots converge to $H(P)$ and $2\sqrt{hp}$. The strict gap is equivalent to $v\ne p/(h+p)$. `exact_B_log_ratio` proves the logarithmic ratio under B. | [Overlap](RenewalQEC/DistanceOverlap.lean), [one-site maximum](RenewalQEC/DistanceSiteLaw.lean), [ideal likelihood](RenewalQEC/DistanceIdeal.lean), [fractional moments](RenewalQEC/DistanceScore.lean), [root limits](RenewalQEC/DistanceTiltedSite.lean) |
+| F.3, joint limit | For every positive sequence $p_m$ tending to zero, `joint_equivalent` proves that $(R_{\rm M}/R^*-1)/[2(h/a)^m/(K-1)]$ tends to one. `joint_crossover` gives the exponential crossover when $(2m+1)p_m$ has a finite limit. | [Endpoint majorities](RenewalQEC/DistanceMajorities.lean), [two-majority probability](RenewalQEC/DistanceEndpointLoss.lean), [oracle endpoint bound](RenewalQEC/DistanceAxisBound.lean), [finite estimates](RenewalQEC/DistanceRateBounds.lean), [exact risks](RenewalQEC/DistanceExactRisks.lean), [normalized limits](RenewalQEC/DistanceVanishing.lean), [joint theorem](RenewalQEC/DistanceJoint.lean) |
 | F.4, S11 | Two limsup bounds use the complex spectral radius of the transfer matrix. A strict cross-law gap implies convergence of the common excess. At $K=2,p=0.03$, `four_state_convergence` proves this for every $0\le q\le10^{-4}$. | [Path sum](RenewalQEC/DistancePairing.lean), [oracle floor](RenewalQEC/DistanceChainFloor.lean), [Gelfand formula](RenewalQEC/DistanceSpectral.lean), [rational certificate](RenewalQEC/DistanceCertificate.lean), [four states](RenewalQEC/DistanceFourState.lean) |
 | F.4, S12 | For B and the matched Markov prior, there exists a positive readout interval on which the normalized log risk ratio has an eventual positive lower bound. The readout channel is the same for both decoders. | [Clean competitors](RenewalQEC/DistanceDecoder.lean), [boundary sampling](RenewalQEC/DistanceBoundary.lean), [moment test](RenewalQEC/DistanceTilt.lean), [shift classification and gap](RenewalQEC/DistanceMarkov.lean) |
 | F.5, computational identities | Walsh inversion with categorical mechanisms, the logical-zero tie convention, the selector, optimality of the equal mixture for average absolute risk, and the common-denominator risk formulas. | [Walsh transform](RenewalQEC/DistanceWalsh.lean), [policies](RenewalQEC/DistancePolicies.lean), [separate numerical reproduction](../REPRODUCIBILITY.md) |
@@ -58,9 +59,11 @@ For S5, `Geometry` states the code properties explicitly. The measured blocks ar
 
 The F.2 proof uses a different common rule at disagreements. It compares the best individual history supporting each law's optimal decision. Each additional mistake then has an opposite-class witness of at least equal mass. Both rules agree on interior pairs and on histories with a quiet endpoint, so only pairs involving a double fault enter the marked sum. The bound concerns existence of a common decoder. It gives no runtime guarantee.
 
+The joint proof evaluates the two risks on the same full experiment. The interior losses cancel exactly. On the endpoint histories, the Markov decision is the XOR of two majorities. Weighting each history by two to the number of last-endpoint faults bounds the simultaneous-majority probability by $2(15/16)^m$ times the leading term whenever $h \ge 16p$. This avoids any fixed-rate approximation inside the joint limit.
+
 ### Limits of coverage
 
-* The full joint small-rate, large-distance risk equivalent in F.3 remains a manuscript argument. `crossover_base` establishes the $e^{\tau/8}$ factor for $(h/a)^m$. `low_rate_then_distance` evaluates the limit of the displayed coefficient formula. These steps alone do not identify the Markov risk along a varying sequence of fault rates.
+* The opposite iterated limit still requires the fixed-distance Markov coefficient. `low_rate_then_distance` evaluates its displayed formula as distance grows.
 * S5 uses the stated geometry. The library does not extract a CSS code from a Stim circuit or verify its check coloring. The asymptotic slope calculation gives the leading coefficient without an explicit remainder constant.
 * The illustrative $10^{-23000}$ interval for S12 is a numerical substitution. The separate $10^{-4}$ certificate applies to S11. Experiment 25 evaluates the circuit instances using Python and Stim. Lean proves the mathematical transform and policy identities without certifying the circuit extraction, the executable implementation or the individual entries of Table S15.
 
@@ -138,13 +141,13 @@ lean/
 │   ├── SpatiallyCorrelatedCSS.lean          # Theorem S4 (correlated background + combined, [[5,1,5]], SI A.6)
 │   ├── LinearCorrelatedPairsCSS.lean        # Proposition S1 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.6)
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
-│   ├── Distance*.lean                      # Supplement F.1–F.5, 55 modules
+│   ├── Distance*.lean                      # Supplement F.1–F.5, 61 modules
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 531 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 562 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
-│   └── check_lean_placeholders.py           # Scans all 71 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 77 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

@@ -16,7 +16,7 @@ structure Law (K m : ℕ) (p : ℝ) where
   b : ℝ
   c : ℝ
   hk : 2 ≤ K
-  hd : (K:ℝ)+1 < 2^(2*m+1)
+  hd : ((K:ℝ)+1)*p^(2*m+1) < a^(2*m+1)
   hp : 0 < p
   ha : 2*p < a
   hb : 0 < b

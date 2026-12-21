@@ -16,7 +16,8 @@ def finiteLaw (hk : 2 ≤ K) (hd : (K:ℝ)+1 < 2^(2*m+1)) (hp : 0 < p)
   b := p*(1-v)
   c := p*v
   hk := hk
-  hd := hd
+  hd := (mul_lt_mul_of_pos_right hd (pow_pos hp (2*m+1))).trans (by
+    rw [← mul_pow]; exact pow_lt_pow_left₀ ha (by positivity) (by omega))
   hp := hp
   ha := ha
   hb := mul_pos hp (by linarith)

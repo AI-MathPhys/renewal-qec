@@ -108,8 +108,7 @@ theorem constant_opt (z : Site K) : P.opt (clean (fun _ => z)) = false := by
     have hp := P.hp
     calc
       _ ≤ (K+1:ℝ)*p^(2*m+1) := by nlinarith [pow_le_pow_left₀ P.hb.le P.hb' (2*m+1)]
-      _ < 2^(2*m+1)*p^(2*m+1) := mul_lt_mul_of_pos_right P.hd (by positivity)
-      _ < _ := by rw [← mul_pow]; exact pow_lt_pow_left₀ P.ha (by positivity) (by omega)
+      _ < _ := P.hd
   exact decide_eq_false (not_lt.mpr (hg.le.trans hf))
 
 theorem spoke_same {u : Mask K} (hi : interior u) (e : Bool) {R : Finset (Places m)}
