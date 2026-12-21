@@ -210,19 +210,20 @@ theorem term_muMin_barrier {U : Finset (Fin n)} (hU : U ∈ weightMSupports C P)
   have hzero : C.classOf _ hUker = C.zeroClass := (C.classOf_eq_zeroClass_iff hUker).mpr hU_stab
   exact C.barLClass_ne_zeroClass (hUbarL.symm.trans hzero)
 
-/-- Every history `(Z, ξ)` with `trajWeight Z + ξ.card = m` matching `s_fin` has
-`interFlipCount ≥ K`. -/
-lemma term_weightM_interFlipCount_ge {K : ℕ} (hK : 2 ≤ K)
+/-- S3(i). The final syndrome and cost at most m force an intermediate
+readout error in *each* round, even when the destructive readout is noisy. -/
+lemma term_weightM_each_flip {K : ℕ} (hK : 2 ≤ K)
     {Z : Fin n → Fin (K + 1) → Bool} {ξ : Finset (Fin n)}
-    (hadm : isCSSDeadTimeTraj Z) (hw : trajWeight Z + ξ.card = C.halfDist)
+    (hadm : isCSSDeadTimeTraj Z) (hw : trajWeight Z + ξ.card ≤ C.halfDist)
     (hsyn : C.syndrome (effTerminalErr Z ξ) = C.syndrome P.R) :
-    K ≤ interFlipCount (effCumSyndromeRecord C Z ξ) (termWitnessRecord C P K) := by
+    ∀ t : Fin K, 1 ≤ flipCount (cumSyndromeRecord C Z t.castSucc)
+      (termWitnessRecord C P K t.castSucc) := by
   have hge := card_ge_halfDist_of_syndrome_R C P hsyn
   have hle_tot : (effTerminalErr Z ξ).card ≤ C.halfDist := by
     calc (effTerminalErr Z ξ).card
         ≤ (terminalErr Z).card + ξ.card := card_symmDiff_le_add _ _
       _ ≤ trajWeight Z + ξ.card := Nat.add_le_add_right (card_terminalErr_le_trajWeight hK hadm) _
-      _ = C.halfDist := hw
+      _ ≤ C.halfDist := hw
   have hcard_eq : (effTerminalErr Z ξ).card = C.halfDist := by omega
   have hUmem : effTerminalErr Z ξ ∈ weightMSupports C P := by
     simp [weightMSupports, hcard_eq, hsyn]
@@ -279,13 +280,22 @@ lemma term_weightM_interFlipCount_ge {K : ℕ} (hK : 2 ≤ K)
     · by_cases hτL : τ = Fin.last K
       · subst hτL; exact Finset.mem_union_left _ (Finset.mem_union_right _ hqτ)
       · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨τ, by simp [interiorRounds, hτ0, hτL], hqτ⟩)
+  intro t
+  have hne : t.castSucc ≠ Fin.last K := Fin.castSucc_ne_last t
+  simp only [cumSyndromeRecord, termWitnessRecord, if_neg hne]
+  exact (flipCount_pos_iff _ _).mpr (term_muMin_barrier C P hUmem (hcum_sub t.castSucc))
+
+/-- Every history `(Z, ξ)` with `trajWeight Z + ξ.card = m` matching `s_fin` has
+`interFlipCount ≥ K`. -/
+lemma term_weightM_interFlipCount_ge {K : ℕ} (hK : 2 ≤ K)
+    {Z : Fin n → Fin (K + 1) → Bool} {ξ : Finset (Fin n)}
+    (hadm : isCSSDeadTimeTraj Z) (hw : trajWeight Z + ξ.card = C.halfDist)
+    (hsyn : C.syndrome (effTerminalErr Z ξ) = C.syndrome P.R) :
+    K ≤ interFlipCount (effCumSyndromeRecord C Z ξ) (termWitnessRecord C P K) := by
   rw [effCumSyndromeRecord_interFlipCount]
   calc K = ∑ _t : Fin K, 1 := by simp
-    _ ≤ ∑ t : Fin K, flipCount (cumSyndromeRecord C Z t.castSucc) (termWitnessRecord C P K t.castSucc) := by
-        refine Finset.sum_le_sum fun t _ => ?_
-        have hne : t.castSucc ≠ Fin.last K := Fin.castSucc_ne_last t
-        simp only [cumSyndromeRecord, termWitnessRecord, if_neg hne]
-        exact (flipCount_pos_iff _ _).mpr (term_muMin_barrier C P hUmem (hcum_sub t.castSucc))
+    _ ≤ ∑ t : Fin K, flipCount (cumSyndromeRecord C Z t.castSucc) (termWitnessRecord C P K t.castSucc) :=
+        Finset.sum_le_sum fun t _ => term_weightM_each_flip C P hK hadm hw.le hsyn t
 
 /-! ### 3. Complete leading-order enumeration (`|U| + |ξ| = m + 1`, zero readout flips) -/
 

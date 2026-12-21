@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 213 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 216 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,7 +31,7 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 1464 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 1476 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
@@ -154,7 +154,9 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 
 ## Scope Notes
 
-- All core non-identifiability, fixed-sample identification, noisy-readout, terminal-readout, and spatially correlated theorems, propositions, and corollaries in the main text and Supplementary Sections A–B are proved end-to-end without `sorry`, custom axioms, or abstract interface assumptions — including full finite-state trajectory enumeration, arbitrary-rate degenerate CSS quotient arithmetic (`ker H_Z / S_X`), phenomenological & destructive terminal readout channels, spatially correlated multi-qubit background faults, and measure-theoretic Hoeffding concentration (`MeasureTheory` / `ProbabilityTheory`).
+- The [source inventory](MANUSCRIPT.md) pairs the mathematical claims with Lean statements and records two corrections in A.3 and A.6. The sequential results use discrete observation laws. Proofs about idealized models do not certify circuit extraction, floating-point routines, or measured outcomes.
+- For S3(i), [the per-round barrier](RenewalQEC/TerminalReadoutCSS.lean) applies to every admissible history of cost at most $m$ with the required terminal syndrome. [The summed bound](RenewalQEC/MethodsTerminalOrder.lean) is uniform in recurrence and includes destructive readout. Dividing by $p^{m+1}$ gives a vanishing contribution if $q^K/p$ tends to zero.
+- In S1(i), [the finite estimate](RenewalQEC/LinearCorrelatedPairsCSS.lean) bounds the mass of a nonempty net pair history by $B p^2(p+q)$. [Subtracting the probability of no firings](RenewalQEC/MethodsPreserving.lean) also accounts for pair faults that cancel within a round. Their total contribution, including all other histories with a pair firing, is $o(p^2)$ for finite readout scaling. The [unique finite-rate switch](RenewalQEC/MethodsPreservingCrossing.lean) on each interior interval straddling the subcritical root converges to the same threshold as without pairs.
 - For S1(ii), `linearPairs_collapse_rate` gives two-sided linear bounds for both oracle risks, a witness mass bound of order $p^2+p q^K$, and a relative excess bound of order $p+q^K$ for every randomized decoder. It permits any sequence of recurrence probabilities eventually bounded away from one, including $v_A=p$. The proof checks every intermediate round separately for a sole pair fault.
 - **A.3, compact interval in Theorem 2.** For $A=N_0$, $B=N_{\ell(\bar L)}$, the leading maximum is $(1-v)^m\max(A(1-v),Bv)$. On $[\varepsilon,1-\varepsilon]$ this is at least $\varepsilon^m AB/(A+B)$. The [uniform error estimate](RenewalQEC/MethodsCompact.lean) subtracts at most $Mp$ after rescaling. The [distance-five counterexample](RenewalQEC/MethodsRep5.lean) disproves the larger constant printed in the intermediate display. The unique crossing and the theorem remain valid.
 - **Two boundary records in Proposition S1(iii).** [Time reversal](RenewalQEC/MethodsReversal.lean) preserves the exact class masses on the two records for any identical independent background step law. The reversed prefix is the terminal error XOR the complementary prefix. Thus the intermediate mismatches are permuted, the terminal correction is unchanged, and the two records have the [same leading coefficients](RenewalQEC/MethodsBoundary.lean) uniformly in recurrence. The weighted excess inequalities add before taking the worst law. Under the same hypotheses, [`linearPairs_two_record_bound`](RenewalQEC/LinearCorrelatedPairsCSS.lean) proves the stronger relative lower bound $2ab/((a+b)B_{\rm lin})$ in the limit inferior. This factor of two concerns the bound only. The exact three-site limit is unchanged.
@@ -191,11 +193,11 @@ lean/
 │   ├── Distance*.lean                      # 72 Supplement F modules and 15 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 1464 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 1476 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 213 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 216 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

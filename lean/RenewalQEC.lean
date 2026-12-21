@@ -254,6 +254,10 @@ import RenewalQEC.MethodsTwoTail
 import RenewalQEC.MethodsDiverging
 import RenewalQEC.MethodsUpdate
 
+import RenewalQEC.MethodsTerminalOrder
+import RenewalQEC.MethodsPreserving
+import RenewalQEC.MethodsPreservingCrossing
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

@@ -146,6 +146,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 -- 10. Proposition S1 (prop:supp_linear_pairs): Linear-Rate Correlated Pair Geometric Trichotomy (SI Section A.6)
 #print axioms RenewalQEC.prop_S4_pair_syndrome_ne_single
 #print axioms RenewalQEC.prop_S4_d_eff3_bayesRisk_le
+#print axioms RenewalQEC.linearPairs_net_remainder
 #print axioms RenewalQEC.prop_S4_distance_preserving_pairs
 #print axioms RenewalQEC.linearPairs_bayesRisk_linear
 #print axioms RenewalQEC.single_round_flip_floor
@@ -1607,6 +1608,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.noisyTermJointMass_nonneg
 #print axioms RenewalQEC.termWitnessRecord_last
 #print axioms RenewalQEC.noisyRefCorr_termWitness
+#print axioms RenewalQEC.term_weightM_each_flip
 #print axioms RenewalQEC.term_weightM_interFlipCount_ge
 #print axioms RenewalQEC.cumErr_zero_eq
 #print axioms RenewalQEC.cumErr_succ_eq
@@ -1917,3 +1919,19 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Update.partial_mass
 #print axioms RenewalQEC.Methods.Update.candidate
 #print axioms RenewalQEC.Methods.Update.mixture
+
+-- Supplement A, MethodsTerminalOrder
+#print axioms RenewalQEC.Methods.TerminalOrder.bound
+#print axioms RenewalQEC.Methods.TerminalOrder.negligible
+
+-- Supplement A, MethodsPreserving
+#print axioms RenewalQEC.Methods.Preserving.sandwich
+#print axioms RenewalQEC.Methods.Preserving.continuous_coeff
+#print axioms RenewalQEC.Methods.Preserving.comparison
+#print axioms RenewalQEC.Methods.Preserving.all_firings
+#print axioms RenewalQEC.Methods.Preserving.leading
+
+-- Supplement A, MethodsPreservingCrossing
+#print axioms RenewalQEC.Methods.Preserving.contrast_limit
+#print axioms RenewalQEC.Methods.Preserving.other_classes
+#print axioms RenewalQEC.Methods.Preserving.exact_crossing

@@ -2069,6 +2069,467 @@ theorem prop_S4_d_eff3_bayesRisk_le {K : ℕ} (hK : 2 ≤ K)
     hc_nn hp0 hp1 hpK hv0 hv1 hq0 hq1 hcp1
 
 set_option maxHeartbeats 1200000 in
+/-- Proposition S1(i). Finite estimate for nonempty net background histories.
+No small-rate limit, recurrence comparison or subcriticality is assumed.
+A round whose pair faults XOR to zero belongs to the empty step. -/
+theorem linearPairs_net_remainder {K : ℕ} (hK : 2 ≤ K)
+    (hm1 : C.halfDist = 1) (hEven : ∀ s ∈ C.stabX, s.card % 2 = 0)
+    {edges : Finset (Finset (Fin n))} (hpair : ∀ e ∈ edges, e.card = 2)
+    (hdeff : hasEffectiveDist3 C edges)
+    {c : Finset (Fin n) → ℝ} (hc_nn : ∀ e ∈ edges, 0 ≤ c e)
+    {p' v' q' : ℝ} (hp'0 : 0 < p') (hp'1 : p' ≤ 1) (hp'K : ((K : ℝ) + 1) * p' ≤ 1)
+    (hv'0 : 0 ≤ v') (hv'1 : v' ≤ 1) (hq'0 : 0 ≤ q') (hq'1 : q' ≤ 1) (hcp1 : ∀ e ∈ edges, c e * p' ≤ 1)
+    (ℓ : C.LogicalClass) :
+    let yStar := noisyWitnessRecord C P K
+    let C_bg : ℝ := ∑ F ∈ edges.powerset, ∏ e ∈ F, c e
+    0 ≤ combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p') yStar ℓ -
+            (linearPairsStepProb edges c p' ∅) ^ (K + 1) * noisyJointMass C P K p' v' q' yStar ℓ ∧
+      (combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p') yStar ℓ -
+            (linearPairsStepProb edges c p' ∅) ^ (K + 1) * noisyJointMass C P K p' v' q' yStar ℓ) / p' ^ 2 ≤
+        (Fintype.card ((Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n))) : ℝ) *
+          C_bg ^ (K + 1) * (p' + q') := by
+  classical
+  dsimp only
+  set C_bg : ℝ := ∑ F ∈ edges.powerset, ∏ e ∈ F, c e
+  have hC1 : 1 ≤ C_bg := by
+    have hpt : (∏ e ∈ (∅ : Finset (Finset (Fin n))), c e) = 1 := by simp
+    rw [← hpt]
+    exact Finset.single_le_sum (f := fun F => ∏ e ∈ F, c e)
+      (fun F hF => Finset.prod_nonneg fun e he => hc_nn e (Finset.mem_powerset.mp hF he))
+      (Finset.empty_mem_powerset edges)
+  have hC_pos : 0 < C_bg := lt_of_lt_of_le zero_lt_one hC1
+  let yStar := noisyWitnessRecord C P K
+  let ζ0 : Fin (K + 1) → Finset (Fin n) := fun _ => ∅
+  have h0ne : (0 : Fin (K + 1)) ≠ Fin.last K := by
+    intro h; have := congrArg Fin.val h; simp at this; omega
+  -- Extract singleton qubits `u1, u2, uR` for `P.S₁, P.S₂, P.R` (since `C.halfDist = 1`)
+  obtain ⟨u1, hu1⟩ := Finset.card_eq_one.mp (by rw [P.card_S₁, hm1])
+  obtain ⟨u2, hu2⟩ := Finset.card_eq_one.mp P.card_S₂
+  obtain ⟨uR, huR⟩ := Finset.card_eq_one.mp (by rw [P.card_R, hm1])
+  have hS1_ne0 : C.syndrome P.S₁ ≠ fun _ => false := fun hz =>
+    C.no_weight_one_ker ((C.inKer_iff_syndrome_zero _).mpr hz) (by rw [P.card_S₁, hm1])
+  have hR_ne0 : C.syndrome P.R ≠ fun _ => false := fun hz =>
+    C.no_weight_one_ker ((C.inKer_iff_syndrome_zero _).mpr hz) (by rw [P.card_R, hm1])
+  have hS1_ne_R : C.syndrome P.S₁ ≠ C.syndrome P.R := by
+    intro h
+    have hker : C.inKer (symmDiff P.S₁ P.R) := (C.syndrome_eq_iff_symmDiff_inKer _ _).mp h
+    have hS2_eq : symmDiff C.minLogical (symmDiff P.S₁ P.R) = P.S₂ := by
+      have hdj : Disjoint (P.S₁ ∪ P.R) P.S₂ := Finset.disjoint_union_left.mpr ⟨P.disj_12, P.disj_2R.symm⟩
+      have hU : C.minLogical = (P.S₁ ∪ P.R) ∪ P.S₂ := by
+        rw [← P.union_eq]; ext x; simp only [Finset.mem_union]; tauto
+      rw [hU, ← symmDiff_eq_union_of_disjoint hdj, ← symmDiff_eq_union_of_disjoint P.disj_1R]
+      rw [symmDiff_comm (symmDiff P.S₁ P.R) P.S₂, symmDiff_symmDiff_cancel_right]
+    have hker2 : C.inKer P.S₂ := hS2_eq ▸ C.inKer_symmDiff C.minLogical_inKer hker
+    exact C.no_weight_one_ker hker2 P.card_S₂
+  have hstep_nn := linearPairsStepProb_nonneg (le_of_lt hp'0) hc_nn hcp1
+  have htot0 : ∀ Z : Fin n → Fin (K + 1) → Bool, totalTraj Z ζ0 = Z := fun Z => by funext i t; simp [totalTraj, ζ0]
+  have hbg0 : bgSeqProb (linearPairsStepProb edges c p') ζ0 = (linearPairsStepProb edges c p' ∅) ^ (K + 1) := by
+    unfold bgSeqProb; simp [ζ0]
+  -- Express the difference as a sum over `(Z, ζ)` with `ζ ≠ ζ0`!
+  have hdiff_eq : combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p') yStar ℓ -
+        (linearPairsStepProb edges c p' ∅) ^ (K + 1) * noisyJointMass C P K p' v' q' yStar ℓ =
+      ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
+        if Zζ.2 ≠ ζ0 ∧ C.syndrome (terminalErr (totalTraj Zζ.1 Zζ.2)) = C.syndrome P.R ∧
+           cssTrajClass C (noisyRefCorr C P K yStar) (totalTraj Zζ.1 Zζ.2) = some ℓ then
+          multiWordProb p' (cssDeadTimeRet K v') Zζ.1 * bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
+            noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar
+        else 0 := by
+    unfold combinedJointMass noisyJointMass
+    rw [Finset.sum_filter, Finset.sum_filter, Finset.mul_sum]
+    have hslice_eq :
+        (∑ Z : Fin n → Fin (K + 1) → Bool,
+          (linearPairsStepProb edges c p' ∅) ^ (K + 1) *
+            if C.syndrome (terminalErr Z) = yStar (Fin.last K) ∧
+               cssTrajClass C (noisyRefCorr C P K yStar) Z = some ℓ then
+              multiWordProb p' (cssDeadTimeRet K v') Z * noisyReadoutProb q' (cumSyndromeRecord C Z) yStar
+            else 0) =
+        ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
+          if Zζ.2 = ζ0 ∧ C.syndrome (terminalErr (totalTraj Zζ.1 Zζ.2)) = yStar (Fin.last K) ∧
+             cssTrajClass C (noisyRefCorr C P K yStar) (totalTraj Zζ.1 Zζ.2) = some ℓ then
+            multiWordProb p' (cssDeadTimeRet K v') Zζ.1 * bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
+              noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar
+          else 0 := by
+      rw [Fintype.sum_prod_type]
+      refine Finset.sum_congr rfl fun Z _ => ?_
+      rw [Finset.sum_eq_single ζ0 (fun ζ _ hne => by simp [hne]) (fun h => absurd (Finset.mem_univ ζ0) h)]
+      rw [htot0 Z, hbg0]; split_ifs <;> simp_all; ring
+    rw [hslice_eq, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun Zζ _ => ?_
+    have hlast : yStar (Fin.last K) = C.syndrome P.R := noisyWitnessRecord_last C P K
+    rw [hlast]
+    by_cases hζ : Zζ.2 = ζ0 <;> simp [hζ]
+  rw [hdiff_eq]
+  constructor
+  · refine Finset.sum_nonneg fun Zζ _ => ?_
+    split_ifs
+    · exact mul_nonneg (mul_nonneg (multiWordProb_cssDeadTime_nonneg hK (le_of_lt hp'0) hp'K hv'0 hv'1 Zζ.1)
+        (Finset.prod_nonneg fun _ _ => hstep_nn _)) (noisyReadoutProb_nonneg hq'0 hq'1 _ _)
+    · exact le_rfl
+  · rw [Finset.sum_div]
+    calc _ ≤ ∑ _Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)), C_bg ^ (K + 1) * (p' + q') := by
+          refine Finset.sum_le_sum fun Zζ _ => ?_
+          split_ifs with hcond
+          · rcases hcond with ⟨hζ_ne, hsyn, _⟩
+            by_cases hadm : isCSSDeadTimeTraj Zζ.1
+            · set degSum := ∑ t : Fin (K + 1), if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2
+              have hdeg_pos : 1 ≤ degSum := by
+                have hex : ∃ t, Zζ.2 t ≠ ∅ := by by_contra h; push Not at h; exact hζ_ne (funext h)
+                rcases hex with ⟨t, ht⟩
+                have h1 : (if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2) ≤ degSum :=
+                  Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
+                    (fun _ _ => Nat.zero_le _) (Finset.mem_univ t)
+                rw [if_neg ht] at h1; split_ifs at h1 <;> omega
+              have hmw := multiWordProb_cssDeadTime_le_pow hK (le_of_lt hp'0) hp'K hv'0 hv'1 Zζ.1
+              have hmw_nn := multiWordProb_cssDeadTime_nonneg hK (le_of_lt hp'0) hp'K hv'0 hv'1 Zζ.1
+              have hbg := linearPairs_bgSeqProb_le hc_nn (le_of_lt hp'0) hp'1 hcp1 Zζ.2
+              have hbg_nn : 0 ≤ bgSeqProb (linearPairsStepProb edges c p') Zζ.2 :=
+                Finset.prod_nonneg fun _ _ => hstep_nn _
+              have hro_nn := noisyReadoutProb_nonneg hq'0 hq'1 (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar
+              have hro1 := noisyReadoutProb_le_one hq'0 hq'1 (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar
+              have hprod : multiWordProb p' (cssDeadTimeRet K v') Zζ.1 * bgSeqProb (linearPairsStepProb edges c p') Zζ.2 ≤
+                  C_bg ^ (K + 1) * p' ^ (trajWeight Zζ.1 + degSum) := by
+                have h1 := mul_le_mul hmw hbg hbg_nn (pow_nonneg (le_of_lt hp'0) _)
+                have h2 : p' ^ trajWeight Zζ.1 * (C_bg ^ (K + 1) * p' ^ degSum) =
+                    C_bg ^ (K + 1) * p' ^ (trajWeight Zζ.1 + degSum) := by rw [pow_add]; ring
+                rwa [h2] at h1
+              by_cases hge3 : 3 ≤ trajWeight Zζ.1 + degSum
+              · have hnum : multiWordProb p' (cssDeadTimeRet K v') Zζ.1 * bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
+                    noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar ≤ C_bg ^ (K + 1) * p' ^ 3 :=
+                  le_trans (mul_le_of_le_one_right (mul_nonneg hmw_nn hbg_nn) hro1)
+                    (le_trans hprod (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (le_of_lt hp'0) hp'1 hge3)
+                      (pow_nonneg (le_of_lt hC_pos) _)))
+                have hdiv : C_bg ^ (K + 1) * p' ^ 3 / p' ^ 2 = C_bg ^ (K + 1) * p' := by
+                  rw [div_eq_iff (pow_ne_zero 2 (ne_of_gt hp'0))]; ring
+                calc _ ≤ C_bg ^ (K + 1) * p' ^ 3 / p' ^ 2 := div_le_div_of_nonneg_right hnum (sq_nonneg p')
+                  _ = C_bg ^ (K + 1) * p' := hdiv
+                  _ ≤ C_bg ^ (K + 1) * (p' + q') :=
+                      mul_le_mul_of_nonneg_left (by linarith only [hq'0]) (pow_nonneg (le_of_lt hC_pos) _)
+              · -- Otherwise `trajWeight + degSum ∈ {1, 2}`: show `trajWeight + degSum = 2` AND `interFlipCount ≥ 1`!
+                have hnot1 : trajWeight Zζ.1 + degSum ≠ 1 := by
+                  intro h1
+                  have hw0 : trajWeight Zζ.1 = 0 := by omega
+                  have hd1 : degSum = 1 := by omega
+                  have hZr0 : ∀ t, roundSupp Zζ.1 t = ∅ := by
+                    intro t
+                    have hle : (roundSupp Zζ.1 t).card ≤ trajWeight Zζ.1 := by
+                      unfold trajWeight
+                      by_cases ht0 : t = 0
+                      · subst ht0; exact le_trans (Finset.card_le_card Finset.subset_union_left) (Nat.le_add_right _ _)
+                      · by_cases htL : t = Fin.last K
+                        · subst htL; exact le_trans (Finset.card_le_card Finset.subset_union_right) (Nat.le_add_right _ _)
+                        · exact le_trans (Finset.single_le_sum (f := fun τ => (roundSupp Zζ.1 τ).card)
+                            (fun _ _ => Nat.zero_le _) (by simp [interiorRounds, ht0, htL])) (Nat.le_add_left _ _)
+                    exact Finset.card_eq_zero.mp (by omega)
+                  have hex : ∃ t₀ : Fin (K + 1), Zζ.2 t₀ ∈ edges ∧ ∀ t ≠ t₀, Zζ.2 t = ∅ := by
+                    have hne_ex : ∃ t₀ : Fin (K + 1), Zζ.2 t₀ ≠ ∅ := by
+                      by_contra hall; push Not at hall; exact hζ_ne (funext hall)
+                    rcases hne_ex with ⟨t₀, ht₀⟩
+                    have h1' : (if Zζ.2 t₀ = ∅ then 0 else if Zζ.2 t₀ ∈ edges then 1 else 2) ≤ degSum :=
+                      Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
+                        (fun _ _ => Nat.zero_le _) (Finset.mem_univ t₀)
+                    have ht₀_in : Zζ.2 t₀ ∈ edges := by by_contra hnin; simp [ht₀, hnin] at h1'; omega
+                    refine ⟨t₀, ht₀_in, fun t hne => ?_⟩
+                    by_contra htne
+                    have h2 := Finset.add_sum_erase (s := (Finset.univ : Finset (Fin (K + 1))))
+                      (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2) (Finset.mem_univ t₀)
+                    have h3 : (if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2) ≤
+                        ∑ τ ∈ Finset.univ.erase t₀, if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2 :=
+                      Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
+                        (fun _ _ => Nat.zero_le _) (Finset.mem_erase.mpr ⟨hne, Finset.mem_univ t⟩)
+                    have h4 : 1 ≤ if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2 := by split_ifs <;> omega
+                    have h5 : (if Zζ.2 t₀ = ∅ then 0 else if Zζ.2 t₀ ∈ edges then 1 else 2) = 1 := by simp [ht₀, ht₀_in]
+                    dsimp only [degSum] at hd1; dsimp only at h2; omega
+                  rcases hex with ⟨t₀, ht₀_in, ht₀_uniq⟩
+                  have hte : terminalErr (totalTraj Zζ.1 Zζ.2) = Zζ.2 t₀ := by
+                    ext i; simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ,
+                      true_and, roundSupp_totalTraj, hZr0, symmDiff_empty_left]
+                    have hf : (Finset.univ.filter fun t : Fin (K + 1) => i ∈ Zζ.2 t) =
+                        if i ∈ Zζ.2 t₀ then {t₀} else ∅ := by
+                      ext t; by_cases ht : t = t₀
+                      · subst ht; by_cases hi : i ∈ Zζ.2 t <;> simp [hi]
+                      · by_cases hi : i ∈ Zζ.2 t₀ <;> simp [ht, ht₀_uniq t ht, hi]
+                    rw [hf]; by_cases hi : i ∈ Zζ.2 t₀ <;> simp [hi]
+                  rw [hte, huR] at hsyn
+                  exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff ht₀_in uR hsyn
+                have heq2 : trajWeight Zζ.1 + degSum = 2 := by omega
+                -- Show `interFlipCount ≥ 1` (by ruling out `interFlipCount = 0` in all 3 subcases of `trajWeight + degSum = 2`!)
+                have hfl1 : 1 ≤ interFlipCount (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar := by
+                  by_contra h0
+                  have hfl0 : ∀ t : Fin K, cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2) t.castSucc = yStar t.castSucc :=
+                    (interFlipCount_eq_zero_iff _ _).mp (by omega)
+                  have h0_syn : C.syndrome (roundSupp (totalTraj Zζ.1 Zζ.2) 0) = C.syndrome P.S₁ := by
+                    have h := hfl0 ⟨0, by omega⟩
+                    have hc0 : cumErr (totalTraj Zζ.1 Zζ.2) (0 : Fin (K + 1)) = roundSupp (totalTraj Zζ.1 Zζ.2) 0 := by
+                      unfold cumErr
+                      have hf : (Finset.univ.filter fun τ : Fin (K + 1) => τ ≤ (0 : Fin (K + 1))) = insert 0 ∅ := by
+                        ext τ; simp
+                      rw [hf, totalSymmDiff_insert (Finset.notMem_empty 0), totalSymmDiff_empty, symmDiff_empty_right]
+                    have hcast : (⟨0, by omega⟩ : Fin K).castSucc = (0 : Fin (K + 1)) := rfl
+                    rw [hcast] at h
+                    simpa [cumSyndromeRecord, hc0, yStar, noisyWitnessRecord, h0ne] using h
+                  rcases (by omega : (trajWeight Zζ.1 = 0 ∧ degSum = 2) ∨ (trajWeight Zζ.1 = 1 ∧ degSum = 1))
+                    with ⟨hw0, hd2⟩ | ⟨hw1, hd1⟩
+                  · -- `Z = 0, degSum = 2`: check `Zζ.2 0`
+                    have hZr0 : ∀ t, roundSupp Zζ.1 t = ∅ := by
+                      intro t
+                      have hle : (roundSupp Zζ.1 t).card ≤ trajWeight Zζ.1 := by
+                        unfold trajWeight
+                        by_cases ht0 : t = 0
+                        · subst ht0; exact le_trans (Finset.card_le_card Finset.subset_union_left) (Nat.le_add_right _ _)
+                        · by_cases htL : t = Fin.last K
+                          · subst htL; exact le_trans (Finset.card_le_card Finset.subset_union_right) (Nat.le_add_right _ _)
+                          · exact le_trans (Finset.single_le_sum (f := fun τ => (roundSupp Zζ.1 τ).card)
+                              (fun _ _ => Nat.zero_le _) (by simp [interiorRounds, ht0, htL])) (Nat.le_add_left _ _)
+                      exact Finset.card_eq_zero.mp (by omega)
+                    rw [roundSupp_totalTraj, hZr0 0, symmDiff_empty_left] at h0_syn
+                    by_cases hζ00 : Zζ.2 0 = ∅
+                    · rw [hζ00] at h0_syn
+                      exact hS1_ne0 (h0_syn.symm.trans ((C.inKer_iff_syndrome_zero ∅).mp C.inKer_empty))
+                    · by_cases hζ0e : Zζ.2 0 ∈ edges
+                      · rw [hu1] at h0_syn
+                        exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff hζ0e u1 h0_syn
+                      · -- `Zζ.2 0 ≠ ∅` and `∉ edges`, so `deg 0 = 2`, hence `Zζ.2 t = ∅` for ALL `t ≠ 0`, so `terminalErr = Zζ.2 0`!
+                        have hall0 : ∀ t ≠ (0 : Fin (K + 1)), Zζ.2 t = ∅ := by
+                          intro t hne; by_contra htne
+                          have h2 := Finset.add_sum_erase (s := (Finset.univ : Finset (Fin (K + 1))))
+                            (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2) (Finset.mem_univ 0)
+                          have h3 : (if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2) ≤
+                              ∑ τ ∈ Finset.univ.erase 0, if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2 :=
+                            Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
+                              (fun _ _ => Nat.zero_le _) (Finset.mem_erase.mpr ⟨hne, Finset.mem_univ t⟩)
+                          have h4 : 1 ≤ if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2 := by split_ifs <;> omega
+                          have h5 : (if Zζ.2 0 = ∅ then 0 else if Zζ.2 0 ∈ edges then 1 else 2) = 2 := by simp [hζ00, hζ0e]
+                          dsimp only [degSum] at hd2; dsimp only at h2; omega
+                        have hte : terminalErr (totalTraj Zζ.1 Zζ.2) = Zζ.2 0 := by
+                          ext i; simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ,
+                            true_and, roundSupp_totalTraj, hZr0, symmDiff_empty_left]
+                          have hf : (Finset.univ.filter fun t : Fin (K + 1) => i ∈ Zζ.2 t) =
+                              if i ∈ Zζ.2 0 then {0} else ∅ := by
+                            ext t; by_cases ht : t = 0
+                            · subst ht; by_cases hi : i ∈ Zζ.2 0 <;> simp [hi]
+                            · by_cases hi : i ∈ Zζ.2 0 <;> simp [ht, hall0 t ht, hi]
+                          rw [hf]; by_cases hi : i ∈ Zζ.2 0 <;> simp [hi]
+                        rw [hte] at hsyn; exact hS1_ne_R (h0_syn.symm.trans hsyn)
+                  · -- `trajWeight Z = 1, degSum = 1`: unique `t₀` with `Zζ.2 t₀ ∈ edges`!
+                    have hex_t : ∃ t₀ : Fin (K + 1), Zζ.2 t₀ ∈ edges ∧ ∀ t ≠ t₀, Zζ.2 t = ∅ := by
+                      have hne_ex : ∃ t₀ : Fin (K + 1), Zζ.2 t₀ ≠ ∅ := by
+                        by_contra hall; push Not at hall; exact hζ_ne (funext hall)
+                      rcases hne_ex with ⟨t₀, ht₀⟩
+                      have h1' : (if Zζ.2 t₀ = ∅ then 0 else if Zζ.2 t₀ ∈ edges then 1 else 2) ≤ degSum :=
+                        Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
+                          (fun _ _ => Nat.zero_le _) (Finset.mem_univ t₀)
+                      have ht₀_in : Zζ.2 t₀ ∈ edges := by by_contra hnin; simp [ht₀, hnin] at h1'; omega
+                      refine ⟨t₀, ht₀_in, fun t hne => ?_⟩
+                      by_contra htne
+                      have h2 := Finset.add_sum_erase (s := (Finset.univ : Finset (Fin (K + 1))))
+                        (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2) (Finset.mem_univ t₀)
+                      have h3 : (if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2) ≤
+                          ∑ τ ∈ Finset.univ.erase t₀, if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2 :=
+                        Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
+                          (fun _ _ => Nat.zero_le _) (Finset.mem_erase.mpr ⟨hne, Finset.mem_univ t⟩)
+                      have h4 : 1 ≤ if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2 := by split_ifs <;> omega
+                      have h5 : (if Zζ.2 t₀ = ∅ then 0 else if Zζ.2 t₀ ∈ edges then 1 else 2) = 1 := by simp [ht₀, ht₀_in]
+                      dsimp only at h2; dsimp only [degSum] at hd1; omega
+                    rcases hex_t with ⟨t₀, ht₀_in, ht₀_uniq⟩
+                    -- Note `terminalErr (totalTraj Z ζ) = symmDiff (terminalErr Z) (Zζ.2 t₀)`!
+                    have hte_eq : terminalErr (totalTraj Zζ.1 Zζ.2) = symmDiff (terminalErr Zζ.1) (Zζ.2 t₀) := by
+                      ext i; simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ,
+                        true_and, Finset.mem_symmDiff]
+                      have hcard_tot : (Finset.univ.filter fun t : Fin (K + 1) => i ∈ roundSupp (totalTraj Zζ.1 Zζ.2) t).card =
+                          ∑ t : Fin (K + 1), if i ∈ roundSupp (totalTraj Zζ.1 Zζ.2) t then 1 else 0 := Finset.card_filter _ _
+                      have hcard_Z : (Finset.univ.filter fun t : Fin (K + 1) => i ∈ roundSupp Zζ.1 t).card =
+                          ∑ t : Fin (K + 1), if i ∈ roundSupp Zζ.1 t then 1 else 0 := Finset.card_filter _ _
+                      rw [hcard_tot, hcard_Z]
+                      rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ t₀),
+                          ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ t₀)]
+                      have hrest : (∑ t ∈ Finset.univ.erase t₀, if i ∈ roundSupp (totalTraj Zζ.1 Zζ.2) t then 1 else 0) =
+                          ∑ t ∈ Finset.univ.erase t₀, if i ∈ roundSupp Zζ.1 t then 1 else 0 :=
+                        Finset.sum_congr rfl fun t ht => by
+                          rw [roundSupp_totalTraj, ht₀_uniq t (Finset.mem_erase.mp ht).1, symmDiff_empty_right]
+                      rw [hrest, roundSupp_totalTraj]
+                      by_cases h1 : i ∈ roundSupp Zζ.1 t₀ <;> by_cases h2 : i ∈ Zζ.2 t₀ <;>
+                        simp [Finset.mem_symmDiff, h1, h2] <;> omega
+                    -- Also `(terminalErr Zζ.1).card ≤ 1` since `trajWeight Zζ.1 = 1`!
+                    have hteZ_le1 : (terminalErr Zζ.1).card ≤ 1 := by
+                      have := card_terminalErr_le_trajWeight hK hadm; omega
+                    -- If `terminalErr Zζ.1 = ∅`, then `terminalErr = Zζ.2 t₀ ∈ edges` ⇒ contradicts `prop_S4_pair_syndrome_ne_single`!
+                    rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hteZ_le1 with hte0 | hte1
+                    · have hZemp : terminalErr Zζ.1 = ∅ := Finset.card_eq_zero.mp hte0
+                      rw [hte_eq, hZemp, symmDiff_empty_left, huR] at hsyn
+                      exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff ht₀_in uR hsyn
+                    · -- `(terminalErr Zζ.1).card = 1`, say `{u}`, so `Z` has ONE qubit `u` faulting at a SINGLE round `t_u`!
+                      rcases Finset.card_eq_one.mp hte1 with ⟨u, hu_te⟩
+                      have hsingle_Z : ∃ t_u : Fin (K + 1), roundSupp Zζ.1 t_u = {u} ∧ ∀ t ≠ t_u, roundSupp Zζ.1 t = ∅ := by
+                        obtain ⟨hdisj_AB, hdisj_int, _, _⟩ := multiWordProb_cssDeadTime_exact hK 0 0 hadm
+                        have hu_ex : ∃ t_u, u ∈ roundSupp Zζ.1 t_u := by
+                          have hu_m : u ∈ terminalErr Zζ.1 := by rw [hu_te]; simp
+                          simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ, true_and] at hu_m
+                          have hne : (Finset.univ.filter fun t : Fin (K + 1) => u ∈ roundSupp Zζ.1 t).Nonempty := by
+                            by_contra hem; rw [Finset.not_nonempty_iff_eq_empty] at hem; simp [hem] at hu_m
+                          rcases hne with ⟨t_u, ht_u⟩; exact ⟨t_u, (Finset.mem_filter.mp ht_u).2⟩
+                        rcases hu_ex with ⟨t_u, htu⟩
+                        have hcard_tu : (roundSupp Zζ.1 t_u).card = 1 := by
+                          have h1 : 1 ≤ (roundSupp Zζ.1 t_u).card := Finset.card_pos.mpr ⟨u, htu⟩
+                          have h2 : (roundSupp Zζ.1 t_u).card ≤ trajWeight Zζ.1 := by
+                            unfold trajWeight
+                            by_cases ht0 : t_u = 0
+                            · subst ht0; exact le_trans (Finset.card_le_card Finset.subset_union_left) (Nat.le_add_right _ _)
+                            · by_cases htL : t_u = Fin.last K
+                              · subst htL; exact le_trans (Finset.card_le_card Finset.subset_union_right) (Nat.le_add_right _ _)
+                              · exact le_trans (Finset.single_le_sum (f := fun τ => (roundSupp Zζ.1 τ).card)
+                                  (fun _ _ => Nat.zero_le _) (by simp [interiorRounds, ht0, htL])) (Nat.le_add_left _ _)
+                          omega
+                        have htu_eq : roundSupp Zζ.1 t_u = {u} :=
+                          (Finset.eq_of_subset_of_card_le (Finset.singleton_subset_iff.mpr htu) (by simp [hcard_tu])).symm
+                        refine ⟨t_u, htu_eq, fun t hne => ?_⟩
+                        by_contra htne
+                        have hpos : 1 ≤ (roundSupp Zζ.1 t).card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr htne)
+                        have hcu : ({u} : Finset (Fin n)).card = 1 := Finset.card_singleton u
+                        -- Wait: could `t_u = 0, t = last K` and `roundSupp Z t = {u}`? Then `terminalErr Z = ∅`, contradicting `hu_te`!
+                        by_cases hbd : (t_u = 0 ∧ t = Fin.last K) ∨ (t_u = Fin.last K ∧ t = 0)
+                        · have hcard_u : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card ≤ 1 := by
+                            unfold trajWeight at hw1; omega
+                          rcases hbd with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+                          · have hsub : roundSupp Zζ.1 (Fin.last K) ⊆ {u} := by
+                              intro x hx
+                              have h1 : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)) = {u} :=
+                                (Finset.eq_of_subset_of_card_le (by rw [htu_eq]; exact Finset.subset_union_left) (by omega)).symm
+                              rw [← h1]; exact Finset.mem_union_right _ hx
+                            have hL_eq : roundSupp Zζ.1 (Fin.last K) = {u} :=
+                              Finset.eq_of_subset_of_card_le hsub (by omega)
+                            have hint0 : ∀ τ ∈ interiorRounds K, roundSupp Zζ.1 τ = ∅ := by
+                              intro τ hτ; unfold trajWeight at hw1
+                              have h1 : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card = 1 := by rw [htu_eq, hL_eq]; simp
+                              have h2 : (roundSupp Zζ.1 τ).card ≤ ∑ s ∈ interiorRounds K, (roundSupp Zζ.1 s).card :=
+                                Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card) (fun _ _ => Nat.zero_le _) hτ
+                              exact Finset.card_eq_zero.mp (by omega)
+                            have hu_not : u ∉ terminalErr Zζ.1 := by
+                              simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ, true_and]
+                              have hf : (Finset.univ.filter fun τ : Fin (K + 1) => u ∈ roundSupp Zζ.1 τ) = {0, Fin.last K} := by
+                                ext τ; by_cases hτ0 : τ = 0
+                                · subst hτ0; simp [htu_eq]
+                                · by_cases hτL : τ = Fin.last K
+                                  · subst hτL; simp [hL_eq]
+                                  · simp [hτ0, hτL, hint0 τ (by simp [interiorRounds, hτ0, hτL])]
+                              rw [hf, Finset.card_pair h0ne]; simp
+                            exact hu_not (by rw [hu_te]; simp)
+                          · have hsub : roundSupp Zζ.1 0 ⊆ {u} := by
+                              intro x hx
+                              have h1 : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)) = {u} :=
+                                (Finset.eq_of_subset_of_card_le (by rw [htu_eq]; exact Finset.subset_union_right) (by omega)).symm
+                              rw [← h1]; exact Finset.mem_union_left _ hx
+                            have h0_eq : roundSupp Zζ.1 0 = {u} := Finset.eq_of_subset_of_card_le hsub (by omega)
+                            have hint0 : ∀ τ ∈ interiorRounds K, roundSupp Zζ.1 τ = ∅ := by
+                              intro τ hτ; unfold trajWeight at hw1
+                              have h1 : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card = 1 := by rw [h0_eq, htu_eq]; simp
+                              have h2 : (roundSupp Zζ.1 τ).card ≤ ∑ s ∈ interiorRounds K, (roundSupp Zζ.1 s).card :=
+                                Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card) (fun _ _ => Nat.zero_le _) hτ
+                              exact Finset.card_eq_zero.mp (by omega)
+                            have hu_not : u ∉ terminalErr Zζ.1 := by
+                              simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ, true_and]
+                              have hf : (Finset.univ.filter fun τ : Fin (K + 1) => u ∈ roundSupp Zζ.1 τ) = {0, Fin.last K} := by
+                                ext τ; by_cases hτ0 : τ = 0
+                                · subst hτ0; simp [h0_eq]
+                                · by_cases hτL : τ = Fin.last K
+                                  · subst hτL; simp [htu_eq]
+                                  · simp [hτ0, hτL, hint0 τ (by simp [interiorRounds, hτ0, hτL])]
+                              rw [hf, Finset.card_pair h0ne]; simp
+                            exact hu_not (by rw [hu_te]; simp)
+                        · -- Otherwise at least one of `t_u, t` is in `interiorRounds K`, so their weights ADD in `trajWeight Zζ.1 ≥ 2`!
+                          unfold trajWeight at hw1
+                          by_cases htu_int : t_u ∈ interiorRounds K
+                          · by_cases ht_int : t ∈ interiorRounds K
+                            · have h2 := Finset.add_sum_erase (s := interiorRounds K)
+                                (f := fun s => (roundSupp Zζ.1 s).card) htu_int
+                              dsimp only at h2
+                              have h3 : (roundSupp Zζ.1 t).card ≤ ∑ s ∈ (interiorRounds K).erase t_u, (roundSupp Zζ.1 s).card :=
+                                Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card) (fun _ _ => Nat.zero_le _)
+                                  (Finset.mem_erase.mpr ⟨hne, ht_int⟩)
+                              omega
+                            · have htu_le : 1 ≤ ∑ s ∈ interiorRounds K, (roundSupp Zζ.1 s).card :=
+                                le_trans (by omega : 1 ≤ (roundSupp Zζ.1 t_u).card)
+                                  (Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card)
+                                    (fun _ _ => Nat.zero_le _) htu_int)
+                              have ht_bd : t = 0 ∨ t = Fin.last K := by simp [interiorRounds] at ht_int; tauto
+                              have hbd_pos : 1 ≤ (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card := by
+                                rcases ht_bd with rfl | rfl
+                                · exact le_trans hpos (Finset.card_le_card Finset.subset_union_left)
+                                · exact le_trans hpos (Finset.card_le_card Finset.subset_union_right)
+                              omega
+                          · have htu_bd : t_u = 0 ∨ t_u = Fin.last K := by simp [interiorRounds] at htu_int; tauto
+                            have ht_int : t ∈ interiorRounds K := by
+                              simp only [interiorRounds, Finset.mem_filter, Finset.mem_univ, true_and]
+                              rcases htu_bd with rfl | rfl <;> constructor <;> intro h <;> simp_all
+                            have ht_le : 1 ≤ ∑ s ∈ interiorRounds K, (roundSupp Zζ.1 s).card :=
+                              le_trans hpos (Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card)
+                                (fun _ _ => Nat.zero_le _) ht_int)
+                            have hbd_pos : 1 ≤ (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card := by
+                              rcases htu_bd with rfl | rfl
+                              · exact le_trans (by omega) (Finset.card_le_card Finset.subset_union_left)
+                              · exact le_trans (by omega) (Finset.card_le_card Finset.subset_union_right)
+                            omega
+                      rcases hsingle_Z with ⟨t_u, htu_eq, htu_uniq⟩
+                      -- Now split on `(t_u = 0, t₀ = 0)` — EVERY case gives a 2-line contradiction!
+                      by_cases htu0 : t_u = 0
+                      · by_cases ht00 : t₀ = 0
+                        · -- Both at `0`: `cumErr 0 = terminalErr`, so `C.syndrome P.S₁ = C.syndrome P.R`, contradiction!
+                          subst htu0; subst ht00
+                          rw [roundSupp_totalTraj, htu_eq] at h0_syn
+                          rw [hte_eq, hu_te] at hsyn
+                          exact hS1_ne_R (h0_syn.symm.trans hsyn)
+                        · -- `t_u = 0`, `t₀ ≠ 0`: `roundSupp Z 0 = {u}` ⇒ `C.syndrome {u} = C.syndrome P.S₁`!
+                          -- And `C.syndrome (symmDiff {u} (Zζ.2 t₀)) = C.syndrome P.R` ⇒ `C.syndrome (Zζ.2 t₀) = C.syndrome P.S₂`!
+                          subst htu0
+                          rw [roundSupp_totalTraj, htu_eq, ht₀_uniq 0 (Ne.symm ht00), symmDiff_empty_right] at h0_syn
+                          rw [hte_eq, hu_te] at hsyn
+                          have hsyn_e : C.syndrome (Zζ.2 t₀) = C.syndrome P.S₂ := by
+                            have h12R : C.syndrome (symmDiff P.S₁ P.R) = C.syndrome P.S₂ := by
+                              rw [C.syndrome_eq_iff_symmDiff_inKer]
+                              have hdj : Disjoint (P.S₁ ∪ P.R) P.S₂ := Finset.disjoint_union_left.mpr ⟨P.disj_12, P.disj_2R.symm⟩
+                              have heq : symmDiff (symmDiff P.S₁ P.R) P.S₂ = C.minLogical := by
+                                rw [symmDiff_eq_union_of_disjoint P.disj_1R, symmDiff_eq_union_of_disjoint hdj, ← P.union_eq]
+                                ext x; simp only [Finset.mem_union]; tauto
+                              rw [heq]; exact C.minLogical_inKer
+                            rw [C.syndrome_symmDiff, h0_syn] at hsyn
+                            funext j
+                            have hj := congrFun hsyn j
+                            have h12j := congrFun h12R j
+                            rw [C.syndrome_symmDiff] at h12j
+                            cases a : C.syndrome P.S₁ j <;> cases b : C.syndrome (Zζ.2 t₀) j <;>
+                              cases c' : C.syndrome P.R j <;> simp_all
+                          rw [hu2] at hsyn_e
+                          exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff ht₀_in u2 hsyn_e
+                      · by_cases ht00 : t₀ = 0
+                        · -- `t_u ≠ 0, t₀ = 0`: `cumErr 0 = Zζ.2 0 ∈ edges` ⇒ contradicts `prop_S4_pair_syndrome_ne_single`!
+                          subst ht00
+                          rw [roundSupp_totalTraj, htu_uniq 0 (Ne.symm htu0), symmDiff_empty_left, hu1] at h0_syn
+                          exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff ht₀_in u1 h0_syn
+                        · -- `t_u ≠ 0, t₀ ≠ 0`: `cumErr 0 = ∅` ⇒ `0 = C.syndrome P.S₁`, contradiction!
+                          rw [roundSupp_totalTraj, htu_uniq 0 (Ne.symm htu0), ht₀_uniq 0 (Ne.symm ht00),
+                            symmDiff_empty_left] at h0_syn
+                          exact hS1_ne0 (h0_syn.symm.trans ((C.inKer_iff_syndrome_zero ∅).mp C.inKer_empty))
+                -- Now `trajWeight + degSum = 2` and `interFlipCount ≥ 1` ⇒ `≤ C_bg^{K+1} * q'`!
+                have hro_q : noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar ≤ q' := by
+                  unfold noisyReadoutProb; split_ifs
+                  · have h1 := pow_le_pow_of_le_one hq'0 hq'1 hfl1; rw [pow_one] at h1
+                    exact le_trans (mul_le_of_le_one_right (pow_nonneg hq'0 _)
+                      (pow_le_one₀ (sub_nonneg.mpr hq'1) (by linarith only [hq'0]))) h1
+                  · exact hq'0
+                rw [heq2] at hprod
+                have hnum := mul_le_mul hprod hro_q hro_nn
+                  (mul_nonneg (pow_nonneg (le_of_lt hC_pos) _) (sq_nonneg p'))
+                have hdiv : C_bg ^ (K + 1) * p' ^ 2 * q' / p' ^ 2 = C_bg ^ (K + 1) * q' := by
+                  field_simp [ne_of_gt hp'0]
+                calc _ ≤ C_bg ^ (K + 1) * p' ^ 2 * q' / p' ^ 2 := div_le_div_of_nonneg_right hnum (sq_nonneg p')
+                  _ = C_bg ^ (K + 1) * q' := hdiv
+                  _ ≤ C_bg ^ (K + 1) * (p' + q') :=
+                      mul_le_mul_of_nonneg_left (by linarith only [hp'0]) (pow_nonneg (le_of_lt hC_pos) _)
+            · rw [multiWordProb_cssDeadTime_eq_zero_of_not_adm hK p' v' hadm, zero_mul, zero_mul, zero_div]
+              positivity
+          · rw [zero_div]; positivity
+      _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_assoc]
+
+set_option maxHeartbeats 1200000 in
 /-- **Proposition S4(i) — Distance-preserving linear pairs (`d_eff = 3`): full combined survival**:
 on any admissible `d_X = 3` (`C.halfDist = 1`) even-stabilizer CSS code with `hasEffectiveDist3 C edges`,
 for EVERY pair-rate assignment `c e ≥ 0` (arbitrarily large!), EVERY subcritical `κ ∈ [0, κ_c)`, and
@@ -2127,446 +2588,9 @@ theorem prop_S4_distance_preserving_pairs {K : ℕ} (hK : 2 ≤ K)
   refine ⟨ha_pos, hb_pos, hB_pos, hrel_pos, ?_⟩
   intro ε hε
   let yStar := noisyWitnessRecord C P K
-  let ζ0 : Fin (K + 1) → Finset (Fin n) := fun _ => ∅
-  have h0ne : (0 : Fin (K + 1)) ≠ Fin.last K := by
-    intro h; have := congrArg Fin.val h; simp at this; omega
-  -- Extract singleton qubits `u1, u2, uR` for `P.S₁, P.S₂, P.R` (since `C.halfDist = 1`)
-  obtain ⟨u1, hu1⟩ := Finset.card_eq_one.mp (by rw [P.card_S₁, hm1])
-  obtain ⟨u2, hu2⟩ := Finset.card_eq_one.mp P.card_S₂
-  obtain ⟨uR, huR⟩ := Finset.card_eq_one.mp (by rw [P.card_R, hm1])
-  have hS1_ne0 : C.syndrome P.S₁ ≠ fun _ => false := fun hz =>
-    C.no_weight_one_ker ((C.inKer_iff_syndrome_zero _).mpr hz) (by rw [P.card_S₁, hm1])
-  have hR_ne0 : C.syndrome P.R ≠ fun _ => false := fun hz =>
-    C.no_weight_one_ker ((C.inKer_iff_syndrome_zero _).mpr hz) (by rw [P.card_R, hm1])
-  have hS1_ne_R : C.syndrome P.S₁ ≠ C.syndrome P.R := by
-    intro h
-    have hker : C.inKer (symmDiff P.S₁ P.R) := (C.syndrome_eq_iff_symmDiff_inKer _ _).mp h
-    have hS2_eq : symmDiff C.minLogical (symmDiff P.S₁ P.R) = P.S₂ := by
-      have hdj : Disjoint (P.S₁ ∪ P.R) P.S₂ := Finset.disjoint_union_left.mpr ⟨P.disj_12, P.disj_2R.symm⟩
-      have hU : C.minLogical = (P.S₁ ∪ P.R) ∪ P.S₂ := by
-        rw [← P.union_eq]; ext x; simp only [Finset.mem_union]; tauto
-      rw [hU, ← symmDiff_eq_union_of_disjoint hdj, ← symmDiff_eq_union_of_disjoint P.disj_1R]
-      rw [symmDiff_comm (symmDiff P.S₁ P.R) P.S₂, symmDiff_symmDiff_cancel_right]
-    have hker2 : C.inKer P.S₂ := hS2_eq ▸ C.inKer_symmDiff C.minLogical_inKer hker
-    exact C.no_weight_one_ker hker2 P.card_S₂
-  -- Key vanishing bound: EVERY `(Z, ζ)` with `ζ ≠ ζ0` matching `yStar (last K)` contributes `≤ C_bg^{K+1} * (p + q)` to `combinedJointMass / p²`!
-  have hpair_rem_le : ∀ {p' v' q' : ℝ} (hp'0 : 0 < p') (hp'1 : p' ≤ 1) (hp'K : ((K : ℝ) + 1) * p' ≤ 1)
-      (hv'0 : 0 ≤ v') (hv'1 : v' ≤ 1) (hq'0 : 0 ≤ q') (hq'1 : q' ≤ 1) (hcp1 : ∀ e ∈ edges, c e * p' ≤ 1)
-      (ℓ : C.LogicalClass),
-      0 ≤ combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p') yStar ℓ -
-            (linearPairsStepProb edges c p' ∅) ^ (K + 1) * noisyJointMass C P K p' v' q' yStar ℓ ∧
-      (combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p') yStar ℓ -
-            (linearPairsStepProb edges c p' ∅) ^ (K + 1) * noisyJointMass C P K p' v' q' yStar ℓ) / p' ^ 2 ≤
-        (Fintype.card ((Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n))) : ℝ) *
-          C_bg ^ (K + 1) * (p' + q') := by
-    intro p' v' q' hp'0 hp'1 hp'K hv'0 hv'1 hq'0 hq'1 hcp1 ℓ
-    have hstep_nn := linearPairsStepProb_nonneg (le_of_lt hp'0) hc_nn hcp1
-    have htot0 : ∀ Z : Fin n → Fin (K + 1) → Bool, totalTraj Z ζ0 = Z := fun Z => by funext i t; simp [totalTraj, ζ0]
-    have hbg0 : bgSeqProb (linearPairsStepProb edges c p') ζ0 = (linearPairsStepProb edges c p' ∅) ^ (K + 1) := by
-      unfold bgSeqProb; simp [ζ0]
-    -- Express the difference as a sum over `(Z, ζ)` with `ζ ≠ ζ0`!
-    have hdiff_eq : combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p') yStar ℓ -
-          (linearPairsStepProb edges c p' ∅) ^ (K + 1) * noisyJointMass C P K p' v' q' yStar ℓ =
-        ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
-          if Zζ.2 ≠ ζ0 ∧ C.syndrome (terminalErr (totalTraj Zζ.1 Zζ.2)) = C.syndrome P.R ∧
-             cssTrajClass C (noisyRefCorr C P K yStar) (totalTraj Zζ.1 Zζ.2) = some ℓ then
-            multiWordProb p' (cssDeadTimeRet K v') Zζ.1 * bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
-              noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar
-          else 0 := by
-      unfold combinedJointMass noisyJointMass
-      rw [Finset.sum_filter, Finset.sum_filter, Finset.mul_sum]
-      have hslice_eq :
-          (∑ Z : Fin n → Fin (K + 1) → Bool,
-            (linearPairsStepProb edges c p' ∅) ^ (K + 1) *
-              if C.syndrome (terminalErr Z) = yStar (Fin.last K) ∧
-                 cssTrajClass C (noisyRefCorr C P K yStar) Z = some ℓ then
-                multiWordProb p' (cssDeadTimeRet K v') Z * noisyReadoutProb q' (cumSyndromeRecord C Z) yStar
-              else 0) =
-          ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
-            if Zζ.2 = ζ0 ∧ C.syndrome (terminalErr (totalTraj Zζ.1 Zζ.2)) = yStar (Fin.last K) ∧
-               cssTrajClass C (noisyRefCorr C P K yStar) (totalTraj Zζ.1 Zζ.2) = some ℓ then
-              multiWordProb p' (cssDeadTimeRet K v') Zζ.1 * bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
-                noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar
-            else 0 := by
-        rw [Fintype.sum_prod_type]
-        refine Finset.sum_congr rfl fun Z _ => ?_
-        rw [Finset.sum_eq_single ζ0 (fun ζ _ hne => by simp [hne]) (fun h => absurd (Finset.mem_univ ζ0) h)]
-        rw [htot0 Z, hbg0]; split_ifs <;> simp_all; ring
-      rw [hslice_eq, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun Zζ _ => ?_
-      have hlast : yStar (Fin.last K) = C.syndrome P.R := noisyWitnessRecord_last C P K
-      rw [hlast]
-      by_cases hζ : Zζ.2 = ζ0 <;> simp [hζ]
-    rw [hdiff_eq]
-    constructor
-    · refine Finset.sum_nonneg fun Zζ _ => ?_
-      split_ifs
-      · exact mul_nonneg (mul_nonneg (multiWordProb_cssDeadTime_nonneg hK (le_of_lt hp'0) hp'K hv'0 hv'1 Zζ.1)
-          (Finset.prod_nonneg fun _ _ => hstep_nn _)) (noisyReadoutProb_nonneg hq'0 hq'1 _ _)
-      · exact le_rfl
-    · rw [Finset.sum_div]
-      calc _ ≤ ∑ _Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)), C_bg ^ (K + 1) * (p' + q') := by
-            refine Finset.sum_le_sum fun Zζ _ => ?_
-            split_ifs with hcond
-            · rcases hcond with ⟨hζ_ne, hsyn, _⟩
-              by_cases hadm : isCSSDeadTimeTraj Zζ.1
-              · set degSum := ∑ t : Fin (K + 1), if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2
-                have hdeg_pos : 1 ≤ degSum := by
-                  have hex : ∃ t, Zζ.2 t ≠ ∅ := by by_contra h; push Not at h; exact hζ_ne (funext h)
-                  rcases hex with ⟨t, ht⟩
-                  have h1 : (if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2) ≤ degSum :=
-                    Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
-                      (fun _ _ => Nat.zero_le _) (Finset.mem_univ t)
-                  rw [if_neg ht] at h1; split_ifs at h1 <;> omega
-                have hmw := multiWordProb_cssDeadTime_le_pow hK (le_of_lt hp'0) hp'K hv'0 hv'1 Zζ.1
-                have hmw_nn := multiWordProb_cssDeadTime_nonneg hK (le_of_lt hp'0) hp'K hv'0 hv'1 Zζ.1
-                have hbg := linearPairs_bgSeqProb_le hc_nn (le_of_lt hp'0) hp'1 hcp1 Zζ.2
-                have hbg_nn : 0 ≤ bgSeqProb (linearPairsStepProb edges c p') Zζ.2 :=
-                  Finset.prod_nonneg fun _ _ => hstep_nn _
-                have hro_nn := noisyReadoutProb_nonneg hq'0 hq'1 (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar
-                have hro1 := noisyReadoutProb_le_one hq'0 hq'1 (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar
-                have hprod : multiWordProb p' (cssDeadTimeRet K v') Zζ.1 * bgSeqProb (linearPairsStepProb edges c p') Zζ.2 ≤
-                    C_bg ^ (K + 1) * p' ^ (trajWeight Zζ.1 + degSum) := by
-                  have h1 := mul_le_mul hmw hbg hbg_nn (pow_nonneg (le_of_lt hp'0) _)
-                  have h2 : p' ^ trajWeight Zζ.1 * (C_bg ^ (K + 1) * p' ^ degSum) =
-                      C_bg ^ (K + 1) * p' ^ (trajWeight Zζ.1 + degSum) := by rw [pow_add]; ring
-                  rwa [h2] at h1
-                by_cases hge3 : 3 ≤ trajWeight Zζ.1 + degSum
-                · have hnum : multiWordProb p' (cssDeadTimeRet K v') Zζ.1 * bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
-                      noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar ≤ C_bg ^ (K + 1) * p' ^ 3 :=
-                    le_trans (mul_le_of_le_one_right (mul_nonneg hmw_nn hbg_nn) hro1)
-                      (le_trans hprod (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (le_of_lt hp'0) hp'1 hge3)
-                        (pow_nonneg (le_of_lt hC_pos) _)))
-                  have hdiv : C_bg ^ (K + 1) * p' ^ 3 / p' ^ 2 = C_bg ^ (K + 1) * p' := by
-                    rw [div_eq_iff (pow_ne_zero 2 (ne_of_gt hp'0))]; ring
-                  calc _ ≤ C_bg ^ (K + 1) * p' ^ 3 / p' ^ 2 := div_le_div_of_nonneg_right hnum (sq_nonneg p')
-                    _ = C_bg ^ (K + 1) * p' := hdiv
-                    _ ≤ C_bg ^ (K + 1) * (p' + q') :=
-                        mul_le_mul_of_nonneg_left (by linarith only [hq'0]) (pow_nonneg (le_of_lt hC_pos) _)
-                · -- Otherwise `trajWeight + degSum ∈ {1, 2}`: show `trajWeight + degSum = 2` AND `interFlipCount ≥ 1`!
-                  have hnot1 : trajWeight Zζ.1 + degSum ≠ 1 := by
-                    intro h1
-                    have hw0 : trajWeight Zζ.1 = 0 := by omega
-                    have hd1 : degSum = 1 := by omega
-                    have hZr0 : ∀ t, roundSupp Zζ.1 t = ∅ := by
-                      intro t
-                      have hle : (roundSupp Zζ.1 t).card ≤ trajWeight Zζ.1 := by
-                        unfold trajWeight
-                        by_cases ht0 : t = 0
-                        · subst ht0; exact le_trans (Finset.card_le_card Finset.subset_union_left) (Nat.le_add_right _ _)
-                        · by_cases htL : t = Fin.last K
-                          · subst htL; exact le_trans (Finset.card_le_card Finset.subset_union_right) (Nat.le_add_right _ _)
-                          · exact le_trans (Finset.single_le_sum (f := fun τ => (roundSupp Zζ.1 τ).card)
-                              (fun _ _ => Nat.zero_le _) (by simp [interiorRounds, ht0, htL])) (Nat.le_add_left _ _)
-                      exact Finset.card_eq_zero.mp (by omega)
-                    have hex : ∃ t₀ : Fin (K + 1), Zζ.2 t₀ ∈ edges ∧ ∀ t ≠ t₀, Zζ.2 t = ∅ := by
-                      have hne_ex : ∃ t₀ : Fin (K + 1), Zζ.2 t₀ ≠ ∅ := by
-                        by_contra hall; push Not at hall; exact hζ_ne (funext hall)
-                      rcases hne_ex with ⟨t₀, ht₀⟩
-                      have h1' : (if Zζ.2 t₀ = ∅ then 0 else if Zζ.2 t₀ ∈ edges then 1 else 2) ≤ degSum :=
-                        Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
-                          (fun _ _ => Nat.zero_le _) (Finset.mem_univ t₀)
-                      have ht₀_in : Zζ.2 t₀ ∈ edges := by by_contra hnin; simp [ht₀, hnin] at h1'; omega
-                      refine ⟨t₀, ht₀_in, fun t hne => ?_⟩
-                      by_contra htne
-                      have h2 := Finset.add_sum_erase (s := (Finset.univ : Finset (Fin (K + 1))))
-                        (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2) (Finset.mem_univ t₀)
-                      have h3 : (if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2) ≤
-                          ∑ τ ∈ Finset.univ.erase t₀, if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2 :=
-                        Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
-                          (fun _ _ => Nat.zero_le _) (Finset.mem_erase.mpr ⟨hne, Finset.mem_univ t⟩)
-                      have h4 : 1 ≤ if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2 := by split_ifs <;> omega
-                      have h5 : (if Zζ.2 t₀ = ∅ then 0 else if Zζ.2 t₀ ∈ edges then 1 else 2) = 1 := by simp [ht₀, ht₀_in]
-                      dsimp only [degSum] at hd1; dsimp only at h2; omega
-                    rcases hex with ⟨t₀, ht₀_in, ht₀_uniq⟩
-                    have hte : terminalErr (totalTraj Zζ.1 Zζ.2) = Zζ.2 t₀ := by
-                      ext i; simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ,
-                        true_and, roundSupp_totalTraj, hZr0, symmDiff_empty_left]
-                      have hf : (Finset.univ.filter fun t : Fin (K + 1) => i ∈ Zζ.2 t) =
-                          if i ∈ Zζ.2 t₀ then {t₀} else ∅ := by
-                        ext t; by_cases ht : t = t₀
-                        · subst ht; by_cases hi : i ∈ Zζ.2 t <;> simp [hi]
-                        · by_cases hi : i ∈ Zζ.2 t₀ <;> simp [ht, ht₀_uniq t ht, hi]
-                      rw [hf]; by_cases hi : i ∈ Zζ.2 t₀ <;> simp [hi]
-                    rw [hte, huR] at hsyn
-                    exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff ht₀_in uR hsyn
-                  have heq2 : trajWeight Zζ.1 + degSum = 2 := by omega
-                  -- Show `interFlipCount ≥ 1` (by ruling out `interFlipCount = 0` in all 3 subcases of `trajWeight + degSum = 2`!)
-                  have hfl1 : 1 ≤ interFlipCount (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar := by
-                    by_contra h0
-                    have hfl0 : ∀ t : Fin K, cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2) t.castSucc = yStar t.castSucc :=
-                      (interFlipCount_eq_zero_iff _ _).mp (by omega)
-                    have h0_syn : C.syndrome (roundSupp (totalTraj Zζ.1 Zζ.2) 0) = C.syndrome P.S₁ := by
-                      have h := hfl0 ⟨0, by omega⟩
-                      have hc0 : cumErr (totalTraj Zζ.1 Zζ.2) (0 : Fin (K + 1)) = roundSupp (totalTraj Zζ.1 Zζ.2) 0 := by
-                        unfold cumErr
-                        have hf : (Finset.univ.filter fun τ : Fin (K + 1) => τ ≤ (0 : Fin (K + 1))) = insert 0 ∅ := by
-                          ext τ; simp
-                        rw [hf, totalSymmDiff_insert (Finset.notMem_empty 0), totalSymmDiff_empty, symmDiff_empty_right]
-                      have hcast : (⟨0, by omega⟩ : Fin K).castSucc = (0 : Fin (K + 1)) := rfl
-                      rw [hcast] at h
-                      simpa [cumSyndromeRecord, hc0, yStar, noisyWitnessRecord, h0ne] using h
-                    rcases (by omega : (trajWeight Zζ.1 = 0 ∧ degSum = 2) ∨ (trajWeight Zζ.1 = 1 ∧ degSum = 1))
-                      with ⟨hw0, hd2⟩ | ⟨hw1, hd1⟩
-                    · -- `Z = 0, degSum = 2`: check `Zζ.2 0`
-                      have hZr0 : ∀ t, roundSupp Zζ.1 t = ∅ := by
-                        intro t
-                        have hle : (roundSupp Zζ.1 t).card ≤ trajWeight Zζ.1 := by
-                          unfold trajWeight
-                          by_cases ht0 : t = 0
-                          · subst ht0; exact le_trans (Finset.card_le_card Finset.subset_union_left) (Nat.le_add_right _ _)
-                          · by_cases htL : t = Fin.last K
-                            · subst htL; exact le_trans (Finset.card_le_card Finset.subset_union_right) (Nat.le_add_right _ _)
-                            · exact le_trans (Finset.single_le_sum (f := fun τ => (roundSupp Zζ.1 τ).card)
-                                (fun _ _ => Nat.zero_le _) (by simp [interiorRounds, ht0, htL])) (Nat.le_add_left _ _)
-                        exact Finset.card_eq_zero.mp (by omega)
-                      rw [roundSupp_totalTraj, hZr0 0, symmDiff_empty_left] at h0_syn
-                      by_cases hζ00 : Zζ.2 0 = ∅
-                      · rw [hζ00] at h0_syn
-                        exact hS1_ne0 (h0_syn.symm.trans ((C.inKer_iff_syndrome_zero ∅).mp C.inKer_empty))
-                      · by_cases hζ0e : Zζ.2 0 ∈ edges
-                        · rw [hu1] at h0_syn
-                          exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff hζ0e u1 h0_syn
-                        · -- `Zζ.2 0 ≠ ∅` and `∉ edges`, so `deg 0 = 2`, hence `Zζ.2 t = ∅` for ALL `t ≠ 0`, so `terminalErr = Zζ.2 0`!
-                          have hall0 : ∀ t ≠ (0 : Fin (K + 1)), Zζ.2 t = ∅ := by
-                            intro t hne; by_contra htne
-                            have h2 := Finset.add_sum_erase (s := (Finset.univ : Finset (Fin (K + 1))))
-                              (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2) (Finset.mem_univ 0)
-                            have h3 : (if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2) ≤
-                                ∑ τ ∈ Finset.univ.erase 0, if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2 :=
-                              Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
-                                (fun _ _ => Nat.zero_le _) (Finset.mem_erase.mpr ⟨hne, Finset.mem_univ t⟩)
-                            have h4 : 1 ≤ if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2 := by split_ifs <;> omega
-                            have h5 : (if Zζ.2 0 = ∅ then 0 else if Zζ.2 0 ∈ edges then 1 else 2) = 2 := by simp [hζ00, hζ0e]
-                            dsimp only [degSum] at hd2; dsimp only at h2; omega
-                          have hte : terminalErr (totalTraj Zζ.1 Zζ.2) = Zζ.2 0 := by
-                            ext i; simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ,
-                              true_and, roundSupp_totalTraj, hZr0, symmDiff_empty_left]
-                            have hf : (Finset.univ.filter fun t : Fin (K + 1) => i ∈ Zζ.2 t) =
-                                if i ∈ Zζ.2 0 then {0} else ∅ := by
-                              ext t; by_cases ht : t = 0
-                              · subst ht; by_cases hi : i ∈ Zζ.2 0 <;> simp [hi]
-                              · by_cases hi : i ∈ Zζ.2 0 <;> simp [ht, hall0 t ht, hi]
-                            rw [hf]; by_cases hi : i ∈ Zζ.2 0 <;> simp [hi]
-                          rw [hte] at hsyn; exact hS1_ne_R (h0_syn.symm.trans hsyn)
-                    · -- `trajWeight Z = 1, degSum = 1`: unique `t₀` with `Zζ.2 t₀ ∈ edges`!
-                      have hex_t : ∃ t₀ : Fin (K + 1), Zζ.2 t₀ ∈ edges ∧ ∀ t ≠ t₀, Zζ.2 t = ∅ := by
-                        have hne_ex : ∃ t₀ : Fin (K + 1), Zζ.2 t₀ ≠ ∅ := by
-                          by_contra hall; push Not at hall; exact hζ_ne (funext hall)
-                        rcases hne_ex with ⟨t₀, ht₀⟩
-                        have h1' : (if Zζ.2 t₀ = ∅ then 0 else if Zζ.2 t₀ ∈ edges then 1 else 2) ≤ degSum :=
-                          Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
-                            (fun _ _ => Nat.zero_le _) (Finset.mem_univ t₀)
-                        have ht₀_in : Zζ.2 t₀ ∈ edges := by by_contra hnin; simp [ht₀, hnin] at h1'; omega
-                        refine ⟨t₀, ht₀_in, fun t hne => ?_⟩
-                        by_contra htne
-                        have h2 := Finset.add_sum_erase (s := (Finset.univ : Finset (Fin (K + 1))))
-                          (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2) (Finset.mem_univ t₀)
-                        have h3 : (if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2) ≤
-                            ∑ τ ∈ Finset.univ.erase t₀, if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2 :=
-                          Finset.single_le_sum (f := fun τ => if Zζ.2 τ = ∅ then 0 else if Zζ.2 τ ∈ edges then 1 else 2)
-                            (fun _ _ => Nat.zero_le _) (Finset.mem_erase.mpr ⟨hne, Finset.mem_univ t⟩)
-                        have h4 : 1 ≤ if Zζ.2 t = ∅ then 0 else if Zζ.2 t ∈ edges then 1 else 2 := by split_ifs <;> omega
-                        have h5 : (if Zζ.2 t₀ = ∅ then 0 else if Zζ.2 t₀ ∈ edges then 1 else 2) = 1 := by simp [ht₀, ht₀_in]
-                        dsimp only at h2; dsimp only [degSum] at hd1; omega
-                      rcases hex_t with ⟨t₀, ht₀_in, ht₀_uniq⟩
-                      -- Note `terminalErr (totalTraj Z ζ) = symmDiff (terminalErr Z) (Zζ.2 t₀)`!
-                      have hte_eq : terminalErr (totalTraj Zζ.1 Zζ.2) = symmDiff (terminalErr Zζ.1) (Zζ.2 t₀) := by
-                        ext i; simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ,
-                          true_and, Finset.mem_symmDiff]
-                        have hcard_tot : (Finset.univ.filter fun t : Fin (K + 1) => i ∈ roundSupp (totalTraj Zζ.1 Zζ.2) t).card =
-                            ∑ t : Fin (K + 1), if i ∈ roundSupp (totalTraj Zζ.1 Zζ.2) t then 1 else 0 := Finset.card_filter _ _
-                        have hcard_Z : (Finset.univ.filter fun t : Fin (K + 1) => i ∈ roundSupp Zζ.1 t).card =
-                            ∑ t : Fin (K + 1), if i ∈ roundSupp Zζ.1 t then 1 else 0 := Finset.card_filter _ _
-                        rw [hcard_tot, hcard_Z]
-                        rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ t₀),
-                            ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ t₀)]
-                        have hrest : (∑ t ∈ Finset.univ.erase t₀, if i ∈ roundSupp (totalTraj Zζ.1 Zζ.2) t then 1 else 0) =
-                            ∑ t ∈ Finset.univ.erase t₀, if i ∈ roundSupp Zζ.1 t then 1 else 0 :=
-                          Finset.sum_congr rfl fun t ht => by
-                            rw [roundSupp_totalTraj, ht₀_uniq t (Finset.mem_erase.mp ht).1, symmDiff_empty_right]
-                        rw [hrest, roundSupp_totalTraj]
-                        by_cases h1 : i ∈ roundSupp Zζ.1 t₀ <;> by_cases h2 : i ∈ Zζ.2 t₀ <;>
-                          simp [Finset.mem_symmDiff, h1, h2] <;> omega
-                      -- Also `(terminalErr Zζ.1).card ≤ 1` since `trajWeight Zζ.1 = 1`!
-                      have hteZ_le1 : (terminalErr Zζ.1).card ≤ 1 := by
-                        have := card_terminalErr_le_trajWeight hK hadm; omega
-                      -- If `terminalErr Zζ.1 = ∅`, then `terminalErr = Zζ.2 t₀ ∈ edges` ⇒ contradicts `prop_S4_pair_syndrome_ne_single`!
-                      rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hteZ_le1 with hte0 | hte1
-                      · have hZemp : terminalErr Zζ.1 = ∅ := Finset.card_eq_zero.mp hte0
-                        rw [hte_eq, hZemp, symmDiff_empty_left, huR] at hsyn
-                        exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff ht₀_in uR hsyn
-                      · -- `(terminalErr Zζ.1).card = 1`, say `{u}`, so `Z` has ONE qubit `u` faulting at a SINGLE round `t_u`!
-                        rcases Finset.card_eq_one.mp hte1 with ⟨u, hu_te⟩
-                        have hsingle_Z : ∃ t_u : Fin (K + 1), roundSupp Zζ.1 t_u = {u} ∧ ∀ t ≠ t_u, roundSupp Zζ.1 t = ∅ := by
-                          obtain ⟨hdisj_AB, hdisj_int, _, _⟩ := multiWordProb_cssDeadTime_exact hK 0 0 hadm
-                          have hu_ex : ∃ t_u, u ∈ roundSupp Zζ.1 t_u := by
-                            have hu_m : u ∈ terminalErr Zζ.1 := by rw [hu_te]; simp
-                            simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ, true_and] at hu_m
-                            have hne : (Finset.univ.filter fun t : Fin (K + 1) => u ∈ roundSupp Zζ.1 t).Nonempty := by
-                              by_contra hem; rw [Finset.not_nonempty_iff_eq_empty] at hem; simp [hem] at hu_m
-                            rcases hne with ⟨t_u, ht_u⟩; exact ⟨t_u, (Finset.mem_filter.mp ht_u).2⟩
-                          rcases hu_ex with ⟨t_u, htu⟩
-                          have hcard_tu : (roundSupp Zζ.1 t_u).card = 1 := by
-                            have h1 : 1 ≤ (roundSupp Zζ.1 t_u).card := Finset.card_pos.mpr ⟨u, htu⟩
-                            have h2 : (roundSupp Zζ.1 t_u).card ≤ trajWeight Zζ.1 := by
-                              unfold trajWeight
-                              by_cases ht0 : t_u = 0
-                              · subst ht0; exact le_trans (Finset.card_le_card Finset.subset_union_left) (Nat.le_add_right _ _)
-                              · by_cases htL : t_u = Fin.last K
-                                · subst htL; exact le_trans (Finset.card_le_card Finset.subset_union_right) (Nat.le_add_right _ _)
-                                · exact le_trans (Finset.single_le_sum (f := fun τ => (roundSupp Zζ.1 τ).card)
-                                    (fun _ _ => Nat.zero_le _) (by simp [interiorRounds, ht0, htL])) (Nat.le_add_left _ _)
-                            omega
-                          have htu_eq : roundSupp Zζ.1 t_u = {u} :=
-                            (Finset.eq_of_subset_of_card_le (Finset.singleton_subset_iff.mpr htu) (by simp [hcard_tu])).symm
-                          refine ⟨t_u, htu_eq, fun t hne => ?_⟩
-                          by_contra htne
-                          have hpos : 1 ≤ (roundSupp Zζ.1 t).card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr htne)
-                          have hcu : ({u} : Finset (Fin n)).card = 1 := Finset.card_singleton u
-                          -- Wait: could `t_u = 0, t = last K` and `roundSupp Z t = {u}`? Then `terminalErr Z = ∅`, contradicting `hu_te`!
-                          by_cases hbd : (t_u = 0 ∧ t = Fin.last K) ∨ (t_u = Fin.last K ∧ t = 0)
-                          · have hcard_u : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card ≤ 1 := by
-                              unfold trajWeight at hw1; omega
-                            rcases hbd with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-                            · have hsub : roundSupp Zζ.1 (Fin.last K) ⊆ {u} := by
-                                intro x hx
-                                have h1 : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)) = {u} :=
-                                  (Finset.eq_of_subset_of_card_le (by rw [htu_eq]; exact Finset.subset_union_left) (by omega)).symm
-                                rw [← h1]; exact Finset.mem_union_right _ hx
-                              have hL_eq : roundSupp Zζ.1 (Fin.last K) = {u} :=
-                                Finset.eq_of_subset_of_card_le hsub (by omega)
-                              have hint0 : ∀ τ ∈ interiorRounds K, roundSupp Zζ.1 τ = ∅ := by
-                                intro τ hτ; unfold trajWeight at hw1
-                                have h1 : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card = 1 := by rw [htu_eq, hL_eq]; simp
-                                have h2 : (roundSupp Zζ.1 τ).card ≤ ∑ s ∈ interiorRounds K, (roundSupp Zζ.1 s).card :=
-                                  Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card) (fun _ _ => Nat.zero_le _) hτ
-                                exact Finset.card_eq_zero.mp (by omega)
-                              have hu_not : u ∉ terminalErr Zζ.1 := by
-                                simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ, true_and]
-                                have hf : (Finset.univ.filter fun τ : Fin (K + 1) => u ∈ roundSupp Zζ.1 τ) = {0, Fin.last K} := by
-                                  ext τ; by_cases hτ0 : τ = 0
-                                  · subst hτ0; simp [htu_eq]
-                                  · by_cases hτL : τ = Fin.last K
-                                    · subst hτL; simp [hL_eq]
-                                    · simp [hτ0, hτL, hint0 τ (by simp [interiorRounds, hτ0, hτL])]
-                                rw [hf, Finset.card_pair h0ne]; simp
-                              exact hu_not (by rw [hu_te]; simp)
-                            · have hsub : roundSupp Zζ.1 0 ⊆ {u} := by
-                                intro x hx
-                                have h1 : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)) = {u} :=
-                                  (Finset.eq_of_subset_of_card_le (by rw [htu_eq]; exact Finset.subset_union_right) (by omega)).symm
-                                rw [← h1]; exact Finset.mem_union_left _ hx
-                              have h0_eq : roundSupp Zζ.1 0 = {u} := Finset.eq_of_subset_of_card_le hsub (by omega)
-                              have hint0 : ∀ τ ∈ interiorRounds K, roundSupp Zζ.1 τ = ∅ := by
-                                intro τ hτ; unfold trajWeight at hw1
-                                have h1 : (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card = 1 := by rw [h0_eq, htu_eq]; simp
-                                have h2 : (roundSupp Zζ.1 τ).card ≤ ∑ s ∈ interiorRounds K, (roundSupp Zζ.1 s).card :=
-                                  Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card) (fun _ _ => Nat.zero_le _) hτ
-                                exact Finset.card_eq_zero.mp (by omega)
-                              have hu_not : u ∉ terminalErr Zζ.1 := by
-                                simp only [terminalErr, totalSymmDiff, Finset.mem_filter, Finset.mem_univ, true_and]
-                                have hf : (Finset.univ.filter fun τ : Fin (K + 1) => u ∈ roundSupp Zζ.1 τ) = {0, Fin.last K} := by
-                                  ext τ; by_cases hτ0 : τ = 0
-                                  · subst hτ0; simp [h0_eq]
-                                  · by_cases hτL : τ = Fin.last K
-                                    · subst hτL; simp [htu_eq]
-                                    · simp [hτ0, hτL, hint0 τ (by simp [interiorRounds, hτ0, hτL])]
-                                rw [hf, Finset.card_pair h0ne]; simp
-                              exact hu_not (by rw [hu_te]; simp)
-                          · -- Otherwise at least one of `t_u, t` is in `interiorRounds K`, so their weights ADD in `trajWeight Zζ.1 ≥ 2`!
-                            unfold trajWeight at hw1
-                            by_cases htu_int : t_u ∈ interiorRounds K
-                            · by_cases ht_int : t ∈ interiorRounds K
-                              · have h2 := Finset.add_sum_erase (s := interiorRounds K)
-                                  (f := fun s => (roundSupp Zζ.1 s).card) htu_int
-                                dsimp only at h2
-                                have h3 : (roundSupp Zζ.1 t).card ≤ ∑ s ∈ (interiorRounds K).erase t_u, (roundSupp Zζ.1 s).card :=
-                                  Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card) (fun _ _ => Nat.zero_le _)
-                                    (Finset.mem_erase.mpr ⟨hne, ht_int⟩)
-                                omega
-                              · have htu_le : 1 ≤ ∑ s ∈ interiorRounds K, (roundSupp Zζ.1 s).card :=
-                                  le_trans (by omega : 1 ≤ (roundSupp Zζ.1 t_u).card)
-                                    (Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card)
-                                      (fun _ _ => Nat.zero_le _) htu_int)
-                                have ht_bd : t = 0 ∨ t = Fin.last K := by simp [interiorRounds] at ht_int; tauto
-                                have hbd_pos : 1 ≤ (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card := by
-                                  rcases ht_bd with rfl | rfl
-                                  · exact le_trans hpos (Finset.card_le_card Finset.subset_union_left)
-                                  · exact le_trans hpos (Finset.card_le_card Finset.subset_union_right)
-                                omega
-                            · have htu_bd : t_u = 0 ∨ t_u = Fin.last K := by simp [interiorRounds] at htu_int; tauto
-                              have ht_int : t ∈ interiorRounds K := by
-                                simp only [interiorRounds, Finset.mem_filter, Finset.mem_univ, true_and]
-                                rcases htu_bd with rfl | rfl <;> constructor <;> intro h <;> simp_all
-                              have ht_le : 1 ≤ ∑ s ∈ interiorRounds K, (roundSupp Zζ.1 s).card :=
-                                le_trans hpos (Finset.single_le_sum (f := fun s => (roundSupp Zζ.1 s).card)
-                                  (fun _ _ => Nat.zero_le _) ht_int)
-                              have hbd_pos : 1 ≤ (roundSupp Zζ.1 0 ∪ roundSupp Zζ.1 (Fin.last K)).card := by
-                                rcases htu_bd with rfl | rfl
-                                · exact le_trans (by omega) (Finset.card_le_card Finset.subset_union_left)
-                                · exact le_trans (by omega) (Finset.card_le_card Finset.subset_union_right)
-                              omega
-                        rcases hsingle_Z with ⟨t_u, htu_eq, htu_uniq⟩
-                        -- Now split on `(t_u = 0, t₀ = 0)` — EVERY case gives a 2-line contradiction!
-                        by_cases htu0 : t_u = 0
-                        · by_cases ht00 : t₀ = 0
-                          · -- Both at `0`: `cumErr 0 = terminalErr`, so `C.syndrome P.S₁ = C.syndrome P.R`, contradiction!
-                            subst htu0; subst ht00
-                            rw [roundSupp_totalTraj, htu_eq] at h0_syn
-                            rw [hte_eq, hu_te] at hsyn
-                            exact hS1_ne_R (h0_syn.symm.trans hsyn)
-                          · -- `t_u = 0`, `t₀ ≠ 0`: `roundSupp Z 0 = {u}` ⇒ `C.syndrome {u} = C.syndrome P.S₁`!
-                            -- And `C.syndrome (symmDiff {u} (Zζ.2 t₀)) = C.syndrome P.R` ⇒ `C.syndrome (Zζ.2 t₀) = C.syndrome P.S₂`!
-                            subst htu0
-                            rw [roundSupp_totalTraj, htu_eq, ht₀_uniq 0 (Ne.symm ht00), symmDiff_empty_right] at h0_syn
-                            rw [hte_eq, hu_te] at hsyn
-                            have hsyn_e : C.syndrome (Zζ.2 t₀) = C.syndrome P.S₂ := by
-                              have h12R : C.syndrome (symmDiff P.S₁ P.R) = C.syndrome P.S₂ := by
-                                rw [C.syndrome_eq_iff_symmDiff_inKer]
-                                have hdj : Disjoint (P.S₁ ∪ P.R) P.S₂ := Finset.disjoint_union_left.mpr ⟨P.disj_12, P.disj_2R.symm⟩
-                                have heq : symmDiff (symmDiff P.S₁ P.R) P.S₂ = C.minLogical := by
-                                  rw [symmDiff_eq_union_of_disjoint P.disj_1R, symmDiff_eq_union_of_disjoint hdj, ← P.union_eq]
-                                  ext x; simp only [Finset.mem_union]; tauto
-                                rw [heq]; exact C.minLogical_inKer
-                              rw [C.syndrome_symmDiff, h0_syn] at hsyn
-                              funext j
-                              have hj := congrFun hsyn j
-                              have h12j := congrFun h12R j
-                              rw [C.syndrome_symmDiff] at h12j
-                              cases a : C.syndrome P.S₁ j <;> cases b : C.syndrome (Zζ.2 t₀) j <;>
-                                cases c' : C.syndrome P.R j <;> simp_all
-                            rw [hu2] at hsyn_e
-                            exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff ht₀_in u2 hsyn_e
-                        · by_cases ht00 : t₀ = 0
-                          · -- `t_u ≠ 0, t₀ = 0`: `cumErr 0 = Zζ.2 0 ∈ edges` ⇒ contradicts `prop_S4_pair_syndrome_ne_single`!
-                            subst ht00
-                            rw [roundSupp_totalTraj, htu_uniq 0 (Ne.symm htu0), symmDiff_empty_left, hu1] at h0_syn
-                            exact prop_S4_pair_syndrome_ne_single C hEven hpair hdeff ht₀_in u1 h0_syn
-                          · -- `t_u ≠ 0, t₀ ≠ 0`: `cumErr 0 = ∅` ⇒ `0 = C.syndrome P.S₁`, contradiction!
-                            rw [roundSupp_totalTraj, htu_uniq 0 (Ne.symm htu0), ht₀_uniq 0 (Ne.symm ht00),
-                              symmDiff_empty_left] at h0_syn
-                            exact hS1_ne0 (h0_syn.symm.trans ((C.inKer_iff_syndrome_zero ∅).mp C.inKer_empty))
-                  -- Now `trajWeight + degSum = 2` and `interFlipCount ≥ 1` ⇒ `≤ C_bg^{K+1} * q'`!
-                  have hro_q : noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yStar ≤ q' := by
-                    unfold noisyReadoutProb; split_ifs
-                    · have h1 := pow_le_pow_of_le_one hq'0 hq'1 hfl1; rw [pow_one] at h1
-                      exact le_trans (mul_le_of_le_one_right (pow_nonneg hq'0 _)
-                        (pow_le_one₀ (sub_nonneg.mpr hq'1) (by linarith only [hq'0]))) h1
-                    · exact hq'0
-                  rw [heq2] at hprod
-                  have hnum := mul_le_mul hprod hro_q hro_nn
-                    (mul_nonneg (pow_nonneg (le_of_lt hC_pos) _) (sq_nonneg p'))
-                  have hdiv : C_bg ^ (K + 1) * p' ^ 2 * q' / p' ^ 2 = C_bg ^ (K + 1) * q' := by
-                    field_simp [ne_of_gt hp'0]
-                  calc _ ≤ C_bg ^ (K + 1) * p' ^ 2 * q' / p' ^ 2 := div_le_div_of_nonneg_right hnum (sq_nonneg p')
-                    _ = C_bg ^ (K + 1) * q' := hdiv
-                    _ ≤ C_bg ^ (K + 1) * (p' + q') :=
-                        mul_le_mul_of_nonneg_left (by linarith only [hp'0]) (pow_nonneg (le_of_lt hC_pos) _)
-              · rw [multiWordProb_cssDeadTime_eq_zero_of_not_adm hK p' v' hadm, zero_mul, zero_mul, zero_div]
-                positivity
-            · rw [zero_div]; positivity
-        _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_assoc]
+  have hpair_rem_le := fun {p' v' q' : ℝ} =>
+    linearPairs_net_remainder C P hK hm1 hEven hpair hdeff hc_nn
+      (p' := p') (v' := v') (q' := q')
   -- Combine `hpair_rem_le` + `noisy_witness_leading_limit` + `prop_S4_d_eff3_bayesRisk_le`!
   have hbg0_tend : Tendsto (fun j => linearPairsStepProb edges c (p j) ∅) atTop (𝓝 1) := by
     have hlo : Tendsto (fun j => 1 - (∑ e ∈ edges, c e) * p j) atTop (𝓝 1) := by
