@@ -468,80 +468,137 @@
   },
   "figures": {
     "fig:witness": {
-      "file": "figures/fig1_witness.pdf",
-      "uses": 1
+      "title": "Identical local noise statistics can conceal opposite optimal logical recoveries.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/fig1_witness.pdf",
+      "file": "figures/fig1_witness.pdf"
     },
     "fig:general_theory": {
-      "file": "figures/fig2_general_theory.pdf",
-      "uses": 1
+      "title": "Temporal memory, readout noise and fault geometry control logical ambiguity.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/fig2_general_theory.pdf",
+      "file": "figures/fig2_general_theory.pdf"
     },
     "fig:memory_hierarchy": {
-      "file": "figures/fig3_memory_hierarchy.pdf",
-      "uses": 1
+      "title": "Increasing code distance can reduce the cost of calibration uncertainty while amplifying the penalty for temporal truncation.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/fig3_memory_hierarchy.pdf",
+      "file": "figures/fig3_memory_hierarchy.pdf"
     },
     "fig:scaling_phase": {
-      "file": "figures/fig4_scaling_phase_diagram.pdf",
-      "uses": 1
+      "title": "Retaining temporal fault information changes the scaling of logical error suppression.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/fig4_scaling_phase_diagram.pdf",
+      "file": "figures/fig4_scaling_phase_diagram.pdf"
     },
     "fig:decision_calibration": {
-      "file": "figures/fig5_decision_calibration.pdf",
-      "uses": 1
+      "title": "Decision-oriented calibration identifies sufficient information for logical recovery.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/fig5_decision_calibration.pdf",
+      "file": "figures/fig5_decision_calibration.pdf"
     },
     "fig:hardware": {
-      "file": "figures/fig6_experimental_hardware.pdf",
-      "uses": 1
+      "title": "Measurement architecture and logical decision relevance determine the value of temporal information.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/fig6_experimental_hardware.pdf",
+      "file": "figures/fig6_experimental_hardware.pdf"
     },
     "fig:supp_recurrence_switching": {
-      "file": "figures/figS1_recurrence_switching.pdf",
-      "uses": 1
+      "title": "Suppressed immediate recurrence changes the optimal logical recovery.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/figS1_recurrence_switching.pdf",
+      "file": "figures/figS1_recurrence_switching.pdf"
     },
     "fig:supp_css_verification": {
-      "file": "figures/figS2_css_verification.pdf",
-      "uses": 1
+      "title": "Numerical verification across single- and multi-logical CSS codes.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/figS2_css_verification.pdf",
+      "file": "figures/figS2_css_verification.pdf"
     },
     "fig:supp_noisy_correlated": {
-      "file": "figures/figS14_noisy_and_correlated_theory.pdf",
-      "uses": 1
+      "title": "Phenomenological robustness of finite-horizon logical ambiguity under readout errors and common spatially correlated faults.",
+      "uses": 1,
+      "continuations": 1,
+      "latex_file": "figures/figS14_noisy_and_correlated_theory.pdf",
+      "file": "figures/figS3_noisy_and_correlated_theory.pdf"
     },
     "fig:supp_circuit_spatial": {
-      "file": "figures/figS15_circuit_and_spatial_transition.pdf",
-      "uses": 1
+      "title": "Exact circuit-level robustness and the change of logical ambiguity under spatially correlated faults.",
+      "uses": 1,
+      "continuations": 1,
+      "latex_file": "figures/figS15_circuit_and_spatial_transition.pdf",
+      "file": "figures/figS4_circuit_and_spatial_transition.pdf"
     },
     "fig:supp_calibration_reliability": {
-      "file": "figures/figS3_calibration_reliability.pdf",
-      "uses": 1
+      "title": "Statistical reliability of syndrome-based temporal fault identification.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/figS3_calibration_reliability.pdf",
+      "file": "figures/figS5_calibration_reliability.pdf"
     },
     "fig:supp_threshold_robustness": {
-      "file": "figures/figS4_threshold_robustness.pdf",
-      "uses": 1
+      "title": "Sensitivity of the effective decoding crossover to scaling assumptions.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/figS4_threshold_robustness.pdf",
+      "file": "figures/figS6_threshold_robustness.pdf"
     },
     "fig:supp_all4_layouts": {
-      "file": "figures/figS5_geometry_and_suppression.pdf",
-      "uses": 1
+      "title": "Memory-dependent logical error suppression across code geometries and noise regimes.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/figS5_geometry_and_suppression.pdf",
+      "file": "figures/figS7_geometry_and_suppression.pdf"
     },
     "fig:supp_matched_replay": {
-      "file": "figures/figS6_matched_memory_models.pdf",
-      "uses": 1
+      "title": "Temporal information improves logical recovery in both renewal and hidden Markov representations.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/figS6_matched_memory_models.pdf",
+      "file": "figures/figS8_matched_memory_models.pdf"
     },
     "fig:supp_adaptive_robustness": {
-      "file": "figures/figS9_calibration_reliability_and_robustness.pdf",
-      "uses": 1
+      "title": "Reliability and limitations of sequential calibration.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/figS9_calibration_reliability_and_robustness.pdf",
+      "file": "figures/figS9_calibration_reliability_and_robustness.pdf"
     },
     "fig:supp_robust_and_bounds": {
-      "file": "figures/figS10_calibration_cost_and_risk_bounds.pdf",
-      "uses": 1
+      "title": "Calibration costs and uncertainty in logical-risk estimates.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/figS10_calibration_cost_and_risk_bounds.pdf",
+      "file": "figures/figS10_calibration_cost_and_risk_bounds.pdf"
     },
     "fig:supp_hw_readout_geometry": {
-      "file": "figures/figS16_hardware_readout_and_geometry.pdf",
-      "uses": 1
+      "title": "Detailed readout perturbation and sparse-selection controls on superconducting processors.",
+      "uses": 2,
+      "continuations": 1,
+      "latex_file": "figures/figS16_hardware_readout_and_geometry.pdf",
+      "file": "figures/figS11_hardware_readout_and_geometry.pdf"
     },
     "fig:supp_google_hardware": {
-      "file": "figures/fig5_hardware_transfer.pdf",
-      "uses": 1
+      "title": "The value of temporal information in experimental quantum memories depends on the logical task and existing noise model.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/fig5_hardware_transfer.pdf",
+      "file": "figures/figS12_hardware_transfer.pdf"
     },
     "fig:supp_cross_hardware": {
-      "file": "figures/figS11_cross_hardware_characterization.pdf",
-      "uses": 1
+      "title": "Circuit-aware statistical and decision-sensitive characterization of temporal information.",
+      "uses": 1,
+      "continuations": 0,
+      "latex_file": "figures/figS11_cross_hardware_characterization.pdf",
+      "file": "figures/figS13_cross_hardware_characterization.pdf"
     }
   },
   "tables": {
@@ -564,6 +621,7 @@
   },
   "sha256": {
     "manuscript/renewal_qec_manuscript.pdf": "2d563bdcedb28e5f952e56940580e1c01e83c8acc1a81908d02b296b9076984f",
+    "figures/fig1_witness.png": "f61dd97373844070b316f8d8ee8a20d0cec36e6a728aca3b1e4961c24e9bbd7f",
     "figures/fig1_witness.pdf": "9cbfe5baf465e5029eaaa07bc51328f4b5199939804ae2d10bcc67ca998aaef1",
     "figures/fig2_general_theory.pdf": "15ee39400a6047f3a66979b027b9bc400b5c1729bea17c6f52c22eff65bb9f4f",
     "figures/fig3_memory_hierarchy.pdf": "090dc51d6b568ed054c36fa8322bd2de70b695054555705cfdab54f3e1dd637e",
@@ -572,17 +630,17 @@
     "figures/fig6_experimental_hardware.pdf": "c0297f1b8eef5512cd4a90f4d2f4bb5a33aeaf36107d6cc5ab6dd1c22cc8fe89",
     "figures/figS1_recurrence_switching.pdf": "bcf5e0cc682b42b87adf147c17febeca6d0e86c1d527ed129081830861135294",
     "figures/figS2_css_verification.pdf": "afa0ee410cd17cad277e126ebb795637dbf5042c96d9fd0998f15c64504ffe64",
-    "figures/figS14_noisy_and_correlated_theory.pdf": "58e3def0e7eb2ec4313f143c8781a2c7fd1c194f9bff3e72cc8dbec063421d75",
-    "figures/figS15_circuit_and_spatial_transition.pdf": "3a1a3a37ab28dcf3ecd1b581fb7e3c48237637118a0adb273d8d19d3826e40f3",
-    "figures/figS3_calibration_reliability.pdf": "4f50446b955027d3040e5fc28d3d8dac09684906400a7d1b9a0efbcd8c5ff51c",
-    "figures/figS4_threshold_robustness.pdf": "46f779ace24289f70960dd3017c9bc3614c7fd251b3d32c61885b2b8bd13eaf3",
-    "figures/figS5_geometry_and_suppression.pdf": "35cf6c1108e8c54fd674f56038ce6ccbd020bab724ff52f8ff990d30b5c3013f",
-    "figures/figS6_matched_memory_models.pdf": "b02bfc2d3c0518150a23aee2edf135354045e2b25ae13f7f50b160961f99c58e",
+    "figures/figS3_noisy_and_correlated_theory.pdf": "58e3def0e7eb2ec4313f143c8781a2c7fd1c194f9bff3e72cc8dbec063421d75",
+    "figures/figS4_circuit_and_spatial_transition.pdf": "3a1a3a37ab28dcf3ecd1b581fb7e3c48237637118a0adb273d8d19d3826e40f3",
+    "figures/figS5_calibration_reliability.pdf": "4f50446b955027d3040e5fc28d3d8dac09684906400a7d1b9a0efbcd8c5ff51c",
+    "figures/figS6_threshold_robustness.pdf": "46f779ace24289f70960dd3017c9bc3614c7fd251b3d32c61885b2b8bd13eaf3",
+    "figures/figS7_geometry_and_suppression.pdf": "35cf6c1108e8c54fd674f56038ce6ccbd020bab724ff52f8ff990d30b5c3013f",
+    "figures/figS8_matched_memory_models.pdf": "b02bfc2d3c0518150a23aee2edf135354045e2b25ae13f7f50b160961f99c58e",
     "figures/figS9_calibration_reliability_and_robustness.pdf": "ba2860bed2909a50d733e45fb1395b64d0eafbf2aebec512fcb0ba2a56ec4a3c",
     "figures/figS10_calibration_cost_and_risk_bounds.pdf": "4966fceb83049545b0b7cd5812f6a4c93f5b9b1345e6aaa2a1e97cbc7bedba95",
-    "figures/figS16_hardware_readout_and_geometry.pdf": "94b79b12c49e6963ff43a807e4e445ae449c7133316fc931a8943e9305c8bc8a",
-    "figures/fig5_hardware_transfer.pdf": "cecef05dd9bba6402f7b47040c57b3487e07953ef7916ee0a488e68750c442da",
-    "figures/figS11_cross_hardware_characterization.pdf": "4292b4b26ff426a87c312d13936d73e316bf3103bc810c29b0ba7f2da78cbc83",
+    "figures/figS11_hardware_readout_and_geometry.pdf": "94b79b12c49e6963ff43a807e4e445ae449c7133316fc931a8943e9305c8bc8a",
+    "figures/figS12_hardware_transfer.pdf": "cecef05dd9bba6402f7b47040c57b3487e07953ef7916ee0a488e68750c442da",
+    "figures/figS13_cross_hardware_characterization.pdf": "4292b4b26ff426a87c312d13936d73e316bf3103bc810c29b0ba7f2da78cbc83",
     "manuscript/tables/table_1.tex": "8036e46c851c5c00e56fa8ed647f69cc2862289885222394921d0dc16ac4aba3",
     "manuscript/tables/table_S1.tex": "ebbafd2b4b099084dd1d7527b28fc101aea659401c20019eb8e299b42dcfb8e4",
     "manuscript/tables/table_S2.tex": "e69d7efc3ae3ee390cef70be5497b2f5fd03a359495302be3b103da61fa8c9a6",

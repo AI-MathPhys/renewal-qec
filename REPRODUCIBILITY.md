@@ -12,17 +12,17 @@ The [paper index](manuscript/INDEX.md) gives compiled numbers and pages, includi
 
 ## 1. Environment & Data Provenance
 
-- **Pinned Python environment:** Exact package versions used for verification and figure/table regeneration are recorded in [`requirements-lock.txt`](requirements-lock.txt) (Python 3.12, NumPy 2.2.6, SciPy 1.18.1, Stim 1.16.0, PyMatching 2.4.0, LDPC 2.4.1, BeliefMatching 0.2.0, Matplotlib 3.11.2).
+- **Pinned Python environment:** The original v1.0.3 experiment environment is recorded in [`requirements-lock.txt`](requirements-lock.txt) (Python 3.12, NumPy 2.2.6, SciPy 1.18.1, Stim 1.16.0, PyMatching 2.4.0, LDPC 2.4.1, BeliefMatching 0.2.0, Matplotlib 3.11.2).
 - **Clean install & test suite:**
   ```bash
   python -m venv .venv && source .venv/bin/activate
   pip install -e ".[all]"
-  pytest -v
+  python -m pytest -v
   ```
   The test suite explicitly separates:
   1. **Library API & safety tests** (`tests/test_library_api.py`, `tests/test_adaptive_calibration.py`, `tests/test_sequential_certification.py`, `tests/test_robust_and_bounds.py`, `tests/test_noisy_correlated.py`): pure library invariants, paired FSS bootstrap, sequential certification, noisy/correlated theory, and safe Zenodo packaging/extraction.
-  2. **Archived-result validation** (`tests/test_paper_reproduction.py`, `tests/test_followup_experiments.py`): verifies numerical consistency of all 31 tracked `results/*.json` archives against finalized manuscript headlines.
-  3. **Live regeneration tests** (`tests/test_regeneration.py`, `tests/test_followup_experiments.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, circuit-exact 50-digit Decimal / direct XOR-convolution audits, and all 19 finalized vector PDF figures (+ `fig1_witness.png`) and 15 analysis tables (`S1`–`S15`) into a temporary directory without relying on cached figure files.
+  2. **Archived-result validation** (`tests/test_paper_reproduction.py`, `tests/test_followup_experiments.py`): checks selected numerical results against the paper. The paper index also pins all 32 JSON files and the distance CSV by checksum.
+  3. **Live regeneration tests** (`tests/test_regeneration.py`, `tests/test_followup_experiments.py`): independently regenerates exact rational results, CSS audits, fast (`--quick`) experiments, circuit-exact 50-digit Decimal / direct XOR-convolution audits, and 19 independent figure replots (+ `fig1_witness.png`) and 15 analysis tables (`S1`–`S15`) into a temporary directory without relying on cached figure files.
   A ready-to-enable GitHub Actions workflow separating these jobs is provided in [`scripts/ci_workflow.yml`](scripts/ci_workflow.yml) (copy to `.github/workflows/ci.yml` to enable automated CI on GitHub).
 - The [v1.0.0 record](https://doi.org/10.5281/zenodo.25070105) contains 2,138 processed files in nine data directories. Its earlier figures, manuscript and summaries are superseded here. Use its processed data for the older batch experiments only.
   ```bash
@@ -38,7 +38,7 @@ The [paper index](manuscript/INDEX.md) gives compiled numbers and pages, includi
 
 ## 2. Analytical results and scope of verification
 
-### Distance and noisy readout (Supplement B, repository revision)
+### Distance and noisy readout (Supplement B of the Zenodo preprint)
 
 The [main theorem](lean/RenewalQEC/DistanceSeparation.lean) formalizes both limits in one statement. Section B and experiment 25 postdate the original Zenodo archive. The [Lean proof map](lean/README.md#supplement-b) covers Theorems S5–S8 and Proposition S2. The Walsh and policy proofs assume supplied detector masks. Python checks the specific circuits.
 
@@ -102,9 +102,11 @@ python3 scripts/check_manuscript.py
 
 ---
 
-## 3. Main Figures (`figures/fig1`–`fig6`)
+## 3. Main Figures
 
-Replot all six main figures from `results/*.json` and `results/truncation_risks.csv` into a chosen output directory:
+The [figure guide](figures/README.md) links each printed figure number to the original vector PDF, its manuscript pages and its TeX source filename. Nine TeX filenames reflect earlier numbering. The archived files in `figures/` use the printed numbers. The plotting scripts write separate analytical reconstructions. Fonts, annotations and layout can differ from the originals.
+
+Replot all six main figures using exact calculations and `results/*.json` and `results/truncation_risks.csv` into a chosen output directory:
 ```bash
 python scripts/make_main_figures.py --out-dir figures_reproduced
 ```
@@ -122,7 +124,7 @@ python scripts/make_main_figures.py --out-dir figures_reproduced
 
 ## 4. Finalized Supplementary Figures (`Fig. S1`–`Fig. S13`)
 
-Regenerate all 13 finalized supplementary figures directly from `results/*.json` (preserving exact LaTeX filenames):
+Replot the 13 supplementary figures from the archived JSON results and exact calculations using the printed figure numbers. Use `--figures S11 S12` for the two hardware figures on readout controls and transfer. Figure S11 shows the two page crops together and includes the paired intervals and all five IBM ranking methods. Figure S12 uses 12 memories for the correlations, five forecasting and decoding comparisons, and the archived bootstrap and factorial contrasts.
 ```bash
 python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 ```
@@ -131,17 +133,17 @@ python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 | :--- | :--- | :--- | :--- |
 | **Fig. S1** | `figS1_recurrence_switching.pdf` | `results/general_theory_and_calibration.json` (+ `renewal_qec.exact`) | `experiments/02_general_theory_and_mle.py` |
 | **Fig. S2** | `figS2_css_verification.pdf` | `results/validation_css_burst_bootstrap.json`, `results/multilogical_css_qldpc.json`, `results/general_theory_and_calibration.json` | `experiments/03_css_and_qldpc_verification.py`, `experiments/02_general_theory_and_mle.py` |
-| **Fig. S3** | `figS14_noisy_and_correlated_theory.pdf` | `results/noisy_and_correlated_theory.json` | `experiments/20_noisy_and_correlated_theory.py` |
-| **Fig. S4** | `figS15_circuit_and_spatial_transition.pdf` | `results/circuit_level_robustness.json`, `results/spatial_mechanism_transition.json` | `experiments/21_circuit_level_robustness.py`, `experiments/22_spatial_mechanism_transition.py` |
-| **Fig. S5** | `figS3_calibration_reliability.pdf` | `results/validation_css_burst_bootstrap.json`, `results/general_theory_and_calibration.json` | `experiments/02_general_theory_and_mle.py`, `experiments/03_css_and_qldpc_verification.py` |
-| **Fig. S6** | `figS4_threshold_robustness.pdf` | `results/threshold_fss_validation.json` | `experiments/06_scaling_and_fss_thresholds.py` |
-| **Fig. S7** | `figS5_geometry_and_suppression.pdf` | `results/scaling_phase_diagram.json`, `results/threshold_fss_validation.json` | `experiments/06_scaling_and_fss_thresholds.py` |
-| **Fig. S8** | `figS6_matched_memory_models.pdf` | `results/expanded_replay_summary.json` | `experiments/07_matched_replay_and_mismatch.py` |
+| **Fig. S3** | `figS3_noisy_and_correlated_theory.pdf` | `results/noisy_and_correlated_theory.json` | `experiments/20_noisy_and_correlated_theory.py` |
+| **Fig. S4** | `figS4_circuit_and_spatial_transition.pdf` | `results/circuit_level_robustness.json`, `results/spatial_mechanism_transition.json` | `experiments/21_circuit_level_robustness.py`, `experiments/22_spatial_mechanism_transition.py` |
+| **Fig. S5** | `figS5_calibration_reliability.pdf` | `results/validation_css_burst_bootstrap.json`, `results/general_theory_and_calibration.json` | `experiments/02_general_theory_and_mle.py`, `experiments/03_css_and_qldpc_verification.py` |
+| **Fig. S6** | `figS6_threshold_robustness.pdf` | `results/threshold_fss_validation.json` | `experiments/06_scaling_and_fss_thresholds.py` |
+| **Fig. S7** | `figS7_geometry_and_suppression.pdf` | `results/scaling_phase_diagram.json`, `results/threshold_fss_validation.json` | `experiments/06_scaling_and_fss_thresholds.py` |
+| **Fig. S8** | `figS8_matched_memory_models.pdf` | `results/expanded_replay_summary.json` | `experiments/07_matched_replay_and_mismatch.py` |
 | **Fig. S9** | `figS9_calibration_reliability_and_robustness.pdf` | `results/adaptive_robustness.json`, `results/robust_adaptive_calibration.json` | `experiments/13_adaptive_robustness.py`, `experiments/15_robust_adaptive_calibration.py` |
 | **Fig. S10** | `figS10_calibration_cost_and_risk_bounds.pdf` | `results/adaptive_repetition.json`, `results/risk_matrix_and_info_bounds.json` | `experiments/10_adaptive_repetition.py`, `experiments/16_risk_matrix_and_info_lower_bound.py` |
-| **Fig. S11** | `figS16_hardware_readout_and_geometry.pdf` | `results/hardware_readout_degradation.json`, `results/hardware_geometry_selection.json` | `experiments/23_hardware_readout_degradation.py`, `experiments/24_hardware_geometry_selection.py` |
-| **Fig. S12** | `fig5_hardware_transfer.pdf` | `results/hardware_joint_temporal.json`, `results/extended_hardware_summary.json`, `results/hardware_transfer_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
-| **Fig. S13** | `figS11_cross_hardware_characterization.pdf` | `results/cross_hardware_validation.json`, `results/conditional_hardware_prediction.json`, `results/hardware_geometry_selection.json` | `experiments/14_cross_hardware_benchmark.py`, `experiments/19_conditional_hardware_prediction.py`, `experiments/24_hardware_geometry_selection.py` |
+| **Fig. S11** | `figS11_hardware_readout_and_geometry.pdf` | `results/hardware_readout_degradation.json`, `results/hardware_geometry_selection.json` | `experiments/23_hardware_readout_degradation.py`, `experiments/24_hardware_geometry_selection.py` |
+| **Fig. S12** | `figS12_hardware_transfer.pdf` | `results/hardware_joint_temporal.json`, `results/extended_hardware_summary.json`, `results/hardware_transfer_summary.json`, `results/validation_css_burst_bootstrap.json` | `experiments/08_hardware_transfer_and_bursts.py`, `experiments/09_hardware_raw_willow.py` |
+| **Fig. S13** | `figS13_cross_hardware_characterization.pdf` | `results/cross_hardware_validation.json`, `results/conditional_hardware_prediction.json`, `results/hardware_geometry_selection.json` | `experiments/14_cross_hardware_benchmark.py`, `experiments/19_conditional_hardware_prediction.py`, `experiments/24_hardware_geometry_selection.py` |
 
 ---
 
@@ -192,11 +194,18 @@ python scripts/check_paper.py
 python scripts/check_paper.py --latex ../renewal-quantum-error-latex
 ```
 
+To compare the graphics streams in all 20 placements against the 19 reference PDFs, including both parts of Figure S11, install the optional PDF reader and run the following check.
+
+```bash
+python -m pip install "pypdf>=5"
+python scripts/check_paper.py --embedded
+```
+
 The [paper index](manuscript/INDEX.md) defines the numerical coverage for every table. In particular, Table S9 uses the 2% witness tolerance sweep for the four acquisition costs, not the earlier sanity-check costs. For Table S10 the final budget is 32,768 risk shots at distance five and 8,192 at distance seven. In Table S13 the unmatched 26-round control is outside the matched average. The historical JSON key `fe_minus_bayes_full_pop_table_s5_pp` refers to what is now Table S4.
 
 The release preserves two differences between the printed tables and the analysis. [Table S8](manuscript/INDEX.md#table-s8-fixed-full-cost) reports 960 instead of 640 rounds for the fixed-full median in one row. [Table S14](manuscript/INDEX.md#table-s14-precision) reports 0.091 instead of 0.090 percentage points from unrounded inputs. Neither difference is silently substituted into the printed extracts.
 
-For a future paper revision, build the LaTeX project including `main.aux`, review and update the Lean mapping, then copy the approved reference PDFs. Run `python scripts/check_paper.py --latex PATH --refresh FULL_LATEX_COMMIT` with that compiled directory. Inspect the diff before committing. This regenerates the page index, source extracts and SHA-256 inventory. Text digests normalize CRLF to LF. PDF digests are bytewise.
+For a future paper revision, build the LaTeX project including `main.aux`, review and update the Lean mapping, then copy the approved reference PDFs under their printed numbers. Render the README preview from the first reference PDF with Poppler using `pdftoppm -singlefile -scale-to 1800 -png figures/fig1_witness.pdf figures/fig1_witness`. Run `python scripts/check_paper.py --latex PATH --refresh FULL_LATEX_COMMIT` with that compiled directory. Inspect the diff before committing. This regenerates the page index, source extracts and SHA-256 inventory. Text digests normalize CRLF to LF. PDF and PNG digests are bytewise.
 
 ### Preparing the Zenodo update
 

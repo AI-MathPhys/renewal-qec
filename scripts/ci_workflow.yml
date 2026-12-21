@@ -42,7 +42,9 @@ jobs:
       - name: Install core package + pytest
         run: |
           python -m pip install --upgrade pip
-          pip install ".[dev]"
+          pip install ".[dev]" "pypdf>=5"
+      - name: Verify the preprint, embedded figures, tables and Lean index
+        run: python scripts/check_paper.py --embedded
       - name: Validate archived JSON invariants
         run: pytest -v tests/test_paper_reproduction.py
 
@@ -59,4 +61,4 @@ jobs:
           python -m pip install --upgrade pip
           pip install ".[all]"
       - name: Run live regeneration test suite
-        run: pytest -v tests/test_regeneration.py
+        run: python -m pytest -v tests/test_regeneration.py tests/test_paper_index.py

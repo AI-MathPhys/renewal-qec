@@ -78,28 +78,10 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     _run([sys.executable, "scripts/make_supplementary_figures.py", "--out-dir", str(fig_dir)])
     _run([sys.executable, "scripts/make_supplementary_tables.py", "--out-dir", str(tab_dir), "--latex"])
 
-    expected_figs = [
-        "fig1_witness.pdf",
-        "fig1_witness.png",
-        "fig2_general_theory.pdf",
-        "fig3_memory_hierarchy.pdf",
-        "fig4_scaling_phase_diagram.pdf",
-        "fig5_decision_calibration.pdf",
-        "fig5_hardware_transfer.pdf",
-        "fig6_experimental_hardware.pdf",
-        "figS1_recurrence_switching.pdf",
-        "figS2_css_verification.pdf",
-        "figS3_calibration_reliability.pdf",
-        "figS4_threshold_robustness.pdf",
-        "figS5_geometry_and_suppression.pdf",
-        "figS6_matched_memory_models.pdf",
-        "figS9_calibration_reliability_and_robustness.pdf",
-        "figS10_calibration_cost_and_risk_bounds.pdf",
-        "figS11_cross_hardware_characterization.pdf",
-        "figS14_noisy_and_correlated_theory.pdf",
-        "figS15_circuit_and_spatial_transition.pdf",
-        "figS16_hardware_readout_and_geometry.pdf",
-    ]
+    # Match the names and numbers used by the actual archived article.
+    expected_figs = [p.name for p in (ROOT / "figures").iterdir() if p.suffix in (".pdf", ".png")]
+    assert sum(name.endswith(".pdf") for name in expected_figs) == 19
+    assert "fig1_witness.png" in expected_figs
     for fname in expected_figs:
         fpath = fig_dir / fname
         assert fpath.is_file() and fpath.stat().st_size > 4096, f"Missing or empty figure: {fname}"
@@ -120,3 +102,14 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
 
     t2 = (tab_dir / "table_S2.md").read_text(encoding="utf-8")
     assert "| R7 | Circuit | 0.00 | 5.66 | 6.90 | 174.25 | 26.17 | 18.46 |" in t2
+
+
+@pytest.mark.parametrize("module", ["make_main_figures", "make_supplementary_figures"])
+def test_replots_protect_archived_artwork(module: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    from importlib import import_module
+
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    save = import_module(module)._save
+    for folder in (ROOT / "figures", ROOT / "figures" / "nested"):
+        with pytest.raises(ValueError, match="archived figures"):
+            save(None, folder, "test")

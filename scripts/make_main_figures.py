@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate all six main-text manuscript figures directly from ``results/*.json``, ``results/truncation_risks.csv``
+"""Replot the six main-text figures using ``results/*.json``, ``results/truncation_risks.csv``
 and ``renewal_qec.exact``.
 
 Figures produced:
@@ -85,6 +85,8 @@ def set_panel_title(ax: plt.Axes, letter: str, title: str, pad: float = 6.5, siz
 
 
 def _save(fig: plt.Figure, out_dir: Path, stem: str, also_png: bool = False) -> None:
+    if out_dir.resolve().is_relative_to((ROOT / "figures").resolve()):
+        raise ValueError("Choose a replot directory outside the archived figures/ folder")
     out_dir.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_dir / f"{stem}.pdf")
     if also_png:
@@ -177,105 +179,109 @@ def build_fig1_witness(results_dir: Path, out_dir: Path, also_png: bool = True) 
     exact_v = rq.verify_all_exact_claims()
     mm_pct = 100.0 * float(Fraction(exact_v["three_round_witness"]["minimax_excess_risk"]))
 
-    fig = plt.figure(figsize=(7.15, 5.15))
-    gs = fig.add_gridspec(2, 2, wspace=0.32, hspace=0.40)
+    # The article groups histories by logical parity, with one column per round.
+    pair = rq.stationary_words(rq.LAW_A, 2)
+    assert pair == rq.stationary_words(rq.LAW_B, 2)
+    support = {w for w, p in rq.stationary_words(rq.LAW_A, 3).items() if p}
+    assert support == {w for w, p in rq.stationary_words(rq.LAW_B, 3).items() if p}
+    words = sorted(support, key=lambda w: (sum(w) % 2, sum(w), tuple(reversed(w))))
+    blue, orange, teal = CARD["blue"], CARD["amber"], CARD["teal"]
+    ink = CARD["title"]
+    fig = plt.figure(figsize=(9.6, 7.2))
+    _draw_card(fig, .005, .605, .35, .39, "a", "Three-qubit repetition code")
+    _draw_card(fig, .36, .605, .635, .39, "b", "Different recurrence, identical local statistics")
+    _draw_card(fig, .005, .25, .99, .345, "c",
+               "Identical syndrome record, two possible logical classes")
+    _draw_card(fig, .005, .005, .99, .235, "d", "The optimal recovery reverses")
 
-    # Panel a: 3-qubit repetition code & overlapping checks schematic
-    ax_a = fig.add_subplot(gs[0, 0])
-    ax_a.set_xlim(0, 10)
-    ax_a.set_ylim(0, 6)
-    ax_a.axis("off")
-    qx = [2.0, 5.0, 8.0]
-    for i, x in enumerate(qx):
-        circ = mpatches.Circle((x, 3.2), 0.72, facecolor="#EBF5FB", edgecolor=PALETTE["navy"], lw=1.4)
-        ax_a.add_patch(circ)
-        ax_a.text(x, 3.2, f"$q_{i+1}$", ha="center", va="center", fontsize=9.0, fontweight="bold", color=PALETTE["navy"])
-        ax_a.text(x, 1.55, "Renewal\nclock $W_j$", ha="center", va="center", fontsize=7.0, color=PALETTE["slate"])
-        ax_a.annotate("", xy=(x, 2.38), xytext=(x, 2.0), arrowprops={"arrowstyle": "->", "color": PALETTE["slate"], "lw": 1.0})
-    for cx, lbl in [(3.5, "$Z_1 Z_2$\n($L_t$)"), (6.5, "$Z_2 Z_3$\n($R_t$)")]:
-        rect = mpatches.FancyBboxPatch((cx - 0.68, 4.45), 1.36, 0.92, boxstyle="round,pad=0.1",
-                                       facecolor="#FEF5E7", edgecolor=PALETTE["orange"], lw=1.2)
-        ax_a.add_patch(rect)
-        ax_a.text(cx, 4.91, lbl, ha="center", va="center", fontsize=7.2, color=PALETTE["orange"], fontweight="bold")
-    for (x1, x2) in [(2.4, 3.1), (4.6, 3.9), (5.4, 6.1), (7.6, 6.9)]:
-        ax_a.plot([x1, x2], [3.8, 4.45], color="#555555", lw=1.0)
-    ax_a.text(5.0, 0.45, "Identical two-round joint law; opposite three-round recovery",
-              ha="center", va="center", fontsize=7.1, style="italic", color="#333333")
-    set_panel_title(ax_a, "a", "Three-qubit code & renewal clocks")
+    def canvas(rect):
+        ax = fig.add_axes(rect, zorder=2)
+        ax.set(xlim=(0, 1), ylim=(0, 1))
+        ax.axis("off")
+        return ax
 
-    # Panel b: Waiting-time pmf for Laws A and B (identical p=1/3, r1=0; distinct r2)
-    ax_b = fig.add_subplot(gs[0, 1])
-    despine(ax_b)
-    cats = ["$W{=}1$", "$W{=}2$", "$W{=}5$", "$W{=}11$"]
-    ks_w = [1, 2, 5, 11]
-    xa = np.arange(len(cats))
-    fa = [float(rq.LAW_A.get(k, 0)) for k in ks_w]
-    fb = [float(rq.LAW_B.get(k, 0)) for k in ks_w]
-    w = 0.34
-    ax_b.bar(xa - w / 2, fa, width=w, color=PALETTE["blue"], label=r"Law A ($r_2 = 2/3$)")
-    ax_b.bar(xa + w / 2, fb, width=w, color=PALETTE["orange"], label=r"Law B ($r_2 = 8/9$)")
-    for xi, va, vb in zip(xa, fa, fb):
-        if va > 0:
-            ax_b.text(xi - w / 2, va + 0.025, f"{va:.2f}", ha="center", va="bottom", fontsize=6.9, color=PALETTE["navy"])
-        if vb > 0:
-            ax_b.text(xi + w / 2, vb + 0.025, f"{vb:.2f}", ha="center", va="bottom", fontsize=6.9, color=PALETTE["orange"])
-    ax_b.set_xticks(xa)
-    ax_b.set_xticklabels(cats, fontsize=7.6)
-    ax_b.set_ylabel("Waiting-time mass $f_k$")
-    ax_b.set_ylim(0.0, 1.08)
-    ax_b.legend(frameon=False, loc="upper right", fontsize=7.2)
-    set_panel_title(ax_b, "b", "Matched two-round renewal laws ($p{=}1/3$)")
+    circuit = canvas([.012, .612, .335, .32])
+    circuit.text(.5, .93, "Overlapping stabilizer checks", ha="center", color=ink)
+    circuit.plot([.11, .89], [.72, .72], color=ink, lw=1.2)
+    for i, x in enumerate((.11, .5, .89), 1):
+        circuit.plot([x, x], [.68, .36], ":", color=CARD["border"])
+        circuit.scatter(x, .72, s=740, color="#eaf3fa", edgecolor=blue, zorder=3)
+        circuit.text(x, .72, rf"$q_{i}$", color=ink, ha="center", va="center", fontsize=13)
+        circuit.scatter(x, .33, s=530, color="white", edgecolor=blue, zorder=3)
+        a = 2 * np.pi * (i - 1) / 3 + .25
+        circuit.plot([x, x, x + .036 * np.sin(a)], [.378, .33, .33 + .049 * np.cos(a)],
+                     color=ink, zorder=4, lw=1.1)
+        circuit.text(x, .20, rf"$\tau_{i}$", ha="center", color=ink)
+    for x, label in ((.305, "$Z_1Z_2$"), (.695, "$Z_2Z_3$")):
+        circuit.text(x, .72, label, ha="center", va="center", color=teal,
+                     bbox=dict(boxstyle="round,pad=.3", facecolor="#edf7f5", edgecolor=teal))
+    circuit.text(.5, .106, "Independent fault clocks", ha="center", color=ink, weight="bold")
+    circuit.text(.5, .018, r"A fault resets the local age $\tau_i$", ha="center", color=ink)
 
-    # Panel c: Five compatible fault histories for y = (00, 00, 00)
-    ax_c = fig.add_subplot(gs[1, 0])
-    despine(ax_c)
-    wa = rq.stationary_words(rq.LAW_A, 3)
-    wb = rq.stationary_words(rq.LAW_B, 3)
-    histories = [
-        ("000", "I", float(wa[(0, 0, 0)] ** 3), float(wb[(0, 0, 0)] ** 3)),
-        ("101", "I", float(wa[(1, 0, 1)] ** 3), float(wb[(1, 0, 1)] ** 3)),
-        ("100", "X_L", float(wa[(1, 0, 0)] ** 3), float(wb[(1, 0, 0)] ** 3)),
-        ("010", "X_L", float(wa[(0, 1, 0)] ** 3), float(wb[(0, 1, 0)] ** 3)),
-        ("001", "X_L", float(wa[(0, 0, 1)] ** 3), float(wb[(0, 0, 1)] ** 3)),
-    ]
-    xh = np.arange(len(histories))
-    ax_c.bar(xh - w / 2, [100 * h[2] for h in histories], width=w, color=PALETTE["blue"], label="Law A")
-    ax_c.bar(xh + w / 2, [100 * h[3] for h in histories], width=w, color=PALETTE["orange"], label="Law B")
-    ax_c.axvline(1.5, color="#555555", linestyle="--", lw=0.9)
-    ax_c.text(0.5, 4.15, "Class $I$", ha="center", fontsize=7.4, fontweight="bold", color=PALETTE["teal"])
-    ax_c.text(3.0, 4.15, "Class $X_L$", ha="center", fontsize=7.4, fontweight="bold", color=PALETTE["red"])
-    ax_c.set_xticks(xh)
-    ax_c.set_xticklabels([f"{h[0]}\n({h[1]})" for h in histories], fontsize=7.2)
-    ax_c.set_ylabel("Joint history probability (%)")
-    ax_c.set_ylim(0.0, 4.60)
-    ax_c.legend(frameon=False, loc="upper right", fontsize=7.2)
-    set_panel_title(ax_c, "c", "Histories compatible with $y=(00,00,00)$")
+    law = fig.add_axes([.419, .706, .294, .193], zorder=2)
+    _style_card_axes(law)
+    for gaps, offset, color, label in ((rq.LAW_A, -.2, blue, "Law A"), (rq.LAW_B, .2, orange, "Law B")):
+        x = np.array(list(gaps)) + offset
+        law.bar(x, list(map(float, gaps.values())), .36, color=color, label=label)
+        for k, v in gaps.items():
+            law.text(k + offset, float(v) + .025, str(v), ha="center", color=color, fontsize=8)
+    law.set(xticks=[2, 5, 11], yticks=[0, .5, 1], ylim=(0, 1.06),
+            ylabel=r"$\Pr(W=w)$", xlabel="Waiting time W (rounds)")
+    law.legend(ncol=2, loc="lower left", bbox_to_anchor=(0, .995), frameon=False, borderaxespad=0)
+    joint = canvas([.745, .663, .237, .26])
+    joint.text(.5, .93, "Shared single-site law", ha="center", color=ink, weight="bold")
+    joint.text(.52, .82, "$Z_{i,t+1}$", ha="center", color=ink)
+    joint.text(.075, .455, "$Z_{i,t}$", ha="center", color=ink, rotation=90)
+    for j, x in enumerate((.37, .67)):
+        joint.text(x, .73, str(j), ha="center", color=ink)
+        for i, y in enumerate((.56, .33)):
+            if j == 0:
+                joint.text(.16, y, str(i), ha="center", va="center", color=ink)
+            mass = pair.get((i, j), 0)
+            joint.add_patch(mpatches.Rectangle((x - .148, y - .113), .296, .226,
+                                              color="#dceaf5" if mass else "#f3f5f6"))
+            joint.text(x, y, str(mass), ha="center", va="center", color=ink, fontsize=10)
+    joint.text(.5, .07, f"{sum(bool(p) for p in pair.values())**3} three-qubit pairs at {pair[0, 0]**3}",
+               color=ink, ha="center")
+    fig.text(.676, .621, r"Same $p=1/3$ and $r_1=0$; different $r_2$", ha="center", color=ink)
 
-    # Panel d: Exact logical-class posteriors conditioned on y=(00,00,00)
-    ax_d = fig.add_subplot(gs[1, 1])
-    despine(ax_d)
-    pI_a, pX_a = float(post_a["p_I"]), float(post_a["p_X123"])
-    pI_b, pX_b = float(post_b["p_I"]), float(post_b["p_X123"])
-    xd = np.array([0, 1])
-    ax_d.bar(xd - w / 2, [100 * pI_a, 100 * pI_b], width=w, color=PALETTE["teal"], label="Class $I$")
-    ax_d.bar(xd + w / 2, [100 * pX_a, 100 * pX_b], width=w, color=PALETTE["red"], label="Class $X_L$")
-    ax_d.axhline(50.0, color="#444444", linestyle=":", lw=0.9)
-    ax_d.text(0 - w / 2, 100 * pI_a + 1.8, f"{100*pI_a:.1f}%", ha="center", fontsize=7.1, color=PALETTE["teal"])
-    ax_d.text(0 + w / 2, 100 * pX_a + 1.8, f"{100*pX_a:.1f}%\n(29/45)", ha="center", fontsize=7.1, fontweight="bold", color=PALETTE["red"])
-    ax_d.text(1 - w / 2, 100 * pI_b + 1.8, f"{100*pI_b:.1f}%\n(1024/1755)", ha="center", fontsize=7.1, fontweight="bold", color=PALETTE["teal"])
-    ax_d.text(1 + w / 2, 100 * pX_b + 1.8, f"{100*pX_b:.1f}%", ha="center", fontsize=7.1, color=PALETTE["red"])
-    ax_d.text(
-        0.5, 92.0,
-        f"$C_2$: {mom_a[1][2]} vs {mom_b[1][2]} | Minimax floor: {mm_pct:.4f} pp",
-        ha="center", va="center", fontsize=6.7, color=PALETTE["navy"],
-        bbox={"boxstyle": "round,pad=0.22", "facecolor": "#F4F6F9", "edgecolor": "#BDC3C7", "lw": 0.6},
-    )
-    ax_d.set_xticks(xd)
-    ax_d.set_xticklabels(["Law A\n(opt: $X_L$)", "Law B\n(opt: $I$)"], fontsize=7.8)
-    ax_d.set_ylabel("Posterior probability (%)")
-    ax_d.set_ylim(0.0, 102.0)
-    ax_d.legend(frameon=False, loc="lower center", ncol=2, fontsize=7.3)
-    set_panel_title(ax_d, "d", "Exact posterior reversal (Corollary S1)")
+    grid = canvas([.016, .255, .968, .278])
+    for start, end, label, color in ((0, .39, "Identity I (even parity)", "#f2f6fa"),
+                                     (.40, 1, "Logical flip $X_L$ (odd parity)", "#e8f4f0")):
+        grid.add_patch(mpatches.Rectangle((start, .17), end-start, .825, color=color))
+        grid.text((start + end)/2, .87, label, color=ink, weight="bold", ha="center")
+    for k, (word, x) in enumerate(zip(words, (.112, .294, .52, .70, .88), strict=True)):
+        for i, y in enumerate((.64, .51, .38), 1):
+            if k in (0, 2):
+                grid.text(x-.074, y, rf"$q_{i}$", color=ink, va="center", ha="right")
+            grid.plot([x-.044, x+.044], [y, y], color=CARD["border"], alpha=.65)
+            for j, bit in enumerate(word):
+                col = x + .044*(j-1)
+                if i == 1:
+                    grid.text(col, .73, str(j+1), color=ink, ha="center", fontsize=7)
+                grid.scatter(col, y, s=36, color=teal if bit else "white",
+                             edgecolor=teal if bit else CARD["border"], zorder=3)
+        grid.text(x, .225, "".join(map(str, word)), ha="center", color=ink)
+    grid.scatter(.014, .08, color=teal, s=36)
+    grid.text(.03, .08, "Physical X fault", color=ink, va="center")
+    grid.text(.985, .08, "All five histories yield y = (00, 00, 00)", color=ink, ha="right", va="center")
+
+    bars = canvas([.016, .008, .968, .173])
+    bars.text(.47, .90, "50% decision boundary", ha="center", color=ink, fontsize=8)
+    bars.text(.895, .90, "Optimal recovery", ha="center", color=ink, fontsize=8)
+    for label, y, post, moments, color in (("A", .72, post_a, mom_a, blue), ("B", .39, post_b, mom_b, orange)):
+        pi = float(post["p_I"])
+        bars.text(.01, y+.02, f"Law {label}", weight="bold", color=color)
+        bars.text(.01, y-.11, f"$C_2$ = {moments[1][2]}", color=ink, fontsize=8)
+        for left, width, name, bg, fg in ((0, pi, "$I$", "#e1e9ef", ink), (pi, 1-pi, "$X_L$", teal, "white")):
+            bars.add_patch(mpatches.Rectangle((.19+.56*left, y-.13), .56*width, .26, color=bg))
+            bars.text(.19+.56*(left+.5*width), y, f"{name}   {100*width:.1f}%", color=fg,
+                      weight="bold", ha="center", va="center")
+        bars.text(.895, y, "Apply $I$" if pi > .5 else "Apply $X_L$", color=ink if pi > .5 else teal,
+                  weight="bold", va="center", ha="center", fontsize=11)
+    bars.plot([.47, .47], [.22, .86], "--", color=ink, lw=1)
+    bars.text(.5, .056, rf"Any common decoder incurs worst-case excess risk $\geq$ {mm_pct:.2f} percentage points.",
+              weight="bold", ha="center", color=ink)
 
     _save(fig, out_dir, "fig1_witness", also_png=also_png)
 

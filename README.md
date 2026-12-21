@@ -12,18 +12,20 @@
 
 Stationary renewal processes can agree on every calibrated temporal window and still call for opposite logical corrections on longer records. For each fixed admissible CSS code of odd X-distance, including the stated qLDPC examples, a pair can incur nonvanishing relative minimax excess at low physical fault rates. Related fixed-code results cover imperfect intermediate checks, destructive terminal readout and specified correlated faults. Full Stim circuits are evaluated at finite rates.
 
-**Theorem 3 and Figure 3.** The [103-page paper](manuscript/renewal_qec_manuscript.pdf#page=7) and [paper index](manuscript/INDEX.md) use the [current manuscript revision](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/716ae6d742ca446e3d4888a2927dcb7ea997f3ab). For the specified pair of renewal laws and ideal repetition-code measurements, a common decoder approaches oracle risk with distance. The calibrated Markov prior incurs an exponentially growing error ratio under B. [Lean statement](lean/RenewalQEC/DistanceSeparation.lean) · [Figure 3a,b values](results/truncation_risks.csv) · [Circuit comparisons in Table S2](results/distance_readout.json) · [Scope of the noisy bounds](lean/README.md#supplement-b)
+**Theorem 3 and Figure 3.** The [103-page manuscript](manuscript/renewal_qec_manuscript.pdf#page=7) and the [paper index](manuscript/INDEX.md) follow the [Zenodo preprint](https://doi.org/10.5281/zenodo.25506464). For the specified pair of renewal laws and ideal repetition-code measurements, a common decoder approaches oracle risk with distance. The calibrated Markov prior incurs an exponentially growing error ratio under B. [Lean statement](lean/RenewalQEC/DistanceSeparation.lean) · [Figure 3a,b values](results/truncation_risks.csv) · [Circuit comparisons in Table S2](results/distance_readout.json) · [Scope of the noisy bounds](lean/README.md#supplement-b)
 
 The repository provides exact rational verification of analytical results, machine-checked Lean 4 proofs, syndrome-based temporal calibration, exact Bayesian logical-coset decoding, history-aware surface-code simulations, finite-size scaling analyses, decision-oriented adaptive calibration with anytime-valid stopping certificates, and multi-vendor superconducting hardware diagnostics across IBM Heron, Rigetti Ankaa-2, and Google Willow. Its central objective is to identify which aspects of noise dynamics must be preserved for logical recovery, rather than to establish the universal superiority of a particular decoder or noise representation.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AI-MathPhys/renewal-qec/main/figures/fig1_witness.png" width="94%" alt="Figure 1: Identical local noise statistics can conceal opposite optimal logical recoveries"/>
+  <a href="figures/fig1_witness.pdf"><img src="figures/fig1_witness.png" width="94%" alt="Figure 1. Two laws agree on adjacent fault statistics but require opposite logical recoveries for the same three-round record."/></a>
 </p>
 
-*Figure 1 — Two stationary renewal fault laws on a three-qubit repetition code (**a**) share the exact same fault rate and adjacent-round joint distribution while differing in lag-two recurrence (**b**). Because identical syndrome records can arise from competing parity histories (**c**), the Bayes-optimal logical recovery reverses between the two laws (**d**). All 6 main figures (`Fig. 1`–`Fig. 6`) and 13 supplementary figures (`Fig. S1`–`Fig. S13`) are available as finalized vector PDFs in [`figures/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/figures) and can be regenerated directly from `results/*.json` via [`scripts/`](https://github.com/AI-MathPhys/renewal-qec/tree/main/scripts).*
+*Figure 1.* Both laws assign the same probabilities to every adjacent two-round fault pattern. Given the all-zero three-round syndrome record, law A favors a logical flip (64.4%) and law B favors the identity (58.3%).
+
+[Figure 1 PDF](figures/fig1_witness.pdf) · [All 19 figures in preprint order](figures/README.md)
 
 > **Accompanying Paper, Formalization & Archival Data**  
-> **Temporal fault memory and the limits of local noise calibration in quantum error correction** — Aurélien Pélissier (repository revision)
+> **Temporal fault memory and the limits of local noise calibration in quantum error correction** — Aurélien Pélissier (Zenodo preprint)
 > [Read the preprint on Zenodo](https://doi.org/10.5281/zenodo.25506464) · [Manuscript PDF](https://github.com/AI-MathPhys/renewal-qec/blob/main/manuscript/renewal_qec_manuscript.pdf) · [Reproducibility Map](https://github.com/AI-MathPhys/renewal-qec/blob/main/REPRODUCIBILITY.md) · [Lean 4 Proofs (`lean/`)](https://github.com/AI-MathPhys/renewal-qec/tree/main/lean) · [Zenodo Data Archive (`10.5281/zenodo.25070104`)](https://doi.org/10.5281/zenodo.25070104) · [PyPI Package](https://pypi.org/project/renewal-qec/)
 
 ---
@@ -135,13 +137,14 @@ renewal-qec fetch-zenodo --record-id 25070105 --dest data/zenodo --import-data-d
 | [`experiments/23_hardware_readout_degradation.py`](experiments/23_hardware_readout_degradation.py) | Controlled intermediate readout degradation ($q_{\mathrm{add}}\in[0\%,10\%]$, terminal measurements & observables unchanged, decoders refitted at each level) across 21 IBM, Rigetti & Google conditions revealing reset-geometry double dissociation (SI F.3, Fig. 6c, Fig. S11a–b) | `python experiments/23_hardware_readout_degradation.py --help` |
 | [`experiments/24_hardware_geometry_selection.py`](experiments/24_hardware_geometry_selection.py) | Validation-based decision-flip & correlation indicators across 30 hardware conditions & budget-matched temporal edge selection (`10%–100%`, strict 40/20/40 split, unlabeled leave-one-out vs. probability & random controls; SI F.4 & F.6, Fig. 6e–f, Fig. S11c–d, Fig. S13e, Table S14) | `python experiments/24_hardware_geometry_selection.py --help` |
 | [Experiment 25](experiments/25_distance_readout.py) | Exact oracle, Markov, likelihood selection and equal-prior mixture on noisy repetition and rotated surface memories (SI B.5, Table S2) | `python experiments/25_distance_readout.py --out reproduced.json` |
-| [Distance checks](experiments/check_truncation.py) | Low-rate coefficients at checked odd distances and ideal finite-size population risks (Fig. 3a–b, SI B.1–B.4) | `python experiments/check_truncation.py > reproduced.csv` |
+| [Leading coefficients](experiments/check_leading_terms.py) | Check the low-rate penalty at odd distances 3 through 15 (SI B.1, B.5) | `python experiments/check_leading_terms.py` |
+| [Distance checks](experiments/check_truncation.py) | Exact ideal finite-distance population risks (Fig. 3a–b, SI B.5) | `python experiments/check_truncation.py > reproduced.csv` |
 
 ### Figure & Table Generation Pipeline
 
 **Two differences from the printed tables** are documented in the [paper index](manuscript/INDEX.md#table-s8-fixed-full-cost). In Table S8 the archived fixed-full median for d=11 shared lag two is 640 rounds, equal to the decision-oriented median. The paper gives 960. In Table S14 the 10% mean gain difference is 0.090 pp at full input precision and 0.091 pp in print. The source extracts preserve the printed values.
 
-These commands replot the 19 figures from JSON and CSV, and export the 15 supplementary analysis tables. The [paper index](manuscript/INDEX.md) identifies differences in row selection, rounding and layout. The supplied PDFs and extracted LaTeX tables preserve the manuscript presentation.
+These commands independently replot the 19 figures from exact calculations and the tracked JSON and CSV results, then export the 15 supplementary analysis tables. For the original artwork and page numbers, use the [figure guide](figures/README.md). The [paper index](manuscript/INDEX.md) identifies differences in row selection, rounding and layout. The supplied PDFs and extracted LaTeX tables preserve the manuscript presentation.
 
 ```bash
 python scripts/check_paper.py

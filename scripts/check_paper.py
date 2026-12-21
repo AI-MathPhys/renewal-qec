@@ -52,7 +52,7 @@ def read(path: Path) -> str:
 
 def sha(path: Path) -> str:
     data = path.read_bytes()
-    if path.suffix != ".pdf":
+    if path.suffix not in (".pdf", ".png"):
         data = data.replace(b"\r\n", b"\n")
     return hashlib.sha256(data).hexdigest()
 
@@ -68,23 +68,129 @@ def floats(source: Path, kind: str) -> list[tuple[str, str]]:
     return ans
 
 
+def figure_inventory(source: Path, labels: dict) -> dict:
+    """Group continued floats, retain the TeX paths and publish by printed number."""
+    tex = read(source / "main.tex")
+    blocks = re.findall(r"\\begin\{figure\*?\}.*?\\end\{figure\*?\}", tex, re.S)
+    items = {}
+    last = None
+    for block in blocks:
+        label = re.search(r"\\label\{(fig:[^}]+)\}", block)
+        if label:
+            last = label[1]
+            title = re.search(r"\\caption\{\\textbf\{([^}]+)\}", block)
+            require(title is not None and last not in items, f"Review caption for {last}")
+            items[last] = {"title": title[1], "uses": 0, "continuations": 0}
+        elif r"\ContinuedFloat" in block and last:
+            items[last]["continuations"] += 1
+        else:
+            raise ValueError("Unlabelled figure without a previous part")
+        item = items[last]
+        for path in re.findall(r"\\includegraphics[^\n]*?\{(figures/[^}]+\.pdf)\}", block):
+            require(item.get("latex_file", path) == path, f"Review multi-file figure {last}")
+            item["latex_file"] = path
+            item["uses"] += 1
+            suffix = Path(path).name.split("_", 1)[1]
+            item["file"] = "figures/fig" + labels[last]["number"] + "_" + suffix
+    return items
+
+
+def figure_guide(data: dict) -> str:
+    out = [
+        "# Figures in preprint order", "",
+        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25506464) · "
+        "[Manuscript](../manuscript/renewal_qec_manuscript.pdf) · "
+        "[Data and experiment links](../manuscript/INDEX.md#figures)", "",
+        "These PDFs are the original vector artwork. File numbers follow the printed captions. "
+        "The last column gives the source name when it differs. "
+        "S3 and S4 have continued captions. S11 spans two pages with two crops of one PDF.", "",
+    ]
+    for k, row in data["figures"].items():
+        label = data["labels"][k]
+        n, p = label["number"], label["page"]
+        if n in ("1", "S1"):
+            out.extend(["## " + ("Main text" if n == "1" else "Supplementary information"), "",
+                        "Figure | Pages | Caption | Original TeX filename if different", "---|---|---|---"])
+        file = Path(row["file"]).name
+        original = Path(row["latex_file"]).name
+        source = f"`{original}`" if original != file else "Same"
+        pages = ", ".join(f"[{j}](../manuscript/renewal_qec_manuscript.pdf#page={j})"
+                          for j in range(p, p+row["continuations"]+1))
+        out.append(f"[{n}]({file}) | {pages} | {row['title']} | {source}")
+        if n == "6":
+            out.append("")
+    out.extend(["", "## Preview and recalculation", "",
+                "[![Figure 1. Three-round recovery reversal](fig1_witness.png)](fig1_witness.pdf)", "",
+                "The preview is rendered directly from the first PDF. "
+                "The [plotting instructions](../REPRODUCIBILITY.md#3-main-figures) "
+                "describe how to replot the data independently in `figures_reproduced/`. "
+                "Fonts, spacing and annotations can differ. Use the linked PDFs to reproduce the published appearance."])
+    return "\n".join(out) + "\n"
+
+
+def check_figures(data: dict) -> None:
+    labels, items = data["labels"], data["figures"]
+    numbers = [str(i) for i in range(1, 7)] + [f"S{i}" for i in range(1, 14)]
+    require([labels[k]["number"] for k in items] == numbers, "Expected Figures 1–6 and S1–S13")
+    expected = {"figures/fig1_witness.png"}
+    for key, item in items.items():
+        n = labels[key]["number"]
+        file = item["file"]
+        require(file.startswith(f"figures/fig{n}_") and file.endswith(".pdf"), f"Misnumbered {file}")
+        require(item["uses"] == (2 if n == "S11" else 1), f"Unexpected placements for {n}")
+        expected.add(file)
+    actual = {f.relative_to(ROOT).as_posix() for f in (ROOT / "figures").rglob("*")
+              if f.suffix.lower() in (".pdf", ".png")}
+    require(actual == expected, f"Unexpected or missing reference files: {actual ^ expected}")
+    require(expected == {k for k in data["sha256"] if k.startswith("figures/")}, "Artwork hash inventory")
+    require('src="figures/fig1_witness.png"' in read(ROOT / "README.md"), "Review README preview")
+
+
+def check_embedded(data: dict) -> None:
+    """Check nested PDF forms, including both clipped placements of S11 and the two S13 parts."""
+    from pypdf import PdfReader
+
+    def forms(container):
+        children = container.get("/Resources", {}).get("/XObject", {})
+        for ref in children.values():
+            obj = ref.get_object()
+            if obj.get("/Subtype") == "/Form":
+                yield obj
+                yield from forms(obj)
+
+    def stream(obj):
+        return hashlib.sha256(obj.get_data().strip()).digest()
+
+    paper = PdfReader(PDF)
+    total = 0
+    for key, item in data["figures"].items():
+        artwork = PdfReader(ROOT / item["file"])
+        require(len(artwork.pages) == 1, item["file"])
+        page = artwork.pages[0]
+        outer = stream(page.get_contents())
+        parts = sorted(map(stream, forms(page)))
+        start = data["labels"][key]["page"]
+        for number in range(start, start + item["uses"]):
+            require(any(stream(obj) == outer and sorted(map(stream, forms(obj))) == parts
+                        for obj in forms(paper.pages[number-1])),
+                    f"{item['file']} does not match page {number}")
+            total += 1
+    print(f"Verified {total} embedded figure placements against the manuscript.")
+
+
 def refresh(source: Path, commit: str) -> dict:
     require(bool(re.fullmatch("[a-f0-9]{40}", commit)), "Supply the full LaTeX commit")
     labels = {k: {"number": n, "page": int(p)} for k, n, p in re.findall(
         r"^\\newlabel\{((?:thm|prop|lem|cor|eq|fig|tab):[^}]+)\}\{\{(S?\d+)\}\{(\d+)\}",
         read(source / "main.aux"), re.M)}
-    paths = {}
+    paths = figure_inventory(source, labels)
     tables = {}
-    for key, block in floats(source, "figure"):
-        uses = re.findall(r"\\includegraphics[^\n]*?\{(figures/[^}]+\.pdf)\}", block)
-        require(len(set(uses)) == 1, key)
-        paths[key] = {"file": uses[0], "uses": len(uses)}
     (DOC / "tables").mkdir(exist_ok=True)
     for key, block in floats(source, "table"):
         path = DOC / "tables" / ("table_" + labels[key]["number"] + ".tex")
         path.write_text(block, encoding="utf-8", newline="\n")
         tables[key] = path.relative_to(ROOT).as_posix()
-    files = [PDF, *(ROOT / s["file"] for s in paths.values()), *(ROOT / s for s in tables.values()),
+    files = [PDF, ROOT / "figures/fig1_witness.png", *(ROOT / s["file"] for s in paths.values()), *(ROOT / s for s in tables.values()),
              *sorted((ROOT / "results").glob("*.json")), ROOT / "results/truncation_risks.csv"]
     return {"latex_commit": commit, "labels": labels, "figures": paths, "tables": tables,
             "sha256": {f.relative_to(ROOT).as_posix(): sha(f) for f in files}}
@@ -92,11 +198,9 @@ def refresh(source: Path, commit: str) -> dict:
 
 def check_source(source: Path, data: dict) -> None:
     require(sha(source / "main.pdf") == sha(PDF), "Different compiled manuscript")
-    for key, block in floats(source, "figure"):
-        item = data["figures"][key]
-        file = item["file"]
-        require(block.count("{" + file + "}") == item["uses"], key)
-        require(sha(source / file) == sha(ROOT / file), file)
+    require(figure_inventory(source, data["labels"]) == data["figures"], "LaTeX figure inventory")
+    for item in data["figures"].values():
+        require(sha(source / item["latex_file"]) == sha(ROOT / item["file"]), item["file"])
     for key, block in floats(source, "table"):
         require(read(ROOT / data["tables"][key]) == block, key)
 
@@ -212,6 +316,7 @@ def render(data: dict) -> str:
     out = [
         "# From the paper to the code",
         "",
+        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25506464) · "
         f"[Manuscript PDF]({PDF.name}) · [LaTeX revision {commit[:7]}]({LATEX}/tree/{commit}) "
         "· [Replication guide](../REPRODUCIBILITY.md) · [File digests](paper.json)",
         "",
@@ -220,19 +325,20 @@ def render(data: dict) -> str:
         "",
         "## Figures",
         "",
-        "The linked PDFs are the author's exact artwork. Use [main](../scripts/make_main_figures.py) "
+        "The [figure guide](../figures/README.md) lists captions and source filenames. The PDFs are the original artwork. Use [main](../scripts/make_main_figures.py) "
         "or [supplementary](../scripts/make_supplementary_figures.py) with `--figures NUMBER` as printed. "
         "Replots go to `figures_reproduced/` and can differ in typography and layout. "
         "Figure 1 recomputes the [rational witness](../src/renewal_qec/exact.py) directly. "
         "Figure 3 uses the distance CSV for a–b, experiment 04 for c–d and experiment 05 for e–h. "
-        "S11 crops a single file twice.",
+        "S11 crops a single file on pages 97 and 98.",
         "",
         "Figure | Page | Artwork | Results and upstream scripts", "---|---|---|---",
     ]
 
     def page(key: str) -> str:
         p = labels[key]["page"]
-        return f"[{p}]({PDF.name}#page={p})"
+        extra = data["figures"].get(key, {}).get("continuations", 0)
+        return ", ".join(f"[{j}]({PDF.name}#page={j})" for j in range(p, p+extra+1))
 
     for key, item in data["figures"].items():
         n, file = labels[key]["number"], item["file"]
@@ -292,6 +398,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--latex", type=Path)
     p.add_argument("--refresh", metavar="LATEX_COMMIT")
+    p.add_argument("--embedded", action="store_true", help="Compare PDF graphics streams using pypdf")
     args = p.parse_args()
     cmd = [sys.executable, str(ROOT / "lean/scripts/check_manuscript.py")]
     if args.latex:
@@ -306,12 +413,18 @@ def main() -> None:
         require(sha(ROOT / path) == expected, f"Changed file {path}")
     if args.latex:
         check_source(args.latex, data)
+    check_figures(data)
+    if args.embedded:
+        check_embedded(data)
     validate_rows(data)
     index = DOC / "INDEX.md"
     content = render(data)
+    gallery = ROOT / "figures/README.md"
     if args.refresh:
+        gallery.write_text(figure_guide(data), encoding="utf-8", newline="\n")
         PIN.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
         index.write_text(content, encoding="utf-8", newline="\n")
+    require(read(gallery) == figure_guide(data), "Review the changed figure guide")
     require(read(index) == content, "Review the changed index")
     print("Checked 19 figures, 16 table extracts, 33 result files and the Lean index.")
     print("Table checks passed with the documented S8 and S14 differences.")
