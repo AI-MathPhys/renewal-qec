@@ -754,3 +754,46 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Sequential.Run.anytime_bound
 #print axioms RenewalQEC.Sequential.Run.S6_coverage
 #print axioms RenewalQEC.Sequential.Run.S6_stopping
+
+-- Supplement B, SequentialInformation
+#print axioms RenewalQEC.Sequential.mean_hasSum
+#print axioms RenewalQEC.Sequential.mean_range
+#print axioms RenewalQEC.Sequential.constant_test
+#print axioms RenewalQEC.Sequential.conditional_test
+#print axioms RenewalQEC.Sequential.one_step
+#print axioms RenewalQEC.Sequential.info_nonnegative
+
+-- Supplement B, SequentialPolicy
+#print axioms RenewalQEC.Sequential.Policy.hit_range
+#print axioms RenewalQEC.Sequential.Policy.spend_range
+#print axioms RenewalQEC.Sequential.Policy.visits_range
+#print axioms RenewalQEC.Sequential.Policy.weighted_count
+#print axioms RenewalQEC.Sequential.Policy.adaptive_test
+
+-- Supplement B, SequentialTesting
+#print axioms RenewalQEC.Sequential.test_ratios
+#print axioms RenewalQEC.Sequential.binary_strict
+#print axioms RenewalQEC.Sequential.binary_test
+#print axioms RenewalQEC.Sequential.payoff_expectation
+#print axioms RenewalQEC.Sequential.Policy.hit_add
+#print axioms RenewalQEC.Sequential.Policy.hit_mono
+
+-- Supplement B, SequentialStopping
+#print axioms RenewalQEC.Sequential.Tape.split_A
+#print axioms RenewalQEC.Sequential.Tape.mono_B
+#print axioms RenewalQEC.Sequential.Tape.expected_nn
+#print axioms RenewalQEC.Sequential.Tape.cost_integral
+#print axioms RenewalQEC.Sequential.Tape.mixed_test
+#print axioms RenewalQEC.Sequential.Tape.expected_cost
+#print axioms RenewalQEC.Sequential.Tape.stopped_test
+
+-- Supplement B, SequentialCost
+#print axioms RenewalQEC.Sequential.Policy.hit_increasing
+#print axioms RenewalQEC.Sequential.cost_conversion
+#print axioms RenewalQEC.Sequential.Tape.limit_B
+#print axioms RenewalQEC.Sequential.Tape.information_floor
+#print axioms RenewalQEC.Sequential.impossible_zero
+
+-- Supplement B, SequentialCalibration
+#print axioms RenewalQEC.Sequential.success_limit
+#print axioms RenewalQEC.Sequential.S7

@@ -93,6 +93,13 @@ import RenewalQEC.DistanceOrders
 import RenewalQEC.SequentialHistory
 import RenewalQEC.SequentialCoverage
 
+import RenewalQEC.SequentialInformation
+import RenewalQEC.SequentialPolicy
+import RenewalQEC.SequentialTesting
+import RenewalQEC.SequentialStopping
+import RenewalQEC.SequentialCost
+import RenewalQEC.SequentialCalibration
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

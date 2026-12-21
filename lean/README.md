@@ -22,13 +22,13 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 81 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 87 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 ```
 
 ---
 
-The audit covers 593 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 624 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
@@ -110,6 +110,7 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 | **Propositions S2 & S3** (`prop:identification`, `prop:noisy_readout`, SI B.1), **SI B.2**, & **SI E.1** | Exact overlapping-check parity moment inversion & Bayes-risk uniqueness (noiseless & noisy with exact readout-error cancellation), exact lag-2 moments for Laws A & B ($5/81$, $23/243$, $\Delta = 8/243$), exact three-round waiting-time extendibility cone + non-admissible counterexample $(0.1, 0, 1)$, and microscopic 3-Bernoulli XOR Spitz parity-inversion identity | [`SyndromeIdentification.lean`](RenewalQEC/SyndromeIdentification.lean) | `prop_identification`, `prop_identification_unique`, `witnessLaws_lag2_moments`, `prop_noisy_readout_cancellation`, `prop_noisy_readout_unique`, `admissible_three_round_iff`, `admissible_three_round_cone_iff`, `non_admissible_counterexample`, `spitz_parity_inversion` | Proved |
 | **Theorem S5** (`thm:supp_interval`, SI B.3) & **SI B.2 Budget** | Compact moment-and-nonnegativity feasible set $\mathcal C$, exact attainment of $[L_y, H_y]$, simultaneous $1 - \alpha$ measurable certified decision-interval event for arbitrary continuous margins and `WaitingTimeLaw`s, ideal-boundary noisy readout model with terminal-parity observability (`rep3NoisySyndrome_terminal_parity`) and exact Table S2 margins (`-494141/29160000`, `+8124157/787320000`), general finite-horizon word positivity for every `WaitingTimeLaw`, and sharp integer Hoeffding threshold $N \ge 22{,}112$ at 5% error | [`FiniteSampleCertification.lean`](RenewalQEC/FiniteSampleCertification.lean) | `forwardMoments_eq_noisyMoments`, `wordProb_eq_exactRenewalSetPMF`, `wordProb_nonneg_of_waitingTimeLaw`, `mkCertParam_of_waitingTimeLaw_valid`, `isCompact_feasibleSet`, `certBounds_attained`, `finite_sample_certified_decision_interval`, `finite_sample_certified_waitingTimeLaw`, `rep3NoisySyndrome_terminal_parity`, `witnessLaws_noisy_margins_exact`, `hoeffding_threshold_22112`, `noiseless_hoeffding_budget_22112` | Proved |
 | **Theorem S6** (`thm:supp_sequential_cert`, SI B.3) | Time-uniform coverage and the joint probability of certification with excessive risk for adaptive observations. The hypothesis gives the conditional observation probabilities on past-history cylinders. | [History](RenewalQEC/SequentialHistory.lean), [coverage and stopping](RenewalQEC/SequentialCoverage.lean) | `Run.test_ratio`, `Run.S6_coverage`, `Run.S6_stopping` | Proved for countable observations |
+| **Theorem S7** (`thm:supp_cost_lb`, SI B.4) | Adaptive information and acquisition-cost bounds under disjoint sets of acceptable randomized rules, including the zero-information impossibility. | [Information](RenewalQEC/SequentialInformation.lean), [policy recursion](RenewalQEC/SequentialPolicy.lean), [binary testing](RenewalQEC/SequentialTesting.lean), [randomization](RenewalQEC/SequentialStopping.lean), [cost](RenewalQEC/SequentialCost.lean), [application](RenewalQEC/SequentialCalibration.lean) | `Sequential.S7`, `impossible_zero` | Proved for discrete observation kernels |
 | **Theorem S8** (`thm:supp_uncertain_risk`, SI B.5), **Proposition S4** (`prop:supp_ref_guard`, SI B.6), **Main Eq. (7)**, & **SI C.4** | Joint-event paired and marginal cross-decoding risk-matrix certification inequalities; model-free reference-decoder disagreement safety bound $R(\delta_1)-R(\delta_0)\le\Pr(\delta_1(Y)\ne\delta_0(Y))$; nonnegative & strict-positivity characterization of truncation regret; exact expected Bayes regret Jensen-gap identity | [`MathlibExt/BayesDecision.lean`](RenewalQEC/MathlibExt/BayesDecision.lean) | `theorem_S8_uncertain_risk_paired_event`, `theorem_S8_uncertain_risk_marginal_event`, `prop_S4_reference_disagreement_bound`, `truncation_regret_nonneg`, `truncation_regret_pos_iff`, `expected_bayes_regret_identity_nonneg` | Proved |
 
 ---
@@ -119,7 +120,7 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 - All core non-identifiability, fixed-sample identification, noisy-readout, terminal-readout, and spatially correlated theorems, propositions, and corollaries in the main text and Supplementary Sections A–B are proved end-to-end without `sorry`, custom axioms, or abstract interface assumptions — including full finite-state trajectory enumeration, arbitrary-rate degenerate CSS quotient arithmetic (`ker H_Z / S_X`), phenomenological & destructive terminal readout channels, spatially correlated multi-qubit background faults, and measure-theoretic Hoeffding concentration (`MeasureTheory` / `ProbabilityTheory`).
 - As noted in Supplementary Section C.5 of the manuscript, the linear-pair emergence theorem (`prop_S4_distance_reducing_order_p_counterexample`) explicitly assumes a common logical coset for matching pairs (`e ⊕ e₀ ∈ S_X`, automatic for $k = 1$ with even-weight $X$-stabilizers), and the reduced constants `10/71` (`rep3_K2_proportional_plateau_10_over_71`) and `2/(3K+1)` (`rep3_linear_pair_counterexample_exact`) are algebraic checks distinct from formalizing the full multi-record probability-model summation.
 - Theorem S6 allows countably many observation values and a predictable action chosen from the full observed history. A direct bound on the probability of the first failed likelihood test proves the confidence guarantee simultaneously over every finite time. A zero numerator and denominator triggers abstention. The proof allows arbitrary data-dependent selection of the time and the randomized decoder. Its guarantee is on the joint event of certification and excessive risk.
-- Theorem S7 on calibration cost remains outside the formalization. The Python code checks numerical instances. Circuit evaluations, approximate decoding benchmarks, and hardware results are empirical claims.
+- Theorem S7 uses discrete observation kernels, a finite nonempty action set, positive costs, and positive error allowance. The common policy may use a private random tape on an arbitrary probability space. Expected counts and stopped event probabilities are defined through their finite-horizon limits. A variational binary test proves the information inequality by induction on the horizon, followed by integration over the tape and passage to the limit. It requires termination under A, finite expected counts under A, and the stated error and abstention bounds. It does not assert a general density-kernel result. The Python code checks numerical instances. Circuit evaluations, approximate decoding benchmarks, and hardware results are empirical claims.
 
 ---
 
@@ -143,14 +144,14 @@ lean/
 │   ├── SpatiallyCorrelatedCSS.lean          # Theorem S4 (correlated background + combined, [[5,1,5]], SI A.6)
 │   ├── LinearCorrelatedPairsCSS.lean        # Proposition S1 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.6)
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
-│   ├── Sequential*.lean                    # S6, adaptive calibration with countable observations
+│   ├── Sequential*.lean                    # S6–S7, adaptive calibration and cost
 │   ├── Distance*.lean                      # Supplement F.1–F.5, 63 modules
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 593 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 624 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
-│   └── check_lean_placeholders.py           # Scans all 81 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 87 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0
