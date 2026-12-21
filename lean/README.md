@@ -4,7 +4,7 @@ Self-contained Lean **4.30.0** / Mathlib **`v4.30.0`** formalization accompanyin
 
 > ***Temporal fault memory and the limits of local noise calibration in quantum error correction*** — Aurélien Pélissier (2026)
 
-The original proofs cover the main theorems and selected supplementary results on identifiability, noisy checks, calibration and logical risk. The [Supplement F extension](#supplement-f) adds growing-distance and noisy-readout arguments, with explicit hypotheses for the remaining code-specific reductions. The theorem ledger below preserves the original Lean names.
+The original proofs cover the main theorems and selected supplementary results on identifiability, noisy checks, calibration and logical risk. The [Supplement F extension](#supplement-f) covers the five numbered results on growing distance and noisy readout. Its proof map records additional asymptotic statements and the boundary with the numerical work. The theorem ledger below preserves the original Lean names.
 
 ---
 
@@ -22,37 +22,44 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 27 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 59 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 ```
 
 ---
 
-The audit covers 218 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 420 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
-The 11 `Distance*.lean` modules add 73 audited theorems in `RenewalQEC.Distance`. They extend the original archive. The table distinguishes the mathematical statements checked by Lean from the steps needed to apply them to a code. The hypotheses are arguments to the theorems, with no project-defined axioms.
+The 43 `Distance*.lean` files contain 275 audited declarations in `RenewalQEC.Distance`. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
 
-| Paper result | What Lean proves | What remains in the manuscript |
+### Model and conventions
+
+[DistanceWaiting](RenewalQEC/DistanceWaiting.lean) proves that prefix parities and the terminal bit are bijective coordinates on the original fault words. `waiting_source` derives their masses from the constructive dead-time waiting law. [DistanceEndpoints](RenewalQEC/DistanceEndpoints.lean) proves normalization of the source and the full readout experiment.
+
+[DistanceChain](RenewalQEC/DistanceChain.lean) uses $n$ edges and $d=n+1$ sites. Each intermediate parity check compares neighbors. The terminal record stores exact parity differences to site zero, and the hidden label is that site's terminal bit. [DistanceDecoder](RenewalQEC/DistanceDecoder.lean) defines the likelihood decision and its risk under a possibly different law. A tie selects logical zero. The common-risk objective takes the infimum over randomized rules. `minimax_attained` proves existence of an optimizer.
+
+### Proof map
+
+| Result | What the Lean statement establishes | Where to follow the proof |
 | --- | --- | --- |
-| F.1, S9 | [Counts](RenewalQEC/DistanceCounts.lean) solves the randomized minimax problem for the two leading rows. `S9_three` gives $10/(21K-7)$ and `S9_larger` gives $4r/[(K-1)4^r+2r+2K+4]$ for $r\ge3$. `S9_decay` proves convergence to zero. `sandwich` passes matched lower and upper estimates to the low-rate limit. | Enumeration of the leading rows and uniform remainder estimates for the full odd-distance history space. The earlier distance-three proof is in [HorizonNonIdentifiability](RenewalQEC/HorizonNonIdentifiability.lean). |
-| F.2, S5 | [Decision](RenewalQEC/DistanceDecision.lean) constructs a common decoder from the same deployment record. `disjoint_checks` bounds its minimax objective by $\eta^M/s^d$ given oracle floors $s^d$ and the two product marginals. `disjoint_limit` proves decay for superlinearly many checks. `paired_floor` and `square_checks_grow` supply separate sufficient bounds. | Derivation of the product marginals from disjoint physical checks, construction of the logical history pairs and embedding of checks in a rotated patch. |
-| F.3, S10 | [Overlap](RenewalQEC/DistanceOverlap.lean) proves `overlap_root` for two finite site laws exchanged by a permutation, using a common square-root tilt. `oracle_root` derives the oracle exponent from finite shift inequalities. [Exponents](RenewalQEC/DistanceExponents.lean) proves the strict base gap iff $v\ne p/(h+p)$, the B base, the B log-ratio formula given both risk limits, and the large-distance limit of the low-rate expression. | Reduction of the ideal records to the shift inequalities and maximizer, the separate-majority Markov risk limit and the joint low-rate and distance asymptotic. |
-| F.4, S11 | [Histories](RenewalQEC/DistanceHistories.lean) proves the noisy oracle floor, hidden-pair bound, exact readout factor and row-sum oracle bound. [Transfer](RenewalQEC/DistanceTransfer.lean) proves the normalized common-decoder bound and weighted path inequalities. [Certificate](RenewalQEC/DistanceCertificate.lean) checks the four-state row bound $0.33401$ throughout $0\le q\le10^{-4}$ and a strict lower benchmark $0.33518$ using rational square-root enclosures. | Indexing the opposite-history pairs by paths and deriving the eventual oracle floors for the code. `certified_decay` takes these two bounds as premises. The weighted-vector test suffices for the example. The general spectral-radius statement remains analytic. |
-| F.4, S12 | [Moments](RenewalQEC/DistanceMoments.lean) proves the full fractional-moment bound and exact path partition function. [Tilt](RenewalQEC/DistanceTilt.lean) proves existence of a common fractional power and a positive readout interval. [Gap](RenewalQEC/DistanceGap.lean) gives the eventual positive log-ratio bound. [Boundary](RenewalQEC/DistanceBoundary.lean) specializes `lawB_noisy_gap` to the four boundary words, deriving the sampling tilt, endpoint signs and change of measure for $0<p<h$. | The code must supply the even-shift classification, finite oracle bound, and the implication from the class likelihood test to clean-record loss. The explicit very small numerical interval for S12 is outside this proof. |
+| F.1, S9 | At $d=2m+1$, the limit of the full relative minimax risk is $10/(21K-7)$ for $m=1$ and $4r/[(K-1)4^r+2r+2K+4]$ for $r=m+1$ otherwise. | [Classification](RenewalQEC/DistanceConflict.lean), [counting](RenewalQEC/DistanceIndex.lean), [split coefficients](RenewalQEC/DistanceSplitLimit.lean), [negligible tails](RenewalQEC/DistanceSmall.lean), [uniform singleton records](RenewalQEC/DistanceUniformRows.lean), [mixture risks](RenewalQEC/DistanceMixture.lean), [minimax bounds](RenewalQEC/DistanceDual.lean), [S9](RenewalQEC/DistanceReduction.lean) |
+| F.2, Proposition S5 | For disjoint checks, the full-table excess is at most $\eta^M/s^d$ and tends to zero when $M/d$ diverges. | [Endpoint law](RenewalQEC/DistanceEndpoints.lean), [logical support pairing](RenewalQEC/DistanceReadoutTable.lean), [block distribution](RenewalQEC/DistanceDisjoint.lean), [finite bound](RenewalQEC/DistanceSpatial.lean), [family limit](RenewalQEC/DistanceTheorems.lean) |
+| F.3, S10 | The exact oracle and matched Markov risk roots converge to $H(P)$ and $2\sqrt{hp}$. The strict gap is equivalent to $v\ne p/(h+p)$. `exact_B_log_ratio` proves the logarithmic ratio under B. | [Overlap](RenewalQEC/DistanceOverlap.lean), [one-site maximum](RenewalQEC/DistanceSiteLaw.lean), [ideal likelihood](RenewalQEC/DistanceIdeal.lean), [fractional moments](RenewalQEC/DistanceScore.lean), [root limits](RenewalQEC/DistanceTiltedSite.lean) |
+| F.4, S11 | Two limsup bounds use the complex spectral radius of the transfer matrix. A strict cross-law gap implies convergence of the common excess. At $K=2,p=0.03$, `four_state_convergence` proves this for every $0\le q\le10^{-4}$. | [Path sum](RenewalQEC/DistancePairing.lean), [oracle floor](RenewalQEC/DistanceChainFloor.lean), [Gelfand formula](RenewalQEC/DistanceSpectral.lean), [rational certificate](RenewalQEC/DistanceCertificate.lean), [four states](RenewalQEC/DistanceFourState.lean) |
+| F.4, S12 | For B and the matched Markov prior, there exists a positive readout interval on which the normalized log risk ratio has an eventual positive lower bound. The readout channel is the same for both decoders. | [Clean competitors](RenewalQEC/DistanceDecoder.lean), [boundary sampling](RenewalQEC/DistanceBoundary.lean), [moment test](RenewalQEC/DistanceTilt.lean), [shift classification and gap](RenewalQEC/DistanceMarkov.lean) |
+| F.5, computational identities | Walsh inversion with categorical mechanisms, the logical-zero tie convention, the selector, optimality of the equal mixture for average absolute risk, and the common-denominator risk formulas. | [Walsh transform](RenewalQEC/DistanceWalsh.lean), [policies](RenewalQEC/DistancePolicies.lean), [separate numerical reproduction](../REPRODUCIBILITY.md) |
 
-**How to read the statements.** The minimax objective uses an infimum over randomized rules. The leading table has an explicit optimizer. In the path proofs $n$ counts edges, so $d=n+1$. The general positive-gap conclusion means that some $\epsilon>0$ bounds $d^{-1}\log(R_{\rm M}/R^*)$ from below for every sufficiently large distance. The S11 certificate at $10^{-4}$ concerns the common decoder. It does not give a readout range for the Markov gap. The [finite-size comparisons](../REPRODUCIBILITY.md) in F.5 are computed separately.
+The S9 proof evaluates the Bayes risk of each nonnegative mixture using the full syndrome record. Three choices of weights give a lower bound for every decoder and a randomized rule with the same limiting risk. [DistancePatterns](RenewalQEC/DistancePatterns.lean) proves the large-distance equivalent of the penalty. [DistancePersistence](RenewalQEC/DistancePersistence.lean) proves that positive-mass records with opposite decisions persist and that taking distance large at fixed rate makes the Markov-to-oracle risk ratio diverge under B.
 
-For example, after building, inspect the exact premises in a Lean file with the following commands.
+For S5, `Geometry` states the code properties explicitly. The measured blocks are disjoint, their endpoint statistics are observable, and the logical support admits a quiet history and a simultaneous interior pulse with the same observations and different labels. No independence between the support and the selected checks is required. `checkerboard_injective` checks the disjoint square coordinates. [DistanceSlopes](RenewalQEC/DistanceSlopes.lean) proves the first-order coefficient $3w/8$ of $-\log\eta$ at ideal readout. [DistancePatch](RenewalQEC/DistancePatch.lean) proves convergence with $\lfloor(d-1)/2\rfloor^2$ such checks if $dp/\log(1/p)$ diverges as $p$ decreases to zero.
 
-```lean
-import RenewalQEC
-open RenewalQEC.Distance
-#check oracle_root
-#check certified_decay
-#check lawB_noisy_gap
-```
+### Limits of coverage
+
+* The unnumbered uniform ideal repetition bound in F.2 and the full joint small-rate, large-distance risk equivalent in F.3 remain manuscript arguments. `crossover_base` establishes the $e^{\tau/8}$ factor for $(h/a)^m$. `low_rate_then_distance` evaluates the limit of the displayed coefficient formula. These steps alone do not identify the Markov risk along a varying sequence of fault rates.
+* S5 uses the stated geometry. The library does not extract a CSS code from a Stim circuit or verify its check coloring. The asymptotic slope calculation gives the leading coefficient without an explicit remainder constant.
+* The illustrative $10^{-23000}$ interval for S12 is a numerical substitution. The separate $10^{-4}$ certificate applies to S11. Experiment 25 evaluates the circuit instances using Python and Stim. Lean proves the mathematical transform and policy identities without certifying the circuit extraction, the executable implementation or the individual entries of Table S15.
 
 ## Architecture
 
@@ -128,13 +135,13 @@ lean/
 │   ├── SpatiallyCorrelatedCSS.lean          # Theorem S4 (correlated background + combined, [[5,1,5]], SI A.6)
 │   ├── LinearCorrelatedPairsCSS.lean        # Proposition S1 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.6)
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
-│   ├── Distance*.lean                      # Supplement F.1–F.4, 11 modules
+│   ├── Distance*.lean                      # Supplement F.1–F.5, 43 modules
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 218 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 420 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
-│   └── check_lean_placeholders.py           # Scans all 27 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 59 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

@@ -271,3 +271,269 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.sandwich_root
 #print axioms RenewalQEC.Distance.overlap_root
 #print axioms RenewalQEC.Distance.oracle_root
+
+-- Supplement F, DistanceChain
+#print axioms RenewalQEC.Distance.mx_cancel
+#print axioms RenewalQEC.Distance.terminal_flip
+#print axioms RenewalQEC.Distance.diff_sum
+#print axioms RenewalQEC.Distance.anchored_injective
+#print axioms RenewalQEC.Distance.prior_nn
+#print axioms RenewalQEC.Distance.readout_nn
+#print axioms RenewalQEC.Distance.channel_nn
+#print axioms RenewalQEC.Distance.history_nn
+#print axioms RenewalQEC.Distance.experiment_nn
+#print axioms RenewalQEC.Distance.channel_sum
+#print axioms RenewalQEC.Distance.odd_nn
+
+-- Supplement F, DistancePairing
+#print axioms RenewalQEC.Distance.bond_factor
+#print axioms RenewalQEC.Distance.channel_affinity
+#print axioms RenewalQEC.Distance.prior_affinity
+#print axioms RenewalQEC.Distance.pair_paths
+#print axioms RenewalQEC.Distance.path_recursion
+#print axioms RenewalQEC.Distance.chain_transfer
+
+-- Supplement F, DistanceChainFloor
+#print axioms RenewalQEC.Distance.constant_diff
+#print axioms RenewalQEC.Distance.chain_floor
+#print axioms RenewalQEC.Distance.oracle_positive
+#print axioms RenewalQEC.Distance.oracle_eventual
+#print axioms RenewalQEC.Distance.chain_oracle_upper
+
+-- Supplement F, DistanceSiteLaw
+#print axioms RenewalQEC.Distance.flat_ne
+#print axioms RenewalQEC.Distance.interior_ends
+#print axioms RenewalQEC.Distance.interior_not_flat
+#print axioms RenewalQEC.Distance.interior_first
+#print axioms RenewalQEC.Distance.site_nn
+#print axioms RenewalQEC.Distance.renew_nn
+#print axioms RenewalQEC.Distance.even_sum
+#print axioms RenewalQEC.Distance.mx_const
+#print axioms RenewalQEC.Distance.affinity_formula
+#print axioms RenewalQEC.Distance.affinity_max
+#print axioms RenewalQEC.Distance.ideal_oracle_root
+
+-- Supplement F, DistanceDecoder
+#print axioms RenewalQEC.Distance.terminal_recover
+#print axioms RenewalQEC.Distance.clean_channel
+#print axioms RenewalQEC.Distance.relative_channel
+#print axioms RenewalQEC.Distance.ml_forced
+#print axioms RenewalQEC.Distance.wordLoss_nn
+#print axioms RenewalQEC.Distance.clean_le_deploy
+#print axioms RenewalQEC.Distance.restrict_words
+#print axioms RenewalQEC.Distance.class_exact
+#print axioms RenewalQEC.Distance.class_competitor
+#print axioms RenewalQEC.Distance.class_forces_error
+
+-- Supplement F, DistanceMarkov
+#print axioms RenewalQEC.Distance.boundary_injective
+#print axioms RenewalQEC.Distance.boundary_B
+#print axioms RenewalQEC.Distance.markov_nn
+#print axioms RenewalQEC.Distance.markov_boundary
+#print axioms RenewalQEC.Distance.first_flipped
+#print axioms RenewalQEC.Distance.competitor_pos
+#print axioms RenewalQEC.Distance.classify_even
+#print axioms RenewalQEC.Distance.noisy_markov_gap
+
+-- Supplement F, DistanceFourState
+#print axioms RenewalQEC.Distance.single_four
+#print axioms RenewalQEC.Distance.four_formula
+#print axioms RenewalQEC.Distance.cross_four
+#print axioms RenewalQEC.Distance.four_pair
+#print axioms RenewalQEC.Distance.four_floor
+#print axioms RenewalQEC.Distance.four_state_convergence
+
+-- Supplement F, DistanceSpectral
+#print axioms RenewalQEC.Distance.walk_vector
+#print axioms RenewalQEC.Distance.walk_norm
+#print axioms RenewalQEC.Distance.gelfand_bound
+#print axioms RenewalQEC.Distance.cross_eventual
+#print axioms RenewalQEC.Distance.eventual_root
+#print axioms RenewalQEC.Distance.upper_rate
+#print axioms RenewalQEC.Distance.oracle_spectral
+#print axioms RenewalQEC.Distance.common_nn
+#print axioms RenewalQEC.Distance.slack
+#print axioms RenewalQEC.Distance.common_eventual
+#print axioms RenewalQEC.Distance.common_spectral
+#print axioms RenewalQEC.Distance.spectral_decay
+
+-- Supplement F, DistanceIdeal
+#print axioms RenewalQEC.Distance.noiseless
+#print axioms RenewalQEC.Distance.ideal_score
+#print axioms RenewalQEC.Distance.ideal_loss_sum
+#print axioms RenewalQEC.Distance.ideal_union
+
+-- Supplement F, DistanceScore
+#print axioms RenewalQEC.Distance.score_sum
+#print axioms RenewalQEC.Distance.ratio_power
+#print axioms RenewalQEC.Distance.reciprocal_test
+#print axioms RenewalQEC.Distance.endpoint_test
+#print axioms RenewalQEC.Distance.balanced_value
+#print axioms RenewalQEC.Distance.score_bound
+#print axioms RenewalQEC.Distance.markov_upper
+
+-- Supplement F, DistanceTiltedSite
+#print axioms RenewalQEC.Distance.tiltedSite_one
+#print axioms RenewalQEC.Distance.tiltedSite_pos
+#print axioms RenewalQEC.Distance.general_signs
+#print axioms RenewalQEC.Distance.tilted_change_sign
+#print axioms RenewalQEC.Distance.choose_sample
+#print axioms RenewalQEC.Distance.site_change
+#print axioms RenewalQEC.Distance.ideal_lower
+#print axioms RenewalQEC.Distance.markov_root
+#print axioms RenewalQEC.Distance.exact_B_log_ratio
+
+-- Supplement F, DistanceEndpoints
+#print axioms RenewalQEC.Distance.mid_injective
+#print axioms RenewalQEC.Distance.mid_sum
+#print axioms RenewalQEC.Distance.endpoint_law
+#print axioms RenewalQEC.Distance.source_one
+#print axioms RenewalQEC.Distance.experiment_one
+#print axioms RenewalQEC.Distance.minimax_attained
+#print axioms RenewalQEC.Distance.block_expect
+#print axioms RenewalQEC.Distance.block_one
+#print axioms RenewalQEC.Distance.block_indicator
+#print axioms RenewalQEC.Distance.block_endpoint
+
+-- Supplement F, DistanceReadoutTable
+#print axioms RenewalQEC.Distance.joint_nn
+#print axioms RenewalQEC.Distance.joint_push
+#print axioms RenewalQEC.Distance.joint_loss
+#print axioms RenewalQEC.Distance.logical_floor
+#print axioms RenewalQEC.Distance.data_one
+#print axioms RenewalQEC.Distance.data_split
+#print axioms RenewalQEC.Distance.join_left
+#print axioms RenewalQEC.Distance.join_right
+
+-- Supplement F, DistanceDisjoint
+#print axioms RenewalQEC.Distance.raw_nn
+#print axioms RenewalQEC.Distance.block_split
+#print axioms RenewalQEC.Distance.block_push
+#print axioms RenewalQEC.Distance.support_floor
+
+-- Supplement F, DistanceSpatial
+#print axioms RenewalQEC.Distance.source_pulse
+#print axioms RenewalQEC.Distance.endpoint_probability
+#print axioms RenewalQEC.Distance.source_regime
+#print axioms RenewalQEC.Distance.spatial_bound
+#print axioms RenewalQEC.Distance.checkerboard_injective
+
+-- Supplement F, DistancePatterns
+#print axioms RenewalQEC.Distance.two_prod
+#print axioms RenewalQEC.Distance.mixed_prod
+#print axioms RenewalQEC.Distance.moved_score
+#print axioms RenewalQEC.Distance.sum_flats
+#print axioms RenewalQEC.Distance.flat_mx
+#print axioms RenewalQEC.Distance.flat_bad
+#print axioms RenewalQEC.Distance.mixed_scores
+#print axioms RenewalQEC.Distance.penalty_equivalent
+
+-- Supplement F, DistanceSplitLimit
+#print axioms RenewalQEC.Distance.split_coeff
+#print axioms RenewalQEC.Distance.split_AB
+
+-- Supplement F, DistanceIndex
+#print axioms RenewalQEC.Distance.singleOn_unique
+#print axioms RenewalQEC.Distance.split_index
+#print axioms RenewalQEC.Distance.mixed_single
+#print axioms RenewalQEC.Distance.split_injective
+#print axioms RenewalQEC.Distance.split_count
+
+-- Supplement F, DistanceConflict
+#print axioms RenewalQEC.Distance.odd_subset
+#print axioms RenewalQEC.Distance.odd_complement
+#print axioms RenewalQEC.Distance.odd_single
+#print axioms RenewalQEC.Distance.shift_prefix
+#print axioms RenewalQEC.Distance.minority_extra
+#print axioms RenewalQEC.Distance.opposite_single
+#print axioms RenewalQEC.Distance.uniform_mem
+#print axioms RenewalQEC.Distance.mixed_mem
+#print axioms RenewalQEC.Distance.majority_case
+#print axioms RenewalQEC.Distance.conflict_exhaustion
+
+-- Supplement F, DistanceSmall
+#print axioms RenewalQEC.Distance.single_scale
+#print axioms RenewalQEC.Distance.heavy_mass
+#print axioms RenewalQEC.Distance.negligible
+
+-- Supplement F, DistanceUniformRows
+#print axioms RenewalQEC.Distance.two_single
+#print axioms RenewalQEC.Distance.uni_injective
+#print axioms RenewalQEC.Distance.uni_disjoint
+#print axioms RenewalQEC.Distance.frac_limit
+#print axioms RenewalQEC.Distance.two_limit
+
+-- Supplement F, DistanceGroups
+#print axioms RenewalQEC.Distance.sum_frac
+#print axioms RenewalQEC.Distance.sum_groups
+#print axioms RenewalQEC.Distance.combo_nn
+
+-- Supplement F, DistanceMixture
+#print axioms RenewalQEC.Distance.combo_limit
+
+-- Supplement F, DistanceDual
+#print axioms RenewalQEC.Distance.reg_nn
+#print axioms RenewalQEC.Distance.mix_diff
+#print axioms RenewalQEC.Distance.dual_lower
+#print axioms RenewalQEC.Distance.blend_reg
+#print axioms RenewalQEC.Distance.dual_upper
+
+-- Supplement F, DistanceReduction
+#print axioms RenewalQEC.Distance.dual_limit
+#print axioms RenewalQEC.Distance.scale_relative
+#print axioms RenewalQEC.Distance.coeff_pos
+#print axioms RenewalQEC.Distance.table_limits
+#print axioms RenewalQEC.Distance.charge_limit
+#print axioms RenewalQEC.Distance.full_limit
+#print axioms RenewalQEC.Distance.S9
+
+-- Supplement F, DistanceWaiting
+#print axioms RenewalQEC.Distance.faults_injective
+#print axioms RenewalQEC.Distance.support_injective
+#print axioms RenewalQEC.Distance.boundary_support
+#print axioms RenewalQEC.Distance.step_support
+#print axioms RenewalQEC.Distance.word_law
+#print axioms RenewalQEC.Distance.waiting_source
+
+-- Supplement F, DistanceTheorems
+#print axioms RenewalQEC.Distance.H_max
+#print axioms RenewalQEC.Distance.S10
+#print axioms RenewalQEC.Distance.S11
+#print axioms RenewalQEC.Distance.S12
+#print axioms RenewalQEC.Distance.S5
+
+-- Supplement F, DistanceWalsh
+#print axioms RenewalQEC.Distance.char_flip
+#print axioms RenewalQEC.Distance.char_kernel
+#print axioms RenewalQEC.Distance.char_mask
+#print axioms RenewalQEC.Distance.exact_transform
+#print axioms RenewalQEC.Distance.categorical_factor
+
+-- Supplement F, DistancePolicies
+#print axioms RenewalQEC.Distance.policy_loss
+#print axioms RenewalQEC.Distance.optimal_zero
+#print axioms RenewalQEC.Distance.average_optimal
+#print axioms RenewalQEC.Distance.average_margin
+#print axioms RenewalQEC.Distance.rescale_policies
+#print axioms RenewalQEC.Distance.risk_from_numerators
+#print axioms RenewalQEC.Distance.selector_excess
+
+-- Supplement F, DistancePersistence
+#print axioms RenewalQEC.Distance.split_ratio
+#print axioms RenewalQEC.Distance.enduring_disagreement
+#print axioms RenewalQEC.Distance.distance_first
+
+-- Supplement F, DistanceSlopes
+#print axioms RenewalQEC.Distance.slope_right
+#print axioms RenewalQEC.Distance.endpoint_slope
+#print axioms RenewalQEC.Distance.eta_slope
+#print axioms RenewalQEC.Distance.log_slope
+#print axioms RenewalQEC.Distance.ideal_log_slope
+#print axioms RenewalQEC.Distance.ratio_slope
+#print axioms RenewalQEC.Distance.crossover_base
+
+-- Supplement F, DistancePatch
+#print axioms RenewalQEC.Distance.small_floor
+#print axioms RenewalQEC.Distance.eta_positive
+#print axioms RenewalQEC.Distance.patch_rate
+#print axioms RenewalQEC.Distance.sparse_patch

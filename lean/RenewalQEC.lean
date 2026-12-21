@@ -29,6 +29,43 @@ import RenewalQEC.DistanceBoundary
 import RenewalQEC.DistanceHistories
 import RenewalQEC.DistanceOverlap
 
+import RenewalQEC.DistanceChain
+import RenewalQEC.DistancePairing
+import RenewalQEC.DistanceChainFloor
+import RenewalQEC.DistanceSiteLaw
+import RenewalQEC.DistanceDecoder
+import RenewalQEC.DistanceMarkov
+import RenewalQEC.DistanceFourState
+import RenewalQEC.DistanceSpectral
+import RenewalQEC.DistanceIdeal
+import RenewalQEC.DistanceScore
+import RenewalQEC.DistanceTiltedSite
+import RenewalQEC.DistanceEndpoints
+import RenewalQEC.DistanceReadoutTable
+import RenewalQEC.DistanceDisjoint
+import RenewalQEC.DistanceSpatial
+
+import RenewalQEC.DistancePatterns
+import RenewalQEC.DistanceSplitLimit
+import RenewalQEC.DistanceIndex
+import RenewalQEC.DistanceConflict
+import RenewalQEC.DistanceSmall
+import RenewalQEC.DistanceUniformRows
+import RenewalQEC.DistanceGroups
+import RenewalQEC.DistanceMixture
+import RenewalQEC.DistanceDual
+import RenewalQEC.DistanceReduction
+
+import RenewalQEC.DistanceWaiting
+import RenewalQEC.DistanceTheorems
+
+import RenewalQEC.DistanceWalsh
+import RenewalQEC.DistancePolicies
+
+import RenewalQEC.DistancePersistence
+import RenewalQEC.DistanceSlopes
+import RenewalQEC.DistancePatch
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 
@@ -94,6 +131,7 @@ retain their original names for backward compatibility.
 * `RenewalQEC.FiniteSampleCertification` — Supplementary **Theorem S5** (`thm:supp_interval`,
   SI Section B.3), general finite-horizon renewal word positivity for arbitrary `WaitingTimeLaw`,
   and SI Section B.2 sharp noiseless Hoeffding budget `N ≥ 22,112`.
-* `RenewalQEC.Distance` — Supplement F.1–F.4. See the scope table in `lean/README.md`
-  for the exact finite-model assumptions of each result.
+* `RenewalQEC.Distance` — Supplement F. See `RenewalQEC.Distance.S9` (file `DistanceReduction.lean`)
+  and `DistanceTheorems.lean` for the principal results. The scope table in `lean/README.md`
+  identifies the statements and the separate numerical checks.
 -/
