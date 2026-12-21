@@ -235,6 +235,17 @@ import RenewalQEC.MethodsRootStability
 import RenewalQEC.MethodsPerturbed
 import RenewalQEC.MethodsNoisyCrossing
 
+import RenewalQEC.MethodsBackground
+import RenewalQEC.MethodsBackgroundMass
+import RenewalQEC.MethodsDressed
+import RenewalQEC.MethodsSpatialRisk
+import RenewalQEC.MethodsSpatialFloor
+import RenewalQEC.MethodsSpatialCases
+import RenewalQEC.MethodsSpatialCost
+import RenewalQEC.MethodsSpatialOrder
+import RenewalQEC.MethodsSpatialCrossing
+import RenewalQEC.MethodsHyperedges
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

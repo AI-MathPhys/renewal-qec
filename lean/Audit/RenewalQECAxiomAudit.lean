@@ -134,6 +134,7 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 -- 9. Theorem S4 (thm:supp_spatial_corr): Spatially Correlated Background Faults & Combined Noise (SI Section A.6)
 #print axioms RenewalQEC.combined_k_round_indistinguishability
 #print axioms RenewalQEC.deadtime_exclusivity_ineq
+#print axioms RenewalQEC.deadtime_exclusivity_eq_boundary
 #print axioms RenewalQEC.theorem_S8_weak_or_d3_invariance
 #print axioms RenewalQEC.theorem_S8_d5_lambdaR_survival
 #print axioms RenewalQEC.combined_bayesRisk_le_union
@@ -1816,3 +1817,60 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Readout.exact_crossing
 #print axioms RenewalQEC.Methods.Readout.law_mass
 #print axioms RenewalQEC.Methods.Readout.stationary_crossing
+
+-- Supplement A.6, MethodsBackground
+#print axioms RenewalQEC.Methods.Spatial.path_limit
+#print axioms RenewalQEC.Methods.Spatial.nonempty_limit
+#print axioms RenewalQEC.Methods.Spatial.canonical
+#print axioms RenewalQEC.Methods.Spatial.reference_limit
+#print axioms RenewalQEC.Methods.Spatial.deviation
+#print axioms RenewalQEC.Methods.Spatial.domination
+
+-- Supplement A.6, MethodsBackgroundMass
+#print axioms RenewalQEC.Methods.Spatial.mass_le
+#print axioms RenewalQEC.Methods.Spatial.mass_error
+#print axioms RenewalQEC.Methods.Spatial.risk_le
+#print axioms RenewalQEC.Methods.Spatial.continuous_coefficient
+
+-- Supplement A.6, MethodsDressed
+#print axioms RenewalQEC.Methods.Spatial.leading
+#print axioms RenewalQEC.Methods.Spatial.along
+
+-- Supplement A.6, MethodsSpatialRisk
+#print axioms RenewalQEC.Methods.Spatial.positive
+#print axioms RenewalQEC.Methods.Spatial.constant_pos
+#print axioms RenewalQEC.Methods.Spatial.bounds
+
+-- Supplement A.6, MethodsSpatialFloor
+#print axioms RenewalQEC.Methods.Spatial.survives
+
+-- Supplement A.6, MethodsSpatialCases
+#print axioms RenewalQEC.Methods.Spatial.weak_or_three
+#print axioms RenewalQEC.Methods.Spatial.five
+#print axioms RenewalQEC.Methods.Spatial.small
+
+-- Supplement A.6, MethodsSpatialCost
+#print axioms RenewalQEC.Methods.Spatial.no_flip_cost
+#print axioms RenewalQEC.Methods.Spatial.other_cost
+
+-- Supplement A.6, MethodsSpatialOrder
+#print axioms RenewalQEC.Methods.Spatial.envelope
+#print axioms RenewalQEC.Methods.Spatial.term_le
+#print axioms RenewalQEC.Methods.Spatial.orders
+
+-- Supplement A.6, MethodsSpatialCrossing
+#print axioms RenewalQEC.Methods.Spatial.class_poly
+#print axioms RenewalQEC.Methods.Spatial.contrast_poly
+#print axioms RenewalQEC.Methods.Spatial.contrast_limit
+#print axioms RenewalQEC.Methods.Spatial.other_classes
+#print axioms RenewalQEC.Methods.Spatial.exact_crossing
+
+-- Supplement A.6, MethodsHyperedges
+#print axioms RenewalQEC.Methods.Spatial.normalized
+#print axioms RenewalQEC.Methods.Spatial.fired_nonnegative
+#print axioms RenewalQEC.Methods.Spatial.degree_bound
+#print axioms RenewalQEC.Methods.Spatial.degree_two
+#print axioms RenewalQEC.Methods.Spatial.amplitudes
+#print axioms RenewalQEC.Methods.Spatial.weak
+#print axioms RenewalQEC.Methods.Spatial.independent
+#print axioms RenewalQEC.Methods.Spatial.critical

@@ -3491,11 +3491,11 @@ def rep3WitnessPartition : rep3CSSCode.WitnessPartition where
 on `Rep [[3,1,3]]` with the distance-reducing pair `e₀ = {0, 1}` firing at rate `p / 2` (`c = 1/2`),
 `v_A = p`, `v_B = 3/4`:
 1. `prop_S4_distance_reducing_order_p_counterexample` applies directly (`M_single = 1`, `C_pair = 1/2`,
-   `1/4 < 1/2 < 1`), guaranteeing a strictly positive order-`Θ(p)` global relative minimax excess risk
+   `1/4 < 1/2 < 1`), guaranteeing a strictly positive limiting global relative minimax excess risk
    for EVERY `K ≥ 2` and EVERY `(p_j, q_j) → (0⁺, 0⁺)`.
 2. Exact leading order-`p` minimax calculation:
-   - single-record absolute excess-risk floor `a b / (a + b) = 1 / 6` (`p / 6`),
-   - two-boundary-record (`(0,…,0,s_*)` and `(s_*,…,s_*)`) absolute floor `1 / 3` (`p / 3`),
+   - single-record absolute excess-risk coefficient `a b / (a + b) = 1 / 6`,
+   - two-boundary-record (`(0,…,0,s_*)` and `(s_*,…,s_*)`) absolute coefficient `1 / 3`,
    - exact two-record limiting Bayes risks `R_A* / p = (K + 1) / 2` and `R_B* / p = K / 2`,
    - exact two-record limiting relative minimax excess risk `2 / (3K + 1)` (attained at
      `t* = (K + 1) / (3K + 1)`, equal to `2 / 7` at `K = 2`). -/

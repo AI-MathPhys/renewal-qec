@@ -47,8 +47,8 @@ in quantum error correction*. (Linear-rate correlated pairs, **Proposition S1** 
      `(0, …, 0, H_Z e_{u_3})` and `(H_Z e_{u_3}, …, H_Z e_{u_3})` reverse optimal recovery at
      order `Θ(p)` (even under noisy readout `q → 0⁺`), yielding strictly positive global relative
      minimax excess risk despite `d_eff = 2`! For `Rep [[3,1,3]]` with pair `{0, 1}` at rate
-     `(1/2) p`, `v_A = p`, `v_B = 3/4`, the exact single-record absolute floor is `p / 6`, the
-     two-record floor is `p / 3`, and the exact relative minimax excess risk approaches
+     `(1/2) p`, `v_A = p`, `v_B = 3/4`, the leading single-record coefficient is `1 / 6`, the
+     two-record coefficient is `1 / 3`, and the exact relative minimax excess risk approaches
      `2 / (3K + 1)` (`= 2 / 7` at `K = 2`).
 -/
 
@@ -959,7 +959,7 @@ theorem combined_bayesRisk_le_union {K : ℕ} (hK : 2 ≤ K) {lam : Finset (Fin 
 if `trajWeight (totalTraj Z ζ) = trajWeight Z + bgWeight ζ` and `totalTraj Z ζ` has NO interior
 faults, then `Z` and `ζ` have NO interior faults, `ζ 0 ⊆ A_S \ B_S`, `ζ (last K) ⊆ B_S \ A_S`,
 `roundSupp Z 0 = A_S \ ζ 0`, and `roundSupp Z (last K) = B_S \ ζ (last K)`. -/
-private lemma deadtime_exclusivity_eq_boundary {K : ℕ} (hK : 2 ≤ K)
+lemma deadtime_exclusivity_eq_boundary {K : ℕ} (hK : 2 ≤ K)
     {Z : Fin n → Fin (K + 1) → Bool} {ζ : Fin (K + 1) → Finset (Fin n)}
     (heq : trajWeight (totalTraj Z ζ) = trajWeight Z + bgWeight ζ)
     (hnoInt : ∀ t ∈ interiorRounds K, roundSupp (totalTraj Z ζ) t = ∅) :
