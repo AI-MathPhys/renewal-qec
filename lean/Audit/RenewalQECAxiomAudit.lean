@@ -1,12 +1,11 @@
 import RenewalQEC
 
 /-!
-# Axiom & Sorry Audit for `RenewalQEC` (All Formalized Manuscript Theorems)
+# Axiom audit for selected RenewalQEC declarations
 
-Running `lake env lean Audit/RenewalQECAxiomAudit.lean` verifies that EVERY formal theorem,
-lemma, proposition, and corollary in *"Temporal fault memory and the limits of local noise
-calibration in quantum error correction"* depends strictly on Lean's standard logical axioms
-(`propext`, `Classical.choice`, `Quot.sound`) with ZERO `sorryAx` and ZERO custom axioms.
+Each command prints the transitive axiom dependencies of a declaration.
+The allowed set is propext, Classical.choice and Quot.sound. For the scope
+of Supplement F, including hypotheses of conditional results, see lean/README.md.
 -/
 
 -- 1. Reusable foundations (MathlibExt): RenewalProcess, BayesDecision (Lemma S1, Thm. S8, Prop. S4), FiniteHoeffding
@@ -177,3 +176,98 @@ calibration in quantum error correction"* depends strictly on Lean's standard lo
 #print axioms RenewalQEC.finite_sample_certified_noisy_margin
 #print axioms RenewalQEC.hoeffding_threshold_22112
 #print axioms RenewalQEC.noiseless_hoeffding_budget_22112
+
+-- Supplement F, DistanceDecision
+#print axioms RenewalQEC.Distance.minimax_le
+#print axioms RenewalQEC.Distance.paired_floor
+#print axioms RenewalQEC.Distance.affinity_lt
+#print axioms RenewalQEC.Distance.product_affinity
+#print axioms RenewalQEC.Distance.select_bound
+#print axioms RenewalQEC.Distance.min_le_root
+#print axioms RenewalQEC.Distance.disjoint_checks
+#print axioms RenewalQEC.Distance.superlinear_decay
+#print axioms RenewalQEC.Distance.endpoint_separation
+#print axioms RenewalQEC.Distance.disjoint_limit
+#print axioms RenewalQEC.Distance.square_checks_grow
+
+-- Supplement F, DistanceCounts
+#print axioms RenewalQEC.Distance.leading_objective
+#print axioms RenewalQEC.Distance.leading_minimax
+#print axioms RenewalQEC.Distance.S9_three
+#print axioms RenewalQEC.Distance.S9_larger
+#print axioms RenewalQEC.Distance.S9_decay
+#print axioms RenewalQEC.Distance.sandwich
+#print axioms RenewalQEC.Distance.split_limit
+
+-- Supplement F, DistanceExponents
+#print axioms RenewalQEC.Distance.affinity_deficit
+#print axioms RenewalQEC.Distance.base_gap_iff
+#print axioms RenewalQEC.Distance.markov_exception
+#print axioms RenewalQEC.Distance.lawB_base
+#print axioms RenewalQEC.Distance.lawB_log_ratio
+#print axioms RenewalQEC.Distance.low_rate_then_distance
+
+-- Supplement F, DistanceTransfer
+#print axioms RenewalQEC.Distance.cross_oracle
+#print axioms RenewalQEC.Distance.cross_minimax
+#print axioms RenewalQEC.Distance.walk_nonneg
+#print axioms RenewalQEC.Distance.walk_bound
+#print axioms RenewalQEC.Distance.weighted_path_bound
+#print axioms RenewalQEC.Distance.transfer_decay
+#print axioms RenewalQEC.Distance.edge_sum
+#print axioms RenewalQEC.Distance.walk_edge_sum
+
+-- Supplement F, DistanceCertificate
+#print axioms RenewalQEC.Distance.cross4_enclosure
+#print axioms RenewalQEC.Distance.kernel4_bound
+#print axioms RenewalQEC.Distance.kernel4_step
+#print axioms RenewalQEC.Distance.oracle4_lower
+#print axioms RenewalQEC.Distance.certified_decay
+
+-- Supplement F, DistanceMoments
+#print axioms RenewalQEC.Distance.fractional_sum
+#print axioms RenewalQEC.Distance.fractional_product
+#print axioms RenewalQEC.Distance.iid_moment
+#print axioms RenewalQEC.Distance.cost_nonneg
+#print axioms RenewalQEC.Distance.path_partition
+#print axioms RenewalQEC.Distance.noisy_moment
+#print axioms RenewalQEC.Distance.iid_one
+#print axioms RenewalQEC.Distance.clean_loss
+#print axioms RenewalQEC.Distance.moment_decay
+
+-- Supplement F, DistanceTilt
+#print axioms RenewalQEC.Distance.moment_below_one
+#print axioms RenewalQEC.Distance.common_tilt
+#print axioms RenewalQEC.Distance.small_readout
+
+-- Supplement F, DistanceGap
+#print axioms RenewalQEC.Distance.exponential_gap
+#print axioms RenewalQEC.Distance.tilted_gap
+
+-- Supplement F, DistanceBoundary
+#print axioms RenewalQEC.Distance.sample_one
+#print axioms RenewalQEC.Distance.sample_pos
+#print axioms RenewalQEC.Distance.endpoint_signs
+#print axioms RenewalQEC.Distance.change_sign
+#print axioms RenewalQEC.Distance.boundary_choice
+#print axioms RenewalQEC.Distance.sample_change
+#print axioms RenewalQEC.Distance.clean_mass
+#print axioms RenewalQEC.Distance.lawB_noisy_gap
+
+-- Supplement F, DistanceHistories
+#print axioms RenewalQEC.Distance.readout_floor
+#print axioms RenewalQEC.Distance.hidden_root
+#print axioms RenewalQEC.Distance.cross_histories
+#print axioms RenewalQEC.Distance.readout_edge
+#print axioms RenewalQEC.Distance.oracle_paths
+
+-- Supplement F, DistanceOverlap
+#print axioms RenewalQEC.Distance.overlap_upper
+#print axioms RenewalQEC.Distance.tilt_norm
+#print axioms RenewalQEC.Distance.tilt_swap
+#print axioms RenewalQEC.Distance.tilt_test
+#print axioms RenewalQEC.Distance.test_lower
+#print axioms RenewalQEC.Distance.overlap_lower
+#print axioms RenewalQEC.Distance.sandwich_root
+#print axioms RenewalQEC.Distance.overlap_root
+#print axioms RenewalQEC.Distance.oracle_root

@@ -16,13 +16,26 @@ import RenewalQEC.TerminalReadoutCSS
 import RenewalQEC.SpatiallyCorrelatedCSS
 import RenewalQEC.LinearCorrelatedPairsCSS
 
-/-!
-# Temporal Fault Memory & Local Noise Calibration in QEC — Complete Lean 4 Formalization
+-- Growing distance and noisy checks (Supplement F)
+import RenewalQEC.DistanceDecision
+import RenewalQEC.DistanceCounts
+import RenewalQEC.DistanceExponents
+import RenewalQEC.DistanceTransfer
+import RenewalQEC.DistanceCertificate
+import RenewalQEC.DistanceMoments
+import RenewalQEC.DistanceTilt
+import RenewalQEC.DistanceGap
+import RenewalQEC.DistanceBoundary
+import RenewalQEC.DistanceHistories
+import RenewalQEC.DistanceOverlap
 
-Root umbrella module importing the complete formalization of *"Temporal fault memory and the
+/-!
+# Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
+
+Root umbrella module importing the formalization of *"Temporal fault memory and the
 limits of local noise calibration in quantum error correction"* (Aurélien Pélissier, 2026),
-indexed to the finalized manuscript numbering (Sections A–E; source Lean theorem identifiers
-retain their original names for backward compatibility):
+covering parts of Sections A–F. Source Lean theorem identifiers
+retain their original names for backward compatibility.
 
 ### Reusable Mathematical Infrastructure (`RenewalQEC.MathlibExt.*`)
 * `RenewalQEC.MathlibExt.RenewalProcess`: discrete-time stationary waiting-time laws, discrete
@@ -81,4 +94,6 @@ retain their original names for backward compatibility):
 * `RenewalQEC.FiniteSampleCertification` — Supplementary **Theorem S5** (`thm:supp_interval`,
   SI Section B.3), general finite-horizon renewal word positivity for arbitrary `WaitingTimeLaw`,
   and SI Section B.2 sharp noiseless Hoeffding budget `N ≥ 22,112`.
+* `RenewalQEC.Distance` — Supplement F.1–F.4. See the scope table in `lean/README.md`
+  for the exact finite-model assumptions of each result.
 -/

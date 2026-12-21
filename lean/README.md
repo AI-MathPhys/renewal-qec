@@ -4,7 +4,7 @@ Self-contained Lean **4.30.0** / Mathlib **`v4.30.0`** formalization accompanyin
 
 > ***Temporal fault memory and the limits of local noise calibration in quantum error correction*** — Aurélien Pélissier (2026)
 
-Every foundational non-identifiability, fixed-sample identification, noisy-readout, and spatially correlated robustness theorem in the finalized 92-page manuscript (**Main Theorems 1–2, Supplementary Lemma S1, Corollaries S1–S3, Theorems S1–S5, Propositions S1–S3, plus the joint-event risk-matrix certification inequalities of Theorem S8, the model-free reference-decoder disagreement safety bound of Proposition S4, and the expected Bayes regret identity of SI Section C.4**) together with **all analytical derivations and counterexamples** (Main Eqs. (1)–(7), SI Section A.1 split-syndrome reversal and exact rational thresholds, SI Section A.4 exact `10/71` proportional-readout plateau, SI Section A.6 exact `[[5,1,5]]` quadratic-pair invariance and order-$\Theta(p)$ linear-pair `[[3,1,3]]` counterexample, SI Section B.2 sharp `N = 22,112` Hoeffding budget and three-round renewal admissibility cone, and SI Section E.1 Spitz parity-inversion identity) is formalized and proved with **0 `sorry`**, **0 `admit`**, **0 custom axioms**, and **0 warnings** (`lake build --wfail`). Source Lean declaration identifiers retain their original names for stability across manuscript revisions, while docstrings and the ledger below match the finalized manuscript numbering. The sequential martingale and KL-cost results (Supplementary Theorems S6–S7) are additionally validated in the companion Python test suite (`../tests/`).
+The original proofs cover the main theorems and selected supplementary results on identifiability, noisy checks, calibration and logical risk. The [Supplement F extension](#supplement-f) adds growing-distance and noisy-readout arguments, with explicit hypotheses for the remaining code-specific reductions. The theorem ledger below preserves the original Lean names.
 
 ---
 
@@ -19,19 +19,44 @@ lake exe cache get
 # 2. Build the entire library with warnings treated as errors
 lake build --wfail
 
-# 3. Verify all 145 audited theorems depend strictly on Lean's standard logical axioms
-#    [propext, Classical.choice, Quot.sound] — zero sorryAx, zero custom axioms
-lake env lean Audit/RenewalQECAxiomAudit.lean
+# 3. Run the ledger and reject missing results or unexpected dependencies
+python3 scripts/check_axioms.py
 
-# 4. Scan all 16 owned Lean source files for sorry/admit/custom axiom declarations
+# 4. Scan all 27 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 ```
 
 ---
 
-## Architecture: Reusable Mathlib Infrastructure vs. Paper Theorems
+The audit covers 218 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
-General-purpose mathematical machinery not yet in Mathlib `v4.30.0` is separated into **`RenewalQEC/MathlibExt/`** (`3` files, `2,027` lines, `101` declarations), and the paper's `11` domain theorem modules under **`RenewalQEC/`** (`23,706` lines, `546` declarations) build cleanly on top of it (`15` library files, `25,817` lines total):
+## Supplement F
+
+The 11 `Distance*.lean` modules add 73 audited theorems in `RenewalQEC.Distance`. They extend the original archive. The table distinguishes the mathematical statements checked by Lean from the steps needed to apply them to a code. The hypotheses are arguments to the theorems, with no project-defined axioms.
+
+| Paper result | What Lean proves | What remains in the manuscript |
+| --- | --- | --- |
+| F.1, S9 | [Counts](RenewalQEC/DistanceCounts.lean) solves the randomized minimax problem for the two leading rows. `S9_three` gives $10/(21K-7)$ and `S9_larger` gives $4r/[(K-1)4^r+2r+2K+4]$ for $r\ge3$. `S9_decay` proves convergence to zero. `sandwich` passes matched lower and upper estimates to the low-rate limit. | Enumeration of the leading rows and uniform remainder estimates for the full odd-distance history space. The earlier distance-three proof is in [HorizonNonIdentifiability](RenewalQEC/HorizonNonIdentifiability.lean). |
+| F.2, S5 | [Decision](RenewalQEC/DistanceDecision.lean) constructs a common decoder from the same deployment record. `disjoint_checks` bounds its minimax objective by $\eta^M/s^d$ given oracle floors $s^d$ and the two product marginals. `disjoint_limit` proves decay for superlinearly many checks. `paired_floor` and `square_checks_grow` supply separate sufficient bounds. | Derivation of the product marginals from disjoint physical checks, construction of the logical history pairs and embedding of checks in a rotated patch. |
+| F.3, S10 | [Overlap](RenewalQEC/DistanceOverlap.lean) proves `overlap_root` for two finite site laws exchanged by a permutation, using a common square-root tilt. `oracle_root` derives the oracle exponent from finite shift inequalities. [Exponents](RenewalQEC/DistanceExponents.lean) proves the strict base gap iff $v\ne p/(h+p)$, the B base, the B log-ratio formula given both risk limits, and the large-distance limit of the low-rate expression. | Reduction of the ideal records to the shift inequalities and maximizer, the separate-majority Markov risk limit and the joint low-rate and distance asymptotic. |
+| F.4, S11 | [Histories](RenewalQEC/DistanceHistories.lean) proves the noisy oracle floor, hidden-pair bound, exact readout factor and row-sum oracle bound. [Transfer](RenewalQEC/DistanceTransfer.lean) proves the normalized common-decoder bound and weighted path inequalities. [Certificate](RenewalQEC/DistanceCertificate.lean) checks the four-state row bound $0.33401$ throughout $0\le q\le10^{-4}$ and a strict lower benchmark $0.33518$ using rational square-root enclosures. | Indexing the opposite-history pairs by paths and deriving the eventual oracle floors for the code. `certified_decay` takes these two bounds as premises. The weighted-vector test suffices for the example. The general spectral-radius statement remains analytic. |
+| F.4, S12 | [Moments](RenewalQEC/DistanceMoments.lean) proves the full fractional-moment bound and exact path partition function. [Tilt](RenewalQEC/DistanceTilt.lean) proves existence of a common fractional power and a positive readout interval. [Gap](RenewalQEC/DistanceGap.lean) gives the eventual positive log-ratio bound. [Boundary](RenewalQEC/DistanceBoundary.lean) specializes `lawB_noisy_gap` to the four boundary words, deriving the sampling tilt, endpoint signs and change of measure for $0<p<h$. | The code must supply the even-shift classification, finite oracle bound, and the implication from the class likelihood test to clean-record loss. The explicit very small numerical interval for S12 is outside this proof. |
+
+**How to read the statements.** The minimax objective uses an infimum over randomized rules. The leading table has an explicit optimizer. In the path proofs $n$ counts edges, so $d=n+1$. The general positive-gap conclusion means that some $\epsilon>0$ bounds $d^{-1}\log(R_{\rm M}/R^*)$ from below for every sufficiently large distance. The S11 certificate at $10^{-4}$ concerns the common decoder. It does not give a readout range for the Markov gap. The [finite-size comparisons](../REPRODUCIBILITY.md) in F.5 are computed separately.
+
+For example, after building, inspect the exact premises in a Lean file with the following commands.
+
+```lean
+import RenewalQEC
+open RenewalQEC.Distance
+#check oracle_root
+#check certified_decay
+#check lawB_noisy_gap
+```
+
+## Architecture
+
+The three reusable modules in `RenewalQEC/MathlibExt/` support the original eleven paper modules shown below. The growing-distance modules build on `BayesDecision` and are listed in the Supplement F table.
 
 ```text
 Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean      (1,156 lines)
@@ -103,11 +128,13 @@ lean/
 │   ├── SpatiallyCorrelatedCSS.lean          # Theorem S4 (correlated background + combined, [[5,1,5]], SI A.6)
 │   ├── LinearCorrelatedPairsCSS.lean        # Proposition S1 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.6)
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
+│   ├── Distance*.lean                      # Supplement F.1–F.4, 11 modules
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for all 145 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 218 audited declarations
 ├── scripts/
-│   └── check_lean_placeholders.py           # Scans all 16 files for sorry/admit/custom axioms
+│   ├── check_axioms.py                      # Checks the audit against the allowed axioms
+│   └── check_lean_placeholders.py           # Scans all 27 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

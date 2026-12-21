@@ -13,7 +13,7 @@ OWNED = [
     *sorted((ROOT / "RenewalQEC").rglob("*.lean")),
     *sorted((ROOT / "Audit").rglob("*.lean")),
 ]
-PLACEHOLDER = re.compile(r"\b(?:sorry|admit|by\?|exact\?)\b")
+PLACEHOLDER = re.compile(r"\b(?:sorry\b|admit\b|by\?|exact\?)")
 AXIOM_DECL = re.compile(
     r"(?m)^[ \t]*(?:(?:public|private|protected)\s+)?axioms?\b"
 )
@@ -67,7 +67,10 @@ def strip_comments_and_strings(text: str) -> str:
             block_depth = 1
             out.extend("  ")
             i += 2
-        elif ch in {'"', "'"}:
+        elif ch == '"' or (
+            ch == "'" and re.match(r"'(?:[^'\\\n]|\\.)'", text[i : i + 4])
+        ):
+            # A trailing prime in a Lean name such as hp' starts no literal.
             string_quote = ch
             out.append(" ")
             i += 1

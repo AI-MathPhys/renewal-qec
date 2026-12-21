@@ -39,7 +39,7 @@ to the available proof, verification script, archived result or reproduction com
 
 ### Distance and noisy readout (Supplement F, repository revision)
 
-Section F and experiment 25 postdate the original Zenodo archive. Use the checked-out source and the tracked JSON and CSV below. They do not require hardware data. The four new theorems and Proposition S5 have mathematical proofs in the [manuscript](manuscript/renewal_qec_manuscript.pdf#page=91). They are **outside** the original Lean formalization. The computational checks cover specified instances.
+Section F and experiment 25 postdate the original Zenodo archive. Use the checked-out source and the tracked JSON and CSV below. They do not require hardware data. The four new theorems and Proposition S5 have mathematical proofs in the [manuscript](manuscript/renewal_qec_manuscript.pdf#page=91). The [Lean extension](lean/README.md#supplement-f) covers the reduced minimax problem, disjoint-check selection, the product-overlap exponent, the weighted transfer test and the noisy exponent argument under explicit finite-model assumptions. The scope table separates these proofs from the remaining history and geometry reductions. The computational checks below cover specified instances.
 
 | Reference | Question | Evidence |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ The cross-law transfer test in F.4 certifies vanishing relative excess at q = 0.
 
 ### Earlier results and Lean scope
 
-The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 145 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
+The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 218 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
 
 | Finalized Paper Reference | SI Section | Summary | Python Script & Result JSON | Lean 4 Module *(original identifiers preserved)* |
 | :--- | :---: | :--- | :--- | :--- |
@@ -93,7 +93,7 @@ The following map distinguishes exact rational/FWHT arithmetic in Python (`renew
 
 To verify all Lean 4 proofs and axioms from scratch:
 ```bash
-cd lean && lake build --wfail && lake env lean Audit/RenewalQECAxiomAudit.lean && python3 scripts/check_lean_placeholders.py
+cd lean && lake build --wfail && python3 scripts/check_axioms.py && python3 scripts/check_lean_placeholders.py
 ```
 
 ---
