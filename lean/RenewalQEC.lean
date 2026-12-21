@@ -153,6 +153,7 @@ import RenewalQEC.MethodsPairPolicy
 import RenewalQEC.MethodsPairSector
 import RenewalQEC.MethodsPairGlobal
 import RenewalQEC.MethodsPairAbsolute
+import RenewalQEC.MethodsBoundaryExcess
 
 import RenewalQEC.MethodsTangent
 import RenewalQEC.MethodsProjection
@@ -324,8 +325,9 @@ retain their original names for backward compatibility.
   (`prop:supp_linear_pairs`, identifiers `prop_S4_*`) geometric trichotomy under linear-rate `O(p)`
   correlated pairs: (i) `d_eff = 3` full `O(p²)` invariance, (ii) `d_eff = 2` collapse of the
   original `O(p²)` witness, and (iii) `d_eff = 2` emergence of an order-`Θ(p)` global obstruction
-  (under common logical coset for matching pairs) with the exact `[[3,1,3]]` counterexample
-  (`1/6`, `1/3`, `2 / (3K + 1)`).
+  (under a common logical coset for matching pairs). On `[[3,1,3]]`,
+  `Methods.PairFloors.boundary_limits` gives the absolute excess coefficients
+  `1/6` for one record and `1/3` for two or all records. The relative limit is `2 / (3K + 1)`.
 * `RenewalQEC.SyndromeIdentification` — Supplementary **Propositions S2 & S3**
   (`prop:identification`, `prop:noisy_readout`, Main Eqs. (5)–(6), SI Section B.1), SI Section B.2
   exact three-round renewal admissibility cone & counterexample, and SI Section E.1 Spitz parity

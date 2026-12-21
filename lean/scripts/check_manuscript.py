@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SHA256 = {
     "distance_readout.tex": "2a77e44fd8b68a5098e9f049fbfb92a3b23e255afaf9916f4fe635269e6220a0",
-    "main.tex": "ae834c999cefb3d8a47e264863ca53501a1af87af4b93d929e4ffeeba571b746",
+    "main.tex": "2754457fc6cbca66b956444c89c37a735ec1e527aa90c83917cec3db02c697d8",
     "structure.tex": "8b53d9b145f9ec536208b35c0752a95c97db9c96e058f964c92c0a41dc58d4e7",
 }
 START = re.compile(r"\\begin\{(theorem|lemma|corollary|proposition)\}")

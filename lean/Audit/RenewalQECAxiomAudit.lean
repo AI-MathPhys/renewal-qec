@@ -1996,3 +1996,9 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Scores.suppression_ratio
 #print axioms RenewalQEC.Methods.Scores.accumulation
 #print axioms RenewalQEC.Methods.Scores.reset_identity
+
+-- Supplement A.6, minimax values restricted to the boundary records
+#print axioms RenewalQEC.Methods.PairFloors.restricted_attained
+#print axioms RenewalQEC.Methods.PairFloors.restricted_bounds
+#print axioms RenewalQEC.Methods.PairFloors.restricted_limit
+#print axioms RenewalQEC.Methods.PairFloors.boundary_limits
