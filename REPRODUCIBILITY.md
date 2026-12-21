@@ -45,6 +45,7 @@ Section F and experiment 25 postdate the original Zenodo archive. Use the checke
 | --- | --- | --- |
 | F.1, Theorem S9 | Exact low-rate minimax penalty for odd repetition distances | [Leading coefficients](experiments/check_leading_terms.py) for 21 cases |
 | F.2, Proposition S5 | Independent spatial evidence from disjoint noisy checks | Proof by pairing histories and testing the active law |
+| F.2, uniform ideal repetition bound | Both finite bounds and uniform convergence in the stated interval | [Lean proof](lean/RenewalQEC/DistanceUniform.lean) |
 | F.3, Theorem S10 | Oracle and matched Markov error exponents, joint limit | [Finite-distance verifier](experiments/check_truncation.py) and [CSV](results/truncation_risks.csv) |
 | F.4, Theorems S11–S12 | Transfer bound and positive exponent gap at weak readout noise | [Transfer matrix and moment checks](src/renewal_qec/distance_readout.py) |
 | F.5, Table S15 | Select one law or average both on the same detector record | [Experiment 25](experiments/25_distance_readout.py) and [complete population risks](results/distance_readout.json) |
@@ -70,7 +71,7 @@ The cross-law transfer test in F.4 certifies vanishing relative excess at q = 0.
 
 ### Earlier results and Lean scope
 
-The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 420 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
+The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 531 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
 
 | Finalized Paper Reference | SI Section | Summary | Python Script & Result JSON | Lean 4 Module *(original identifiers preserved)* |
 | :--- | :---: | :--- | :--- | :--- |

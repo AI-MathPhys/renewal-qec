@@ -23,10 +23,18 @@ def check(output: str) -> int:
     if not expected or len(set(expected)) != len(expected):
         raise ValueError("Empty audit or duplicate audit entry")
     for source in (ROOT / "RenewalQEC").glob("Distance*.lean"):
-        names = re.findall(r"^theorem (\S+)", source.read_text(encoding="utf-8"), re.M)
-        for name in names:
-            if f"RenewalQEC.Distance.{name}" not in expected:
-                raise ValueError(f"Missing audit entry for {source.name} / {name}")
+        # The distance proofs use nested Law and Regime namespaces. Track
+        # named scopes so a theorem in a different namespace cannot cover it.
+        scopes: list[str] = []
+        for line in source.read_text(encoding="utf-8").splitlines():
+            if match := re.fullmatch(r"namespace (\S+)", line):
+                scopes.append(match[1])
+            elif scopes and line == f"end {scopes[-1]}":
+                scopes.pop()
+            elif match := re.match(r"theorem (\S+)", line):
+                name = ".".join([*scopes, match[1]])
+                if name not in expected:
+                    raise ValueError(f"Missing audit entry for {source.name} / {name}")
     found = set()
     for line in output.splitlines():
         if not line.strip():

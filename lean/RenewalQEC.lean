@@ -66,6 +66,20 @@ import RenewalQEC.DistancePersistence
 import RenewalQEC.DistanceSlopes
 import RenewalQEC.DistancePatch
 
+import RenewalQEC.DistanceOrbit
+import RenewalQEC.DistanceSpoke
+import RenewalQEC.DistanceEdgeRows
+import RenewalQEC.DistanceFree
+import RenewalQEC.DistanceShared
+import RenewalQEC.DistanceMarked
+import RenewalQEC.DistanceMaj
+import RenewalQEC.DistancePartition
+import RenewalQEC.DistanceInterior
+import RenewalQEC.DistanceEnvelope
+import RenewalQEC.DistanceUniform
+
+import RenewalQEC.DistanceAxisBound
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 
