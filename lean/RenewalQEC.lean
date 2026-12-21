@@ -90,6 +90,9 @@ import RenewalQEC.DistanceJoint
 import RenewalQEC.DistanceCoincidence
 import RenewalQEC.DistanceOrders
 
+import RenewalQEC.SequentialHistory
+import RenewalQEC.SequentialCoverage
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

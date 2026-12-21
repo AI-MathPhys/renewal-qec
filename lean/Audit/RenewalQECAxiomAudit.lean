@@ -732,3 +732,25 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.fixed_ratio
 #print axioms RenewalQEC.Distance.low_first
 #print axioms RenewalQEC.Distance.odd_distance_first
+
+-- Supplement B, SequentialHistory
+#print axioms RenewalQEC.Sequential.Library.like_nn
+#print axioms RenewalQEC.Sequential.Library.mix_nn
+#print axioms RenewalQEC.Sequential.Library.mix_nil
+#print axioms RenewalQEC.Sequential.Library.mix_sum
+#print axioms RenewalQEC.Sequential.Library.ratio_iff
+#print axioms RenewalQEC.Sequential.Library.absent
+#print axioms RenewalQEC.Sequential.countable_budget
+
+-- Supplement B, SequentialCoverage
+#print axioms RenewalQEC.Sequential.Run.cylinder_mass
+#print axioms RenewalQEC.Sequential.Run.mem_conf
+#print axioms RenewalQEC.Sequential.Run.descendants
+#print axioms RenewalQEC.Sequential.Run.increasing
+#print axioms RenewalQEC.Sequential.Run.running_test
+#print axioms RenewalQEC.Sequential.Run.test_ratio
+#print axioms RenewalQEC.Sequential.Run.measurable_crossing
+#print axioms RenewalQEC.Sequential.Run.prefix_bound
+#print axioms RenewalQEC.Sequential.Run.anytime_bound
+#print axioms RenewalQEC.Sequential.Run.S6_coverage
+#print axioms RenewalQEC.Sequential.Run.S6_stopping

@@ -22,8 +22,11 @@ def check(output: str) -> int:
     )
     if not expected or len(set(expected)) != len(expected):
         raise ValueError("Empty audit or duplicate audit entry")
-    for source in (ROOT / "RenewalQEC").glob("Distance*.lean"):
-        # The distance proofs use nested Law and Regime namespaces. Track
+    sources = (ROOT / "RenewalQEC").glob("*.lean")
+    for source in sources:
+        if not source.stem.startswith(("Distance", "Sequential")):
+            continue
+        # These proofs use nested namespaces. Track
         # named scopes so a theorem in a different namespace cannot cover it.
         scopes: list[str] = []
         for line in source.read_text(encoding="utf-8").splitlines():
