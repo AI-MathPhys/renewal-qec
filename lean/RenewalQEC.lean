@@ -227,6 +227,14 @@ import RenewalQEC.MethodsCodeRate
 import RenewalQEC.MethodsSix
 import RenewalQEC.MethodsSplitRisk
 
+import RenewalQEC.MethodsThin
+import RenewalQEC.MethodsRootSlope
+import RenewalQEC.MethodsWitnessPoly
+import RenewalQEC.MethodsInterp
+import RenewalQEC.MethodsRootStability
+import RenewalQEC.MethodsPerturbed
+import RenewalQEC.MethodsNoisyCrossing
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

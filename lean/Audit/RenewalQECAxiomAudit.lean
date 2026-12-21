@@ -1772,3 +1772,47 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Rate.charge
 #print axioms RenewalQEC.Methods.Rate.uniform
 #print axioms RenewalQEC.Methods.Rate.split_risk
+
+-- Supplement A.4, MethodsThin
+#print axioms RenewalQEC.Methods.Readout.structure_of_thin
+#print axioms RenewalQEC.Methods.Readout.factor
+#print axioms RenewalQEC.Methods.Readout.cap
+#print axioms RenewalQEC.Methods.Readout.barrier
+#print axioms RenewalQEC.Methods.Readout.expansion
+
+-- Supplement A.4, MethodsRootSlope
+#print axioms RenewalQEC.Methods.Readout.scaled_derivative
+#print axioms RenewalQEC.Methods.Readout.simple
+#print axioms RenewalQEC.Methods.Readout.signs
+#print axioms RenewalQEC.Methods.Readout.displacement
+
+-- Supplement A.4, MethodsWitnessPoly
+#print axioms RenewalQEC.Methods.Readout.single_degree
+#print axioms RenewalQEC.Methods.Readout.single_eval
+#print axioms RenewalQEC.Methods.Readout.class_poly
+#print axioms RenewalQEC.Methods.Readout.contrast_poly
+#print axioms RenewalQEC.Methods.Readout.contrast_limit
+
+-- Supplement A.4, MethodsInterp
+#print axioms RenewalQEC.Methods.Interp.node_mem
+#print axioms RenewalQEC.Methods.Interp.nodes_inj
+#print axioms RenewalQEC.Methods.Interp.value_continuous
+#print axioms RenewalQEC.Methods.Interp.slope_continuous
+#print axioms RenewalQEC.Methods.Interp.differentiate
+#print axioms RenewalQEC.Methods.Interp.reconstruct
+#print axioms RenewalQEC.Methods.Interp.convergence
+
+-- Supplement A.4, MethodsRootStability
+#print axioms RenewalQEC.Methods.Interp.local_injectivity
+#print axioms RenewalQEC.Methods.Interp.confine
+#print axioms RenewalQEC.Methods.Interp.stable
+
+-- Supplement A.4, MethodsPerturbed
+#print axioms RenewalQEC.Methods.Interp.sign_split
+#print axioms RenewalQEC.Methods.Interp.crossing
+
+-- Supplement A.4, MethodsNoisyCrossing
+#print axioms RenewalQEC.Methods.Readout.other_classes
+#print axioms RenewalQEC.Methods.Readout.exact_crossing
+#print axioms RenewalQEC.Methods.Readout.law_mass
+#print axioms RenewalQEC.Methods.Readout.stationary_crossing
