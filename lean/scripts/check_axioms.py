@@ -16,29 +16,51 @@ RESULT = re.compile(
 )
 
 
+def declarations() -> dict[str, Path]:
+    """Index public proofs, including the original modules and MathlibExt.
+
+    Project convention: public theorem/lemma headers start on their own
+    line, possibly after attributes. The Lean run checks all resolved names.
+    """
+    from check_lean_placeholders import strip_comments_and_strings
+
+    result = {}
+    for path in sorted((ROOT / "RenewalQEC").rglob("*.lean")):
+        scopes = []
+        source = strip_comments_and_strings(path.read_text(encoding="utf-8"))
+        for line in source.splitlines():
+            line = line.strip()
+            if match := re.fullmatch(r"namespace (\S+)", line):
+                scopes.append(match[1])
+            elif scopes and line == f"end {scopes[-1]}":
+                scopes.pop()
+            elif match := re.match(
+                r"(?:@\[.*?\]\s*)*(?:(?:protected|public|nonrec)\s+)*(?:theorem|lemma)\s+(\S+)",
+                line,
+            ):
+                name = ".".join([*scopes, match[1]])
+                if name in result:
+                    raise ValueError(f"Duplicate proof {name} in {path} and {result[name]}")
+                result[name] = path.relative_to(ROOT)
+        if scopes:
+            raise ValueError(f"Unclosed namespace in {path}: {scopes}")
+    return result
+
+
 def check(output: str) -> int:
     expected = re.findall(
         r"^#print axioms (\S+)", (ROOT / AUDIT).read_text(encoding="utf-8"), re.M
     )
     if not expected or len(set(expected)) != len(expected):
         raise ValueError("Empty audit or duplicate audit entry")
-    sources = (ROOT / "RenewalQEC").glob("*.lean")
-    for source in sources:
-        if not source.stem.startswith(("Distance", "Sequential", "Methods")):
-            continue
-        # These proofs use nested namespaces. Track
-        # named scopes so a theorem in a different namespace cannot cover it.
-        scopes: list[str] = []
-        for line in source.read_text(encoding="utf-8").splitlines():
-            if match := re.fullmatch(r"namespace (\S+)", line):
-                scopes.append(match[1])
-            elif scopes and line == f"end {scopes[-1]}":
-                scopes.pop()
-            elif match := re.match(r"theorem (\S+)", line):
-                name = ".".join([*scopes, match[1]])
-                if name not in expected:
-                    raise ValueError(f"Missing audit entry for {source.name} / {name}")
+    inventory = declarations()
+    missing = inventory.keys() - set(expected)
+    if missing:
+        name = sorted(missing)[0]
+        raise ValueError(f"Missing audit entry for {inventory[name]} / {name}")
     found = set()
+    # Lean may wrap the list after a comma for long declaration names.
+    output = re.sub(r",\s*\n\s*", ", ", output)
     for line in output.splitlines():
         if not line.strip():
             continue

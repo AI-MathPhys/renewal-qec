@@ -197,6 +197,10 @@ import RenewalQEC.DistanceClassPenalty
 import RenewalQEC.DistanceClassCharge
 import RenewalQEC.DistanceClassUniform
 
+import RenewalQEC.MethodsValue
+import RenewalQEC.MethodsLibrary
+import RenewalQEC.MethodsBatch
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

@@ -60,7 +60,7 @@ The second column gives the source location or interpretation. The third lists p
 | eq:supp_renewal_cone | Admissibility | admissible_three_round_cone_iff non_admissible_counterexample wordProb_three | Three rounds. |
 | eq:supp_uncertain_risk_bound eq:supp_alpha_total | Estimated risks | Sequential.Run.S8_paired Sequential.Run.S8_marginal | Both error budgets. |
 | eq:supp_ref_disagreement | Validation | Sequential.S4_deployment | Exact upper tail inversion. |
-| eq:supp_cost_model eq:supp_acquisition | Acquisition | Methods.Acquisition.unchanged Methods.Acquisition.no_gain | Zero gain for identical supported likelihoods. Batch cost is a definition. |
+| eq:supp_cost_model eq:supp_acquisition | Acquisition | Methods.Acquisition.unchanged Methods.Acquisition.no_gain Methods.Acquisition.batch_zero Methods.Acquisition.gain_identity Methods.Acquisition.decision_value Methods.Acquisition.best_action | A finite batch has positive gain exactly when some record has no common optimal class across its possible posterior tables. Costs are supplied positive numbers. |
 | eq:supp_delta_reset | Empirical definition | - | Difference of measured gains. |
 | A.6 | Finite-rate qualification | Methods.PairFloors.advantage_deriv Methods.PairFloors.below_single Methods.PairFloors.below_both | For K = 2, q = √p, a common randomized rule beats the literal per-record and combined boundary floors for all sufficiently small positive p. |
 | A.6 | Global absolute minimax excess | Methods.PairFloors.absolute_limit Methods.PairFloors.below_global Methods.PairFloors.strict_minimax | Exact leading coefficient 1/3 for all fixed K ≥ 2. The full-table optimum approaches it strictly from below along K = 2, q = √p. |
@@ -72,6 +72,7 @@ The second column gives the source location or interpretation. The third lists p
 | B.2 | Exact zeros | Methods.Fit.interior_score Methods.Fit.residual_path Methods.Fit.sign_control Methods.Fit.Shots.sign_approx Methods.Fit.Shots.hit_limit | The probability of an exact zero immediate-return estimate tends to 1/2 for every fixed choice of a global maximizer when one exists. |
 | B.1–3 | Numerical calibration | witnessLaws_noisy_margins_exact noiseless_hoeffding_budget_22112 Sequential.NoisyBox.noisy_budget | Independent proofs of both sufficient sample sizes. |
 | C.1 | Capped renewal and stationary projection | Methods.Age.exact_mixture Methods.Age.pair_marginals Methods.Age.pair_nonneg Methods.Markov.preserves | Exact finite-word contraction and stationary block laws. |
+| C.4 | Cross-decoding matrix | Methods.Acquisition.library_identity Methods.Acquisition.library_optimum Methods.Acquisition.library_gain | Finite-library posterior optimizer and exact value criterion, relative to the best library member. |
 | C.2 | Binary minimax program | Methods.LP.optimal Methods.LP.subset_bound Methods.LP.nonadditive | Both global oracle risks positive. |
 | E.1 | Microscopic parity | spitz_parity_inversion | Three independent binary mechanisms. |
 | F.2–3 | Logarithmic expansions | Distance.Expansion.log_coefficient Distance.Expansion.log_remainder Distance.Expansion.ratio_quadratic Distance.Expansion.ratio_remainder | The p^(3/2) coefficient for the negative log affinity is −w√(3w)/2. |

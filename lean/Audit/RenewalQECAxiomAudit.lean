@@ -1,7 +1,7 @@
 import RenewalQEC
 
 /-!
-# Axiom audit for selected RenewalQEC declarations
+# Axiom audit for all public RenewalQEC theorems and lemmas
 
 Each command prints the transitive axiom dependencies of a declaration.
 The allowed set is propext, Classical.choice and Quot.sound. For the scope
@@ -1315,3 +1315,318 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.average_bound
 #print axioms RenewalQEC.Distance.Regime.average_geometric
 #print axioms RenewalQEC.Distance.average_uniform
+
+-- Supplement C,  MethodsValue
+#print axioms RenewalQEC.Methods.Acquisition.evidence_nn
+#print axioms RenewalQEC.Methods.Acquisition.posterior_valid
+#print axioms RenewalQEC.Methods.Acquisition.prior_mean
+#print axioms RenewalQEC.Methods.Acquisition.average_back
+#print axioms RenewalQEC.Methods.Acquisition.gain_identity
+#print axioms RenewalQEC.Methods.Acquisition.decision_value
+
+-- Supplement C,  MethodsLibrary
+#print axioms RenewalQEC.Methods.Acquisition.negative_max
+#print axioms RenewalQEC.Methods.Acquisition.library_identity
+#print axioms RenewalQEC.Methods.Acquisition.library_optimum
+
+-- Supplement C,  MethodsBatch
+#print axioms RenewalQEC.Methods.Acquisition.library_gain
+#print axioms RenewalQEC.Methods.Acquisition.iid_normalized
+#print axioms RenewalQEC.Methods.Acquisition.batch_zero
+#print axioms RenewalQEC.Methods.Acquisition.best_action
+
+-- Additional public results in CSSNonIdentifiability.lean
+#print axioms RenewalQEC.card_symmDiff_add_two_mul_inter
+#print axioms RenewalQEC.two_mul_card_union_eq
+#print axioms RenewalQEC.card_union_eq_symmDiff_add_inter
+#print axioms RenewalQEC.card_symmDiff_le_add
+#print axioms RenewalQEC.card_le_card_symmDiff_add
+#print axioms RenewalQEC.symmDiff_inter_distrib_right
+#print axioms RenewalQEC.symmDiff_eq_union_of_disjoint
+#print axioms RenewalQEC.symmDiff_empty_left
+#print axioms RenewalQEC.symmDiff_empty_right
+#print axioms RenewalQEC.symmDiff_self_empty
+#print axioms RenewalQEC.card_symmDiff_mod_two
+#print axioms RenewalQEC.totalSymmDiff_empty
+#print axioms RenewalQEC.totalSymmDiff_insert
+#print axioms RenewalQEC.CSSCode.inKer_iff_syndrome_zero
+#print axioms RenewalQEC.CSSCode.inKer_empty
+#print axioms RenewalQEC.CSSCode.inKer_symmDiff
+#print axioms RenewalQEC.CSSCode.syndrome_symmDiff
+#print axioms RenewalQEC.CSSCode.syndrome_eq_iff_symmDiff_inKer
+#print axioms RenewalQEC.CSSCode.totalSymmDiff_inKer
+#print axioms RenewalQEC.CSSCode.totalSymmDiff_mem_stabX
+#print axioms RenewalQEC.CSSCode.no_weight_one_ker
+#print axioms RenewalQEC.CSSCode.classOf_eq_iff
+#print axioms RenewalQEC.CSSCode.classOf_eq_zeroClass_iff
+#print axioms RenewalQEC.CSSCode.barLClass_ne_zeroClass
+#print axioms RenewalQEC.CSSCode.card_ge_dist_of_class_ne_zero
+#print axioms RenewalQEC.CSSCode.mem_stabX_of_inKer_of_card_lt
+#print axioms RenewalQEC.cssDeadTimeRet_zero
+#print axioms RenewalQEC.cssDeadTimeRet_K
+#print axioms RenewalQEC.multiWordProb_deadTime_eq_cssDeadTimeRet
+#print axioms RenewalQEC.cssWitnessMassOfLaw_deadTime
+#print axioms RenewalQEC.cssSyndromeDistOfLaw_deadTime_horizon_eq
+#print axioms RenewalQEC.wordProb_cssDeadTime_eq_zero_of_not_adm
+#print axioms RenewalQEC.multiWordProb_cssDeadTime_eq_zero_of_not_adm
+#print axioms RenewalQEC.wordProb_cssDeadTime_nonneg
+#print axioms RenewalQEC.multiWordProb_cssDeadTime_nonneg
+#print axioms RenewalQEC.witness_compatible_decomp
+#print axioms RenewalQEC.boundary_card_bounds
+#print axioms RenewalQEC.leadTraj_equiv_pairs
+#print axioms RenewalQEC.cssLimitingThreshold_mem_Ioo
+#print axioms RenewalQEC.subleadTerm_mem_Icc
+
+-- Additional public results in CSSRelativeRisk.lean
+#print axioms RenewalQEC.syndrome_totalSymmDiff
+#print axioms RenewalQEC.syndrome_terminalErr_eq_of_record_eq
+#print axioms RenewalQEC.cssRefCorr_witness
+#print axioms RenewalQEC.cssRefCorr_compat
+#print axioms RenewalQEC.cssJointMassOfLaw_deadTime
+#print axioms RenewalQEC.cssJointMass_witness
+#print axioms RenewalQEC.cssJointMass_nonneg
+#print axioms RenewalQEC.risk_cssJointMass_deterministic
+#print axioms RenewalQEC.mwDecoderFun_correct_of_low_weight
+#print axioms RenewalQEC.sum_multiWordProb_round_subset
+#print axioms RenewalQEC.cssUnionConst_pos
+
+-- Additional public results in FiniteSampleCertification.lean
+#print axioms RenewalQEC.mkCertParam_ret
+#print axioms RenewalQEC.isCompact_paramBox
+#print axioms RenewalQEC.tailSurvival_zero
+#print axioms RenewalQEC.tailSurvival_succ
+#print axioms RenewalQEC.tailSurvival_nonneg
+#print axioms RenewalQEC.sum_tailSurvival_mul_returnProb
+#print axioms RenewalQEC.sum_tailSurvival_le_mean
+#print axioms RenewalQEC.chainProdNat_nonneg
+#print axioms RenewalQEC.chainProdNat_append_cons
+#print axioms RenewalQEC.chainProdNat_map_val
+#print axioms RenewalQEC.sort_split_at_pivot
+#print axioms RenewalQEC.chainProdNat_split_at_pivot
+#print axioms RenewalQEC.chainProdNat_sort_pair
+#print axioms RenewalQEC.sum_chainProdNat_Ioo
+#print axioms RenewalQEC.sum_prefix_tailSurvival
+#print axioms RenewalQEC.sum_suffix_tailSurvival
+#print axioms RenewalQEC.sum_suffixWeight_filter
+#print axioms RenewalQEC.exactRenewalSetPMF_nonneg
+#print axioms RenewalQEC.sum_exactRenewalSetPMF_filter_nonempty
+#print axioms RenewalQEC.sum_exactRenewalSetPMF_all
+#print axioms RenewalQEC.wordProb_eq_of_sum_filter_subset
+#print axioms RenewalQEC.continuous_certParam_p
+#print axioms RenewalQEC.continuous_certParam_rVec
+#print axioms RenewalQEC.continuous_certParam_qL
+#print axioms RenewalQEC.continuous_certParam_qR
+#print axioms RenewalQEC.continuous_certParam_ret
+#print axioms RenewalQEC.continuous_forwardMoments
+#print axioms RenewalQEC.continuous_paramChainProd
+#print axioms RenewalQEC.continuous_paramSubsetProb
+#print axioms RenewalQEC.continuous_paramWordProb
+#print axioms RenewalQEC.continuous_rep3IdealMargin
+#print axioms RenewalQEC.prefixXor_telescoping
+#print axioms RenewalQEC.prefixXor_xor
+#print axioms RenewalQEC.prefixXor_eq_wordParity
+#print axioms RenewalQEC.continuous_bernoulliInteriorProb
+#print axioms RenewalQEC.continuous_rep3NoisyMargin
+#print axioms RenewalQEC.rep3NoisyMargin_allZero_factored
+
+-- Additional public results in HorizonNonIdentifiability.lean
+#print axioms RenewalQEC.deadTimeRet_zero
+#print axioms RenewalQEC.deadTimeRet_K
+#print axioms RenewalQEC.wordProb_deadTime_eq_zero_of_not_adm
+#print axioms RenewalQEC.multiWordProb_eq_zero_of_not_adm
+#print axioms RenewalQEC.wordProb_deadTime_nonneg
+#print axioms RenewalQEC.wordProb_deadTime_le_one
+#print axioms RenewalQEC.wordProb_deadTime_le_p_of_nonempty
+#print axioms RenewalQEC.multiWordProb_le_pow_activeQubits
+#print axioms RenewalQEC.unitSyn_ne_zero
+#print axioms RenewalQEC.unitSyn_injective
+#print axioms RenewalQEC.singleRecord_injective
+#print axioms RenewalQEC.splitRecord_injective
+#print axioms RenewalQEC.card_singleBoundaryRecords
+#print axioms RenewalQEC.card_singleInteriorRecords
+#print axioms RenewalQEC.card_boundarySplitRecords
+#print axioms RenewalQEC.wordParity_xor
+#print axioms RenewalQEC.rep3Syndrome_xor_const
+#print axioms RenewalQEC.rep3Syndrome_eq_iff_xor_const
+#print axioms RenewalQEC.rep3Syndrome_eq_unitSyn_of_unique_true
+#print axioms RenewalQEC.rep3Syndrome_eq_unitSyn_of_unique_false
+#print axioms RenewalQEC.sum_active3_le
+#print axioms RenewalQEC.tailBoundConst_nonneg
+#print axioms RenewalQEC.rep3JointMass_decomp
+#print axioms RenewalQEC.singleTraj_syndrome_and_class
+#print axioms RenewalQEC.singleRecord_unique_le2
+#print axioms RenewalQEC.thirdQubit_spec
+#print axioms RenewalQEC.rep3JointMass_deadTime_eq
+
+-- Additional public results in LinearCorrelatedPairsCSS.lean
+#print axioms RenewalQEC.linearPairsStepProb_nonneg
+#print axioms RenewalQEC.sum_linearPairsStepProb_eq_one
+
+-- Additional public results in BayesDecision.lean
+#print axioms RenewalQEC.le_maxClassMass
+#print axioms RenewalQEC.exists_eq_maxClassMass
+#print axioms RenewalQEC.recordExcessRisk_nonneg
+#print axioms RenewalQEC.bayesRisk_nonneg
+#print axioms RenewalQEC.bayesRisk_pos_of_two_pos_classes
+#print axioms RenewalQEC.sum_recordExcessRisk_subset_le
+#print axioms RenewalQEC.maxClassMass_bool
+#print axioms RenewalQEC.bayesRisk_bool
+#print axioms RenewalQEC.isCompact_decoderSimplex
+#print axioms RenewalQEC.continuous_risk_table
+
+-- Additional public results in FiniteHoeffding.lean
+#print axioms RenewalQEC.hasSubgaussianMGF_centered_of_mem_Icc_neg_one_one
+#print axioms RenewalQEC.hoeffdingRadius_nonneg
+#print axioms RenewalQEC.two_mul_exp_hoeffdingRadius
+
+-- Additional public results in RenewalProcess.lean
+#print axioms RenewalQEC.WaitingTimeLaw.pmf_le_mul_pmf
+#print axioms RenewalQEC.WaitingTimeLaw.one_le_mean
+#print axioms RenewalQEC.WaitingTimeLaw.mean_pos
+#print axioms RenewalQEC.WaitingTimeLaw.rate_pos
+#print axioms RenewalQEC.WaitingTimeLaw.rate_le_one
+#print axioms RenewalQEC.WaitingTimeLaw.sum_pmf_le_one
+#print axioms RenewalQEC.returnProb_zero
+#print axioms RenewalQEC.returnProb_one
+#print axioms RenewalQEC.returnProb_two
+#print axioms RenewalQEC.pmf_two_eq_returnProb_sub_sq
+#print axioms RenewalQEC.returnProb_nonneg
+#print axioms RenewalQEC.returnProb_le_one
+#print axioms RenewalQEC.returnProb_deadTime
+#print axioms RenewalQEC.twoPointPMF_nonneg
+#print axioms RenewalQEC.twoPointPMF_eq_zero_of_lt
+#print axioms RenewalQEC.twoPointPMF_eq_zero_of_gt
+#print axioms RenewalQEC.twoPointPMF_summable
+#print axioms RenewalQEC.twoPointPMF_tsum
+#print axioms RenewalQEC.twoPointPMF_mean_summable
+#print axioms RenewalQEC.twoPointPMF_tsum_mean
+#print axioms RenewalQEC.deadTimeWaitingLaw_mean
+#print axioms RenewalQEC.deadTimeWaitingLaw_rate
+#print axioms RenewalQEC.deadTimeWaitingLaw_returnProb
+#print axioms RenewalQEC.wordSupport_subsetWord
+#print axioms RenewalQEC.subsetWord_wordSupport
+#print axioms RenewalQEC.sum_neg_one_pow_card_powerset
+#print axioms RenewalQEC.subsetProb_empty
+#print axioms RenewalQEC.subsetProb_singleton
+#print axioms RenewalQEC.sort_pair_of_lt
+#print axioms RenewalQEC.subsetProb_pair
+#print axioms RenewalQEC.sum_wordProb
+#print axioms RenewalQEC.sum_multiWordProb
+#print axioms RenewalQEC.sum_wordProb_at_round
+#print axioms RenewalQEC.sum_wordProb_at_pair
+#print axioms RenewalQEC.chainProd_congr
+#print axioms RenewalQEC.pairwise_lt_sort
+#print axioms RenewalQEC.wordProb_congr_lags
+#print axioms RenewalQEC.chainProd_eq_zero_of_head_gap
+#print axioms RenewalQEC.subsetProb_deadTime_horizon_eq_zero
+#print axioms RenewalQEC.subsetProb_deadTime_succ_eq_zero
+#print axioms RenewalQEC.sort_triple_fin3
+#print axioms RenewalQEC.subsetProb_triple_fin3
+
+-- Additional public results in NoisySyndromeCSS.lean
+#print axioms RenewalQEC.cumErr_last
+#print axioms RenewalQEC.cumSyndromeRecord_last
+#print axioms RenewalQEC.flipCount_le
+#print axioms RenewalQEC.flipCount_eq_zero_iff
+#print axioms RenewalQEC.flipCount_pos_iff
+#print axioms RenewalQEC.interFlipCount_le
+#print axioms RenewalQEC.interFlipCount_eq_zero_iff
+#print axioms RenewalQEC.noisyReadoutProb_nonneg
+#print axioms RenewalQEC.noisyReadoutProb_le_one
+#print axioms RenewalQEC.bernoulli_vec_sum_one
+#print axioms RenewalQEC.sum_noisyReadoutProb_eq_one
+#print axioms RenewalQEC.symmDiff_cancel_right_both
+#print axioms RenewalQEC.symmDiff_four
+#print axioms RenewalQEC.WitnessPartition_disj_12_R
+#print axioms RenewalQEC.WitnessPartition_symmDiff_12_R
+#print axioms RenewalQEC.noisyRefCorr_syndrome_compat
+#print axioms RenewalQEC.noisyJointMass_nonneg
+#print axioms RenewalQEC.noisyWitnessRecord_last
+#print axioms RenewalQEC.noisyRefCorr_witness
+#print axioms RenewalQEC.cumSyndromeRecord_eq_noisyWitness_iff
+#print axioms RenewalQEC.R_mem_weightMSupports
+#print axioms RenewalQEC.weightMSupports_nonempty
+#print axioms RenewalQEC.card_ge_halfDist_of_syndrome_R
+#print axioms RenewalQEC.weightMSubsets_nonempty
+#print axioms RenewalQEC.muMin_le_flipCount
+#print axioms RenewalQEC.exists_attaining_muMin
+#print axioms RenewalQEC.card_terminalErr_le_trajWeight
+#print axioms RenewalQEC.weightM_traj_structure
+#print axioms RenewalQEC.bdCount_le_halfDist
+#print axioms RenewalQEC.Q_ro_zero_eq_card
+#print axioms RenewalQEC.kappaCrit_pos
+#print axioms RenewalQEC.Q_ro_nonneg
+#print axioms RenewalQEC.Q_ro_ge_Q_ro_zero_mul
+#print axioms RenewalQEC.noisyLimitingMargin_eq_mul_scaled
+#print axioms RenewalQEC.noisyScaledMargin_strictMono
+#print axioms RenewalQEC.multiWordProb_cssDeadTime_le_pow
+#print axioms RenewalQEC.termMWDecoderFun_correct_of_low_weight
+#print axioms RenewalQEC.sum_wordProb_nonempty_le
+#print axioms RenewalQEC.sum_multiWordProb_all_active_le
+
+-- Additional public results in SpatiallyCorrelatedCSS.lean
+#print axioms RenewalQEC.roundSupp_totalTraj
+#print axioms RenewalQEC.card_terminalErr_totalTraj_le
+#print axioms RenewalQEC.sum_bgSeqProb_eq_one
+#print axioms RenewalQEC.combinedJointMass_nonneg
+#print axioms RenewalQEC.sum_bgStepProb_eq_one
+#print axioms RenewalQEC.bgStepProb_nonneg
+#print axioms RenewalQEC.bgSeqProb_exact
+#print axioms RenewalQEC.totalTraj_involutive
+#print axioms RenewalQEC.bgSeqProb_le_pow
+
+-- Additional public results in SyndromeIdentification.lean
+#print axioms RenewalQEC.paritySign_xor
+#print axioms RenewalQEC.paritySign_sq
+#print axioms RenewalQEC.paritySign_eq_linear
+#print axioms RenewalQEC.paritySign_mul_eq_linear
+#print axioms RenewalQEC.sum_wordProb_paritySign
+#print axioms RenewalQEC.sum_wordProb_paritySign_pair
+#print axioms RenewalQEC.sum_fin3_prod
+#print axioms RenewalQEC.idealSingleCheckMoment_eq
+#print axioms RenewalQEC.idealCrossCheckMoment_eq_zero
+#print axioms RenewalQEC.idealCrossCheckMoment_eq_pos
+#print axioms RenewalQEC.sum_bernoulliWordProb_factor
+#print axioms RenewalQEC.sum_bernoulliWordProb
+#print axioms RenewalQEC.sum_bernoulliWordProb_adj_xor
+#print axioms RenewalQEC.noisyMomentL_eq
+#print axioms RenewalQEC.noisyMomentR_eq
+#print axioms RenewalQEC.noisyCrossMoment_factor
+#print axioms RenewalQEC.spitzMeanA_eq
+#print axioms RenewalQEC.spitzMeanB_eq
+#print axioms RenewalQEC.spitzCov_eq
+
+-- Additional public results in TerminalReadoutCSS.lean
+#print axioms RenewalQEC.termReadoutProb_nonneg
+#print axioms RenewalQEC.termReadoutProb_le_pow
+#print axioms RenewalQEC.sum_termReadoutProb_eq_one
+#print axioms RenewalQEC.effCumSyndromeRecord_last
+#print axioms RenewalQEC.effCumSyndromeRecord_interFlipCount
+#print axioms RenewalQEC.noisyTermJointMass_nonneg
+#print axioms RenewalQEC.termWitnessRecord_last
+#print axioms RenewalQEC.noisyRefCorr_termWitness
+#print axioms RenewalQEC.term_weightM_interFlipCount_ge
+#print axioms RenewalQEC.cumErr_zero_eq
+#print axioms RenewalQEC.cumErr_succ_eq
+
+-- Additional public results in ThreeRoundWitness.lean
+#print axioms RenewalQEC.rep3Syndrome_refCorrection
+#print axioms RenewalQEC.rep3Syndrome_eq_zero_iff
+#print axioms RenewalQEC.rep3JointMass_nonneg
+#print axioms RenewalQEC.rep3JointMass_allZero
+#print axioms RenewalQEC.wordParity_fin3
+#print axioms RenewalQEC.witnessLawA_params
+#print axioms RenewalQEC.witnessLawB_params
+
+-- Additional public results in TwoRoundSwitching.lean
+#print axioms RenewalQEC.iidGeomLaw_mean
+#print axioms RenewalQEC.twoRoundWaitingLaw_rate
+#print axioms RenewalQEC.twoRoundWaitingLaw_returnProb_one
+#print axioms RenewalQEC.repSyndrome_eq_iff
+#print axioms RenewalQEC.wordProb_two_abc
+#print axioms RenewalQEC.switchWI_strictMono
+#print axioms RenewalQEC.switchWX_strictAnti
+#print axioms RenewalQEC.switchThreshold_spec
+#print axioms RenewalQEC.one_sub_mul_le_one_sub_pow
+#print axioms RenewalQEC.splitBurstThreshold_spec
+#print axioms RenewalQEC.split_syndrome_limiting_thresholds_general
