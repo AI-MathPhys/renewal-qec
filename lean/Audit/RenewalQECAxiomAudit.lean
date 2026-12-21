@@ -962,3 +962,31 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Numerical.H_pos
 #print axioms RenewalQEC.Distance.Numerical.affinity_bound
 #print axioms RenewalQEC.Distance.Numerical.S12_explicit
+
+-- Supplement B, SequentialBox
+#print axioms RenewalQEC.Sequential.NoisyBox.ratio_box
+#print axioms RenewalQEC.Sequential.NoisyBox.rates
+#print axioms RenewalQEC.Sequential.NoisyBox.enclose
+
+-- Supplement B, SequentialWordBox
+#print axioms RenewalQEC.Sequential.NoisyBox.word_box
+
+-- Supplement B, SequentialSideBox
+#print axioms RenewalQEC.Sequential.NoisyBox.digits
+#print axioms RenewalQEC.Sequential.NoisyBox.scale
+#print axioms RenewalQEC.Sequential.NoisyBox.read_box
+#print axioms RenewalQEC.Sequential.NoisyBox.side_box
+#print axioms RenewalQEC.Sequential.NoisyBox.term_box
+
+-- Supplement B, SequentialBoxSigns
+#print axioms RenewalQEC.Sequential.NoisyBox.verify
+#print axioms RenewalQEC.Sequential.NoisyBox.mass_quotient
+#print axioms RenewalQEC.Sequential.NoisyBox.margin_sum
+#print axioms RenewalQEC.Sequential.NoisyBox.signs
+
+-- Supplement B, SequentialNoisyBudget
+#print axioms RenewalQEC.Sequential.NoisyBox.radius
+#print axioms RenewalQEC.Sequential.NoisyBox.params
+#print axioms RenewalQEC.Sequential.NoisyBox.true_moments
+#print axioms RenewalQEC.Sequential.NoisyBox.certify
+#print axioms RenewalQEC.Sequential.NoisyBox.noisy_budget

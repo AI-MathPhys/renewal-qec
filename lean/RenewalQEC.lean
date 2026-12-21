@@ -129,6 +129,12 @@ import RenewalQEC.DistanceNumericalRate
 import RenewalQEC.DistanceNumericalShifts
 import RenewalQEC.DistanceNumericalGap
 
+import RenewalQEC.SequentialBox
+import RenewalQEC.SequentialWordBox
+import RenewalQEC.SequentialSideBox
+import RenewalQEC.SequentialBoxSigns
+import RenewalQEC.SequentialNoisyBudget
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

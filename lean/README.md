@@ -22,13 +22,13 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 111 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 116 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 ```
 
 ---
 
-The audit covers 741 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 759 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
@@ -110,12 +110,16 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 | **Theorem S4** (`thm:supp_spatial_corr`, SI A.6) & **`[[5,1,5]]` Invariance** | Common spatially correlated multi-qubit background faults combined with noisy readout: $K$-round indistinguishability, exact dead-time exclusivity bound, invariance under weak correlations and all $d_X = 3$ codes, general combined leading-order limits and relative minimax survival, $d_X = 5$ arbitrarily large pair-rate survival ($\kappa = 0, \lambda_R > 0$), and exact `[[5,1,5]]` quadratic-pair invariance $v_* = 1/2$ | [`SpatiallyCorrelatedCSS.lean`](RenewalQEC/SpatiallyCorrelatedCSS.lean) | `combined_k_round_indistinguishability`, `deadtime_exclusivity_ineq`, `theorem_S8_weak_or_d3_invariance`, `theorem_S8_d5_lambdaR_survival`, `combined_bayesRisk_le_union`, `combined_witness_leading_limit`, `theorem_S8_combined_relative_minimax`, `rep5_quadratic_exact_invariance` | Proved |
 | **Proposition S1** (`prop:supp_linear_pairs`, SI A.6) | Geometric trichotomy under linear-rate $O(p)$ correlated pairs: (i) $d_{\mathrm{eff}} = 3$ full $O(p^2)$ invariance; (ii) $d_{\mathrm{eff}} = 2$ collapse of the original $O(p^2)$ witness as $(p,q)\to(0^+,0^+)$; (iii) $d_{\mathrm{eff}} = 2$ emergence of an order-$\Theta(p)$ global obstruction under the common pair-coset assumption whenever $M_{\mathrm{single}}(1 - v_{\mathrm{B}}) < C_{\mathrm{pair}} < M_{\mathrm{single}}$, with the full `[[3,1,3]]` limit $2/(3K+1)$ | [`LinearCorrelatedPairsCSS.lean`](RenewalQEC/LinearCorrelatedPairsCSS.lean) | `prop_S4_pair_syndrome_ne_single`, `prop_S4_d_eff3_bayesRisk_le`, `prop_S4_distance_preserving_pairs`, `prop_S4_distance_reducing_witness_collapse`, `prop_S4_distance_reducing_order_p_counterexample`, `rep3_linear_pair_counterexample_exact`, [LinearPair.pair_limit](RenewalQEC/DistancePairLimit.lean) | Proved |
 | **Propositions S2 & S3** (`prop:identification`, `prop:noisy_readout`, SI B.1), **SI B.2**, & **SI E.1** | Exact overlapping-check parity moment inversion & Bayes-risk uniqueness (noiseless & noisy with exact readout-error cancellation), exact lag-2 moments for Laws A & B ($5/81$, $23/243$, $\Delta = 8/243$), exact three-round waiting-time extendibility cone + non-admissible counterexample $(0.1, 0, 1)$, and microscopic 3-Bernoulli XOR Spitz parity-inversion identity | [`SyndromeIdentification.lean`](RenewalQEC/SyndromeIdentification.lean) | `prop_identification`, `prop_identification_unique`, `witnessLaws_lag2_moments`, `prop_noisy_readout_cancellation`, `prop_noisy_readout_unique`, `admissible_three_round_iff`, `admissible_three_round_cone_iff`, `non_admissible_counterexample`, `spitz_parity_inversion` | Proved |
-| **Theorem S5** (`thm:supp_interval`, SI B.3) & **SI B.2 Budget** | Compact moment-and-nonnegativity feasible set $\mathcal C$, exact attainment of $[L_y, H_y]$, simultaneous $1 - \alpha$ measurable certified decision-interval event for arbitrary continuous margins and `WaitingTimeLaw`s, ideal-boundary noisy readout model with terminal-parity observability (`rep3NoisySyndrome_terminal_parity`) and exact Table S2 margins (`-494141/29160000`, `+8124157/787320000`), general finite-horizon word positivity for every `WaitingTimeLaw`, and sharp integer Hoeffding threshold $N \ge 22{,}112$ at 5% error | [`FiniteSampleCertification.lean`](RenewalQEC/FiniteSampleCertification.lean) | `forwardMoments_eq_noisyMoments`, `wordProb_eq_exactRenewalSetPMF`, `wordProb_nonneg_of_waitingTimeLaw`, `mkCertParam_of_waitingTimeLaw_valid`, `isCompact_feasibleSet`, `certBounds_attained`, `finite_sample_certified_decision_interval`, `finite_sample_certified_waitingTimeLaw`, `rep3NoisySyndrome_terminal_parity`, `witnessLaws_noisy_margins_exact`, `hoeffding_threshold_22112`, `noiseless_hoeffding_budget_22112` | Proved |
+| **Theorem S5** (`thm:supp_interval`, SI B.3) & **SI B.2 Budget** | Compact moment-and-nonnegativity feasible set $\mathcal C$, exact attainment of $[L_y, H_y]$, simultaneous $1 - \alpha$ measurable certified decision-interval event for arbitrary continuous margins and `WaitingTimeLaw`s, ideal-boundary noisy readout model with terminal-parity observability (`rep3NoisySyndrome_terminal_parity`) and exact Table S2 margins (`-494141/29160000`, `+8124157/787320000`), general finite-horizon word positivity for every `WaitingTimeLaw`, and sharp integer Hoeffding threshold $N \ge 22{,}112$ at 5% error | [`FiniteSampleCertification.lean`](RenewalQEC/FiniteSampleCertification.lean) | `forwardMoments_eq_noisyMoments`, `wordProb_eq_exactRenewalSetPMF`, `wordProb_nonneg_of_waitingTimeLaw`, `mkCertParam_of_waitingTimeLaw_valid`, `isCompact_feasibleSet`, `certBounds_attained`, `finite_sample_certified_decision_interval`, `finite_sample_certified_waitingTimeLaw`, `rep3NoisySyndrome_terminal_parity`, `witnessLaws_noisy_margins_exact`, `hoeffding_threshold_22112`, `noiseless_hoeffding_budget_22112`, `NoisyBox.noisy_budget` | Proved |
 | **Theorem S6** (`thm:supp_sequential_cert`, SI B.3) | Time-uniform coverage and the joint probability of certification with excessive risk for adaptive observations. The hypothesis gives the conditional observation probabilities on past-history cylinders. | [History](RenewalQEC/SequentialHistory.lean), [coverage and stopping](RenewalQEC/SequentialCoverage.lean) | `Run.test_ratio`, `Run.S6_coverage`, `Run.S6_stopping` | Proved for countable observations |
 | **Theorem S7** (`thm:supp_cost_lb`, SI B.4) | Adaptive information and acquisition-cost bounds under disjoint sets of acceptable randomized rules, including the zero-information impossibility. | [Information](RenewalQEC/SequentialInformation.lean), [policy recursion](RenewalQEC/SequentialPolicy.lean), [binary testing](RenewalQEC/SequentialTesting.lean), [randomization](RenewalQEC/SequentialStopping.lean), [cost](RenewalQEC/SequentialCost.lean), [application](RenewalQEC/SequentialCalibration.lean) | `Sequential.S7`, `impossible_zero` | Proved for discrete observation kernels |
 | **Theorem S8** (`thm:supp_uncertain_risk`, SI B.5), **Proposition S4** (`prop:supp_ref_guard`, SI B.6), **Main Eq. (7)**, & **SI C.4** | Anytime paired and marginal cross-decoding certificates with exact binomial limits; model-free reference-decoder disagreement safety bound $R(\delta_1)-R(\delta_0)\le\Pr(\delta_1(Y)\ne\delta_0(Y))$; nonnegative & strict-positivity characterization of truncation regret; exact expected Bayes regret Jensen-gap identity | [`MathlibExt/BayesDecision.lean`](RenewalQEC/MathlibExt/BayesDecision.lean) | `theorem_S8_uncertain_risk_paired_event`, `theorem_S8_uncertain_risk_marginal_event`, `prop_S4_reference_disagreement_bound`, `Run.paired_counts`, `Run.marginal_counts`, `S4_deployment`, `truncation_regret_nonneg`, `truncation_regret_pos_iff`, `expected_bayes_regret_identity_nonneg` | Proved |
 
 ---
+
+### Noisy three-round calibration budget
+
+[The sample-size theorem](RenewalQEC/SequentialNoisyBudget.lean) proves that for either witness law, at $q_L=0.05$ and $q_R=0.10$, every $N \ge 66{,}228{,}968$ yields a probability of at least $19/20$ that the feasible set includes the truth and the interval for the all-zero record certifies the correct decision. It assumes bounded independent shots for each of the five moments with the stated expectations. It uses two Hoeffding radii, one for the sample and one for a candidate, and proves [parameter bounds](RenewalQEC/SequentialBox.lean) by squared inequalities. [Eight word bounds](RenewalQEC/SequentialWordBox.lean) and [both readout channels](RenewalQEC/SequentialSideBox.lean) give outward rational intervals and [kernel-checked signs](RenewalQEC/SequentialBoxSigns.lean). This independent enclosure proves sufficiency without a minimality claim or assumptions about Python rounding.
 
 ### Risk matrices and independent validation
 
@@ -158,14 +162,14 @@ lean/
 │   ├── LinearCorrelatedPairsCSS.lean        # Proposition S1 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.6)
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
 │   ├── Methods*.lean                       # C.1–2, hidden states, projection and minimax
-│   ├── Sequential*.lean                    # S6–S8, Proposition S4, calibration and validation
+│   ├── Sequential*.lean                    # S5–S8, Proposition S4, calibration and validation
 │   ├── Distance*.lean                      # 67 Supplement F modules and 11 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 741 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 759 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
-│   └── check_lean_placeholders.py           # Scans all 111 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 116 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0
