@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 172 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 177 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,11 +31,11 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 1284 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 1310 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
-The 72 Supplement F modules contain 478 audited declarations in `RenewalQEC.Distance`. Supplement A reuses this framework in ten plateau, collision and policy modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
+Supplement F has 478 audited declarations in 72 `RenewalQEC.Distance` modules and 26 in five `RenewalQEC.Methods.AuditF` modules. Supplement A reuses this framework in ten plateau, collision and policy modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
 
 ### Model and conventions
 
@@ -56,6 +56,8 @@ The 72 Supplement F modules contain 478 audited declarations in `RenewalQEC.Dist
 | F.3, order of limits | `fixed_ratio` gives the exact small-rate coefficient for every $m \ge 1$, including the exceptional $d=3$ denominator. `low_first` proves the iterated limit $(K+1)/(K-1)$ and `odd_distance_first` proves divergence in reverse order. | [Coincident supports](RenewalQEC/DistanceCoincidence.lean), [iterated limits](RenewalQEC/DistanceOrders.lean) |
 | F.4, S11 | Two limsup bounds use the complex spectral radius of the transfer matrix. A strict cross-law gap implies convergence of the common excess. At $K=2,p=0.03$, `four_state_convergence` proves this for every $0\le q\le10^{-4}$. | [Path sum](RenewalQEC/DistancePairing.lean), [oracle floor](RenewalQEC/DistanceChainFloor.lean), [Gelfand formula](RenewalQEC/DistanceSpectral.lean), [rational certificate](RenewalQEC/DistanceCertificate.lean), [four states](RenewalQEC/DistanceFourState.lean) |
 | F.4, S12 | For B and the matched Markov prior, there exists a positive readout interval on which the normalized log risk ratio has an eventual positive lower bound. The readout channel is the same for both decoders. | [Clean competitors](RenewalQEC/DistanceDecoder.lean), [boundary sampling](RenewalQEC/DistanceBoundary.lean), [moment test](RenewalQEC/DistanceTilt.lean), [shift classification and gap](RenewalQEC/DistanceMarkov.lean) |
+| F.5, counting records | At odd distance, labelled boundary histories with one count vector give distinct clean records. Two count vectors share records exactly when related by an endpoint shift. The record count for an orbit is the multinomial coefficient. | [Assignments](RenewalQEC/MethodsHistogram.lean), [boundary records](RenewalQEC/MethodsRecordCounts.lean) |
+| F.5, sorting disagreements | For two binary tables with positive oracle risks, trading normalized margins in decreasing benefit-to-cost order is minimax among randomized rules. At most one crossing entry needs randomization. Proportional gap pairs may be pooled. | [Crossing formula](RenewalQEC/MethodsCrossing.lean), [all decoders](RenewalQEC/MethodsTradeoff.lean), [grouping](RenewalQEC/MethodsGrouped.lean) |
 | F.5, computational identities | Walsh inversion with categorical mechanisms, the logical-zero tie convention, the selector, optimality of the equal mixture for average absolute risk, and the common-denominator risk formulas. | [Walsh transform](RenewalQEC/DistanceWalsh.lean), [policies](RenewalQEC/DistancePolicies.lean), [separate numerical reproduction](../REPRODUCIBILITY.md) |
 
 The S9 proof evaluates the Bayes risk of each nonnegative mixture using the full syndrome record. Three choices of weights give a lower bound for every decoder and a randomized rule with the same limiting risk. [DistancePatterns](RenewalQEC/DistancePatterns.lean) proves the large-distance equivalent of the penalty. [DistancePersistence](RenewalQEC/DistancePersistence.lean) proves that positive-mass records with opposite decisions persist and that taking distance large at fixed rate makes the Markov-to-oracle risk ratio diverge under B.
@@ -181,11 +183,11 @@ lean/
 │   ├── Distance*.lean                      # 72 Supplement F modules and 15 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 1284 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 1310 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 172 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 177 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

@@ -84,6 +84,8 @@ The second column gives the source location or interpretation. The third lists p
 | F.4 | Explicit noisy test | Distance.Numerical.sampling_base Distance.Numerical.moment Distance.Numerical.moment_test Distance.Numerical.exponent_test | Exact real inequalities. |
 | A.7/F.5 | Mixture versus minimax | Distance.Plateau.average_limit Distance.Plateau.average_strict | For every fixed c ≥ 1, equal-prior worst-case relative excess tends to 5/18 and minimax excess to 10/71. |
 | C.2/F.5 | Detector signatures | Distance.categorical_factor Distance.exact_transform Distance.average_optimal Distance.risk_from_numerators Distance.selector_excess | Algebra for supplied categorical probabilities and binary signatures. |
+| F.5 | Labelled record count | Methods.AuditF.histogram_count Methods.AuditF.same_record Methods.AuditF.free Methods.AuditF.record_count Methods.AuditF.orbit_records Methods.AuditF.overlap_iff | The exact clean observation on boundary histories of odd length. Each distinct count orbit gives a disjoint set of records. |
+| F.5 | Fractional tradeoff | Methods.AuditF.sorted_plan Methods.AuditF.crossing_value Methods.AuditF.best Methods.AuditF.realized Methods.AuditF.lower Methods.AuditF.sorted_optimal Methods.AuditF.sorted_exists Methods.AuditF.no_conflict Methods.AuditF.compress Methods.AuditF.grouped_optimal | Positive oracle risks, strict disagreements and arbitrary tied priorities. Grouped version assumes proportional margins. |
 
 ## Scope and open checks
 

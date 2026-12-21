@@ -1655,3 +1655,39 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 -- Supplement C,  MethodsDelayedValue
 #print axioms RenewalQEC.Methods.Acquisition.example_valid
 #print axioms RenewalQEC.Methods.Acquisition.two_shots
+
+-- Supplement F.5, MethodsHistogram
+#print axioms RenewalQEC.Methods.AuditF.fiber_size
+#print axioms RenewalQEC.Methods.AuditF.slot_bijective
+#print axioms RenewalQEC.Methods.AuditF.histogram_count
+
+-- Supplement F.5, MethodsRecordCounts
+#print axioms RenewalQEC.Methods.AuditF.flip_hist
+#print axioms RenewalQEC.Methods.AuditF.free
+#print axioms RenewalQEC.Methods.AuditF.same_record
+#print axioms RenewalQEC.Methods.AuditF.orbit_records
+#print axioms RenewalQEC.Methods.AuditF.record_count
+#print axioms RenewalQEC.Methods.AuditF.overlap_iff
+
+-- Supplement F.5, MethodsCrossing
+#print axioms RenewalQEC.Methods.AuditF.crossing_value
+#print axioms RenewalQEC.Methods.AuditF.sorted_plan
+#print axioms RenewalQEC.Methods.AuditF.best
+
+-- Supplement F.5, MethodsTradeoff
+#print axioms RenewalQEC.Methods.AuditF.gap_pos
+#print axioms RenewalQEC.Methods.AuditF.valid
+#print axioms RenewalQEC.Methods.AuditF.outside
+#print axioms RenewalQEC.Methods.AuditF.inside
+#print axioms RenewalQEC.Methods.AuditF.realized
+#print axioms RenewalQEC.Methods.AuditF.lower
+#print axioms RenewalQEC.Methods.AuditF.sorted_optimal
+#print axioms RenewalQEC.Methods.AuditF.sorted_exists
+#print axioms RenewalQEC.Methods.AuditF.no_conflict
+
+-- Supplement F.5, MethodsGrouped
+#print axioms RenewalQEC.Methods.AuditF.bucket_pos
+#print axioms RenewalQEC.Methods.AuditF.mean_bounds
+#print axioms RenewalQEC.Methods.AuditF.compress
+#print axioms RenewalQEC.Methods.AuditF.mean_const
+#print axioms RenewalQEC.Methods.AuditF.grouped_optimal
