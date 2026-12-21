@@ -23,7 +23,7 @@ Run `python scripts/check_manuscript.py` here to check the index against the axi
 | prop:noisy_readout | Proposition S3 | prop_noisy_readout_cancellation prop_noisy_readout_unique forwardMoments_eq_noisyMoments | Identifiable regime with independent classical readout. |
 | thm:supp_interval | Theorem S5 | isCompact_feasibleSet certBounds_attained finite_sample_certified_decision_interval finite_sample_certified_waitingTimeLaw finite_sample_certified_noisy_margin | True parameters and all decision margins on one coverage event. |
 | thm:supp_sequential_cert | Theorem S6 | Sequential.Run.test_ratio Sequential.Run.S6_coverage Sequential.Run.S6_stopping | Countable observation alphabet and a finite candidate family. |
-| thm:supp_cost_lb | Theorem S7 | Sequential.S7 Sequential.impossible_zero | Discrete kernels, positive error allowance, common policy and private random tape. |
+| thm:supp_cost_lb | Theorem S7 | Sequential.S7 Sequential.impossible_zero Sequential.Tape.no_false_positive Sequential.S7_zero | Discrete kernels, common policy and private random tape. Zero error and abstention below one are impossible at finite expected counts. |
 | thm:supp_uncertain_risk | Theorem S8 | Sequential.Run.S8_paired Sequential.Run.S8_marginal Sequential.Run.paired_counts Sequential.Run.marginal_counts | Joint-event results and separately preselected binomial constructions. |
 | prop:supp_ref_guard | Proposition S4 | prop_S4_reference_disagreement_bound Sequential.Counts.iid Sequential.S4_deployment | Frozen decoders with independent validation shots. |
 | thm:distance_count | Theorem S9 | Distance.waiting_source Distance.S9 Distance.penalty_equivalent Distance.enduring_disagreement | Odd distances, including distance three, and the large-distance equivalent. |
@@ -78,6 +78,7 @@ The second column gives the source location or interpretation. The third lists p
 | F.2 | Uniform repetition estimate | Distance.uniform_bound Distance.uniform_convergence Distance.joint_penalty | Same inequalities via a constructive alternative decoder. |
 | F.3 | Joint and iterated limits | Distance.joint_equivalent Distance.joint_crossover Distance.fixed_ratio Distance.low_first Distance.odd_distance_first | Positive rates tending to zero at arbitrary speed. |
 | F.4 | Explicit noisy test | Distance.Numerical.sampling_base Distance.Numerical.moment Distance.Numerical.moment_test Distance.Numerical.exponent_test | Exact real inequalities. |
+| A.7/F.5 | Mixture versus minimax | Distance.Plateau.average_limit Distance.Plateau.average_strict | For every fixed c ≥ 1, equal-prior worst-case relative excess tends to 5/18 and minimax excess to 10/71. |
 | C.2/F.5 | Detector signatures | Distance.categorical_factor Distance.exact_transform Distance.average_optimal Distance.risk_from_numerators Distance.selector_excess | Algebra for supplied categorical probabilities and binary signatures. |
 
 ## Scope and open checks

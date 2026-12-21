@@ -189,6 +189,10 @@ import RenewalQEC.DistanceCollision
 import RenewalQEC.DistanceCollisionGrid
 import RenewalQEC.DistanceCollisionTable
 
+import RenewalQEC.SequentialZeroError
+
+import RenewalQEC.DistanceAverageGap
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

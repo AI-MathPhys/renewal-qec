@@ -1285,3 +1285,13 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Plateau.smaller
 #print axioms RenewalQEC.Distance.Plateau.collision_table
 #print axioms RenewalQEC.Distance.Plateau.first_reversal
+
+-- Supplement B, SequentialZeroError
+#print axioms RenewalQEC.Sequential.Tape.no_false_positive
+#print axioms RenewalQEC.Sequential.S7_zero
+
+-- Supplement F.5, DistanceAverageGap
+#print axioms RenewalQEC.Distance.Plateau.mix_control
+#print axioms RenewalQEC.Distance.Plateau.scale_mix
+#print axioms RenewalQEC.Distance.Plateau.average_limit
+#print axioms RenewalQEC.Distance.Plateau.average_strict
