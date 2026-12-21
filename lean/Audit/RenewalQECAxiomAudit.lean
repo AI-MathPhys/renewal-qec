@@ -1173,3 +1173,83 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.Shots.var
 #print axioms RenewalQEC.Methods.Fit.positive_variance
 #print axioms RenewalQEC.Methods.Fit.three_round_fit
+
+-- Supplement B.2, MethodsLocalExpansion
+#print axioms RenewalQEC.Methods.Fit.derivative_path
+#print axioms RenewalQEC.Methods.Fit.delta_path
+#print axioms RenewalQEC.Methods.Fit.log_path
+
+-- Supplement B.2, MethodsLikelihood
+#print axioms RenewalQEC.Methods.Fit.location_cont
+#print axioms RenewalQEC.Methods.Fit.pairing
+#print axioms RenewalQEC.Methods.Fit.completed
+#print axioms RenewalQEC.Methods.Fit.limit_cont
+#print axioms RenewalQEC.Methods.Fit.decompose
+#print axioms RenewalQEC.Methods.Fit.expansion
+
+-- Supplement B.2, MethodsUniformLikelihood
+#print axioms RenewalQEC.Methods.Fit.on_compact
+#print axioms RenewalQEC.Methods.Fit.uniform_expansion
+#print axioms RenewalQEC.Methods.Fit.continuous_projected
+#print axioms RenewalQEC.Methods.Fit.shrink
+
+-- Supplement B.2, MethodsDeviance
+#print axioms RenewalQEC.Methods.Fit.dev_upper
+#print axioms RenewalQEC.Methods.Fit.dev_lower
+#print axioms RenewalQEC.Methods.Fit.dev_contrast
+
+-- Supplement B.2, MethodsTableBound
+#print axioms RenewalQEC.Methods.Fit.full_cells
+#print axioms RenewalQEC.Methods.Fit.full_near
+#print axioms RenewalQEC.Methods.Fit.full_frequencies
+#print axioms RenewalQEC.Methods.Fit.div_bound
+#print axioms RenewalQEC.Methods.Fit.table_bound
+
+-- Supplement B.2, MethodsLocalize
+#print axioms RenewalQEC.Methods.Fit.center_ok
+#print axioms RenewalQEC.Methods.Fit.at_center
+#print axioms RenewalQEC.Methods.Fit.near_ok
+#print axioms RenewalQEC.Methods.Fit.inside
+#print axioms RenewalQEC.Methods.Fit.localization
+#print axioms RenewalQEC.Methods.Fit.unscale
+#print axioms RenewalQEC.Methods.Fit.bounded
+
+-- Supplement B.2, MethodsOptimizer
+#print axioms RenewalQEC.Methods.Fit.rescaled_half
+#print axioms RenewalQEC.Methods.Fit.local_region
+#print axioms RenewalQEC.Methods.Fit.attained
+#print axioms RenewalQEC.Methods.Fit.optimal_close
+
+-- Supplement B.2, MethodsFrequencies
+#print axioms RenewalQEC.Methods.Fit.step_pos
+#print axioms RenewalQEC.Methods.Fit.step_limit
+#print axioms RenewalQEC.Methods.Fit.observed_eq
+#print axioms RenewalQEC.Methods.Fit.location_dev
+#print axioms RenewalQEC.Methods.Fit.fluctuation_score
+
+-- Supplement B.2, MethodsTight
+#print axioms RenewalQEC.Methods.Fit.Shots.entry_mean
+#print axioms RenewalQEC.Methods.Fit.Shots.entry_lp
+#print axioms RenewalQEC.Methods.Fit.Shots.chebyshev
+#print axioms RenewalQEC.Methods.Fit.Shots.tight
+
+-- Supplement B.2, MethodsMLE
+#print axioms RenewalQEC.Methods.Fit.relative
+#print axioms RenewalQEC.Methods.Fit.optimal_iff
+#print axioms RenewalQEC.Methods.Fit.mle_selects
+#print axioms RenewalQEC.Methods.Fit.Shots.measurable_fit
+#print axioms RenewalQEC.Methods.Fit.Shots.transfer
+#print axioms RenewalQEC.Methods.Fit.Shots.attainment
+#print axioms RenewalQEC.Methods.Fit.Shots.approximation
+
+-- Supplement B.2, MethodsGaussian
+#print axioms RenewalQEC.Methods.Fit.gaussian_cont
+#print axioms RenewalQEC.Methods.Fit.form_sum
+#print axioms RenewalQEC.Methods.Fit.gaussian_law
+
+-- Supplement B.2, MethodsConstrained
+#print axioms RenewalQEC.Methods.Fit.Shots.clt
+#print axioms RenewalQEC.Methods.Fit.gaussian_atom
+#print axioms RenewalQEC.Methods.Fit.half_mass
+#print axioms RenewalQEC.Methods.Fit.Shots.constrained
+#print axioms RenewalQEC.Methods.Fit.Shots.boundary_mle

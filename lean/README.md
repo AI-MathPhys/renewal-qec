@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 142 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 154 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,7 +31,7 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 890 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 946 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
@@ -131,8 +131,9 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 
 ## Supplement C methods
 
-- **Constrained calibration in B.2.** The [positive tangent cone](RenewalQEC/MethodsTangent.lean) for the two five-parameter sources is exactly the half-space of nonnegative lag-one directions. The proof uses actual waiting-time feasibility. The [Fisher projection](RenewalQEC/MethodsProjection.lean) is unique for a coercive symmetric information form with the indicated dual normal. [Stability](RenewalQEC/MethodsFitLimit.lean) bounds the displacement of a local fit from the projected quadratic optimum. The [five-dimensional score CLT and projected limit](RenewalQEC/MethodsScoreCLT.lean) assume centered iid score contributions with finite second moments, a Gaussian target with matching directional variances, and a local quadratic approximation valid at the fit and the projected point with probability tending to one. The [half-mass result](RenewalQEC/MethodsBoundaryLaw.lean) uses a nondegenerate normal coordinate. Convergence of exact boundary-hit frequencies requires a separate active-set argument. The numerical optimization and local approximation hypotheses for the manuscript likelihood remain outside this proof.
-- **The exact 64-cell experiment.** [Cell probabilities](RenewalQEC/MethodsCells.lean) are the sum over the two logical classes with both readout boundaries ideal. [Five moments](RenewalQEC/MethodsBoundaryMoments.lean) have a [differentiable inverse](RenewalQEC/MethodsRecover.lean). The first and second left means identify the left readout attenuation and the data rate. Three cross moments then identify the right attenuation and both returns. [Full record support](RenewalQEC/MethodsSupport.lean) and injectivity of the derivative imply [positive-definite Fisher information](RenewalQEC/MethodsFisher.lean). The [weighted score](RenewalQEC/MethodsInfluence.lean) has mean zero and covariance equal to the inverse information. [`three_round_fit`](RenewalQEC/MethodsScores.lean) instantiates the projected-limit theorem for iid shots, given a Gaussian target with that covariance and the stated local fit hypotheses.
+- **Constrained calibration in B.2.** The [positive tangent cone](RenewalQEC/MethodsTangent.lean) for the two five-parameter sources is exactly the half-space of nonnegative lag-one directions. The proof uses actual waiting-time feasibility. The [Fisher projection](RenewalQEC/MethodsProjection.lean) is unique for a coercive symmetric information form with the indicated dual normal. [Stability](RenewalQEC/MethodsFitLimit.lean) bounds the displacement of a local fit from the projected quadratic optimum. The [five-dimensional score CLT and projected limit](RenewalQEC/MethodsScoreCLT.lean) assume centered iid score contributions with finite second moments, a Gaussian target with matching directional variances, and a local quadratic approximation valid at the fit and the projected point with probability tending to one. The [half-mass result](RenewalQEC/MethodsBoundaryLaw.lean) uses a nondegenerate normal coordinate. Convergence of exact boundary-hit frequencies requires a separate active-set argument. The next two steps specialize this argument to the exact likelihood.
+- **The exact 64-cell experiment.** [Cell probabilities](RenewalQEC/MethodsCells.lean) are the sum over the two logical classes with both readout boundaries ideal. [Five moments](RenewalQEC/MethodsBoundaryMoments.lean) have a [differentiable inverse](RenewalQEC/MethodsRecover.lean). The first and second left means identify the left readout attenuation and the data rate. Three cross moments then identify the right attenuation and both returns. [Full record support](RenewalQEC/MethodsSupport.lean) and injectivity of the derivative imply [positive-definite Fisher information](RenewalQEC/MethodsFisher.lean). The [weighted score](RenewalQEC/MethodsInfluence.lean) has mean zero and covariance equal to the inverse information. [`three_round_fit`](RenewalQEC/MethodsScores.lean) instantiates the projected-limit theorem for iid shots, given local fit hypotheses.
+- **Global maximum likelihood at the two boundary sources.** [Uniform likelihood expansion](RenewalQEC/MethodsUniformLikelihood.lean), [global localization](RenewalQEC/MethodsLocalize.lean) and [attainment and projection](RenewalQEC/MethodsOptimizer.lean) remove the local fit assumptions. The [empirical fluctuation](RenewalQEC/MethodsTight.lean) is tight. With probability tending to one all 64 cells occur and a global maximizer exists. The [estimator](RenewalQEC/MethodsMLE.lean) depends only on the table and uses a fixed fallback if no maximum exists. [`Shots.boundary_mle`](RenewalQEC/MethodsConstrained.lean) proves weak convergence of the root-N error to the Fisher projection of an [explicit Gaussian](RenewalQEC/MethodsGaussian.lean) with inverse-information covariance. The immediate-return coordinate of that limit has mass 1/2 at zero. This result concerns exact optimization.
 - [Capped hazards](RenewalQEC/MethodsAge.lean) give the exact two transition matrices, their normalization, and equality of the hidden-state contraction and the age-based renewal likelihood for every finite word, including its terminal censored gap. This holds for any initial distribution. The comonotone mixture has the two prescribed marginals.
 - [Stationary projection](RenewalQEC/MethodsMarkov.lean) proves that conditioning the block law on a context and shifting it preserves every stationary block probability at every step. Zero-mass contexts may use a deterministic fallback. The proof uses exact reals.
 - [Binary linear program](RenewalQEC/MethodsLP.lean) proves equivalence with randomized relative minimax decoding when both oracle risks are positive. Restricting the sum to records gives a lower bound. An explicit example gives two individual optima of $3/8$ and a joint optimum of $1/2$.
@@ -177,11 +178,11 @@ lean/
 │   ├── Distance*.lean                      # 69 Supplement F modules and 11 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 890 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 946 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 142 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 154 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0
