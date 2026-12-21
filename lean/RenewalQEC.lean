@@ -258,6 +258,14 @@ import RenewalQEC.MethodsTerminalOrder
 import RenewalQEC.MethodsPreserving
 import RenewalQEC.MethodsPreservingCrossing
 
+import RenewalQEC.MethodsPairCosets
+import RenewalQEC.MethodsPatchChecks
+import RenewalQEC.MethodsPatchRecord
+import RenewalQEC.MethodsPatchBound
+import RenewalQEC.MethodsPatchLimits
+import RenewalQEC.MethodsPatchColumns
+import RenewalQEC.MethodsPatchDistance
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

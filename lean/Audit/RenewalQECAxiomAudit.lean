@@ -1935,3 +1935,53 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Preserving.contrast_limit
 #print axioms RenewalQEC.Methods.Preserving.other_classes
 #print axioms RenewalQEC.Methods.Preserving.exact_crossing
+
+-- Supplements A and F, MethodsPairCosets
+#print axioms RenewalQEC.Methods.Cosets.parity
+#print axioms RenewalQEC.Methods.Cosets.automatic
+
+-- Supplements A and F, MethodsPatchChecks
+#print axioms RenewalQEC.Methods.Patch.disjoint
+#print axioms RenewalQEC.Methods.Patch.row_inj
+#print axioms RenewalQEC.Methods.Patch.left
+#print axioms RenewalQEC.Methods.Patch.unit
+#print axioms RenewalQEC.Methods.Patch.pair
+#print axioms RenewalQEC.Methods.Patch.selected_toggle
+#print axioms RenewalQEC.Methods.Patch.other_toggle
+#print axioms RenewalQEC.Methods.Patch.logical_toggle
+
+-- Supplements A and F, MethodsPatchRecord
+#print axioms RenewalQEC.Methods.Patch.normalized
+#print axioms RenewalQEC.Methods.Patch.nonneg
+#print axioms RenewalQEC.Methods.Patch.decode
+#print axioms RenewalQEC.Methods.Patch.norm
+#print axioms RenewalQEC.Methods.Patch.selected_obs
+#print axioms RenewalQEC.Methods.Patch.view
+
+-- Supplements A and F, MethodsPatchBound
+#print axioms RenewalQEC.Methods.Patch.change
+#print axioms RenewalQEC.Methods.Patch.same
+#print axioms RenewalQEC.Methods.Patch.opposite
+#print axioms RenewalQEC.Methods.Patch.bound
+
+-- Supplements A and F, MethodsPatchLimits
+#print axioms RenewalQEC.Methods.Patch.fixed
+#print axioms RenewalQEC.Methods.Patch.quadratic
+#print axioms RenewalQEC.Methods.Patch.sparse
+
+-- Supplements A and F, MethodsPatchColumns
+#print axioms RenewalQEC.Methods.Patch.at_rows
+#print axioms RenewalQEC.Methods.Patch.even
+#print axioms RenewalQEC.Methods.Patch.odd
+#print axioms RenewalQEC.Methods.Patch.rim
+#print axioms RenewalQEC.Methods.Patch.check_product
+#print axioms RenewalQEC.Methods.Patch.columns
+
+-- Supplements A and F, MethodsPatchDistance
+#print axioms RenewalQEC.Methods.Patch.all_columns
+#print axioms RenewalQEC.Methods.Patch.lower
+#print axioms RenewalQEC.Methods.Patch.row_logical
+#print axioms RenewalQEC.Methods.Patch.distance
+#print axioms RenewalQEC.Methods.Patch.subadditive
+#print axioms RenewalQEC.Methods.Patch.vertical
+#print axioms RenewalQEC.Methods.Patch.horizontal
