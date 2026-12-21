@@ -1,0 +1,81 @@
+# Manuscript coverage
+
+This index tracks the [LaTeX source at 34331a3](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/34331a371ab058a03533dc44b3c4fe2241761f93). The [proof map](README.md) describes the mathematical models. The label is the stable identifier because some Lean names predate the journal numbering. Each proof name below omits the namespace `RenewalQEC.`.
+
+Run `python scripts/check_manuscript.py` here to check the index against the axiom ledger. Pass the LaTeX checkout as an argument to check the inventory of theorem environments, equation labels and source hashes. The script checks names and source drift. Comparing the meaning of the statements with their Lean types requires mathematical review.
+
+## Numbered mathematical results
+
+| Source label | Reference | Audited declarations | Coverage |
+| --- | --- | --- | --- |
+| thm:general_d | Theorem 1 | horizon_k_theorem1_waitingTimeLaws horizon_k_indistinguishable horizon_bayesRisk_asymptotics horizon_k_minimax_relative_risk horizon_exists_minimax_decoder | Arbitrary calibration horizon on the three-site model. |
+| thm:css_universal | Theorem 2 | CSSCode.exists_witnessPartition cssWitnessMass_uniform_expansion css_universal_crossing css_universal_reversal | CSS quotient and witness hypotheses as specified in the model. |
+| lem:common_minimax | Lemma S1 | minimax_single_record_two_law lemma_S1_asymptotic_relative_risk | Randomized rules, single-record floor and relative limit. |
+| cor:minimax_regret | Corollary S1 | witnessLaws_two_round_identical witnessLaws_allZero_exact_values three_round_minimax_regret_floor | Exact rational three-round floor. |
+| thm:switch | Theorem S1 | existsUnique_two_round_switch_threshold two_round_switch_sign_regime switchThreshold_small_p_asymptotic switchThreshold_half_distance_tendsto theorem_S1_waitingTimeLaw_realization splitBurstThreshold_tendsto table_S1_exact_rational_examples | Thresholds, realizations and examples. |
+| cor:css_relative_risk | Corollary S2 | css_bayesRisk_le_union css_bayesRisk_pos css_relative_risk_waitingTimeLaws | Finite-code lower bound and attainment. |
+| thm:supp_noisy_css | Theorem S2 | noisy_k_round_indistinguishability muMin_ge_one existsUnique_noisy_crossing noisy_witness_leading_limit noisy_terminal_bayesRisk_le_union theorem_S6_noisy_relative_minimax | Independent intermediate check flips with ideal boundaries. |
+| cor:supp_joint_scaling_dichotomy | Corollary S3 | corollary_S3_universal_scaling corollary_S3_supercritical_witness_disappearance corollary_S3_fixed_q_global_disappearance | Separate hypotheses for each of the three regimes. |
+| thm:supp_terminal_readout | Theorem S3 | noisyTerm_k_round_indistinguishability term_muMin_barrier term_lead_class_separation term_boundary_signs term_witness_leading_limit term_bayesRisk_le_union theorem_S7_terminal_readout_relative_minimax | Terminal data flips and intermediate readout. |
+| thm:supp_spatial_corr | Theorem S4 | combined_k_round_indistinguishability deadtime_exclusivity_ineq combined_witness_leading_limit theorem_S8_weak_or_d3_invariance theorem_S8_d5_lambdaR_survival rep5_quadratic_exact_invariance theorem_S8_combined_relative_minimax | Common spatial background with the specified rate bounds. |
+| prop:supp_linear_pairs | Proposition S1 | prop_S4_distance_preserving_pairs linearPairs_collapse_rate prop_S4_distance_reducing_order_p_counterexample Distance.LinearPair.bayes_limits Distance.LinearPair.pair_limit Methods.PairFloors.single Methods.PairFloors.both | See the qualifications on boundary records and leading coefficients below. |
+| prop:identification | Proposition S2 | prop_identification prop_identification_unique sum_wordProb_filter_subset witnessLaws_lag2_moments | Independent stationary sites and overlapping checks. |
+| prop:noisy_readout | Proposition S3 | prop_noisy_readout_cancellation prop_noisy_readout_unique forwardMoments_eq_noisyMoments | Identifiable regime with independent classical readout. |
+| thm:supp_interval | Theorem S5 | isCompact_feasibleSet certBounds_attained finite_sample_certified_decision_interval finite_sample_certified_waitingTimeLaw finite_sample_certified_noisy_margin | True parameters and all decision margins on one coverage event. |
+| thm:supp_sequential_cert | Theorem S6 | Sequential.Run.test_ratio Sequential.Run.S6_coverage Sequential.Run.S6_stopping | Countable observation alphabet and a finite candidate family. |
+| thm:supp_cost_lb | Theorem S7 | Sequential.S7 Sequential.impossible_zero | Discrete kernels, positive error allowance, common policy and private random tape. |
+| thm:supp_uncertain_risk | Theorem S8 | Sequential.Run.S8_paired Sequential.Run.S8_marginal Sequential.Run.paired_counts Sequential.Run.marginal_counts | Joint-event results and separately preselected binomial constructions. |
+| prop:supp_ref_guard | Proposition S4 | prop_S4_reference_disagreement_bound Sequential.Counts.iid Sequential.S4_deployment | Frozen decoders with independent validation shots. |
+| thm:distance_count | Theorem S9 | Distance.waiting_source Distance.S9 Distance.penalty_equivalent Distance.enduring_disagreement | Odd distances, including distance three, and the large-distance equivalent. |
+| prop:distance_css | Proposition S5 | Distance.S5 Distance.checkerboard_injective Distance.patch_rate Distance.sparse_patch | Requires the record and logical-support properties in Geometry. |
+| thm:distance_exponent | Theorem S10 | Distance.S10 Distance.exact_B_log_ratio | Full-sequence root limits and equality condition. |
+| thm:noisy_compare | Theorem S11 | Distance.S11 Distance.four_state_convergence | Transfer bound and concrete cross-law convergence at readout up to 0.0001. |
+| thm:noisy_gap | Theorem S12 | Distance.S12 Distance.Numerical.S12_explicit | Eventual positive lower bound, including the stated illustrative interval. |
+
+## Additional results and equation labels
+
+The second column gives the source location or interpretation. The third lists proof entry points. An equation defining a procedure or statistic can have no proof obligation, marked with a dash. The label column groups equations with shared proof dependencies.
+
+| Source labels or anchor | Topic | Audited declarations | Coverage |
+| --- | --- | --- | --- |
+| eq:rev_three_round_witness_weights eq:minimax_floor | Minimal witness | three_round_allZero_weights three_round_minimax_regret_floor | Exact weights and lower bound. |
+| eq:horizon_k_minimax | Horizon | horizon_k_minimax_relative_risk | Arbitrary K. |
+| eq:css_threshold | CSS crossing | css_universal_crossing | Full support multiplicities. |
+| eq:css_relative_risk_main eq:css_absolute_risk eq:css_relative_risk_bound | CSS excess risk | css_relative_risk_corollary css_exists_minimax_decoders | Fixed code. |
+| eq:main_joint_noise_scaling eq:supp_kappa_subcrit eq:supp_noisy_leading eq:supp_noisy_rel_minimax | Noisy scaling | noisy_witness_leading_limit theorem_S6_noisy_relative_minimax | Independent readout. |
+| eq:rev_truncation_regret | Truncation | truncation_regret_nonneg truncation_regret_pos_iff | Optimality and strict regret. |
+| eq:main_decision_regret eq:supp_posterior_decoder eq:supp_expected_regret | Mixture | exists_bayesOptimal_decoder expected_bayes_regret_identity_nonneg Methods.Acquisition.zero_iff Methods.Acquisition.filter_disagreement | Jensen gap for finite laws. |
+| eq:main_stop eq:supp_eprocess eq:supp_conf_set eq:supp_risk_bound | Anytime | Sequential.Run.test_ratio Sequential.Run.S6_stopping | Correct likelihood on observed prefixes. |
+| eq:main_cost_bound eq:supp_cost_lb | Sequential cost | Sequential.S7 | See theorem assumptions above. |
+| eq:common_minimax | Tradeoff | max_linear_tradeoff_ge max_linear_tradeoff_eq minimax_single_record_two_law | Single record. |
+| eq:cubic_switch | Switching | repeated_syndrome_exact_weights existsUnique_two_round_switch_threshold | Odd distance. |
+| eq:common_terminal_risk eq:supp_term_bayes_ub | Terminal union | noisy_terminal_bayesRisk_le_union | Renewal application with ideal terminal syndrome. |
+| eq:supp_phenom_syndrome eq:supp_noisy_witness_rec eq:supp_mu_min eq:supp_Q_ro | Noise definitions | muMin_ge_one Q_ro_zero_pos noisy_witness_leading_limit | Definitions used in Theorem S2. |
+| eq:supp_fixed_q_zero | Fixed readout | corollary_S3_fixed_q_global_disappearance | Stated even-stabilizer setting. |
+| eq:supp_term_witness_rec eq:supp_term_leading eq:supp_term_boundary_signs eq:supp_term_data_bayes_ub eq:supp_term_data_rel_minimax | Terminal data | term_witness_leading_limit term_boundary_signs term_bayesRisk_le_union theorem_S7_terminal_readout_relative_minimax | Destructive readout. |
+| eq:supp_bg_superposition eq:supp_bg_critical eq:supp_corr_polys eq:supp_corr_limits | Spatial background | combined_k_round_indistinguishability combined_witness_leading_limit | Common channel. |
+| eq:supp_deadtime_exclusivity eq:supp_rep5_quad_invariance | Spatial special cases | deadtime_exclusivity_ineq rep5_quadratic_exact_invariance | Five-site threshold. |
+| eq:supp_linear_pair_window eq:supp_linear_pair_order_p eq:supp_linear_pair_rel_minimax | Pair obstruction | prop_S4_distance_reducing_order_p_counterexample Distance.LinearPair.pair_limit | The general lower bound uses the terminal increment record. |
+| eq:parity_moments eq:moment_inversion eq:supp_inclusion_exclusion eq:noisy_cancellation | Identification | prop_identification prop_noisy_readout_cancellation wordProb_eq_exactRenewalSetPMF | Finite words and moment inversion. |
+| eq:supp_renewal_cone | Admissibility | admissible_three_round_cone_iff non_admissible_counterexample wordProb_three | Three rounds. |
+| eq:supp_uncertain_risk_bound eq:supp_alpha_total | Estimated risks | Sequential.Run.S8_paired Sequential.Run.S8_marginal | Both error budgets. |
+| eq:supp_ref_disagreement | Validation | Sequential.S4_deployment | Exact upper tail inversion. |
+| eq:supp_cost_model eq:supp_acquisition | Acquisition | Methods.Acquisition.unchanged Methods.Acquisition.no_gain | Zero gain for identical supported likelihoods. Batch cost is a definition. |
+| eq:supp_delta_reset | Empirical definition | - | Difference of measured gains. |
+| A.7 | Proportional plateau | Distance.Plateau.all_records Distance.Plateau.group_counts Distance.Plateau.proportional_plateau | All 64 records for c ≥ 1. The 12 collision records are grouped together. |
+| B.1–3 | Numerical calibration | witnessLaws_noisy_margins_exact noiseless_hoeffding_budget_22112 Sequential.NoisyBox.noisy_budget | Independent proofs of both sufficient sample sizes. |
+| C.1 | Capped renewal and stationary projection | Methods.Age.exact_mixture Methods.Age.pair_marginals Methods.Age.pair_nonneg Methods.Markov.preserves | Exact finite-word contraction and stationary block laws. |
+| C.2 | Binary minimax program | Methods.LP.optimal Methods.LP.subset_bound Methods.LP.nonadditive | Both global oracle risks positive. |
+| E.1 | Microscopic parity | spitz_parity_inversion | Three independent binary mechanisms. |
+| F.2 | Uniform repetition estimate | Distance.uniform_bound Distance.uniform_convergence Distance.joint_penalty | Same inequalities via a constructive alternative decoder. |
+| F.3 | Joint and iterated limits | Distance.joint_equivalent Distance.joint_crossover Distance.fixed_ratio Distance.low_first Distance.odd_distance_first | Positive rates tending to zero at arbitrary speed. |
+| F.4 | Explicit noisy test | Distance.Numerical.sampling_base Distance.Numerical.moment Distance.Numerical.moment_test Distance.Numerical.exponent_test | Exact real inequalities. |
+| C.2/F.5 | Detector signatures | Distance.categorical_factor Distance.exact_transform Distance.average_optimal Distance.risk_from_numerators Distance.selector_excess | Algebra for supplied categorical probabilities and binary signatures. |
+
+## Scope and open checks
+
+- The general CSS proof of Proposition S1(iii) uses the final boundary record. Its initial-boundary counterpart requires a separate proof. The three-site model uses both boundaries. For every constant strictly below 1/6 for a single record or 1/3 for both, the corresponding multiple of p is an eventual absolute floor uniformly over all randomized rules. A literal finite-rate lower bound needs additional control of the remainder.
+- The slope in F.2 has a limit proof. The stated order of the remainder requires a stronger estimate.
+- B.2 describes constrained maximum likelihood at a boundary. The local normal approximation, tangent-cone limit and Fisher efficiency calculations are outside the finite-sample coverage proof.
+- The source uses probability masses. The sequential results cover discrete observations. They do not extend to arbitrary continuous observation densities by this proof.
+- Circuit extraction, graph fitting, run times, numerical precision, simulation and hardware outcomes are empirical or implementation claims. They are not certified by a theorem over abstract tables. See [the reproduction guide](../REPRODUCIBILITY.md).

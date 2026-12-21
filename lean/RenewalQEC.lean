@@ -135,6 +135,9 @@ import RenewalQEC.SequentialSideBox
 import RenewalQEC.SequentialBoxSigns
 import RenewalQEC.SequentialNoisyBudget
 
+import RenewalQEC.MethodsAcquisition
+import RenewalQEC.MethodsPairFloors
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

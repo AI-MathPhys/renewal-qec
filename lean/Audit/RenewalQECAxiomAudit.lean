@@ -993,3 +993,18 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Sequential.NoisyBox.true_moments
 #print axioms RenewalQEC.Sequential.NoisyBox.certify
 #print axioms RenewalQEC.Sequential.NoisyBox.noisy_budget
+
+-- Supplement C,  MethodsAcquisition
+#print axioms RenewalQEC.Methods.Acquisition.row_test
+#print axioms RenewalQEC.Methods.Acquisition.filter_disagreement
+#print axioms RenewalQEC.Methods.Acquisition.zero_iff
+#print axioms RenewalQEC.Methods.Acquisition.unchanged
+#print axioms RenewalQEC.Methods.Acquisition.no_gain
+
+-- Supplement C,  MethodsPairFloors
+#print axioms RenewalQEC.Methods.PairFloors.leading_gap
+#print axioms RenewalQEC.Methods.PairFloors.row_charge
+#print axioms RenewalQEC.Methods.PairFloors.rescale
+#print axioms RenewalQEC.Methods.PairFloors.one_record
+#print axioms RenewalQEC.Methods.PairFloors.single
+#print axioms RenewalQEC.Methods.PairFloors.both
