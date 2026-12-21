@@ -154,6 +154,12 @@ import RenewalQEC.MethodsPairSector
 import RenewalQEC.MethodsPairGlobal
 import RenewalQEC.MethodsPairAbsolute
 
+import RenewalQEC.MethodsTangent
+import RenewalQEC.MethodsProjection
+import RenewalQEC.MethodsBoundaryLaw
+import RenewalQEC.MethodsFitLimit
+import RenewalQEC.MethodsScoreCLT
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

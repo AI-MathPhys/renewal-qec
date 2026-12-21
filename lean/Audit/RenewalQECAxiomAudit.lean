@@ -1093,3 +1093,32 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.PairFloors.scale_abs
 #print axioms RenewalQEC.Methods.PairFloors.absolute_limit
 #print axioms RenewalQEC.Methods.PairFloors.strict_minimax
+
+-- Supplement B.2, MethodsTangent
+#print axioms RenewalQEC.Methods.Fit.neighborhood
+#print axioms RenewalQEC.Methods.Fit.tangent
+
+-- Supplement B.2, MethodsProjection
+#print axioms RenewalQEC.Methods.Fit.MetricData.normal_positive
+#print axioms RenewalQEC.Methods.Fit.MetricData.coordinate
+#print axioms RenewalQEC.Methods.Fit.MetricData.in_half
+#print axioms RenewalQEC.Methods.Fit.MetricData.project_zero
+#print axioms RenewalQEC.Methods.Fit.MetricData.continuous
+#print axioms RenewalQEC.Methods.Fit.MetricData.separation
+#print axioms RenewalQEC.Methods.Fit.MetricData.unique_min
+#print axioms RenewalQEC.Methods.Fit.MetricData.stability
+
+-- Supplement B.2, MethodsBoundaryLaw
+#print axioms RenewalQEC.Methods.Fit.gaussian_half
+#print axioms RenewalQEC.Methods.Fit.projected_atom
+#print axioms RenewalQEC.Methods.Fit.active_limit
+
+-- Supplement B.2, MethodsFitLimit
+#print axioms RenewalQEC.Methods.Fit.close
+#print axioms RenewalQEC.Methods.Fit.fit_limit
+#print axioms RenewalQEC.Methods.Fit.active_iff
+
+-- Supplement B.2, MethodsScoreCLT
+#print axioms RenewalQEC.Methods.Fit.directions
+#print axioms RenewalQEC.Methods.Fit.score_clt
+#print axioms RenewalQEC.Methods.Fit.iid_fit

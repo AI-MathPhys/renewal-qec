@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 130 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 135 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,7 +31,7 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 834 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 853 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
@@ -131,6 +131,7 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 
 ## Supplement C methods
 
+- **Constrained calibration in B.2.** The [positive tangent cone](RenewalQEC/MethodsTangent.lean) for the two five-parameter sources is exactly the half-space of nonnegative lag-one directions. The proof uses actual waiting-time feasibility. The [Fisher projection](RenewalQEC/MethodsProjection.lean) is unique for a coercive symmetric information form with the indicated dual normal. [Stability](RenewalQEC/MethodsFitLimit.lean) bounds the displacement of a local fit from the projected quadratic optimum. The [five-dimensional score CLT and projected limit](RenewalQEC/MethodsScoreCLT.lean) assume centered iid score contributions with finite second moments, a Gaussian target with matching directional variances, and a local quadratic approximation valid at the fit and the projected point with probability tending to one. The [half-mass result](RenewalQEC/MethodsBoundaryLaw.lean) uses a nondegenerate normal coordinate. Convergence of exact boundary-hit frequencies requires a separate active-set argument. The numerical optimization and local approximation hypotheses for the manuscript likelihood remain outside this proof.
 - [Capped hazards](RenewalQEC/MethodsAge.lean) give the exact two transition matrices, their normalization, and equality of the hidden-state contraction and the age-based renewal likelihood for every finite word, including its terminal censored gap. This holds for any initial distribution. The comonotone mixture has the two prescribed marginals.
 - [Stationary projection](RenewalQEC/MethodsMarkov.lean) proves that conditioning the block law on a context and shifting it preserves every stationary block probability at every step. Zero-mass contexts may use a deterministic fallback. The proof uses exact reals.
 - [Binary linear program](RenewalQEC/MethodsLP.lean) proves equivalence with randomized relative minimax decoding when both oracle risks are positive. Restricting the sum to records gives a lower bound. An explicit example gives two individual optima of $3/8$ and a joint optimum of $1/2$.
@@ -170,16 +171,16 @@ lean/
 │   ├── SpatiallyCorrelatedCSS.lean          # Theorem S4 (correlated background + combined, [[5,1,5]], SI A.6)
 │   ├── LinearCorrelatedPairsCSS.lean        # Proposition S1 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.6)
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
-│   ├── Methods*.lean                       # C.1–4 and A.6, reversal and absolute floors
+│   ├── Methods*.lean                       # A.6, B.2 and C.1–4
 │   ├── Sequential*.lean                    # S5–S8, Proposition S4, calibration and validation
 │   ├── Distance*.lean                      # 69 Supplement F modules and 11 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 834 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 853 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 130 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 135 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0
