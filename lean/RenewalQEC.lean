@@ -160,6 +160,14 @@ import RenewalQEC.MethodsBoundaryLaw
 import RenewalQEC.MethodsFitLimit
 import RenewalQEC.MethodsScoreCLT
 
+import RenewalQEC.MethodsCells
+import RenewalQEC.MethodsBoundaryMoments
+import RenewalQEC.MethodsRecover
+import RenewalQEC.MethodsSupport
+import RenewalQEC.MethodsFisher
+import RenewalQEC.MethodsInfluence
+import RenewalQEC.MethodsScores
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

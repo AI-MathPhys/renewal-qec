@@ -1122,3 +1122,54 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Fit.directions
 #print axioms RenewalQEC.Methods.Fit.score_clt
 #print axioms RenewalQEC.Methods.Fit.iid_fit
+
+-- Supplement B.2, MethodsCells
+#print axioms RenewalQEC.Methods.Fit.sum_classes
+#print axioms RenewalQEC.Methods.Fit.expect
+#print axioms RenewalQEC.Methods.Fit.sum_flips
+#print axioms RenewalQEC.Methods.Fit.factor
+#print axioms RenewalQEC.Methods.Fit.normalized
+#print axioms RenewalQEC.Methods.Fit.smooth_cell
+
+-- Supplement B.2, MethodsBoundaryMoments
+#print axioms RenewalQEC.Methods.Fit.attenuation
+#print axioms RenewalQEC.Methods.Fit.left_value
+#print axioms RenewalQEC.Methods.Fit.cross_value
+#print axioms RenewalQEC.Methods.Fit.identities
+
+-- Supplement B.2, MethodsRecover
+#print axioms RenewalQEC.Methods.Fit.formulas
+#print axioms RenewalQEC.Methods.Fit.recover
+#print axioms RenewalQEC.Methods.Fit.open_box
+#print axioms RenewalQEC.Methods.Fit.smooth_inverse
+#print axioms RenewalQEC.Methods.Fit.injective_derivative
+
+-- Supplement B.2, MethodsSupport
+#print axioms RenewalQEC.Methods.Fit.realize
+#print axioms RenewalQEC.Methods.Fit.at_source
+#print axioms RenewalQEC.Methods.Fit.raw_positive
+#print axioms RenewalQEC.Methods.Fit.positive
+
+-- Supplement B.2, MethodsFisher
+#print axioms RenewalQEC.Methods.Fit.definite
+#print axioms RenewalQEC.Methods.Fit.invertible
+#print axioms RenewalQEC.Methods.Fit.solve_eq
+#print axioms RenewalQEC.Methods.Fit.uniform
+
+-- Supplement B.2, MethodsInfluence
+#print axioms RenewalQEC.Methods.Fit.cell_deriv
+#print axioms RenewalQEC.Methods.Fit.score_value
+#print axioms RenewalQEC.Methods.Fit.zero_mean
+#print axioms RenewalQEC.Methods.Fit.information
+#print axioms RenewalQEC.Methods.Fit.reciprocity
+#print axioms RenewalQEC.Methods.Fit.centered
+#print axioms RenewalQEC.Methods.Fit.inverse_covariance
+#print axioms RenewalQEC.Methods.Fit.local_variance
+
+-- Supplement B.2, MethodsScores
+#print axioms RenewalQEC.Methods.Fit.Shots.integral
+#print axioms RenewalQEC.Methods.Fit.Shots.mean
+#print axioms RenewalQEC.Methods.Fit.Shots.moment
+#print axioms RenewalQEC.Methods.Fit.Shots.var
+#print axioms RenewalQEC.Methods.Fit.positive_variance
+#print axioms RenewalQEC.Methods.Fit.three_round_fit
