@@ -124,6 +124,11 @@ import RenewalQEC.SequentialValidation
 import RenewalQEC.SequentialMatrix
 import RenewalQEC.SequentialCertificates
 
+import RenewalQEC.DistanceNumericalTilt
+import RenewalQEC.DistanceNumericalRate
+import RenewalQEC.DistanceNumericalShifts
+import RenewalQEC.DistanceNumericalGap
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

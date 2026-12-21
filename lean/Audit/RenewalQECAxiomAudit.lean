@@ -934,3 +934,31 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 -- Supplement B, SequentialCertificates
 #print axioms RenewalQEC.Sequential.Run.paired_counts
 #print axioms RenewalQEC.Sequential.Run.marginal_counts
+
+-- Supplement F, DistanceNumericalTilt
+#print axioms RenewalQEC.Distance.Numerical.log32
+#print axioms RenewalQEC.Distance.Numerical.t_bounds
+#print axioms RenewalQEC.Distance.Numerical.change_negative
+#print axioms RenewalQEC.Distance.Numerical.sampling_base
+#print axioms RenewalQEC.Distance.Numerical.oracle_lt
+
+-- Supplement F, DistanceNumericalRate
+#print axioms RenewalQEC.Distance.Numerical.cutoff_pos
+#print axioms RenewalQEC.Distance.Numerical.cutoff_le
+#print axioms RenewalQEC.Distance.Numerical.decimal_power
+#print axioms RenewalQEC.Distance.Numerical.fractional_small
+#print axioms RenewalQEC.Distance.Numerical.moment_test
+#print axioms RenewalQEC.Distance.Numerical.exponent_test
+
+-- Supplement F, DistanceNumericalShifts
+#print axioms RenewalQEC.Distance.Numerical.ν_pos
+#print axioms RenewalQEC.Distance.Numerical.ν_one
+#print axioms RenewalQEC.Distance.Numerical.pow_bounds
+#print axioms RenewalQEC.Distance.Numerical.coarse
+#print axioms RenewalQEC.Distance.Numerical.quiet_gap
+#print axioms RenewalQEC.Distance.Numerical.moment
+
+-- Supplement F, DistanceNumericalGap
+#print axioms RenewalQEC.Distance.Numerical.H_pos
+#print axioms RenewalQEC.Distance.Numerical.affinity_bound
+#print axioms RenewalQEC.Distance.Numerical.S12_explicit

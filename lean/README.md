@@ -22,17 +22,17 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 107 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 111 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 ```
 
 ---
 
-The audit covers 721 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 741 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
-The 63 Supplement F modules contain 431 audited declarations in `RenewalQEC.Distance`. Supplement A reuses this framework in six plateau modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
+The 67 Supplement F modules contain 451 audited declarations in `RenewalQEC.Distance`. Supplement A reuses this framework in six plateau modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
 
 ### Model and conventions
 
@@ -62,10 +62,12 @@ The F.2 proof uses a different common rule at disagreements. It compares the bes
 
 The joint proof evaluates the two risks on the same full experiment. The interior losses cancel exactly. On the endpoint histories, the Markov decision is the XOR of two majorities. Weighting each history by two to the number of last-endpoint faults bounds the simultaneous-majority probability by $2(15/16)^m$ times the leading term whenever $h \ge 16p$. This avoids any fixed-rate approximation inside the joint limit.
 
+The [explicit S12 interval](RenewalQEC/DistanceNumericalGap.lean) holds for every $0 \le q \le 10^{-23000}$ at $K=2$, $p=0.03$. Lean proves the [sampling and oracle inequalities](RenewalQEC/DistanceNumericalTilt.lean), [bounds on all four even shifts](RenewalQEC/DistanceNumericalShifts.lean) and [both readout tests](RenewalQEC/DistanceNumericalRate.lean). It obtains a positive eventual lower bound on the normalized log risk ratio. The separate $10^{-4}$ certificate belongs to S11.
+
 ### Limits of coverage
 
 * S5 uses the stated geometry. The library does not extract a CSS code from a Stim circuit or verify its check coloring. The asymptotic slope calculation gives the leading coefficient without an explicit remainder constant.
-* The illustrative $10^{-23000}$ interval for S12 is a numerical substitution. The separate $10^{-4}$ certificate applies to S11. Experiment 25 evaluates the circuit instances using Python and Stim. Lean proves the mathematical transform and policy identities without certifying the circuit extraction, the executable implementation or the individual entries of Table S15.
+* Experiment 25 evaluates the circuit instances using Python and Stim. Lean proves the mathematical transform and policy identities without certifying the circuit extraction, the executable implementation or the individual entries of Table S15.
 
 ## Architecture
 
@@ -157,13 +159,13 @@ lean/
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
 │   ├── Methods*.lean                       # C.1–2, hidden states, projection and minimax
 │   ├── Sequential*.lean                    # S6–S8, Proposition S4, calibration and validation
-│   ├── Distance*.lean                      # 63 Supplement F modules and 11 for Supplement A
+│   ├── Distance*.lean                      # 67 Supplement F modules and 11 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 721 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 741 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
-│   └── check_lean_placeholders.py           # Scans all 107 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 111 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0
