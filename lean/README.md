@@ -22,13 +22,13 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 101 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 107 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 ```
 
 ---
 
-The audit covers 703 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 721 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
@@ -111,9 +111,13 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 | **Theorem S5** (`thm:supp_interval`, SI B.3) & **SI B.2 Budget** | Compact moment-and-nonnegativity feasible set $\mathcal C$, exact attainment of $[L_y, H_y]$, simultaneous $1 - \alpha$ measurable certified decision-interval event for arbitrary continuous margins and `WaitingTimeLaw`s, ideal-boundary noisy readout model with terminal-parity observability (`rep3NoisySyndrome_terminal_parity`) and exact Table S2 margins (`-494141/29160000`, `+8124157/787320000`), general finite-horizon word positivity for every `WaitingTimeLaw`, and sharp integer Hoeffding threshold $N \ge 22{,}112$ at 5% error | [`FiniteSampleCertification.lean`](RenewalQEC/FiniteSampleCertification.lean) | `forwardMoments_eq_noisyMoments`, `wordProb_eq_exactRenewalSetPMF`, `wordProb_nonneg_of_waitingTimeLaw`, `mkCertParam_of_waitingTimeLaw_valid`, `isCompact_feasibleSet`, `certBounds_attained`, `finite_sample_certified_decision_interval`, `finite_sample_certified_waitingTimeLaw`, `rep3NoisySyndrome_terminal_parity`, `witnessLaws_noisy_margins_exact`, `hoeffding_threshold_22112`, `noiseless_hoeffding_budget_22112` | Proved |
 | **Theorem S6** (`thm:supp_sequential_cert`, SI B.3) | Time-uniform coverage and the joint probability of certification with excessive risk for adaptive observations. The hypothesis gives the conditional observation probabilities on past-history cylinders. | [History](RenewalQEC/SequentialHistory.lean), [coverage and stopping](RenewalQEC/SequentialCoverage.lean) | `Run.test_ratio`, `Run.S6_coverage`, `Run.S6_stopping` | Proved for countable observations |
 | **Theorem S7** (`thm:supp_cost_lb`, SI B.4) | Adaptive information and acquisition-cost bounds under disjoint sets of acceptable randomized rules, including the zero-information impossibility. | [Information](RenewalQEC/SequentialInformation.lean), [policy recursion](RenewalQEC/SequentialPolicy.lean), [binary testing](RenewalQEC/SequentialTesting.lean), [randomization](RenewalQEC/SequentialStopping.lean), [cost](RenewalQEC/SequentialCost.lean), [application](RenewalQEC/SequentialCalibration.lean) | `Sequential.S7`, `impossible_zero` | Proved for discrete observation kernels |
-| **Theorem S8** (`thm:supp_uncertain_risk`, SI B.5), **Proposition S4** (`prop:supp_ref_guard`, SI B.6), **Main Eq. (7)**, & **SI C.4** | Joint-event paired and marginal cross-decoding risk-matrix certification inequalities; model-free reference-decoder disagreement safety bound $R(\delta_1)-R(\delta_0)\le\Pr(\delta_1(Y)\ne\delta_0(Y))$; nonnegative & strict-positivity characterization of truncation regret; exact expected Bayes regret Jensen-gap identity | [`MathlibExt/BayesDecision.lean`](RenewalQEC/MathlibExt/BayesDecision.lean) | `theorem_S8_uncertain_risk_paired_event`, `theorem_S8_uncertain_risk_marginal_event`, `prop_S4_reference_disagreement_bound`, `truncation_regret_nonneg`, `truncation_regret_pos_iff`, `expected_bayes_regret_identity_nonneg` | Proved |
+| **Theorem S8** (`thm:supp_uncertain_risk`, SI B.5), **Proposition S4** (`prop:supp_ref_guard`, SI B.6), **Main Eq. (7)**, & **SI C.4** | Anytime paired and marginal cross-decoding certificates with exact binomial limits; model-free reference-decoder disagreement safety bound $R(\delta_1)-R(\delta_0)\le\Pr(\delta_1(Y)\ne\delta_0(Y))$; nonnegative & strict-positivity characterization of truncation regret; exact expected Bayes regret Jensen-gap identity | [`MathlibExt/BayesDecision.lean`](RenewalQEC/MathlibExt/BayesDecision.lean) | `theorem_S8_uncertain_risk_paired_event`, `theorem_S8_uncertain_risk_marginal_event`, `prop_S4_reference_disagreement_bound`, `Run.paired_counts`, `Run.marginal_counts`, `S4_deployment`, `truncation_regret_nonneg`, `truncation_regret_pos_iff`, `expected_bayes_regret_identity_nonneg` | Proved |
 
 ---
+
+### Risk matrices and independent validation
+
+[Theorem S8](RenewalQEC/SequentialUncertain.lean) combines the anytime event with a simultaneous matrix event on the same probability space. The bounds allow data-dependent selection of both time and decoder. [The Bernoulli product](RenewalQEC/SequentialCounts.lean) yields the count law from independent indicators. [One-sided Clopper–Pearson limits](RenewalQEC/SequentialIntervals.lean) are defined by inverting exact binomial tail tests. [The allocation proof](RenewalQEC/SequentialMatrix.lean) uses the diagonal zero convention and allows dependent cells. [The resulting certificates](RenewalQEC/SequentialCertificates.lean) prove the sum of the calibration and risk error budgets for either preselected construction. [Proposition S4](RenewalQEC/SequentialValidation.lean) bounds the probability of unsafe deployment conditional on frozen rules and fresh independent validation.
 
 ## Supplement C methods
 
@@ -152,14 +156,14 @@ lean/
 │   ├── LinearCorrelatedPairsCSS.lean        # Proposition S1 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.6)
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
 │   ├── Methods*.lean                       # C.1–2, hidden states, projection and minimax
-│   ├── Sequential*.lean                    # S6–S7, adaptive calibration and cost
+│   ├── Sequential*.lean                    # S6–S8, Proposition S4, calibration and validation
 │   ├── Distance*.lean                      # 63 Supplement F modules and 11 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 703 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 721 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
-│   └── check_lean_placeholders.py           # Scans all 101 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 107 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

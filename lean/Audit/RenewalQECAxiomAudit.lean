@@ -904,3 +904,33 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.LP.restrict
 #print axioms RenewalQEC.Methods.LP.subset_bound
 #print axioms RenewalQEC.Methods.LP.nonadditive
+
+-- Supplement B, SequentialUncertain
+#print axioms RenewalQEC.Sequential.Run.combined
+#print axioms RenewalQEC.Sequential.Run.S8_paired
+#print axioms RenewalQEC.Sequential.Run.S8_marginal
+
+-- Supplement B, SequentialCounts
+#print axioms RenewalQEC.Sequential.Counts.atom
+#print axioms RenewalQEC.Sequential.Counts.iid
+
+-- Supplement B, SequentialIntervals
+#print axioms RenewalQEC.Sequential.Counts.upper_test
+#print axioms RenewalQEC.Sequential.Counts.lower_test
+#print axioms RenewalQEC.Sequential.Counts.BinCount.upper_valid
+#print axioms RenewalQEC.Sequential.Counts.BinCount.lower_valid
+
+-- Supplement B, SequentialValidation
+#print axioms RenewalQEC.Sequential.validation
+#print axioms RenewalQEC.Sequential.S4_deployment
+
+-- Supplement B, SequentialMatrix
+#print axioms RenewalQEC.Sequential.Counts.paired_identity
+#print axioms RenewalQEC.Sequential.Counts.either_tail
+#print axioms RenewalQEC.Sequential.Counts.cells
+#print axioms RenewalQEC.Sequential.Counts.pairs
+#print axioms RenewalQEC.Sequential.Counts.joint_paired
+
+-- Supplement B, SequentialCertificates
+#print axioms RenewalQEC.Sequential.Run.paired_counts
+#print axioms RenewalQEC.Sequential.Run.marginal_counts

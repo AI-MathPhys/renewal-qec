@@ -71,7 +71,7 @@ The cross-law transfer test in F.4 certifies vanishing relative excess at q = 0.
 
 ### Earlier results and Lean scope
 
-The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 703 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
+The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 721 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
 
 | Finalized Paper Reference | SI Section | Summary | Python Script & Result JSON | Lean 4 Module *(original identifiers preserved)* |
 | :--- | :---: | :--- | :--- | :--- |
@@ -89,8 +89,8 @@ The following map distinguishes exact rational/FWHT arithmetic in Python (`renew
 | **Theorem S5** (`thm:supp_interval`) | B.3 | Finite-sample certified decision margins via outward interval arithmetic & Hoeffding concentration | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/FiniteSampleCertification.lean` (`finite_sample_certified_decision_interval`) |
 | **Theorem S6** (`thm:supp_sequential_cert`) | B.3 | Anytime-valid sequential logical-risk certificate via mixture likelihood-ratio e-process | `src/renewal_qec/sequential_certification.py`, `experiments/13_adaptive_robustness.py` → `results/adaptive_robustness.json` | [Lean proof](lean/RenewalQEC/SequentialCoverage.lean) and 9,000 adaptive-stopping replicates (`tests/test_sequential_certification.py`) |
 | **Theorem S7** (`thm:supp_cost_lb`) | B.4 | [Lean proof](lean/RenewalQEC/SequentialCalibration.lean) of the sequential KL information lower bound on decision-oriented calibration cost ($\alpha=\beta=0.05$) | `experiments/16_risk_matrix_and_info_lower_bound.py`, `experiments/witness_tolerance_check.py` → `results/risk_matrix_and_info_bounds.json`, `results/witness_tolerance_check.json` | Verified in `tests/test_robust_and_bounds.py` |
-| **Theorem S8** (`thm:supp_uncertain_risk`) | B.5 | Uncertainty-aware paired & marginal cross-decoding risk-matrix certification | `experiments/16_risk_matrix_and_info_lower_bound.py` → `results/risk_matrix_and_info_bounds.json` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`theorem_S8_uncertain_risk_*`) + `tests/test_robust_and_bounds.py` |
-| **Proposition S4** (`prop:supp_ref_guard`) | B.6 | Model-free reference-decoder disagreement safety bound $R(\delta_1)-R(\delta_0)\le\Pr(\delta_1(Y)\ne\delta_0(Y))$ | `experiments/15_robust_adaptive_calibration.py` → `results/robust_adaptive_calibration.json` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`prop_S4_reference_disagreement_bound`) + `tests/test_robust_and_bounds.py` |
+| **Theorem S8** (`thm:supp_uncertain_risk`) | B.5 | Uncertainty-aware paired & marginal cross-decoding risk-matrix certification | `experiments/16_risk_matrix_and_info_lower_bound.py` → `results/risk_matrix_and_info_bounds.json` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`theorem_S8_uncertain_risk_*`) and [anytime certificates from counts](lean/RenewalQEC/SequentialCertificates.lean) + `tests/test_robust_and_bounds.py` |
+| **Proposition S4** (`prop:supp_ref_guard`) | B.6 | Model-free reference-decoder disagreement safety bound $R(\delta_1)-R(\delta_0)\le\Pr(\delta_1(Y)\ne\delta_0(Y))$ | `experiments/15_robust_adaptive_calibration.py` → `results/robust_adaptive_calibration.json` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`prop_S4_reference_disagreement_bound`) and [independent validation](lean/RenewalQEC/SequentialValidation.lean) + `tests/test_robust_and_bounds.py` |
 
 To verify all Lean 4 proofs and axioms from scratch:
 ```bash
