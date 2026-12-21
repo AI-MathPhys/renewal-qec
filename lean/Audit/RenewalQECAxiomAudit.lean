@@ -715,3 +715,20 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 -- Supplement F, DistanceJoint
 #print axioms RenewalQEC.Distance.joint_equivalent
 #print axioms RenewalQEC.Distance.joint_crossover
+
+-- Supplement F, DistanceCoincidence
+#print axioms RenewalQEC.Distance.endpoint_source
+#print axioms RenewalQEC.Distance.active_ends
+#print axioms RenewalQEC.Distance.both_leading
+#print axioms RenewalQEC.Distance.diagonal_limit
+#print axioms RenewalQEC.Distance.both_pointwise
+#print axioms RenewalQEC.Distance.both_fixed
+
+-- Supplement F, DistanceOrders
+#print axioms RenewalQEC.Distance.fixed_tail
+#print axioms RenewalQEC.Distance.fixed_minor
+#print axioms RenewalQEC.Distance.fixed_markov
+#print axioms RenewalQEC.Distance.fixed_oracle
+#print axioms RenewalQEC.Distance.fixed_ratio
+#print axioms RenewalQEC.Distance.low_first
+#print axioms RenewalQEC.Distance.odd_distance_first
