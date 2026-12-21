@@ -1,0 +1,443 @@
+{
+  "K": 2,
+  "p": 0.03,
+  "v_A": 0.03,
+  "v_B": 0.75,
+  "v_markov": "3/97",
+  "option": "terminal_K",
+  "detectors": "all",
+  "results": [
+    {
+      "task": "repetition_code:memory",
+      "d": 3,
+      "noise": "ideal",
+      "rate": 0.0,
+      "records": 64,
+      "A": {
+        "oracle": 0.007602646068,
+        "selection_error": 0.8355711484,
+        "markov": 0.007602646068,
+        "markov_excess": 0.0,
+        "select": 0.007602646068,
+        "select_excess": 0.0,
+        "mixture": 0.007602646068,
+        "mixture_excess": 0.0
+      },
+      "B": {
+        "oracle": 0.0032383125,
+        "selection_error": 0.04426425,
+        "markov": 0.0048043125,
+        "markov_excess": 0.4835852006253257,
+        "select": 0.0048043125,
+        "select_excess": 0.4835852006253257,
+        "mixture": 0.0048043125,
+        "mixture_excess": 0.4835852006253257
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 3,
+      "noise": "readout",
+      "rate": 0.002,
+      "records": 64,
+      "A": {
+        "oracle": 0.00866632162061462,
+        "selection_error": 0.8354877953300114,
+        "markov": 0.00866632162061462,
+        "markov_excess": 0.0,
+        "select": 0.008756615545420033,
+        "select_excess": 0.010418944594743747,
+        "mixture": 0.008756615545420033,
+        "mixture_excess": 0.010418944594743747
+      },
+      "B": {
+        "oracle": 0.003879412480641212,
+        "selection_error": 0.04495097689640483,
+        "markov": 0.005755351623962204,
+        "markov_excess": 0.4835626922071782,
+        "select": 0.005443441885688524,
+        "select_excess": 0.4031614098402859,
+        "mixture": 0.005443441885688524,
+        "mixture_excess": 0.4031614098402859
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 3,
+      "noise": "readout",
+      "rate": 0.02,
+      "records": 64,
+      "A": {
+        "oracle": 0.015505171296420971,
+        "selection_error": 0.8323856853316665,
+        "markov": 0.015505171296420971,
+        "markov_excess": 0.0,
+        "select": 0.015565920857621315,
+        "select_excess": 0.003918019352315427,
+        "mixture": 0.016677035211569772,
+        "mixture_excess": 0.07557890801369599
+      },
+      "B": {
+        "oracle": 0.00565032985488,
+        "selection_error": 0.05022011622816,
+        "markov": 0.0107419938084,
+        "markov_excess": 0.9011268517576015,
+        "select": 0.00837646796952,
+        "select_excess": 0.4824741536612285,
+        "mixture": 0.0071979616404,
+        "mixture_excess": 0.2739011394500026
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 3,
+      "noise": "circuit",
+      "rate": 0.002,
+      "records": 64,
+      "A": {
+        "oracle": 0.012658363950995066,
+        "selection_error": 0.8220933141264531,
+        "markov": 0.012658363950995066,
+        "markov_excess": 0.0,
+        "select": 0.012729959174196523,
+        "select_excess": 0.005655961819286125,
+        "mixture": 0.012750906859243034,
+        "mixture_excess": 0.007310811144807795
+      },
+      "B": {
+        "oracle": 0.005856875960062816,
+        "selection_error": 0.061632939952721226,
+        "markov": 0.0094191770755904,
+        "markov_excess": 0.6082254669244144,
+        "select": 0.007790100656113176,
+        "select_excess": 0.330077793901175,
+        "mixture": 0.00774385153812843,
+        "mixture_excess": 0.32218124319733354
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 5,
+      "noise": "ideal",
+      "rate": 0.0,
+      "records": 4096,
+      "A": {
+        "oracle": 0.0007124197370792497,
+        "selection_error": 0.7419235233886181,
+        "markov": 0.0007124197370792497,
+        "markov_excess": 0.0,
+        "select": 0.0007308614732848585,
+        "select_excess": 0.025886054590816786,
+        "mixture": 0.0007308614732848585,
+        "mixture_excess": 0.025886054590816786
+      },
+      "B": {
+        "oracle": 0.000269745408984375,
+        "selection_error": 0.06647277980859374,
+        "markov": 0.000513352276171875,
+        "markov_excess": 0.9030992153108746,
+        "select": 0.000315347143359375,
+        "select_excess": 0.16905471921355844,
+        "mixture": 0.000315347143359375,
+        "mixture_excess": 0.16905471921355844
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 5,
+      "noise": "readout",
+      "rate": 0.002,
+      "records": 4096,
+      "A": {
+        "oracle": 0.0009566876872933404,
+        "selection_error": 0.741402301287922,
+        "markov": 0.0009566876872933404,
+        "markov_excess": 0.0,
+        "select": 0.001001220211194627,
+        "select_excess": 0.0465486537485165,
+        "mixture": 0.0010005230665612727,
+        "mixture_excess": 0.04581994714696416
+      },
+      "B": {
+        "oracle": 0.0003691171853163194,
+        "selection_error": 0.06731335835976839,
+        "markov": 0.0007308184694951559,
+        "markov_excess": 0.9799090873237782,
+        "select": 0.0004387759792741468,
+        "select_excess": 0.1887172874330749,
+        "mixture": 0.0004392024094354557,
+        "mixture_excess": 0.1898725578411525
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 5,
+      "noise": "readout",
+      "rate": 0.02,
+      "records": 4096,
+      "A": {
+        "oracle": 0.0024377838190966883,
+        "selection_error": 0.7368586278123672,
+        "markov": 0.0024377872453677394,
+        "markov_excess": 1.40548600918243e-06,
+        "select": 0.0024767534673273287,
+        "select_excess": 0.015985686641024916,
+        "mixture": 0.0025545384636825445,
+        "mixture_excess": 0.04789376468546722
+      },
+      "B": {
+        "oracle": 0.000612066979060315,
+        "selection_error": 0.07442138872045446,
+        "markov": 0.001606855247304022,
+        "markov_excess": 1.625293149731702,
+        "select": 0.0008788609807546338,
+        "select_excess": 0.43589020617305385,
+        "mixture": 0.0007746787690612511,
+        "mixture_excess": 0.26567646281227
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 5,
+      "noise": "circuit",
+      "rate": 0.002,
+      "records": 4096,
+      "A": {
+        "oracle": 0.0019106292690339644,
+        "selection_error": 0.7247274304284231,
+        "markov": 0.0019106303944211361,
+        "markov_excess": 5.890138866423905e-07,
+        "select": 0.001970939831830378,
+        "select_excess": 0.031565811208841894,
+        "mixture": 0.0019920157135667116,
+        "mixture_excess": 0.04259667003525863
+      },
+      "B": {
+        "oracle": 0.0006893630556818165,
+        "selection_error": 0.08921607864740255,
+        "markov": 0.001482244997722847,
+        "markov_excess": 1.1501659909187163,
+        "select": 0.0008153885381396654,
+        "select_excess": 0.18281438411752882,
+        "mixture": 0.0007859448235216841,
+        "mixture_excess": 0.14010290665249425
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 7,
+      "noise": "ideal",
+      "rate": 0.0,
+      "records": 262144,
+      "A": {
+        "oracle": 6.985949176208397e-05,
+        "selection_error": 0.6591087620697039,
+        "markov": 6.985949176208397e-05,
+        "markov_excess": 0.0,
+        "select": 7.69866018163955e-05,
+        "select_excess": 0.10202063992368973,
+        "mixture": 7.69866018163955e-05,
+        "mixture_excess": 0.10202063992368973
+      },
+      "B": {
+        "oracle": 2.4533916712404785e-05,
+        "selection_error": 0.08749810219461558,
+        "markov": 5.5485350696975096e-05,
+        "markov_excess": 1.2615773644051183,
+        "select": 2.6165965525686036e-05,
+        "select_excess": 0.06652214696954836,
+        "mixture": 2.6165965525686036e-05,
+        "mixture_excess": 0.06652214696954836
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 7,
+      "noise": "readout",
+      "rate": 0.002,
+      "records": 262144,
+      "A": {
+        "oracle": 0.00011169587853597447,
+        "selection_error": 0.6583070532575285,
+        "markov": 0.00011169590941759161,
+        "markov_excess": 2.7647946862174487e-07,
+        "select": 0.00012213331135315806,
+        "select_excess": 0.09344510248712495,
+        "mixture": 0.00012213562001021092,
+        "mixture_excess": 0.09346577162087567
+      },
+      "B": {
+        "oracle": 3.592490453729393e-05,
+        "selection_error": 0.08860888777986488,
+        "markov": 8.983682482308648e-05,
+        "markov_excess": 1.5006837451669817,
+        "select": 4.388739342584946e-05,
+        "select_excess": 0.22164259003916353,
+        "mixture": 4.370031170049102e-05,
+        "mixture_excess": 0.2164350125168845
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 7,
+      "noise": "readout",
+      "rate": 0.02,
+      "records": 262144,
+      "A": {
+        "oracle": 0.0003773838325523527,
+        "selection_error": 0.6516424797307421,
+        "markov": 0.0003773855938516356,
+        "markov_excess": 4.667129672685855e-06,
+        "select": 0.000388320879697813,
+        "select_excess": 0.028981228664434346,
+        "mixture": 0.000398490549892451,
+        "mixture_excess": 0.05592904496556632
+      },
+      "B": {
+        "oracle": 6.788439691853907e-05,
+        "selection_error": 0.09836218970949387,
+        "markov": 0.0002271798674025064,
+        "markov_excess": 2.346569723159227,
+        "select": 0.00011137723321442656,
+        "select_excess": 0.6406897353463811,
+        "mixture": 9.183632117507543e-05,
+        "mixture_excess": 0.3528340140559627
+      }
+    },
+    {
+      "task": "repetition_code:memory",
+      "d": 7,
+      "noise": "circuit",
+      "rate": 0.002,
+      "records": 262144,
+      "A": {
+        "oracle": 0.0002904108458027712,
+        "selection_error": 0.638305492121038,
+        "markov": 0.00029041111496744905,
+        "markov_excess": 9.268409968969007e-07,
+        "select": 0.0003068610365142475,
+        "select_excess": 0.05664454668007903,
+        "mixture": 0.0003104567253764794,
+        "mixture_excess": 0.06902593296161574
+      },
+      "B": {
+        "oracle": 7.925288438882585e-05,
+        "selection_error": 0.11635112044052055,
+        "markov": 0.00021734964410976242,
+        "markov_excess": 1.7424824444674387,
+        "select": 9.999631815258794e-05,
+        "select_excess": 0.26173727207191455,
+        "mixture": 9.38790723363096e-05,
+        "mixture_excess": 0.18455085969774437
+      }
+    },
+    {
+      "task": "surface_code:rotated_memory_z",
+      "d": 3,
+      "noise": "ideal",
+      "rate": 0.0,
+      "records": 65536,
+      "A": {
+        "oracle": 0.04130925529112759,
+        "selection_error": 0.59135091787987,
+        "markov": 0.04130925529112759,
+        "markov_excess": 0.0,
+        "select": 0.04135523917424035,
+        "select_excess": 0.0011131617548826255,
+        "mixture": 0.04149572216817108,
+        "mixture_excess": 0.004513924923830362
+      },
+      "B": {
+        "oracle": 0.017907564224943065,
+        "selection_error": 0.11679282521113653,
+        "markov": 0.026127912445132587,
+        "markov_excess": 0.4590433470979583,
+        "select": 0.02572410539739715,
+        "select_excess": 0.43649382318375773,
+        "mixture": 0.02557989662897405,
+        "mixture_excess": 0.42844087044202006
+      }
+    },
+    {
+      "task": "surface_code:rotated_memory_z",
+      "d": 3,
+      "noise": "readout",
+      "rate": 0.002,
+      "records": 65536,
+      "A": {
+        "oracle": 0.04429010205769963,
+        "selection_error": 0.587744497138372,
+        "markov": 0.04429010205769963,
+        "markov_excess": 0.0,
+        "select": 0.04480752613894372,
+        "select_excess": 0.011682612078202217,
+        "mixture": 0.04476076100086321,
+        "mixture_excess": 0.01062672970476378
+      },
+      "B": {
+        "oracle": 0.02013167671553404,
+        "selection_error": 0.12344945632726424,
+        "markov": 0.02906991499194575,
+        "markov_excess": 0.4439887647070535,
+        "select": 0.027545842599128723,
+        "select_excess": 0.3682835755987356,
+        "mixture": 0.02757283815446483,
+        "mixture_excess": 0.3696245247763705
+      }
+    },
+    {
+      "task": "surface_code:rotated_memory_z",
+      "d": 3,
+      "noise": "readout",
+      "rate": 0.02,
+      "records": 65536,
+      "A": {
+        "oracle": 0.06597194121446497,
+        "selection_error": 0.5904756574198987,
+        "markov": 0.06597297525066469,
+        "markov_excess": 1.56738786320731e-05,
+        "select": 0.06640638507869148,
+        "select_excess": 0.006585282412930839,
+        "mixture": 0.06893688985594451,
+        "mixture_excess": 0.044942570839941486
+      },
+      "B": {
+        "oracle": 0.028887551425460095,
+        "selection_error": 0.1329718203905639,
+        "markov": 0.050557475156983396,
+        "markov_excess": 0.7501474739885526,
+        "select": 0.03917837177731126,
+        "select_excess": 0.35623719713334145,
+        "mixture": 0.035653482586986494,
+        "mixture_excess": 0.23421615289841535
+      }
+    },
+    {
+      "task": "surface_code:rotated_memory_z",
+      "d": 3,
+      "noise": "circuit",
+      "rate": 0.002,
+      "records": 65536,
+      "A": {
+        "oracle": 0.061988493320360286,
+        "selection_error": 0.5544655800265474,
+        "markov": 0.06198849369084048,
+        "markov_excess": 5.976596186579898e-09,
+        "select": 0.06462199264194808,
+        "select_excess": 0.04248368012395001,
+        "mixture": 0.06455477478074254,
+        "mixture_excess": 0.04139931982407686
+      },
+      "B": {
+        "oracle": 0.03373838903987642,
+        "selection_error": 0.17793006641510795,
+        "markov": 0.046988688749824266,
+        "markov_excess": 0.39273658544534856,
+        "select": 0.04081153385768806,
+        "select_excess": 0.20964678572683706,
+        "mixture": 0.040552988664597896,
+        "mixture_excess": 0.20198355104231822
+      }
+    }
+  ]
+}

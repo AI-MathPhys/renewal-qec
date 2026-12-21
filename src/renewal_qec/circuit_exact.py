@@ -21,6 +21,8 @@ Key exactness properties:
 
 from __future__ import annotations
 
+from fractions import Fraction as F
+from math import lcm
 from decimal import Decimal, getcontext
 import itertools
 from typing import Any, Sequence
@@ -451,6 +453,48 @@ def exact_circuit_coset_weights(
     return W0, W1
 
 
+def integer_weights(spec, p: F, v: F, base: F):
+    """Two rows of joint record/class numerators and one normalizer."""
+    k, m = spec["K"], spec["m_bits"]
+    if not (0 < p < F(1, k+1) and 0 < v < 1 and 0 <= base < 1):
+        raise ValueError("invalid source or circuit probability")
+    if m > 20 or spec["bg_grouped_exact15"] is None:
+        raise ValueError("requires small circuit and exact integer channel weights")
+    n = 1 << (m+1)
+    idx = np.arange(n, dtype=np.uint32)
+    coeff = np.ones(n, dtype=object)
+    den = 1
+    atom = [F(0)] * (1 << (k+1))
+    atom[0] = 1 - (k+1)*p + p*v
+    atom[1] = atom[1 << k] = p*(1-v)
+    atom[1+(1 << k)] = p*v
+    for t in range(1, k):
+        atom[1 << t] = p
+    unit = lcm(*(x.denominator for x in atom))
+    hats = fwht_inplace_generic(np.array([int(x*unit) for x in atom], dtype=object))
+    for detectors, obs in zip(spec["ren_dmasks"], spec["ren_obits"]):
+        words = np.zeros(n, dtype=np.int32)
+        for t, (dm, bit) in enumerate(zip(detectors, obs)):
+            words |= _popcount_parity_u32(idx, int(dm) | int(bit) << m) << t
+        coeff *= hats[words]
+        den *= unit
+    if base:
+        unit = 15 * base.denominator
+        for outcomes, count in spec["bg_grouped_exact15"]:
+            hits = np.zeros(n, dtype=np.int32)
+            for weight, dm, bit in outcomes:
+                hits += weight * _popcount_parity_u32(idx, dm | (bit << m))
+            # Promote to object before exponentiation to avoid integer overflow.
+            factor = unit - 2 * base.numerator * hits.astype(object)
+            coeff *= factor**count
+            den *= unit**count
+    numerators = fwht_inplace_generic(coeff).reshape(2, -1)
+    # Keep the inverse-transform factor in the shared denominator.
+    den *= n
+    assert numerators.min() >= 0 and numerators.sum() == den
+    return numerators, den
+
+
 def exact_circuit_coset_weights_pair(
     spec: dict[str, Any],
     p: float,
@@ -459,9 +503,22 @@ def exact_circuit_coset_weights_pair(
     p_base: float,
     dtype: Any = np.longdouble,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Compute exact ``(W0_A, W1_A, W0_B, W1_B)`` sharing the identical background factor."""
+    """Compute paired coset weights with a common background law.
+
+    On platforms where longdouble offers no extra mantissa bits, avoid
+    cancellation in the inverse transform for rare events on small circuits.
+    The integer transform rounds only the final joint probabilities.
+    """
     m_bits = spec["m_bits"]
     K = spec["K"]
+    if (dtype is np.longdouble and np.finfo(dtype).nmant <= 52
+            and m_bits <= 12 and 0 < p
+            and p < 1/(K+1) and 0 < v_a < 1 and 0 < v_b < 1
+            and 0 <= p_base < 1 and spec.get("bg_grouped_exact15") is not None):
+        def rounded(v):
+            nums, den = integer_weights(spec, F(str(p)), F(str(v)), F(str(p_base)))
+            return (nums / den).astype(dtype)
+        return (*rounded(v_a), *rounded(v_b))
     T = K + 1
     n_syn = 1 << m_bits
     p_d = dtype(p)
@@ -735,10 +792,10 @@ def verify_k_round_indistinguishability(
     m_bits = spec["m_bits"]
     cal_set = set(spec["cal_bits"])
     non_cal = [b for b in range(m_bits) if b not in cal_set]
-    pa = (np.asarray(w0_a, dtype=np.longdouble) + np.asarray(w1_a, dtype=np.longdouble)).reshape([2] * m_bits)
-    pb = (np.asarray(w0_b, dtype=np.longdouble) + np.asarray(w1_b, dtype=np.longdouble)).reshape([2] * m_bits)
+    # Subtract before marginalizing to avoid rounding two near-unit sums.
+    delta = ((np.asarray(w0_a, dtype=np.longdouble) - np.asarray(w0_b, dtype=np.longdouble))
+             + (np.asarray(w1_a, dtype=np.longdouble) - np.asarray(w1_b, dtype=np.longdouble)))
     if non_cal:
         axes = tuple(m_bits - 1 - b for b in non_cal)
-        pa = pa.sum(axis=axes)
-        pb = pb.sum(axis=axes)
-    return float(np.max(np.abs(pa - pb)))
+        delta = delta.reshape([2] * m_bits).sum(axis=axes)
+    return float(np.max(np.abs(delta)))

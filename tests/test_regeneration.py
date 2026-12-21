@@ -105,7 +105,7 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
         assert fpath.is_file() and fpath.stat().st_size > 4096, f"Missing or empty figure: {fname}"
     assert sorted(p.name for p in fig_dir.iterdir()) == sorted(expected_figs)
 
-    expected_tables = tuple(f"S{i}" for i in range(1, 15))
+    expected_tables = tuple(f"S{i}" for i in range(1, 16))
     for tid in expected_tables:
         assert (tab_dir / f"table_{tid}.md").is_file()
         assert (tab_dir / f"table_{tid}.tex").is_file()
@@ -117,3 +117,6 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     assert "86.7" in t12 and "1.127" in t12 and "-0.294" in t12
     t13 = (tab_dir / "table_S13.md").read_text(encoding="utf-8")
     assert "0.427" in t13 and "0.336" in t13 and "0.465" in t13 and "0.362" in t13
+
+    t15 = (tab_dir / "table_S15.md").read_text(encoding="utf-8")
+    assert "| R7 | Circuit | 0.00 | 5.66 | 6.90 | 174.25 | 26.17 | 18.46 |" in t15

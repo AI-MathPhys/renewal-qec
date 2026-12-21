@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate all fourteen finalized supplementary manuscript tables directly from
+"""Generate all fifteen supplementary manuscript tables directly from
 ``results/*.json``.
 
 Outputs Markdown tables (and optional LaTeX ``.tex`` tables with ``--latex``)
-matching Tables S1–S14 of the finalized manuscript 1-to-1:
+matching Tables S1–S15 of the revised manuscript:
   - Table S1:  Multi-logical CSS & qLDPC code verification (Theorem 2; 72 multi-logical / 199 sectors)
   - Table S2:  Noisy-readout calibration sample-complexity ladder (Propositions S2–S3)
   - Table S3:  Exact Bayesian vs. FastExchange logical-coset decoding on [[9, 1, 3]]
@@ -18,6 +18,7 @@ matching Tables S1–S14 of the finalized manuscript 1-to-1:
   - Table S12: Circuit-native (86.7% share) & matched 20k soft-readout controls on Rigetti Ankaa-2
   - Table S13: Paired advantage of unlabeled decision-sensitive edge selection on IBM (10% & 20% budget)
   - Table S14: Summary of matched Google logical decoding contrasts (72Q rep, 2024/2026 Willow, 2x2 factorial)
+  - Table S15: Deployment rules under two indistinguishable calibration laws
 """
 
 from __future__ import annotations
@@ -56,7 +57,7 @@ def _tex_table(caption: str, label: str, headers: list[str], rows: list[list[str
 
 
 def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], list[list[str]]]]:
-    """Return mapping ``table_id -> (caption, latex_label, headers, rows)`` for Tables S1–S14."""
+    """Return mapping ``table_id -> (caption, latex_label, headers, rows)`` for Tables S1–S15 when available."""
     tables: dict[str, tuple[str, str, list[str], list[list[str]]]] = {}
 
     # Table S1: Multi-logical CSS & qLDPC verification (Theorem 2)
@@ -484,6 +485,27 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         rows_s14,
     )
 
+    # Older archives predate experiment 25 and still support tables S1-S14.
+    path = results_dir / "distance_readout.json"
+    if path.is_file():
+        policies = json.loads(path.read_text(encoding="utf-8"))["results"]
+        rows = []
+        for row in policies:
+            code = "R" if row["task"] == "repetition_code:memory" else "Z"
+            condition = row["noise"].capitalize()
+            if row["noise"] == "readout":
+                condition += f" {row['rate']}"
+            values = [f"{100*row[h][policy+'_excess']:.2f}" for h in "AB"
+                      for policy in ("markov", "select", "mixture")]
+            rows.append([code + str(row["d"]), condition, *values])
+        tables["S15"] = (
+            "Relative excess over each oracle in percent. M is Markov, S selects a law, "
+            "Mix averages laws. R is repetition, Z is rotated surface memory. "
+            "Circuit rows use background rate 0.002.",
+            "tab:distance_policies",
+            ["Code", "Condition", "A M", "A S", "A Mix", "B M", "B S", "B Mix"],
+            rows,
+        )
     return tables
 
 

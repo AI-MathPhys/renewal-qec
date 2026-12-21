@@ -1,11 +1,11 @@
 # Reproducibility Guide
 
-This document maps every analytical theorem, lemma, proposition, corollary, main figure (`Fig. 1`–`Fig. 6`), supplementary figure (`Fig. S1`–`Fig. S13`), main Table 1, and supplementary table (`Table S1`–`Table S14`) in the finalized 92-page manuscript:
+This document maps every analytical theorem, lemma, proposition, corollary, main figure (`Fig. 1`–`Fig. 6`), supplementary figure (`Fig. S1`–`Fig. S13`), main Table 1, and supplementary table (`Table S1`–`Table S15`) in the revised manuscript:
 
 > **Temporal fault memory and the limits of local noise calibration in quantum error correction**  
 > Aurélien Pélissier (2026)
 
-to its exact verification script, Lean 4 formalization, archived JSON summary (`results/`), parameter configuration, and reproduction command.
+to the available proof, verification script, archived result or reproduction command. The scope of the Lean 4 formalization is indicated separately.
 
 ---
 
@@ -35,9 +35,42 @@ to its exact verification script, Lean 4 formalization, archived JSON summary (`
 
 ---
 
-## 2. Finalized Analytical Theorems, Lemmas, Propositions & Corollaries
+## 2. Analytical results and scope of verification
 
-All core analytical claims are verified both by exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) and by machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 145 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
+### Distance and noisy readout (Supplement F, repository revision)
+
+Section F and experiment 25 postdate the original Zenodo archive. Use the checked-out source and the tracked JSON and CSV below. They do not require hardware data. The four new theorems and Proposition S5 have mathematical proofs in the [manuscript](manuscript/renewal_qec_manuscript.pdf#page=91). They are **outside** the original Lean formalization. The computational checks cover specified instances.
+
+| Reference | Question | Evidence |
+| --- | --- | --- |
+| F.1, Theorem S9 | Exact low-rate minimax penalty for odd repetition distances | [Leading coefficients](experiments/check_leading_terms.py) for 21 cases |
+| F.2, Proposition S5 | Independent spatial evidence from disjoint noisy checks | Proof by pairing histories and testing the active law |
+| F.3, Theorem S10 | Oracle and matched Markov error exponents, joint limit | [Finite-distance verifier](experiments/check_truncation.py) and [CSV](results/truncation_risks.csv) |
+| F.4, Theorems S11–S12 | Transfer bound and positive exponent gap at weak readout noise | [Transfer matrix and moment checks](src/renewal_qec/distance_readout.py) |
+| F.5, Table S15 | Select one law or average both on the same detector record | [Experiment 25](experiments/25_distance_readout.py) and [complete population risks](results/distance_readout.json) |
+
+Run in the repository root after installing the local package with circuit and test dependencies. The first two scripts use the Python standard library only. To regenerate separate copies:
+
+```bash
+python experiments/check_leading_terms.py
+python experiments/check_truncation.py > reproduced.csv
+python -c "from renewal_qec.distance_readout import readout_bounds; print(readout_bounds())"
+python experiments/25_distance_readout.py --out reproduced.json
+python scripts/make_supplementary_tables.py --tables S15 --out-dir tables_reproduced --latex
+python -m pytest -q tests/test_distance_readout.py
+```
+
+The table generator reads the tracked JSON. Compare the regenerated JSON to that file before replacing it. The CSV reports the Markov/oracle ratio under B and minimax **relative excess** over A and B. The JSON uses probabilities for all risks and unit fractions for fields ending in `_excess`. Table S15 multiplies excess by 100. An entry printed as 0.00 can be a rounded positive number.
+
+The experiment uses the terminal construction with K = 2, p = 0.03, vA = 0.03, vB = 0.75 and a matched Markov return of 3/97. For each of four codes it covers ideal extraction, intermediate flips at 0.002 and 0.02, and full circuit background at 0.002. All detector strings and both logical classes are included. The selector uses the larger record likelihood, breaking ties toward A. The mixture maximizes the sum of the two joint masses with equal law priors. All class ties favor zero. Both use two models, while the oracle and Markov control each use one. There is no equal-runtime claim.
+
+The integer Walsh implementation preserves categorical channels and includes the inverse transform factor in its denominator. This comparison is exponential in detector count. For the original paired circuit API on platforms without extended long-double precision, eligible small circuits use the integer transform before rounding. The direct-convolution and decimal audits retain their original tolerances.
+
+The cross-law transfer test in F.4 certifies vanishing relative excess at q = 0.0001 for the example. The separate fractional-moment proof of a Markov exponent gap gives a very conservative existence interval. It does not certify the exponent at the readout rates in the circuit table. The finite-circuit comparison is descriptive, with no Monte Carlo sampling uncertainty or fitted threshold.
+
+### Earlier results and Lean scope
+
+The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 145 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
 
 | Finalized Paper Reference | SI Section | Summary | Python Script & Result JSON | Lean 4 Module *(original identifiers preserved)* |
 | :--- | :---: | :--- | :--- | :--- |
@@ -108,9 +141,9 @@ python scripts/make_supplementary_figures.py --out-dir figures_reproduced
 
 ---
 
-## 5. Finalized Quantitative Tables (`Table 1`, `Table S1`–`Table S14`)
+## 5. Finalized Quantitative Tables (`Table 1`, `Table S1`–`Table S15`)
 
-Regenerate all 14 finalized supplementary tables (`S1`–`S14`) in Markdown and LaTeX directly from `results/*.json`:
+Regenerate all 15 supplementary tables (`S1`–`S15`) in Markdown and LaTeX directly from `results/*.json`:
 ```bash
 python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 ```
@@ -132,6 +165,7 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 | **Table S12** | `tab:supp_rigetti_mechanisms` | Circuit-native (86.7% share) & matched 20k soft-readout controls in Rigetti Ankaa-2 stability circuits | `results/rigetti_reset_intervention.json` | `python experiments/18_rigetti_reset_intervention.py` |
 | **Table S13** | `tab:supp_hw_readout_geometry` | Paired advantage of unlabeled decision-sensitive edge selection on IBM (10% & 20% budget, snapshot-cluster 95% CIs) | `results/hardware_geometry_selection.json` | `python experiments/24_hardware_geometry_selection.py` |
 | **Table S14** | `tab:supp_hardware_summary` | Summary of matched Google logical decoding contrasts (72Q rep, 2024/2026 Willow, $2\times 2$ factorial) | `results/validation_css_burst_bootstrap.json`, `results/extended_hardware_summary.json` | `python experiments/08_hardware_transfer_and_bursts.py --summarize-only` |
+| **Table S15** | `tab:distance_policies` | Relative excess for selection, mixture and matched Markov policies under each law | `results/distance_readout.json` | `python experiments/25_distance_readout.py` |
 
 ---
 
