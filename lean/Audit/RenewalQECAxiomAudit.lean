@@ -797,3 +797,43 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 -- Supplement B, SequentialCalibration
 #print axioms RenewalQEC.Sequential.success_limit
 #print axioms RenewalQEC.Sequential.S7
+
+-- Supplement A, DistancePlateauModel
+#print axioms RenewalQEC.Distance.Plateau.site_exact
+#print axioms RenewalQEC.Distance.Plateau.site_at_zero
+#print axioms RenewalQEC.Distance.Plateau.factorization
+#print axioms RenewalQEC.Distance.Plateau.zero_weight
+
+-- Supplement A, DistancePlateauBounds
+#print axioms RenewalQEC.Distance.Plateau.clip_le
+#print axioms RenewalQEC.Distance.Plateau.weight_limit
+#print axioms RenewalQEC.Distance.Plateau.clip_limit
+
+-- Supplement A, DistancePlateauGrid
+#print axioms RenewalQEC.Distance.Plateau.grid_sum
+#print axioms RenewalQEC.Distance.Plateau.counts_exact
+#print axioms RenewalQEC.Distance.Plateau.block0
+#print axioms RenewalQEC.Distance.Plateau.block1
+#print axioms RenewalQEC.Distance.Plateau.block2
+#print axioms RenewalQEC.Distance.Plateau.block3
+#print axioms RenewalQEC.Distance.Plateau.all_records
+#print axioms RenewalQEC.Distance.Plateau.group_counts
+
+-- Supplement A, DistancePlateauLimits
+#print axioms RenewalQEC.Distance.Plateau.row_interval
+#print axioms RenewalQEC.Distance.Plateau.min_of_bracket
+
+-- Supplement A, DistancePlateauRows
+#print axioms RenewalQEC.Distance.Plateau.both_rows
+#print axioms RenewalQEC.Distance.Plateau.winner_value
+#print axioms RenewalQEC.Distance.Plateau.loser_bound
+#print axioms RenewalQEC.Distance.Plateau.common_row
+#print axioms RenewalQEC.Distance.Plateau.split_row
+#print axioms RenewalQEC.Distance.Plateau.row_limit
+
+-- Supplement A, DistancePlateau
+#print axioms RenewalQEC.Distance.Plateau.group_sum
+#print axioms RenewalQEC.Distance.Plateau.mixture_limit
+#print axioms RenewalQEC.Distance.Plateau.individual
+#print axioms RenewalQEC.Distance.Plateau.charge
+#print axioms RenewalQEC.Distance.Plateau.proportional_plateau

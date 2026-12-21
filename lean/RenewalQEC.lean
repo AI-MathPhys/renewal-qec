@@ -100,6 +100,13 @@ import RenewalQEC.SequentialStopping
 import RenewalQEC.SequentialCost
 import RenewalQEC.SequentialCalibration
 
+import RenewalQEC.DistancePlateauModel
+import RenewalQEC.DistancePlateauBounds
+import RenewalQEC.DistancePlateauGrid
+import RenewalQEC.DistancePlateauLimits
+import RenewalQEC.DistancePlateauRows
+import RenewalQEC.DistancePlateau
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 
