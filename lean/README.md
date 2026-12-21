@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 206 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 213 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,7 +31,7 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 1435 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 1464 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
@@ -57,6 +57,9 @@ Supplement F has 478 audited declarations in 72 `RenewalQEC.Distance` modules an
 | F.4, S11 | Two limsup bounds use the complex spectral radius of the transfer matrix. A strict cross-law gap implies convergence of the common excess. At $K=2,p=0.03$, `four_state_convergence` proves this for every $0\le q\le10^{-4}$. | [Path sum](RenewalQEC/DistancePairing.lean), [oracle floor](RenewalQEC/DistanceChainFloor.lean), [Gelfand formula](RenewalQEC/DistanceSpectral.lean), [rational certificate](RenewalQEC/DistanceCertificate.lean), [four states](RenewalQEC/DistanceFourState.lean) |
 | F.4, S12 | For B and the matched Markov prior, there exists a positive readout interval on which the normalized log risk ratio has an eventual positive lower bound. The readout channel is the same for both decoders. | [Clean competitors](RenewalQEC/DistanceDecoder.lean), [boundary sampling](RenewalQEC/DistanceBoundary.lean), [moment test](RenewalQEC/DistanceTilt.lean), [shift classification and gap](RenewalQEC/DistanceMarkov.lean) |
 | F.4, sampling bound | The exact KL base on the four sampled words gives the full lower bound on the liminf of the risk roots. At K = 2 and p = 0.03 the bound exceeds 0.33527 times the probability of clean readings on one edge, for the conservative S12 readout interval. | [Entropy identity](RenewalQEC/MethodsBase.lean), [limit inferior](RenewalQEC/MethodsChange.lean), [small-noise and numerical cases](RenewalQEC/MethodsTest.lean) |
+| F.3, overlap and endpoint probabilities | The finite oracle sandwich has the manuscript’s factor of two. The tilted identity and exponential concentration hold for the common support. Simultaneous endpoint majorities are exponentially negligible relative to one specified majority for fixed 0 < v < 1. | [Overlap.sandwich](RenewalQEC/MethodsOverlapPair.lean), [Overlap.exact_tilt](RenewalQEC/MethodsOverlapTilt.lean), [Overlap.weak_law](RenewalQEC/MethodsOverlapWindow.lean), [Ends.geometric](RenewalQEC/MethodsTwoTail.lean) |
+| F.3, divergent product | Along every positive sequence p → 0 with dp → ∞, the Markov risk ratio diverges, its logarithm divided by dp tends to 1/8 and the ideal minimax penalty tends to zero. | [LargeProduct.diverges](RenewalQEC/MethodsDiverging.lean) |
+| B.4, support of sequential observations | At every positive-probability history, the expected next likelihood ratio equals its current value times the candidate probability of the true support. | [Update.candidate and Update.mixture](RenewalQEC/MethodsUpdate.lean) |
 | A.6, independent spatial backgrounds | The leading law may have different lower-order corrections in each round. The class probabilities, uniform oracle bound, relative minimax obstruction and subcritical crossing in the invariant cases survive those corrections. | [Spatial.leading](RenewalQEC/MethodsDressed.lean), [Spatial.orders](RenewalQEC/MethodsSpatialOrder.lean), [Spatial.survives](RenewalQEC/MethodsSpatialFloor.lean), [Spatial.exact_crossing](RenewalQEC/MethodsSpatialCrossing.lean), [Spatial.independent](RenewalQEC/MethodsHyperedges.lean) |
 | A.4, finite noisy crossing | The weight-m error is bounded uniformly in v by the leading scale times an explicit linear function of p and q. On every interior compact interval straddling the subcritical root, stationary waiting laws have identical noisy calibration records and a unique converging decision threshold for all sufficiently small rates along the prescribed sequence. | [Readout.expansion](RenewalQEC/MethodsThin.lean), [Readout.simple](RenewalQEC/MethodsRootSlope.lean), [Interp.crossing](RenewalQEC/MethodsPerturbed.lean), [Readout.stationary_crossing](RenewalQEC/MethodsNoisyCrossing.lean) |
 | A.2 and F.1, fixed-distance rate | Every fixed horizon and odd distance has linear error in p about the low-rate minimax limit. This also holds on the three-site proportional plateau at fixed c ≥ 1. The constants may depend on all fixed parameters. | [Finite dual](RenewalQEC/MethodsPrice.lean), [one-sided signs](RenewalQEC/MethodsRight.lean), [removable singularities](RenewalQEC/MethodsRemovable.lean), [minimax regularity](RenewalQEC/MethodsFinite.lean), [code rates](RenewalQEC/MethodsCodeRate.lean), [split margins](RenewalQEC/MethodsSix.lean), [uniform decoder bound](RenewalQEC/MethodsSplitRisk.lean) |
@@ -183,16 +186,16 @@ lean/
 │   ├── SpatiallyCorrelatedCSS.lean          # Theorem S4 (correlated background + combined, [[5,1,5]], SI A.6)
 │   ├── LinearCorrelatedPairsCSS.lean        # Proposition S1 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.6)
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
-│   ├── Methods*.lean                       # A.2–4, A.6–7, B.2, C.1–4 and F
+│   ├── Methods*.lean                       # A.2–4, A.6–7, B.2, B.4, C.1–4 and F
 │   ├── Sequential*.lean                    # S5–S8, Proposition S4, calibration and validation
 │   ├── Distance*.lean                      # 72 Supplement F modules and 15 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 1435 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 1464 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 206 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 213 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

@@ -1874,3 +1874,46 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Spatial.weak
 #print axioms RenewalQEC.Methods.Spatial.independent
 #print axioms RenewalQEC.Methods.Spatial.critical
+
+-- Supplements F.3 and B.4, MethodsOverlapPair
+#print axioms RenewalQEC.Methods.Overlap.capped
+#print axioms RenewalQEC.Methods.Overlap.cross_min
+#print axioms RenewalQEC.Methods.Overlap.opposite
+#print axioms RenewalQEC.Methods.Overlap.twice
+#print axioms RenewalQEC.Methods.Overlap.cap_loss
+#print axioms RenewalQEC.Methods.Overlap.sandwich
+
+-- Supplements F.3 and B.4, MethodsOverlapTilt
+#print axioms RenewalQEC.Methods.Overlap.centered
+#print axioms RenewalQEC.Methods.Overlap.scalar
+#print axioms RenewalQEC.Methods.Overlap.exact_tilt
+#print axioms RenewalQEC.Methods.Overlap.zero
+
+-- Supplements F.3 and B.4, MethodsOverlapWindow
+#print axioms RenewalQEC.Methods.Overlap.concentrate
+#print axioms RenewalQEC.Methods.Overlap.weak_law
+
+-- Supplements F.3 and B.4, MethodsTwoEnds
+#print axioms RenewalQEC.Methods.Ends.nonneg
+#print axioms RenewalQEC.Methods.Ends.moment
+#print axioms RenewalQEC.Methods.Ends.bound
+#print axioms RenewalQEC.Methods.Ends.marginal
+#print axioms RenewalQEC.Methods.Ends.xor_loss
+
+-- Supplements F.3 and B.4, MethodsTwoTail
+#print axioms RenewalQEC.Methods.Ends.base
+#print axioms RenewalQEC.Methods.Ends.geometric
+#print axioms RenewalQEC.Methods.Ends.vanishes
+#print axioms RenewalQEC.Methods.Ends.renewal_weight
+#print axioms RenewalQEC.Methods.Ends.markov_loss
+
+-- Supplements F.3 and B.4, MethodsDiverging
+#print axioms RenewalQEC.Methods.LargeProduct.log_scale
+#print axioms RenewalQEC.Methods.LargeProduct.scale_top
+#print axioms RenewalQEC.Methods.LargeProduct.equivalent
+#print axioms RenewalQEC.Methods.LargeProduct.diverges
+
+-- Supplements F.3 and B.4, MethodsUpdate
+#print axioms RenewalQEC.Methods.Update.partial_mass
+#print axioms RenewalQEC.Methods.Update.candidate
+#print axioms RenewalQEC.Methods.Update.mixture

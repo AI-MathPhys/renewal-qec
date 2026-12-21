@@ -246,6 +246,14 @@ import RenewalQEC.MethodsSpatialOrder
 import RenewalQEC.MethodsSpatialCrossing
 import RenewalQEC.MethodsHyperedges
 
+import RenewalQEC.MethodsOverlapPair
+import RenewalQEC.MethodsOverlapTilt
+import RenewalQEC.MethodsOverlapWindow
+import RenewalQEC.MethodsTwoEnds
+import RenewalQEC.MethodsTwoTail
+import RenewalQEC.MethodsDiverging
+import RenewalQEC.MethodsUpdate
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 
