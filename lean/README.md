@@ -22,13 +22,13 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 98 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 101 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 ```
 
 ---
 
-The audit covers 681 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 703 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
@@ -115,6 +115,12 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 
 ---
 
+## Supplement C methods
+
+- [Capped hazards](RenewalQEC/MethodsAge.lean) give the exact two transition matrices, their normalization, and equality of the hidden-state contraction and the age-based renewal likelihood for every finite word, including its terminal censored gap. This holds for any initial distribution. The comonotone mixture has the two prescribed marginals.
+- [Stationary projection](RenewalQEC/MethodsMarkov.lean) proves that conditioning the block law on a context and shifting it preserves every stationary block probability at every step. Zero-mass contexts may use a deterministic fallback. The proof uses exact reals.
+- [Binary linear program](RenewalQEC/MethodsLP.lean) proves equivalence with randomized relative minimax decoding when both oracle risks are positive. Restricting the sum to records gives a lower bound. An explicit example gives two individual optima of $3/8$ and a joint optimum of $1/2$.
+
 ## Scope Notes
 
 - All core non-identifiability, fixed-sample identification, noisy-readout, terminal-readout, and spatially correlated theorems, propositions, and corollaries in the main text and Supplementary Sections A–B are proved end-to-end without `sorry`, custom axioms, or abstract interface assumptions — including full finite-state trajectory enumeration, arbitrary-rate degenerate CSS quotient arithmetic (`ker H_Z / S_X`), phenomenological & destructive terminal readout channels, spatially correlated multi-qubit background faults, and measure-theoretic Hoeffding concentration (`MeasureTheory` / `ProbabilityTheory`).
@@ -145,14 +151,15 @@ lean/
 │   ├── SpatiallyCorrelatedCSS.lean          # Theorem S4 (correlated background + combined, [[5,1,5]], SI A.6)
 │   ├── LinearCorrelatedPairsCSS.lean        # Proposition S1 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.6)
 │   ├── SyndromeIdentification.lean          # Propositions S2 & S3 (SI B.1), SI B.2 cone, SI E.1 Spitz
+│   ├── Methods*.lean                       # C.1–2, hidden states, projection and minimax
 │   ├── Sequential*.lean                    # S6–S7, adaptive calibration and cost
 │   ├── Distance*.lean                      # 63 Supplement F modules and 11 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 681 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 703 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
-│   └── check_lean_placeholders.py           # Scans all 98 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 101 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

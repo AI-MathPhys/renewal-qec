@@ -876,3 +876,31 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.LinearPair.charge
 #print axioms RenewalQEC.Distance.LinearPair.bayes_limits
 #print axioms RenewalQEC.Distance.LinearPair.pair_limit
+
+-- Supplement C,  MethodsAge
+#print axioms RenewalQEC.Methods.Age.edge_one
+#print axioms RenewalQEC.Methods.Age.edge_zero
+#print axioms RenewalQEC.Methods.Age.edge_nonneg
+#print axioms RenewalQEC.Methods.Age.edge_normalized
+#print axioms RenewalQEC.Methods.Age.step_cap
+#print axioms RenewalQEC.Methods.Age.exact_word
+#print axioms RenewalQEC.Methods.Age.exact_mixture
+#print axioms RenewalQEC.Methods.Age.pair_marginals
+#print axioms RenewalQEC.Methods.Age.pair_nonneg
+
+-- Supplement C,  MethodsMarkov
+#print axioms RenewalQEC.Methods.Markov.normalized
+#print axioms RenewalQEC.Methods.Markov.nonnegative
+#print axioms RenewalQEC.Methods.Markov.reconstruct
+#print axioms RenewalQEC.Methods.Markov.preserves
+
+-- Supplement C,  MethodsLP
+#print axioms RenewalQEC.Methods.LP.complement
+#print axioms RenewalQEC.Methods.LP.bounds
+#print axioms RenewalQEC.Methods.LP.binary_loss
+#print axioms RenewalQEC.Methods.LP.total
+#print axioms RenewalQEC.Methods.LP.iff_decoder
+#print axioms RenewalQEC.Methods.LP.optimal
+#print axioms RenewalQEC.Methods.LP.restrict
+#print axioms RenewalQEC.Methods.LP.subset_bound
+#print axioms RenewalQEC.Methods.LP.nonadditive

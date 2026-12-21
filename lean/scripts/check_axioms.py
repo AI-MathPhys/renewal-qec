@@ -24,7 +24,7 @@ def check(output: str) -> int:
         raise ValueError("Empty audit or duplicate audit entry")
     sources = (ROOT / "RenewalQEC").glob("*.lean")
     for source in sources:
-        if not source.stem.startswith(("Distance", "Sequential")):
+        if not source.stem.startswith(("Distance", "Sequential", "Methods")):
             continue
         # These proofs use nested namespaces. Track
         # named scopes so a theorem in a different namespace cannot cover it.
