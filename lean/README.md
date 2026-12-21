@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 157 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 160 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,11 +31,11 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 954 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 966 declarations. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
-The 69 Supplement F modules contain 464 audited declarations in `RenewalQEC.Distance`. Supplement A reuses this framework in six plateau modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
+The 69 Supplement F modules contain 464 audited declarations in `RenewalQEC.Distance`. Supplement A reuses this framework in nine plateau and collision modules and five linear-pair modules. Start with [S9](RenewalQEC/DistanceReduction.lean) and [Proposition S5 and Theorems S10–S12](RenewalQEC/DistanceTheorems.lean). The five numbered results use the physical parameters and finite experiments. None requires a user-supplied risk estimate, count of ambiguous records, likelihood-ratio moment bound or spectral inequality.
 
 ### Model and conventions
 
@@ -147,7 +147,7 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 - **Two boundary records in Proposition S1(iii).** [Time reversal](RenewalQEC/MethodsReversal.lean) preserves the exact class masses on the two records for any identical independent background step law. The reversed prefix is the terminal error XOR the complementary prefix. Thus the intermediate mismatches are permuted, the terminal correction is unchanged, and the two records have the [same leading coefficients](RenewalQEC/MethodsBoundary.lean) uniformly in recurrence. The weighted excess inequalities add before taking the worst law. Under the same hypotheses, [`linearPairs_two_record_bound`](RenewalQEC/LinearCorrelatedPairsCSS.lean) proves the stronger relative lower bound $2ab/((a+b)B_{\rm lin})$ in the limit inferior. This factor of two concerns the bound only. The exact three-site limit is unchanged.
 - The linear-pair emergence theorem (`prop_S4_distance_reducing_order_p_counterexample`) explicitly assumes a common logical coset for matching pairs (`e ⊕ e₀ ∈ S_X`, automatic for $k = 1$ with even-weight $X$-stabilizers). For the three-qubit example the [finite model](RenewalQEC/DistancePairModel.lean) adds an independent pair at rate $p/2$ on sites 0 and 1 in every round. Its site law is proved equal to the renewal source. [First-order expansion](RenewalQEC/DistancePairLeading.lean), [record classification](RenewalQEC/DistancePairSupport.lean), and [mixture risks](RenewalQEC/DistancePairRisk.lean) yield [both oracle coefficients and the exact minimax limit](RenewalQEC/DistancePairLimit.lean) for arbitrary $K \ge 2$ and vanishing nonnegative readout rates. The table uses two adjacent checks and the first terminal bit as label. [Absolute floors](RenewalQEC/MethodsPairFloors.lean) proves the leading coefficients $1/6$ and $1/3$ directly for every randomized recovery. For $K=2$ and $q=\sqrt{p}$ the [first correction](RenewalQEC/MethodsPairDerivative.lean) to each normalized winning margin is $-3q/2$. The [strict counterexample](RenewalQEC/MethodsPairStrict.lean) chooses the pair class with probability $1/3$ on each boundary record. Both laws then incur strictly less than $p/6$ on each record for all sufficiently small positive $p$.
 - **Absolute minimax excess for the full experiment.** For every fixed $K\ge 2$ the [exact leading term](RenewalQEC/MethodsPairAbsolute.lean) is $p/3+o(p)$ along every positive data-rate and nonnegative readout-rate sequence tending to zero. For $K=2$, $q=\sqrt p$, the [full-table excess](RenewalQEC/MethodsPairGlobal.lean) is strictly below $p/3$ for both laws with a [common randomized rule](RenewalQEC/MethodsPairPolicy.lean). The proof retains the exact readout channel in a [one-event approximation](RenewalQEC/MethodsPairApprox.lean), sums [the ambiguous terminal sector](RenewalQEC/MethodsPairSector.lean), and bounds the change in the decision and oracle risks over all 64 records.
-- For the proportional plateau, [the path model](RenewalQEC/DistancePlateauModel.lean) uses the original `experiment` with $v_A=p$, $v_B=3/4$ and $q=cp$. [Kernel evaluation](RenewalQEC/DistancePlateauGrid.lean) checks all 64 records, both labels and all paths. [Per-path bounds](RenewalQEC/DistancePlateauBounds.lean) and [class limits](RenewalQEC/DistancePlateauLimits.lean) give [mixture limits](RenewalQEC/DistancePlateauRows.lean) for every fixed $c \ge 1$, including ties at one. The oracle coefficients are $21$ and $27/4$. [The dual argument](RenewalQEC/DistancePlateau.lean) yields the exact $10/71$ relative minimax limit.
+- For the proportional plateau, [the path model](RenewalQEC/DistancePlateauModel.lean) uses the original `experiment` with $v_A=p$, $v_B=3/4$ and $q=cp$. [Kernel evaluation](RenewalQEC/DistancePlateauGrid.lean) checks all 64 records, both labels and all paths. [Per-path bounds](RenewalQEC/DistancePlateauBounds.lean) and [class limits](RenewalQEC/DistancePlateauLimits.lean) give [mixture limits](RenewalQEC/DistancePlateauRows.lean) for every fixed $c \ge 1$, including ties at one. The [collision partition](RenewalQEC/DistanceCollisionGrid.lean) gives four records per family. The [six cellwise limits](RenewalQEC/DistanceCollisionTable.lean) include all three minima for each law even for $0 \le c < 1$. On the plateau the oracle coefficients are $21$ and $27/4$. [The dual argument](RenewalQEC/DistancePlateau.lean) yields the exact $10/71$ relative minimax limit.
 - Theorem S6 allows countably many observation values and a predictable action chosen from the full observed history. A direct bound on the probability of the first failed likelihood test proves the confidence guarantee simultaneously over every finite time. A zero numerator and denominator triggers abstention. The proof allows arbitrary data-dependent selection of the time and the randomized decoder. Its guarantee is on the joint event of certification and excessive risk.
 - Theorem S7 uses discrete observation kernels, a finite nonempty action set, positive costs, and positive error allowance. The common policy may use a private random tape on an arbitrary probability space. Expected counts and stopped event probabilities are defined through their finite-horizon limits. A variational binary test proves the information inequality by induction on the horizon, followed by integration over the tape and passage to the limit. It requires termination under A, finite expected counts under A, and the stated error and abstention bounds. It does not assert a general density-kernel result. The Python code checks numerical instances. Circuit evaluations, approximate decoding benchmarks, and hardware results are empirical claims.
 
@@ -178,11 +178,11 @@ lean/
 │   ├── Distance*.lean                      # 69 Supplement F modules and 11 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 954 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 966 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 157 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 160 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

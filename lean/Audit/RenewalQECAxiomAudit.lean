@@ -1267,3 +1267,21 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 -- Supplement B.2, MethodsHits
 #print axioms RenewalQEC.Methods.Fit.Shots.sign_approx
 #print axioms RenewalQEC.Methods.Fit.Shots.hit_limit
+
+-- Supplement A.7, DistanceCollision
+#print axioms RenewalQEC.Distance.Plateau.valid_path
+#print axioms RenewalQEC.Distance.Plateau.monomial_path
+#print axioms RenewalQEC.Distance.Plateau.monomial_row
+
+-- Supplement A.7, DistanceCollisionGrid
+#print axioms RenewalQEC.Distance.Plateau.partition
+#print axioms RenewalQEC.Distance.Plateau.collision1
+#print axioms RenewalQEC.Distance.Plateau.collision2
+#print axioms RenewalQEC.Distance.Plateau.collision3
+#print axioms RenewalQEC.Distance.Plateau.both_classes
+
+-- Supplement A.7, DistanceCollisionTable
+#print axioms RenewalQEC.Distance.Plateau.class_limits
+#print axioms RenewalQEC.Distance.Plateau.smaller
+#print axioms RenewalQEC.Distance.Plateau.collision_table
+#print axioms RenewalQEC.Distance.Plateau.first_reversal
