@@ -18,6 +18,20 @@ SHA256 = {
 START = re.compile(r"\\begin\{(theorem|lemma|corollary|proposition)\}")
 LABEL = re.compile(r"\\label\{((?:thm|lem|cor|prop|eq):[^}]+)\}")
 PREFIX = {"thm", "lem", "cor", "prop"}
+DISPLAY = re.compile(
+    r"\\begin\{(equation\*?|align\*?|gather\*?|multline\*?|displaymath)\}"
+    r".*?\\end\{\1\}|(?<!\\)\\\[.*?\\\]|\$\$.*?\$\$", re.S
+)
+DISPLAY_PREFIX = {"main.tex": "M", "distance_readout.tex": "F", "structure.tex": "S"}
+POSITION = re.compile(r"[MFS]\d+$")
+
+
+def unlabelled(file: str, content: str) -> list[str]:
+    """Identify outer displays by source line, skipping labelled ones and TeX row breaks."""
+    return [
+        DISPLAY_PREFIX[file] + str(content.count("\n", 0, match.start()) + 1)
+        for match in DISPLAY.finditer(content) if not LABEL.search(match[0])
+    ]
 
 
 def require(condition: bool, message: str) -> None:
@@ -38,8 +52,9 @@ def index() -> tuple[Counter[str], set[str]]:
         require(len(cells) == 4, f"Malformed coverage row {line}")
         anchor, topic, proofs, scope = cells
         require(all(cells), f"Empty entry under {anchor}")
-        if ":" in anchor:
-            labels.update(anchor.split())
+        for key in anchor.split():
+            if ":" in key or POSITION.fullmatch(key):
+                labels.update([key])
         if proofs == "-":
             require(topic.endswith("definition") or topic.endswith("definitions"),
                     f"Missing proof entry for {anchor}")
@@ -47,7 +62,7 @@ def index() -> tuple[Counter[str], set[str]]:
         references.update(proofs.split())
     missing = references - audited
     require(not missing, f"Missing audit entries {sorted(missing)}")
-    require(all(v == 1 for v in labels.values()), "A label is listed more than once")
+    require(all(v == 1 for v in labels.values()), "A source position or label is listed more than once")
     return labels, references
 
 
@@ -62,12 +77,13 @@ def compare(folder: Path, labels: Counter[str]) -> None:
         content = re.sub(r"(?<!\\)%[^\n]*", "", source)
         count += len(START.findall(content))
         actual.update(LABEL.findall(content))
+        actual.update(unlabelled(file, content))
     require(actual == labels,
             f"Only in sources {actual - labels}, only in index {labels - actual}")
     require(count == sum(k.split(':')[0] in PREFIX for k in actual),
             "A theorem environment may have lost its label")
     require(not changed, f"Review changed manuscript files {changed} before updating digests")
-    print("Pinned LaTeX sources, environments and labels match.")
+    print("Pinned LaTeX sources, environments, labels and display positions match.")
 
 
 def main() -> None:
@@ -76,8 +92,11 @@ def main() -> None:
     labels, proofs = index()
     results = sum(k.split(":")[0] in PREFIX for k in labels)
     equations = sum(k.startswith("eq:") for k in labels)
-    require(results == 23 and equations == 55, f"Check counts {results}, {equations}")
-    print(f"Index contains {results} numbered results, {equations} equation labels "
+    positions = sum(bool(POSITION.fullmatch(k)) for k in labels)
+    require((results, equations, positions) == (23, 55, 68),
+            f"Check counts {results}, {equations}, {positions}")
+    print(f"Index contains {results} numbered results, {equations} equation labels, "
+          f"{positions} unlabelled displays "
           f"and {len(proofs)} audited proof references.")
     if len(sys.argv) == 2:
         compare(Path(sys.argv[1]), labels)

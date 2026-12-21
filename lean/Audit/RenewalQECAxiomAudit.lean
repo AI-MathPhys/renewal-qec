@@ -1704,3 +1704,19 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.CompactCSS.endpoint_test
 #print axioms RenewalQEC.Methods.CompactCSS.peak_limit
 #print axioms RenewalQEC.Methods.CompactCSS.refutation
+
+-- Supplement F.4, MethodsBase
+#print axioms RenewalQEC.Methods.TiltB.base_pos
+#print axioms RenewalQEC.Methods.TiltB.log_change
+#print axioms RenewalQEC.Methods.TiltB.exp_entropy
+#print axioms RenewalQEC.Methods.TiltB.half
+#print axioms RenewalQEC.Methods.TiltB.lower_root
+
+-- Supplement F.4, MethodsChange
+#print axioms RenewalQEC.Methods.TiltB.finite_lower
+#print axioms RenewalQEC.Methods.TiltB.unit_risk
+#print axioms RenewalQEC.Methods.TiltB.liminf_bound
+
+-- Supplement F.4, MethodsTest
+#print axioms RenewalQEC.Methods.TiltB.small_noise
+#print axioms RenewalQEC.Methods.TiltB.numerical_bound

@@ -2,7 +2,7 @@
 
 This index tracks the [LaTeX source at 34331a3](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/34331a371ab058a03533dc44b3c4fe2241761f93). The [proof map](README.md) describes the mathematical models. The label is the stable identifier because some Lean names predate the journal numbering. Each proof name below omits the namespace `RenewalQEC.`.
 
-Run `python scripts/check_manuscript.py` here to check the index against the axiom ledger. Pass the LaTeX checkout as an argument to check the inventory of theorem environments, equation labels and source hashes. The script checks names and source drift. Comparing the meaning of the statements with their Lean types requires mathematical review.
+Run `python scripts/check_manuscript.py` here to check the index against the axiom ledger. Pass the LaTeX checkout as an argument to check the inventory of theorem environments, equation labels, unlabelled display positions and source hashes. The script checks names and source drift. Comparing the meaning of the statements with their Lean types requires mathematical review.
 
 ## Numbered mathematical results
 
@@ -87,6 +87,55 @@ The second column gives the source location or interpretation. The third lists p
 | C.2/F.5 | Detector signatures | Distance.categorical_factor Distance.exact_transform Distance.average_optimal Distance.risk_from_numerators Distance.selector_excess | Algebra for supplied categorical probabilities and binary signatures. |
 | F.5 | Labelled record count | Methods.AuditF.histogram_count Methods.AuditF.same_record Methods.AuditF.free Methods.AuditF.record_count Methods.AuditF.orbit_records Methods.AuditF.overlap_iff | The exact clean observation on boundary histories of odd length. Each distinct count orbit gives a disjoint set of records. |
 | F.5 | Fractional tradeoff | Methods.AuditF.sorted_plan Methods.AuditF.crossing_value Methods.AuditF.best Methods.AuditF.realized Methods.AuditF.lower Methods.AuditF.sorted_optimal Methods.AuditF.sorted_exists Methods.AuditF.no_conflict Methods.AuditF.compress Methods.AuditF.grouped_optimal | Positive oracle risks, strict disagreements and arbitrary tied priorities. Grouped version assumes proportional margins. |
+
+## Displays without equation labels
+
+These positions include unlabelled numbered equations. M and F denote the starting line in [main.tex](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/34331a371ab058a03533dc44b3c4fe2241761f93/main.tex) and [distance_readout.tex](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/34331a371ab058a03533dc44b3c4fe2241761f93/distance_readout.tex). One labelled alignment carries two labels. The sources have 122 outer displays in total, 54 with labels and 68 without. Entries give proof dependencies and flag different proof routes or corrections.
+
+| Source lines | Topic | Audited declarations | Coverage |
+| --- | --- | --- | --- |
+| M210 F24 | Odd-distance minimax | Distance.S9 Distance.S9_three Distance.S9_larger Distance.penalty_equivalent | Includes the separate d = 3 value. |
+| M247 F97 | Relative exponent | Distance.exact_B_log_ratio | The active law is B. |
+| M401 | Renewal parameters | returnProb_zero sum_wordProb_at_round sum_wordProb_at_pair | Rate is defined from the mean waiting time. One- and two-time probabilities follow from the finite word construction. |
+| M428 | Oracle rules | exists_bayesOptimal_decoder bayesRisk_le_risk truncation_regret_pos_iff | Bayes optimization for finite records. |
+| M634 M644 | Two-law margins | minimax_single_record_two_law lemma_S1_asymptotic_relative_risk | Mass differences and their relative-risk consequence. |
+| M677 | Threshold equivalent | switchThreshold_small_p_asymptotic | Explicit linear relative error. |
+| M708 M715 | Horizon construction | deadTimeWaitingLaw_mean deadTimeWaitingLaw_rate deadTimeWaitingLaw_returnProb wordProb_deadTime_horizon | Mean adjustment and complete calibration law. |
+| M747 M757 M764 | Split records | splitRecord_masses card_boundarySplitRecords horizon_bayesRisk_asymptotics horizon_k_minimax_relative_risk | Absolute masses and limiting minimax result. The uniform linear error in the displayed relative inequalities needs a separate rate argument. |
+| M784 M788 M792 | CSS model | CSSCode.exists_witnessPartition cssRefCorr_witness | Odd distance, specified witness and reference frame. |
+| M803 | History weights | multiWordProb_cssDeadTime_exact multiWordProb_cssDeadTime_le_pow | Exact factorization on admissible histories. |
+| M823 M853 M867 | Leading terms | cssWitnessMass_exact_decomp cssWitnessMass_uniform_expansion css_universal_crossing | Exact finite remainder and uniform bounds used for the perturbed crossing. |
+| M829 M842 M849 | Geometry | two_mul_card_union_eq boundary_card_bounds css_stage2_stage3_classification cssMult_other_eq_zero | Boundary classification and exclusion of other leading classes. |
+| M862 | Refuted estimate | Methods.CompactCSS.corrected Methods.CompactCSS.refutation | Use the smaller constant detailed below. |
+| M880 | Relative-risk parameters | css_relative_risk_corollary css_bayesRisk_le_union | Positive constants for the prescribed fixed code. |
+| M981 | Readout-assisted terms | weightM_traj_structure muMin_le_flipCount noisy_witness_leading_limit | The rescaled uniform limit is proved. Separating the finite two-variable remainder is a different statement. |
+| M987 M1017 | Rescaled margin | noisyLimitingMargin_eq_mul_scaled noisyScaledMargin_strictMono Q_ro_ge_Q_ro_zero_mul corollary_S3_supercritical_witness_disappearance | Strict crossing and eventual supercritical sign on the specified compact interval. |
+| M1394 M1400 | Readout cancellation | prefixXor_telescoping noisyCrossMoment_factor prop_noisy_readout_cancellation | Independent classical flips under the readout convention of Proposition S3. |
+| M1414 M1434 | Finite-window feasibility | admissible_three_round_cone_iff wordProb_three | Exact cone and eight word probabilities. |
+| M1498 M1502 M1508 | Finite-sample intervals | hoeffding_simultaneous_moments certBounds_attained finite_sample_certified_decision_interval | Joint moment radius and compact extremization. |
+| M1543 | Certification event | Sequential.Run.S6_stopping | The error event includes certification. |
+| M1553 | Likelihood update | Sequential.Run.test_ratio Sequential.Run.cylinder_mass Sequential.Run.prefix_bound Sequential.Run.anytime_bound | The proof uses a direct first-crossing argument for countable observations. |
+| M1614 M1626 | Estimated risks | theorem_S8_uncertain_risk_paired_event Sequential.Counts.paired_identity Sequential.Counts.joint_paired Sequential.Run.paired_counts | Paired interval arithmetic with a jointly covered oracle risk. |
+| M1665 | Capped hazard | Methods.Age.exact_mixture | Edge-emitting representation. |
+| M1702 | Categorical transforms | Distance.categorical_factor Distance.exact_transform | Finite binary signatures. |
+| M1706 | Minimax constraints | Methods.LP.iff_decoder Methods.LP.optimal | Relative normalization by positive global oracle risks. |
+| M1783 | Edge ranking definitions | - | Leave-one-out and addition frequencies on validation shots. |
+| M1906 M1913 M1920 | Empirical fit definitions | - | Assumed finite-size scaling, distance suppression and round dependence for regression. |
+| M2247 | Pair inversion | spitz_parity_inversion | Independent microscopic XOR components in the identifiable branch. |
+| F6 | One-site law | Distance.word_law Distance.waiting_source Distance.source_one | Zero mass outside the indicated support. |
+| F13 | Common rule | Distance.minimax_attained Distance.minimax_le | Randomized minimax attainment. |
+| F39 F45 | Split counts and coefficients | Distance.mixed_scores Distance.split_count Distance.split_AB Distance.table_limits Distance.charge_limit | Exact weights and leading coefficients, including the doubled term when m = 1. |
+| F58 | Spatial statistic | Distance.endpoint_probability Distance.product_affinity Distance.block_endpoint Distance.endpoint_separation | Disjoint equal-weight checks. |
+| F73 | Two uniform inequalities | Distance.average_bound Distance.average_uniform | The equal-prior rule yields both minimax bounds. |
+| F84 F92 | Affinities and root limits | Distance.H_max Distance.overlap_root Distance.ideal_oracle_root Distance.markov_root Distance.S10 | Finite tilt for the overlap. |
+| F105 | Binomial tail | Distance.sum_maj Distance.top_le_maj Distance.maj_le_top Distance.tail_equiv | Odd-distance tail with first-term bounds. |
+| F115 F122 | Orders and joint limit | Distance.fixed_ratio Distance.low_first Distance.odd_distance_first Distance.joint_equivalent Distance.joint_crossover | No speed restriction on the vanishing positive rates for the joint equivalent. |
+| F130 | Marked contribution | Distance.Law.self_rho Distance.Law.boundary_small Distance.oracleCost_zero Distance.oracle_remainder | Geometric envelope gives a vanishing normalized remainder. |
+| F139 F147 F156 | Transfer sum | Distance.pair_paths Distance.path_recursion Distance.chain_transfer Distance.walk_vector Distance.oracle_spectral Distance.common_spectral Distance.S11 | The geometric sum over ordered opposite histories bounds the class-level expression. |
+| F168 | Positive noisy gap | Distance.noisy_markov_gap Distance.S12 Distance.Numerical.S12_explicit | Eventual strictly positive lower bound on the normalized log ratio. |
+| F176 | Exact change of measure | Distance.boundary_B Methods.TiltB.log_change Methods.TiltB.exp_entropy Methods.TiltB.half | The KL sum uses the true masses on the full support of the sampling law. |
+| F182 F189 | Fractional powers | Distance.classify_even Distance.endpoint_signs Distance.common_tilt Distance.class_exact Distance.path_partition Distance.noisy_moment | All even shifts, including shifts with a zero likelihood. |
+| F196 | Risk root lower bound | Methods.TiltB.finite_lower Methods.TiltB.liminf_bound Methods.TiltB.small_noise Methods.TiltB.numerical_bound | The exact sampling base, with a fixed readout restriction independent of the approach to that base. |
 
 ## Scope and open checks
 
