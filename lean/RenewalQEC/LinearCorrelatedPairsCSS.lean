@@ -1,4 +1,4 @@
-import RenewalQEC.SpatiallyCorrelatedCSS
+import RenewalQEC.MethodsReversal
 
 /-!
 # Linear-Rate Spatially Correlated Pairs: Geometric Trichotomy & Order-`Θ(p)` Counterexample (Proposition S1)
@@ -108,19 +108,9 @@ private lemma totalSymmDiff_singleton {n : ℕ} (e : Finset (Fin n)) :
   rw [h, totalSymmDiff_insert (Finset.notMem_empty e), totalSymmDiff_empty, symmDiff_empty_right]; rfl
 
 set_option maxHeartbeats 1200000 in
-/-- **Proposition S4(iii) — General order-`Θ(p)` global obstruction under distance-reducing linear
-pairs (`d_eff = 2`)**:
-suppose `C` is any admissible `d_X = 3` (`C.halfDist = 1`) CSS code with a linear-rate pair family
-`edges` (`|e| = 2`, rate `c e * p`) containing a distance-reducing pair `e₀ ∈ edges` inside a
-weight-3 logical `L' = e₀ ⊔ {u₃} ∈ ker H_Z \ stabX`. Set `s_* = H_Z {u₃}`,
-`M_single = #{u : H_Z {u} = s_*} ≥ 1`, and `C_pair = ∑_{e ∈ edges, H_Z e = s_*} c e`.
-Whenever
-`M_single * (1 - v_B) < C_pair < M_single`,
-then on the terminal-only single-increment record `y_lin = (0, …, 0, s_*)`, Law A (`v_A = p`)
-strictly prefers the single-qubit coset (class `0`) while Law B (`v_B`) strictly prefers the
-pair-fault coset (class `ℓ(L')`) at **order `Θ(p)`**, yielding a strictly positive `liminf` global
-relative minimax excess risk as `(p, q) → (0⁺, 0⁺)` even though `d_eff = 2`! -/
-theorem prop_S4_distance_reducing_order_p_counterexample {K : ℕ} (hK : 2 ≤ K)
+/-- Proposition S1(iii), terminal increment. The leading coefficients are uniform
+in recurrence. They hold without imposing the crossing window. -/
+theorem linearPairs_end_masses {K : ℕ} (hK : 2 ≤ K)
     (hm1 : C.halfDist = 1)
     {edges : Finset (Finset (Fin n))} (hpair : ∀ e ∈ edges, e.card = 2)
     {c : Finset (Fin n) → ℝ} (hc_nn : ∀ e ∈ edges, 0 ≤ c e)
@@ -129,49 +119,24 @@ theorem prop_S4_distance_reducing_order_p_counterexample {K : ℕ} (hK : 2 ≤ K
     -- Every pair `e ∈ edges` matching `H_Z {u₃}` lies in the SAME logical coset `ℓ(L')`
     (hpair_coset : ∀ e ∈ edges, C.syndrome e = C.syndrome {u₃} →
       symmDiff e e₀ ∈ C.stabX)
-    {vB : ℝ} (hvB0 : 0 < vB) (hvB1 : vB < 1) :
+    {p q : ℕ → ℝ} (hp_pos : ∀ᶠ j in atTop, 0 < p j) (hp_zero : Tendsto p atTop (𝓝 0))
+    (hq_nn : ∀ᶠ j in atTop, 0 ≤ q j) (hq_zero : Tendsto q atTop (𝓝 0)) :
     let sStar : Fin r → Bool := C.syndrome {u₃}
     let M_single : ℕ := (Finset.univ.filter fun u : Fin n => C.syndrome {u} = sStar).card
     let C_pair : ℝ := ∑ e ∈ edges.filter (fun e => C.syndrome e = sStar), c e
-    let B_lin : ℝ := ((K : ℝ) + 1) * ((n : ℝ) + ∑ e ∈ edges, c e)
-    (M_single : ℝ) * (1 - vB) < C_pair → C_pair < (M_single : ℝ) →
-    let a : ℝ := (M_single : ℝ) - C_pair
-    let b : ℝ := C_pair - (M_single : ℝ) * (1 - vB)
-    0 < a ∧ 0 < b ∧ 0 < B_lin ∧ 0 < a * b / ((a + b) * B_lin) ∧
-    ∀ {p q : ℕ → ℝ},
-      (∀ᶠ j in atTop, 0 < p j) → Tendsto p atTop (𝓝 0) →
-      (∀ᶠ j in atTop, 0 ≤ q j) → Tendsto q atTop (𝓝 0) →
-      ∀ ε > 0, ∀ᶠ j in atTop,
-        0 < bayesRisk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))) ∧
-        0 < bayesRisk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j))) ∧
-        ∀ δ : RandomizedDecoder (Fin (K + 1) → Fin r → Bool) C.LogicalClass,
-          a * b / ((a + b) * B_lin) - ε ≤
-            max ((risk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))) δ -
-                  bayesRisk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j)))) /
-                  bayesRisk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))))
-                ((risk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j))) δ -
-                  bayesRisk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j)))) /
-                  bayesRisk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j)))) := by
+    let yLin : Fin (K + 1) → Fin r → Bool := fun t => if t = Fin.last K then sStar else fun _ => false
+    ∃ (hu : C.inKer (symmDiff {u₃} (noisyRefCorr C P K yLin)))
+      (he : C.inKer (symmDiff e₀ (noisyRefCorr C P K yLin))),
+      let ℓ_single := C.classOf _ hu
+      let ℓ_pair := C.classOf _ he
+      ℓ_pair ≠ ℓ_single ∧
+      ∀ ℓ : C.LogicalClass, ∀ δ' > 0, ∀ᶠ j in atTop, ∀ v ∈ Set.Icc (0 : ℝ) 1,
+        |combinedJointMass C P K (p j) v (q j) (linearPairsStepProb edges c (p j)) yLin ℓ / p j -
+          (if ℓ = ℓ_single then (M_single : ℝ) * (1 - v)
+           else if ℓ = ℓ_pair then C_pair else 0)| < δ' := by
   classical
-  intro sStar M_single C_pair B_lin hC_lo hC_hi
+  intro sStar M_single C_pair
   dsimp only
-  set a : ℝ := (M_single : ℝ) - C_pair
-  set b : ℝ := C_pair - (M_single : ℝ) * (1 - vB)
-  have ha_pos : 0 < a := sub_pos.mpr hC_hi
-  have hb_pos : 0 < b := sub_pos.mpr hC_lo
-  have hM_pos : 1 ≤ M_single := Finset.card_pos.mpr ⟨u₃, by simp [sStar]⟩
-  have hn_pos : 1 ≤ n := by
-    have : 0 < Fintype.card (Fin n) := Fintype.card_pos_iff.mpr ⟨u₃⟩
-    simpa using this
-  have hB_pos : 0 < B_lin := by
-    dsimp only [B_lin]
-    have hsum_nn : 0 ≤ ∑ e ∈ edges, c e := Finset.sum_nonneg hc_nn
-    have hnR : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn_pos
-    positivity
-  have hrel_pos : 0 < a * b / ((a + b) * B_lin) := by positivity
-  refine ⟨ha_pos, hb_pos, hB_pos, hrel_pos, ?_⟩
-  intro p q hp_pos hp_zero hq_nn hq_zero ε hε
-  -- Define the terminal-only single-increment witness record `y_lin = (0, …, 0, sStar)`
   let yLin : Fin (K + 1) → Fin r → Bool := fun t => if t = Fin.last K then sStar else fun _ => false
   have h0ne : (0 : Fin (K + 1)) ≠ Fin.last K := by
     intro h; have := congrArg Fin.val h; simp at this; omega
@@ -190,203 +155,6 @@ theorem prop_S4_distance_reducing_order_p_counterexample {K : ℕ} (hK : 2 ≤ K
     have hst := (C.classOf_eq_iff hker_e0 hker_u3).mp heq
     rw [symmDiff_cancel_right_both] at hst
     exact hL'_not hst
-  -- 1. Uniform order-`p` Bayes-risk upper bound `R_h* ≤ B_lin * p` via the trivial all-zero decoder
-  --    (which succeeds whenever NO renewal qubit faults AND NO background pair fires in any round!)
-  have hbayes_ub : ∀ {p' v' q' : ℝ}, 0 ≤ p' → ((K : ℝ) + 1) * p' ≤ 1 → 0 ≤ v' → v' ≤ 1 →
-      0 ≤ q' → q' ≤ 1 → (∀ e ∈ edges, c e * p' ≤ 1) →
-      bayesRisk (combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p')) ≤ B_lin * p' := by
-    intro p' v' q' hp'0 hp'K hv'0 hv'1 hq'0 hq'1 hcp1
-    -- Deterministic decoder outputting the class of `∅` on `y (last K) = 0` (and `zeroClass` elsewhere)
-    let f0 : (Fin (K + 1) → Fin r → Bool) → C.LogicalClass := fun y =>
-      if h : C.inKer (symmDiff ∅ (noisyRefCorr C P K y)) then C.classOf _ h else C.zeroClass
-    refine le_trans (bayesRisk_le_risk _ (deterministicDecoder f0)) ?_
-    have hstep_nn := linearPairsStepProb_nonneg hp'0 hc_nn hcp1
-    have hstep_sum := sum_linearPairsStepProb_eq_one edges c p'
-    -- Sum out `y`: risk of `f0` is at most `1 - P(Z = 0, ζ = 0)`!
-    let Z0 : Fin n → Fin (K + 1) → Bool := fun _ _ => false
-    let ζ0 : Fin (K + 1) → Finset (Fin n) := fun _ => ∅
-    have htot0 : terminalErr (totalTraj Z0 ζ0) = ∅ := by
-      ext x; simp [terminalErr, totalSymmDiff, roundSupp, totalTraj, Z0, ζ0]
-    have hrisk_le : risk (combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p'))
-          (deterministicDecoder f0) ≤
-        1 - multiWordProb p' (cssDeadTimeRet K v') Z0 * bgSeqProb (linearPairsStepProb edges c p') ζ0 := by
-      -- Total mass over all `(Z, ζ)` is `1`; on `(Z0, ζ0)` the decoder `f0` ALWAYS succeeds!
-      have htot_one :
-          ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
-            multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-              bgSeqProb (linearPairsStepProb edges c p') Zζ.2 = 1 := by
-        rw [Fintype.sum_prod_type]
-        simp_rw [← Finset.mul_sum, sum_bgSeqProb_eq_one hstep_sum, mul_one]
-        unfold multiWordProb
-        rw [← Fintype.prod_sum]
-        exact Finset.prod_eq_one fun _ _ => sum_wordProb p' (cssDeadTimeRet K v')
-      have hsplit := Finset.add_sum_erase
-        (s := (Finset.univ : Finset ((Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)))))
-        (f := fun Zζ => multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-          bgSeqProb (linearPairsStepProb edges c p') Zζ.2) (a := (Z0, ζ0)) (Finset.mem_univ _)
-      have hle_erase : risk (combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p'))
-            (deterministicDecoder f0) ≤
-          ∑ Zζ ∈ Finset.univ.erase (Z0, ζ0),
-            multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-              bgSeqProb (linearPairsStepProb edges c p') Zζ.2 := by
-        unfold risk combinedJointMass deterministicDecoder
-        have hsum_er :
-            (∑ Zζ ∈ Finset.univ.erase (Z0, ζ0),
-              multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-                bgSeqProb (linearPairsStepProb edges c p') Zζ.2) =
-            ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
-              if Zζ ≠ (Z0, ζ0) then
-                multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-                  bgSeqProb (linearPairsStepProb edges c p') Zζ.2 else 0 := by
-          rw [← Finset.sum_filter]
-          refine Finset.sum_congr ?_ fun _ _ => rfl
-          ext Zζ; simp [Finset.mem_erase]
-        rw [hsum_er]
-        have hinner : ∀ y : Fin (K + 1) → Fin r → Bool,
-            ∑ ℓ : C.LogicalClass,
-              (∑ Zζ ∈ Finset.univ.filter (fun Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)) =>
-                  C.syndrome (terminalErr (totalTraj Zζ.1 Zζ.2)) = y (Fin.last K) ∧
-                  cssTrajClass C (noisyRefCorr C P K y) (totalTraj Zζ.1 Zζ.2) = some ℓ),
-                multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-                  bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
-                  noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y) *
-              (1 - if ℓ = f0 y then (1 : ℝ) else 0) ≤
-            ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
-              if Zζ ≠ (Z0, ζ0) then
-                multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-                  bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
-                  noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y
-              else 0 := by
-          intro y
-          simp_rw [Finset.sum_filter, Finset.sum_mul]
-          rw [Finset.sum_comm]
-          refine Finset.sum_le_sum fun Zζ _ => ?_
-          have hw_nn : 0 ≤ multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-              bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
-              noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y :=
-            mul_nonneg (mul_nonneg (multiWordProb_cssDeadTime_nonneg hK hp'0 hp'K hv'0 hv'1 Zζ.1)
-              (Finset.prod_nonneg fun _ _ => hstep_nn _)) (noisyReadoutProb_nonneg hq'0 hq'1 _ _)
-          by_cases hsyn : C.syndrome (terminalErr (totalTraj Zζ.1 Zζ.2)) = y (Fin.last K)
-          · cases hcls : cssTrajClass C (noisyRefCorr C P K y) (totalTraj Zζ.1 Zζ.2) with
-            | none =>
-              rw [Finset.sum_eq_zero fun ℓ _ => by simp]
-              split_ifs <;> linarith only [hw_nn]
-            | some ℓ₀ =>
-              rw [Finset.sum_eq_single ℓ₀ (fun ℓ _ hne => by simp [Ne.symm hne])
-                (fun h => absurd (Finset.mem_univ ℓ₀) h)]
-              rw [if_pos ⟨hsyn, rfl⟩]
-              by_cases hne0 : Zζ ≠ (Z0, ζ0)
-              · rw [if_pos hne0]; split_ifs <;> linarith only [hw_nn]
-              · rw [if_neg hne0]
-                have heq0 : Zζ = (Z0, ζ0) := not_not.mp hne0
-                subst heq0
-                have hker0 : C.inKer (symmDiff ∅ (noisyRefCorr C P K y)) := by
-                  rw [← htot0]; exact noisyRefCorr_syndrome_compat C P hsyn
-                have hcls0 : cssTrajClass C (noisyRefCorr C P K y) (totalTraj Z0 ζ0) = some (f0 y) := by
-                  unfold cssTrajClass; dsimp only [f0]; rw [htot0, dif_pos hker0, dif_pos hker0]
-                have hℓf : ℓ₀ = f0 y := Option.some.inj (hcls.symm.trans hcls0)
-                simp [hℓf]
-          · rw [Finset.sum_eq_zero fun ℓ _ => by simp [hsyn]]
-            split_ifs <;> linarith only [hw_nn]
-        calc _ ≤ ∑ y : Fin (K + 1) → Fin r → Bool,
-                ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
-                  if Zζ ≠ (Z0, ζ0) then
-                    multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-                      bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
-                      noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y
-                  else 0 := Finset.sum_le_sum fun y _ => hinner y
-          _ = ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
-                ∑ y : Fin (K + 1) → Fin r → Bool,
-                  if Zζ ≠ (Z0, ζ0) then
-                    multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
-                      bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
-                      noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y
-                  else 0 := Finset.sum_comm
-          _ = _ := by
-              refine Finset.sum_congr rfl fun Zζ _ => ?_
-              by_cases hne0 : Zζ ≠ (Z0, ζ0)
-              · simp only [if_pos hne0, ← Finset.mul_sum, sum_noisyReadoutProb_eq_one, mul_one]
-              · simp only [if_neg hne0, Finset.sum_const_zero]
-      dsimp only at hsplit
-      linarith only [hle_erase, hsplit, htot_one]
-    -- Bernoulli lower bound on `P(Z0) * P(ζ0)`:
-    have hbern_prod : ∀ {ι : Type} (s : Finset ι) (x : ι → ℝ),
-        (∀ i ∈ s, 0 ≤ x i ∧ x i ≤ 1) → 1 - ∑ i ∈ s, x i ≤ ∏ i ∈ s, (1 - x i) := by
-      intro ι s x hx
-      induction s using Finset.induction_on with
-      | empty => simp
-      | insert i s his ih =>
-        rw [Finset.sum_insert his, Finset.prod_insert his]
-        have hi := hx i (Finset.mem_insert_self i s)
-        have ih' := ih fun j hj => hx j (Finset.mem_insert_of_mem hj)
-        have hsum_nn : 0 ≤ ∑ j ∈ s, x j := Finset.sum_nonneg fun j hj => (hx j (Finset.mem_insert_of_mem hj)).1
-        nlinarith [mul_nonneg hi.1 hsum_nn]
-    have hZ0_lb : 1 - (n : ℝ) * (((K : ℝ) + 1) * p') ≤ multiWordProb p' (cssDeadTimeRet K v') Z0 := by
-      unfold multiWordProb
-      have hw0 : ∀ i : Fin n, wordProb p' (cssDeadTimeRet K v') (Z0 i) = 1 - ((K : ℝ) + 1) * p' + p' * v' := by
-        intro i
-        have h := wordProb_deadTime_succ hK p' v' (cssDeadTimeRet_zero K v') (cssDeadTimeRet_K hK v') (Z0 i)
-        have hws : wordSupport (Z0 i) = ∅ := by ext t; simp [wordSupport, Z0]
-        rw [hws, if_pos rfl] at h; exact h
-      simp_rw [hw0]
-      have hge : ∏ _i : Fin n, (1 - ((K : ℝ) + 1) * p') ≤ ∏ _i : Fin n, (1 - ((K : ℝ) + 1) * p' + p' * v') :=
-        Finset.prod_le_prod (fun _ _ => by linarith) (fun _ _ => by nlinarith)
-      have hb := hbern_prod (Finset.univ : Finset (Fin n)) (fun _ => ((K : ℝ) + 1) * p')
-        (fun _ _ => ⟨by positivity, hp'K⟩)
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hb
-      linarith
-    have hζ0_step : 1 - (∑ e ∈ edges, c e) * p' ≤ linearPairsStepProb edges c p' ∅ := by
-      unfold linearPairsStepProb
-      have hmem : (∅ : Finset (Finset (Fin n))) ∈ edges.powerset.filter (fun F => totalSymmDiff F id = ∅) := by
-        simp [totalSymmDiff_empty]
-      have hle := Finset.single_le_sum
-        (f := fun F => (∏ e ∈ F, c e * p') * (∏ e ∈ edges \ F, (1 - c e * p')))
-        (fun F hF => by
-          have hFsub := Finset.mem_powerset.mp (Finset.mem_filter.mp hF).1
-          exact mul_nonneg (Finset.prod_nonneg fun e he => mul_nonneg (hc_nn e (hFsub he)) hp'0)
-            (Finset.prod_nonneg fun e he => sub_nonneg.mpr (hcp1 e (Finset.mem_sdiff.mp he).1))) hmem
-      simp only [Finset.prod_empty, one_mul, Finset.sdiff_empty] at hle
-      have hb := hbern_prod edges (fun e => c e * p') (fun e he => ⟨mul_nonneg (hc_nn e he) hp'0, hcp1 e he⟩)
-      rw [← Finset.sum_mul] at hb
-      linarith
-    have hζ0_lb : 1 - ((K : ℝ) + 1) * ((∑ e ∈ edges, c e) * p') ≤
-        bgSeqProb (linearPairsStepProb edges c p') ζ0 := by
-      unfold bgSeqProb
-      by_cases hsum1 : (∑ e ∈ edges, c e) * p' ≤ 1
-      · have h1 : ∏ _t : Fin (K + 1), (1 - (∑ e ∈ edges, c e) * p') ≤
-            ∏ t : Fin (K + 1), linearPairsStepProb edges c p' (ζ0 t) :=
-          Finset.prod_le_prod (fun _ _ => by linarith only [hsum1]) (fun _ _ => hζ0_step)
-        have hb := hbern_prod (Finset.univ : Finset (Fin (K + 1))) (fun _ => (∑ e ∈ edges, c e) * p')
-          (fun _ _ => ⟨mul_nonneg (Finset.sum_nonneg hc_nn) hp'0, hsum1⟩)
-        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-          Nat.cast_add, Nat.cast_one] at hb
-        linarith only [h1, hb]
-      · have hnn : 0 ≤ ∏ t : Fin (K + 1), linearPairsStepProb edges c p' (ζ0 t) :=
-          Finset.prod_nonneg fun _ _ => hstep_nn _
-        have hK1 : (1 : ℝ) ≤ (K : ℝ) + 1 := by exact_mod_cast (by omega : 1 ≤ K + 1)
-        have hneg : 1 - ((K : ℝ) + 1) * ((∑ e ∈ edges, c e) * p') ≤ 0 := by nlinarith only [hsum1, hK1]
-        linarith only [hnn, hneg]
-    -- Combine `1 - x ≤ P(Z0)` and `1 - y ≤ P(ζ0)` into `1 - (x + y) ≤ P(Z0) * P(ζ0)`!
-    have hZ0_nn : 0 ≤ multiWordProb p' (cssDeadTimeRet K v') Z0 :=
-      multiWordProb_cssDeadTime_nonneg hK hp'0 hp'K hv'0 hv'1 Z0
-    have hζ0_nn : 0 ≤ bgSeqProb (linearPairsStepProb edges c p') ζ0 :=
-      Finset.prod_nonneg fun _ _ => hstep_nn _
-    set x := (n : ℝ) * (((K : ℝ) + 1) * p')
-    set y := ((K : ℝ) + 1) * ((∑ e ∈ edges, c e) * p')
-    have hx_nn : 0 ≤ x := by dsimp only [x]; positivity
-    have hy_nn : 0 ≤ y := mul_nonneg (by positivity) (mul_nonneg (Finset.sum_nonneg hc_nn) hp'0)
-    have hprod_lb : 1 - (x + y) ≤ multiWordProb p' (cssDeadTimeRet K v') Z0 *
-        bgSeqProb (linearPairsStepProb edges c p') ζ0 := by
-      by_cases hx1 : x ≤ 1
-      · by_cases hy1 : y ≤ 1
-        · have h1 := mul_le_mul hZ0_lb hζ0_lb (sub_nonneg.mpr hy1) hZ0_nn
-          nlinarith only [h1, mul_nonneg hx_nn hy_nn]
-        · have : 1 - (x + y) ≤ 0 := by linarith only [hx_nn, hy1]
-          linarith only [this, mul_nonneg hZ0_nn hζ0_nn]
-      · have : 1 - (x + y) ≤ 0 := by linarith only [hy_nn, hx1]
-        linarith only [this, mul_nonneg hZ0_nn hζ0_nn]
-    have hxy_eq : x + y = B_lin * p' := by dsimp only [x, y, B_lin]; ring
-    linarith only [hrisk_le, hprod_lb, hxy_eq]
   -- 2. Uniform order-`p` limits on `yLin = (0, …, 0, sStar)` for EVERY logical class `ℓ`!
   let C_bg : ℝ := ∑ F ∈ edges.powerset, ∏ e ∈ F, c e
   have hC_bg_ge1 : 1 ≤ C_bg := by
@@ -1447,13 +1215,284 @@ theorem prop_S4_distance_reducing_order_p_counterexample {K : ℕ} (hK : 2 ≤ K
         bgSeqProb (linearPairsStepProb edges c (p j)) Zζ.2 *
         noisyReadoutProb (q j) (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) yLin) / p j),
       hlead_abs, hrem_abs]
+  exact ⟨hker_u3, hker_e0, hℓ_ne, hlim_all⟩
+
+set_option maxHeartbeats 1200000 in
+/-- **Proposition S4(iii) — General order-`Θ(p)` global obstruction under distance-reducing linear
+pairs (`d_eff = 2`)**:
+suppose `C` is any admissible `d_X = 3` (`C.halfDist = 1`) CSS code with a linear-rate pair family
+`edges` (`|e| = 2`, rate `c e * p`) containing a distance-reducing pair `e₀ ∈ edges` inside a
+weight-3 logical `L' = e₀ ⊔ {u₃} ∈ ker H_Z \ stabX`. Set `s_* = H_Z {u₃}`,
+`M_single = #{u : H_Z {u} = s_*} ≥ 1`, and `C_pair = ∑_{e ∈ edges, H_Z e = s_*} c e`.
+Whenever
+`M_single * (1 - v_B) < C_pair < M_single`,
+then on both boundary-increment records, Law A (`v_A = p`)
+strictly prefers the single-qubit coset (class `0`) while Law B (`v_B`) strictly prefers the
+pair-fault coset (class `ℓ(L')`) at **order `Θ(p)`**, yielding a strictly positive `liminf` global
+relative minimax excess risk as `(p, q) → (0⁺, 0⁺)` even though `d_eff = 2`! -/
+theorem linearPairs_two_record_bound {K : ℕ} (hK : 2 ≤ K)
+    (hm1 : C.halfDist = 1)
+    {edges : Finset (Finset (Fin n))} (hpair : ∀ e ∈ edges, e.card = 2)
+    {c : Finset (Fin n) → ℝ} (hc_nn : ∀ e ∈ edges, 0 ≤ c e)
+    {u₃ : Fin n} {e₀ : Finset (Fin n)} (_he₀ : e₀ ∈ edges)
+    (hL'_ker : C.inKer (symmDiff e₀ {u₃})) (hL'_not : symmDiff e₀ {u₃} ∉ C.stabX)
+    -- Every pair `e ∈ edges` matching `H_Z {u₃}` lies in the SAME logical coset `ℓ(L')`
+    (hpair_coset : ∀ e ∈ edges, C.syndrome e = C.syndrome {u₃} →
+      symmDiff e e₀ ∈ C.stabX)
+    {vB : ℝ} (hvB0 : 0 < vB) (hvB1 : vB < 1) :
+    let sStar : Fin r → Bool := C.syndrome {u₃}
+    let M_single : ℕ := (Finset.univ.filter fun u : Fin n => C.syndrome {u} = sStar).card
+    let C_pair : ℝ := ∑ e ∈ edges.filter (fun e => C.syndrome e = sStar), c e
+    let B_lin : ℝ := ((K : ℝ) + 1) * ((n : ℝ) + ∑ e ∈ edges, c e)
+    (M_single : ℝ) * (1 - vB) < C_pair → C_pair < (M_single : ℝ) →
+    let a : ℝ := (M_single : ℝ) - C_pair
+    let b : ℝ := C_pair - (M_single : ℝ) * (1 - vB)
+    0 < a ∧ 0 < b ∧ 0 < B_lin ∧ 0 < a * b / ((a + b) * B_lin) ∧
+    ∀ {p q : ℕ → ℝ},
+      (∀ᶠ j in atTop, 0 < p j) → Tendsto p atTop (𝓝 0) →
+      (∀ᶠ j in atTop, 0 ≤ q j) → Tendsto q atTop (𝓝 0) →
+      ∀ ε > 0, ∀ᶠ j in atTop,
+        0 < bayesRisk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))) ∧
+        0 < bayesRisk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j))) ∧
+        ∀ δ : RandomizedDecoder (Fin (K + 1) → Fin r → Bool) C.LogicalClass,
+          2 * (a * b / ((a + b) * B_lin)) - ε ≤
+            max ((risk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))) δ -
+                  bayesRisk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j)))) /
+                  bayesRisk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))))
+                ((risk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j))) δ -
+                  bayesRisk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j)))) /
+                  bayesRisk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j)))) := by
+  classical
+  intro sStar M_single C_pair B_lin hC_lo hC_hi
+  dsimp only
+  set a : ℝ := (M_single : ℝ) - C_pair
+  set b : ℝ := C_pair - (M_single : ℝ) * (1 - vB)
+  have ha_pos : 0 < a := sub_pos.mpr hC_hi
+  have hb_pos : 0 < b := sub_pos.mpr hC_lo
+  have hM_pos : 1 ≤ M_single := Finset.card_pos.mpr ⟨u₃, by simp [sStar]⟩
+  have hn_pos : 1 ≤ n := by
+    have : 0 < Fintype.card (Fin n) := Fintype.card_pos_iff.mpr ⟨u₃⟩
+    simpa using this
+  have hB_pos : 0 < B_lin := by
+    dsimp only [B_lin]
+    have hsum_nn : 0 ≤ ∑ e ∈ edges, c e := Finset.sum_nonneg hc_nn
+    have hnR : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn_pos
+    positivity
+  have hrel_pos : 0 < a * b / ((a + b) * B_lin) := by positivity
+  refine ⟨ha_pos, hb_pos, hB_pos, hrel_pos, ?_⟩
+  intro p q hp_pos hp_zero hq_nn hq_zero ε hε
+  -- Define the terminal-only single-increment witness record `y_lin = (0, …, 0, sStar)`
+  let yLin : Fin (K + 1) → Fin r → Bool := fun t => if t = Fin.last K then sStar else fun _ => false
+  obtain ⟨hu, he, hℓ_ne, hlim_all⟩ :=
+    linearPairs_end_masses C P hK hm1 hpair hc_nn _he₀ hL'_ker hL'_not hpair_coset
+      hp_pos hp_zero hq_nn hq_zero
+  let ℓ_single := C.classOf _ hu
+  let ℓ_pair := C.classOf _ he
+  change ℓ_pair ≠ ℓ_single at hℓ_ne
+  -- 1. Uniform order-`p` Bayes-risk upper bound `R_h* ≤ B_lin * p` via the trivial all-zero decoder
+  --    (which succeeds whenever NO renewal qubit faults AND NO background pair fires in any round!)
+  have hbayes_ub : ∀ {p' v' q' : ℝ}, 0 ≤ p' → ((K : ℝ) + 1) * p' ≤ 1 → 0 ≤ v' → v' ≤ 1 →
+      0 ≤ q' → q' ≤ 1 → (∀ e ∈ edges, c e * p' ≤ 1) →
+      bayesRisk (combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p')) ≤ B_lin * p' := by
+    intro p' v' q' hp'0 hp'K hv'0 hv'1 hq'0 hq'1 hcp1
+    -- Deterministic decoder outputting the class of `∅` on `y (last K) = 0` (and `zeroClass` elsewhere)
+    let f0 : (Fin (K + 1) → Fin r → Bool) → C.LogicalClass := fun y =>
+      if h : C.inKer (symmDiff ∅ (noisyRefCorr C P K y)) then C.classOf _ h else C.zeroClass
+    refine le_trans (bayesRisk_le_risk _ (deterministicDecoder f0)) ?_
+    have hstep_nn := linearPairsStepProb_nonneg hp'0 hc_nn hcp1
+    have hstep_sum := sum_linearPairsStepProb_eq_one edges c p'
+    -- Sum out `y`: risk of `f0` is at most `1 - P(Z = 0, ζ = 0)`!
+    let Z0 : Fin n → Fin (K + 1) → Bool := fun _ _ => false
+    let ζ0 : Fin (K + 1) → Finset (Fin n) := fun _ => ∅
+    have htot0 : terminalErr (totalTraj Z0 ζ0) = ∅ := by
+      ext x; simp [terminalErr, totalSymmDiff, roundSupp, totalTraj, Z0, ζ0]
+    have hrisk_le : risk (combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p'))
+          (deterministicDecoder f0) ≤
+        1 - multiWordProb p' (cssDeadTimeRet K v') Z0 * bgSeqProb (linearPairsStepProb edges c p') ζ0 := by
+      -- Total mass over all `(Z, ζ)` is `1`; on `(Z0, ζ0)` the decoder `f0` ALWAYS succeeds!
+      have htot_one :
+          ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
+            multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+              bgSeqProb (linearPairsStepProb edges c p') Zζ.2 = 1 := by
+        rw [Fintype.sum_prod_type]
+        simp_rw [← Finset.mul_sum, sum_bgSeqProb_eq_one hstep_sum, mul_one]
+        unfold multiWordProb
+        rw [← Fintype.prod_sum]
+        exact Finset.prod_eq_one fun _ _ => sum_wordProb p' (cssDeadTimeRet K v')
+      have hsplit := Finset.add_sum_erase
+        (s := (Finset.univ : Finset ((Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)))))
+        (f := fun Zζ => multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+          bgSeqProb (linearPairsStepProb edges c p') Zζ.2) (a := (Z0, ζ0)) (Finset.mem_univ _)
+      have hle_erase : risk (combinedJointMass C P K p' v' q' (linearPairsStepProb edges c p'))
+            (deterministicDecoder f0) ≤
+          ∑ Zζ ∈ Finset.univ.erase (Z0, ζ0),
+            multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+              bgSeqProb (linearPairsStepProb edges c p') Zζ.2 := by
+        unfold risk combinedJointMass deterministicDecoder
+        have hsum_er :
+            (∑ Zζ ∈ Finset.univ.erase (Z0, ζ0),
+              multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+                bgSeqProb (linearPairsStepProb edges c p') Zζ.2) =
+            ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
+              if Zζ ≠ (Z0, ζ0) then
+                multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+                  bgSeqProb (linearPairsStepProb edges c p') Zζ.2 else 0 := by
+          rw [← Finset.sum_filter]
+          refine Finset.sum_congr ?_ fun _ _ => rfl
+          ext Zζ; simp [Finset.mem_erase]
+        rw [hsum_er]
+        have hinner : ∀ y : Fin (K + 1) → Fin r → Bool,
+            ∑ ℓ : C.LogicalClass,
+              (∑ Zζ ∈ Finset.univ.filter (fun Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)) =>
+                  C.syndrome (terminalErr (totalTraj Zζ.1 Zζ.2)) = y (Fin.last K) ∧
+                  cssTrajClass C (noisyRefCorr C P K y) (totalTraj Zζ.1 Zζ.2) = some ℓ),
+                multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+                  bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
+                  noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y) *
+              (1 - if ℓ = f0 y then (1 : ℝ) else 0) ≤
+            ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
+              if Zζ ≠ (Z0, ζ0) then
+                multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+                  bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
+                  noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y
+              else 0 := by
+          intro y
+          simp_rw [Finset.sum_filter, Finset.sum_mul]
+          rw [Finset.sum_comm]
+          refine Finset.sum_le_sum fun Zζ _ => ?_
+          have hw_nn : 0 ≤ multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+              bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
+              noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y :=
+            mul_nonneg (mul_nonneg (multiWordProb_cssDeadTime_nonneg hK hp'0 hp'K hv'0 hv'1 Zζ.1)
+              (Finset.prod_nonneg fun _ _ => hstep_nn _)) (noisyReadoutProb_nonneg hq'0 hq'1 _ _)
+          by_cases hsyn : C.syndrome (terminalErr (totalTraj Zζ.1 Zζ.2)) = y (Fin.last K)
+          · cases hcls : cssTrajClass C (noisyRefCorr C P K y) (totalTraj Zζ.1 Zζ.2) with
+            | none =>
+              rw [Finset.sum_eq_zero fun ℓ _ => by simp]
+              split_ifs <;> linarith only [hw_nn]
+            | some ℓ₀ =>
+              rw [Finset.sum_eq_single ℓ₀ (fun ℓ _ hne => by simp [Ne.symm hne])
+                (fun h => absurd (Finset.mem_univ ℓ₀) h)]
+              rw [if_pos ⟨hsyn, rfl⟩]
+              by_cases hne0 : Zζ ≠ (Z0, ζ0)
+              · rw [if_pos hne0]; split_ifs <;> linarith only [hw_nn]
+              · rw [if_neg hne0]
+                have heq0 : Zζ = (Z0, ζ0) := not_not.mp hne0
+                subst heq0
+                have hker0 : C.inKer (symmDiff ∅ (noisyRefCorr C P K y)) := by
+                  rw [← htot0]; exact noisyRefCorr_syndrome_compat C P hsyn
+                have hcls0 : cssTrajClass C (noisyRefCorr C P K y) (totalTraj Z0 ζ0) = some (f0 y) := by
+                  unfold cssTrajClass; dsimp only [f0]; rw [htot0, dif_pos hker0, dif_pos hker0]
+                have hℓf : ℓ₀ = f0 y := Option.some.inj (hcls.symm.trans hcls0)
+                simp [hℓf]
+          · rw [Finset.sum_eq_zero fun ℓ _ => by simp [hsyn]]
+            split_ifs <;> linarith only [hw_nn]
+        calc _ ≤ ∑ y : Fin (K + 1) → Fin r → Bool,
+                ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
+                  if Zζ ≠ (Z0, ζ0) then
+                    multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+                      bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
+                      noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y
+                  else 0 := Finset.sum_le_sum fun y _ => hinner y
+          _ = ∑ Zζ : (Fin n → Fin (K + 1) → Bool) × (Fin (K + 1) → Finset (Fin n)),
+                ∑ y : Fin (K + 1) → Fin r → Bool,
+                  if Zζ ≠ (Z0, ζ0) then
+                    multiWordProb p' (cssDeadTimeRet K v') Zζ.1 *
+                      bgSeqProb (linearPairsStepProb edges c p') Zζ.2 *
+                      noisyReadoutProb q' (cumSyndromeRecord C (totalTraj Zζ.1 Zζ.2)) y
+                  else 0 := Finset.sum_comm
+          _ = _ := by
+              refine Finset.sum_congr rfl fun Zζ _ => ?_
+              by_cases hne0 : Zζ ≠ (Z0, ζ0)
+              · simp only [if_pos hne0, ← Finset.mul_sum, sum_noisyReadoutProb_eq_one, mul_one]
+              · simp only [if_neg hne0, Finset.sum_const_zero]
+      dsimp only at hsplit
+      linarith only [hle_erase, hsplit, htot_one]
+    -- Bernoulli lower bound on `P(Z0) * P(ζ0)`:
+    have hbern_prod : ∀ {ι : Type} (s : Finset ι) (x : ι → ℝ),
+        (∀ i ∈ s, 0 ≤ x i ∧ x i ≤ 1) → 1 - ∑ i ∈ s, x i ≤ ∏ i ∈ s, (1 - x i) := by
+      intro ι s x hx
+      induction s using Finset.induction_on with
+      | empty => simp
+      | insert i s his ih =>
+        rw [Finset.sum_insert his, Finset.prod_insert his]
+        have hi := hx i (Finset.mem_insert_self i s)
+        have ih' := ih fun j hj => hx j (Finset.mem_insert_of_mem hj)
+        have hsum_nn : 0 ≤ ∑ j ∈ s, x j := Finset.sum_nonneg fun j hj => (hx j (Finset.mem_insert_of_mem hj)).1
+        nlinarith [mul_nonneg hi.1 hsum_nn]
+    have hZ0_lb : 1 - (n : ℝ) * (((K : ℝ) + 1) * p') ≤ multiWordProb p' (cssDeadTimeRet K v') Z0 := by
+      unfold multiWordProb
+      have hw0 : ∀ i : Fin n, wordProb p' (cssDeadTimeRet K v') (Z0 i) = 1 - ((K : ℝ) + 1) * p' + p' * v' := by
+        intro i
+        have h := wordProb_deadTime_succ hK p' v' (cssDeadTimeRet_zero K v') (cssDeadTimeRet_K hK v') (Z0 i)
+        have hws : wordSupport (Z0 i) = ∅ := by ext t; simp [wordSupport, Z0]
+        rw [hws, if_pos rfl] at h; exact h
+      simp_rw [hw0]
+      have hge : ∏ _i : Fin n, (1 - ((K : ℝ) + 1) * p') ≤ ∏ _i : Fin n, (1 - ((K : ℝ) + 1) * p' + p' * v') :=
+        Finset.prod_le_prod (fun _ _ => by linarith) (fun _ _ => by nlinarith)
+      have hb := hbern_prod (Finset.univ : Finset (Fin n)) (fun _ => ((K : ℝ) + 1) * p')
+        (fun _ _ => ⟨by positivity, hp'K⟩)
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hb
+      linarith
+    have hζ0_step : 1 - (∑ e ∈ edges, c e) * p' ≤ linearPairsStepProb edges c p' ∅ := by
+      unfold linearPairsStepProb
+      have hmem : (∅ : Finset (Finset (Fin n))) ∈ edges.powerset.filter (fun F => totalSymmDiff F id = ∅) := by
+        simp [totalSymmDiff_empty]
+      have hle := Finset.single_le_sum
+        (f := fun F => (∏ e ∈ F, c e * p') * (∏ e ∈ edges \ F, (1 - c e * p')))
+        (fun F hF => by
+          have hFsub := Finset.mem_powerset.mp (Finset.mem_filter.mp hF).1
+          exact mul_nonneg (Finset.prod_nonneg fun e he => mul_nonneg (hc_nn e (hFsub he)) hp'0)
+            (Finset.prod_nonneg fun e he => sub_nonneg.mpr (hcp1 e (Finset.mem_sdiff.mp he).1))) hmem
+      simp only [Finset.prod_empty, one_mul, Finset.sdiff_empty] at hle
+      have hb := hbern_prod edges (fun e => c e * p') (fun e he => ⟨mul_nonneg (hc_nn e he) hp'0, hcp1 e he⟩)
+      rw [← Finset.sum_mul] at hb
+      linarith
+    have hζ0_lb : 1 - ((K : ℝ) + 1) * ((∑ e ∈ edges, c e) * p') ≤
+        bgSeqProb (linearPairsStepProb edges c p') ζ0 := by
+      unfold bgSeqProb
+      by_cases hsum1 : (∑ e ∈ edges, c e) * p' ≤ 1
+      · have h1 : ∏ _t : Fin (K + 1), (1 - (∑ e ∈ edges, c e) * p') ≤
+            ∏ t : Fin (K + 1), linearPairsStepProb edges c p' (ζ0 t) :=
+          Finset.prod_le_prod (fun _ _ => by linarith only [hsum1]) (fun _ _ => hζ0_step)
+        have hb := hbern_prod (Finset.univ : Finset (Fin (K + 1))) (fun _ => (∑ e ∈ edges, c e) * p')
+          (fun _ _ => ⟨mul_nonneg (Finset.sum_nonneg hc_nn) hp'0, hsum1⟩)
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+          Nat.cast_add, Nat.cast_one] at hb
+        linarith only [h1, hb]
+      · have hnn : 0 ≤ ∏ t : Fin (K + 1), linearPairsStepProb edges c p' (ζ0 t) :=
+          Finset.prod_nonneg fun _ _ => hstep_nn _
+        have hK1 : (1 : ℝ) ≤ (K : ℝ) + 1 := by exact_mod_cast (by omega : 1 ≤ K + 1)
+        have hneg : 1 - ((K : ℝ) + 1) * ((∑ e ∈ edges, c e) * p') ≤ 0 := by nlinarith only [hsum1, hK1]
+        linarith only [hnn, hneg]
+    -- Combine `1 - x ≤ P(Z0)` and `1 - y ≤ P(ζ0)` into `1 - (x + y) ≤ P(Z0) * P(ζ0)`!
+    have hZ0_nn : 0 ≤ multiWordProb p' (cssDeadTimeRet K v') Z0 :=
+      multiWordProb_cssDeadTime_nonneg hK hp'0 hp'K hv'0 hv'1 Z0
+    have hζ0_nn : 0 ≤ bgSeqProb (linearPairsStepProb edges c p') ζ0 :=
+      Finset.prod_nonneg fun _ _ => hstep_nn _
+    set x := (n : ℝ) * (((K : ℝ) + 1) * p')
+    set y := ((K : ℝ) + 1) * ((∑ e ∈ edges, c e) * p')
+    have hx_nn : 0 ≤ x := by dsimp only [x]; positivity
+    have hy_nn : 0 ≤ y := mul_nonneg (by positivity) (mul_nonneg (Finset.sum_nonneg hc_nn) hp'0)
+    have hprod_lb : 1 - (x + y) ≤ multiWordProb p' (cssDeadTimeRet K v') Z0 *
+        bgSeqProb (linearPairsStepProb edges c p') ζ0 := by
+      by_cases hx1 : x ≤ 1
+      · by_cases hy1 : y ≤ 1
+        · have h1 := mul_le_mul hZ0_lb hζ0_lb (sub_nonneg.mpr hy1) hZ0_nn
+          nlinarith only [h1, mul_nonneg hx_nn hy_nn]
+        · have : 1 - (x + y) ≤ 0 := by linarith only [hx_nn, hy1]
+          linarith only [this, mul_nonneg hZ0_nn hζ0_nn]
+      · have : 1 - (x + y) ≤ 0 := by linarith only [hy_nn, hx1]
+        linarith only [this, mul_nonneg hZ0_nn hζ0_nn]
+    have hxy_eq : x + y = B_lin * p' := by dsimp only [x, y, B_lin]; ring
+    linarith only [hrisk_le, hprod_lb, hxy_eq]
   -- 3. Combine uniform limits + `hbayes_ub` + `minimax_single_record_two_law`!
   have hcont : ContinuousAt (fun x : ℝ × ℝ => x.1 * x.2 / ((x.1 + x.2) * B_lin)) (a, b) := by
     refine ContinuousAt.div (continuousAt_fst.mul continuousAt_snd)
       ((continuousAt_fst.add continuousAt_snd).mul continuousAt_const) ?_
     exact ne_of_gt (mul_pos (add_pos ha_pos hb_pos) hB_pos)
   rw [Metric.continuousAt_iff] at hcont
-  obtain ⟨δ0, hδ0_pos, hδ0⟩ := hcont ε hε
+  obtain ⟨δ0, hδ0_pos, hδ0⟩ := hcont (ε / 2) (by positivity)
   have hM1mvB_pos : 0 < (M_single : ℝ) * (1 - vB) :=
     mul_pos (by exact_mod_cast hM_pos) (sub_pos.mpr hvB1)
   let η : ℝ := min (δ0 / 4) (min (a / 4) (min (b / 4) ((M_single : ℝ) * (1 - vB) / 4)))
@@ -1584,13 +1623,23 @@ theorem prop_S4_distance_reducing_order_p_counterexample {K : ℕ} (hK : 2 ≤ K
   have hRB_ub := hbayes_ub (le_of_lt hpj) hpjK (le_of_lt hvB0) (le_of_lt hvB1) hqj0 (le_of_lt hqj1) hcpj_le
   refine ⟨hRA_pos, hRB_pos, ?_⟩
   intro δ
-  have habs := minimax_single_record_two_law
+  have hxy : (fun _ : Fin (K+1) => sStar) ≠ yLin := by
+    intro heq
+    have h0 := congrFun heq 0
+    have hne : (0 : Fin (K+1)) ≠ Fin.last K := by
+      intro h; have := congrArg Fin.val h; simp at this; omega
+    simp only [yLin, if_neg hne] at h0
+    exact C.no_weight_one_ker ((C.inKer_iff_syndrome_zero _).mpr h0) (Finset.card_singleton u₃)
+  have habs := Methods.Reversal.twice
     (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j)))
     (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j)))
-    yLin ℓ_single (mul_pos ha'_pos hpj) (mul_pos hb'_pos hpj) hA_gap hB_gap δ
+    (fun _ => sStar) yLin hxy
+    (funext fun ℓ => Methods.Reversal.class_masses C P hK _ _ _ _ sStar ℓ)
+    (funext fun ℓ => Methods.Reversal.class_masses C P hK _ _ _ _ sStar ℓ)
+    ℓ_single (mul_pos ha'_pos hpj) (mul_pos hb'_pos hpj) hA_gap hB_gap δ
   have hden_pos : 0 < B_lin * p j := mul_pos hB_pos hpj
-  have hrat_eq : a' * b' / ((a' + b') * B_lin) =
-      ((a' * p j) * (b' * p j) / (a' * p j + b' * p j)) / (B_lin * p j) := by
+  have hrat_eq : 2 * (a' * b' / ((a' + b') * B_lin)) =
+      (2 * ((a' * p j) * (b' * p j) / (a' * p j + b' * p j))) / (B_lin * p j) := by
     field_simp [ne_of_gt hpj, ne_of_gt hB_pos, ne_of_gt (add_pos ha'_pos hb'_pos)]
   have hmax_div :
       max (risk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))) δ -
@@ -1622,6 +1671,49 @@ theorem prop_S4_distance_reducing_order_p_counterexample {K : ℕ} (hK : 2 ≤ K
     rw [h1, h2, max_self]; linarith only [hη_le_d4, hδ0_pos]
   have hclose := Real.dist_eq _ _ ▸ hδ0 hdist
   linarith only [(abs_lt.mp hclose).1, hdiv_ge]
+
+/-- The original one-record lower bound, as stated in Proposition S1(iii). -/
+theorem prop_S4_distance_reducing_order_p_counterexample {K : ℕ} (hK : 2 ≤ K)
+    (hm1 : C.halfDist = 1)
+    {edges : Finset (Finset (Fin n))} (hpair : ∀ e ∈ edges, e.card = 2)
+    {c : Finset (Fin n) → ℝ} (hc_nn : ∀ e ∈ edges, 0 ≤ c e)
+    {u₃ : Fin n} {e₀ : Finset (Fin n)} (_he₀ : e₀ ∈ edges)
+    (hL'_ker : C.inKer (symmDiff e₀ {u₃})) (hL'_not : symmDiff e₀ {u₃} ∉ C.stabX)
+    -- Every pair `e ∈ edges` matching `H_Z {u₃}` lies in the SAME logical coset `ℓ(L')`
+    (hpair_coset : ∀ e ∈ edges, C.syndrome e = C.syndrome {u₃} →
+      symmDiff e e₀ ∈ C.stabX)
+    {vB : ℝ} (hvB0 : 0 < vB) (hvB1 : vB < 1) :
+    let sStar : Fin r → Bool := C.syndrome {u₃}
+    let M_single : ℕ := (Finset.univ.filter fun u : Fin n => C.syndrome {u} = sStar).card
+    let C_pair : ℝ := ∑ e ∈ edges.filter (fun e => C.syndrome e = sStar), c e
+    let B_lin : ℝ := ((K : ℝ) + 1) * ((n : ℝ) + ∑ e ∈ edges, c e)
+    (M_single : ℝ) * (1 - vB) < C_pair → C_pair < (M_single : ℝ) →
+    let a : ℝ := (M_single : ℝ) - C_pair
+    let b : ℝ := C_pair - (M_single : ℝ) * (1 - vB)
+    0 < a ∧ 0 < b ∧ 0 < B_lin ∧ 0 < a * b / ((a + b) * B_lin) ∧
+    ∀ {p q : ℕ → ℝ},
+      (∀ᶠ j in atTop, 0 < p j) → Tendsto p atTop (𝓝 0) →
+      (∀ᶠ j in atTop, 0 ≤ q j) → Tendsto q atTop (𝓝 0) →
+      ∀ ε > 0, ∀ᶠ j in atTop,
+        0 < bayesRisk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))) ∧
+        0 < bayesRisk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j))) ∧
+        ∀ δ : RandomizedDecoder (Fin (K + 1) → Fin r → Bool) C.LogicalClass,
+          a * b / ((a + b) * B_lin) - ε ≤
+            max ((risk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))) δ -
+                  bayesRisk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j)))) /
+                  bayesRisk (combinedJointMass C P K (p j) (p j) (q j) (linearPairsStepProb edges c (p j))))
+                ((risk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j))) δ -
+                  bayesRisk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j)))) /
+                  bayesRisk (combinedJointMass C P K (p j) vB (q j) (linearPairsStepProb edges c (p j)))) := by
+  classical
+  intro s M D B hlo hhi
+  obtain ⟨ha,hb,hB,hr,hl⟩ := linearPairs_two_record_bound C P hK hm1 hpair hc_nn
+    _he₀ hL'_ker hL'_not hpair_coset hvB0 hvB1 hlo hhi
+  refine ⟨ha,hb,hB,hr,?_⟩
+  intro p q hpos hp hnn hq ε he
+  filter_upwards [hl hpos hp hnn hq ε he] with j hj
+  refine ⟨hj.1,hj.2.1,fun δ => ?_⟩
+  exact le_trans (by linarith only [hr]) (hj.2.2 δ)
 
 /-! ### 2. Proposition S4(i) — Distance-preserving linear pairs (`d_eff = 3`): full combined survival -/
 

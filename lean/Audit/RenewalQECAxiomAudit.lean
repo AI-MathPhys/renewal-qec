@@ -149,6 +149,8 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.single_round_flip_floor
 #print axioms RenewalQEC.linearPairs_collapse_rate
 #print axioms RenewalQEC.prop_S4_distance_reducing_witness_collapse
+#print axioms RenewalQEC.linearPairs_end_masses
+#print axioms RenewalQEC.linearPairs_two_record_bound
 #print axioms RenewalQEC.prop_S4_distance_reducing_order_p_counterexample
 #print axioms RenewalQEC.rep3_linear_pair_counterexample_exact
 
@@ -1025,3 +1027,18 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Expansion.log_remainder
 #print axioms RenewalQEC.Distance.Expansion.ratio_quadratic
 #print axioms RenewalQEC.Distance.Expansion.ratio_remainder
+
+-- Supplement A.6, MethodsReversal
+#print axioms RenewalQEC.Methods.Reversal.support
+#print axioms RenewalQEC.Methods.Reversal.word
+#print axioms RenewalQEC.Methods.Reversal.terminal
+#print axioms RenewalQEC.Methods.Reversal.cumulative
+#print axioms RenewalQEC.Methods.Reversal.flips
+#print axioms RenewalQEC.Methods.Reversal.likelihood
+#print axioms RenewalQEC.Methods.Reversal.involution
+#print axioms RenewalQEC.Methods.Reversal.reference
+#print axioms RenewalQEC.Methods.Reversal.class_masses
+#print axioms RenewalQEC.Methods.Reversal.twice
+
+-- Supplement A.6, MethodsBoundary
+#print axioms RenewalQEC.Methods.Reversal.both_masses
