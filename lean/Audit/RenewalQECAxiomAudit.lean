@@ -1630,3 +1630,28 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.one_sub_mul_le_one_sub_pow
 #print axioms RenewalQEC.splitBurstThreshold_spec
 #print axioms RenewalQEC.split_syndrome_limiting_thresholds_general
+
+-- Supplement C,  MethodsTrellis
+#print axioms RenewalQEC.Methods.Trellis.backward_eq
+#print axioms RenewalQEC.Methods.Trellis.dual
+#print axioms RenewalQEC.Methods.Trellis.cut
+#print axioms RenewalQEC.Methods.Trellis.bridge
+#print axioms RenewalQEC.Methods.Trellis.compressed
+#print axioms RenewalQEC.Methods.Trellis.baseline
+
+-- Supplement C,  MethodsCavity
+#print axioms RenewalQEC.Methods.Trellis.path_message
+#print axioms RenewalQEC.Methods.Trellis.rescale
+#print axioms RenewalQEC.Methods.Trellis.independent_input
+#print axioms RenewalQEC.Methods.Trellis.cavity
+
+-- Supplement C,  MethodsTolerance
+#print axioms RenewalQEC.Methods.LP.split_loss
+#print axioms RenewalQEC.Methods.LP.tolerance_bound
+#print axioms RenewalQEC.Methods.LP.numerical_tie
+#print axioms RenewalQEC.Methods.LP.symmetric_optimal
+#print axioms RenewalQEC.Methods.LP.posterior_optimal
+
+-- Supplement C,  MethodsDelayedValue
+#print axioms RenewalQEC.Methods.Acquisition.example_valid
+#print axioms RenewalQEC.Methods.Acquisition.two_shots
