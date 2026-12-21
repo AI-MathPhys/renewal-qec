@@ -62,6 +62,7 @@ The second column gives the source location or interpretation. The third lists p
 | eq:supp_ref_disagreement | Validation | Sequential.S4_deployment | Exact upper tail inversion. |
 | eq:supp_cost_model eq:supp_acquisition | Acquisition | Methods.Acquisition.unchanged Methods.Acquisition.no_gain | Zero gain for identical supported likelihoods. Batch cost is a definition. |
 | eq:supp_delta_reset | Empirical definition | - | Difference of measured gains. |
+| A.6 | Finite-rate qualification | Methods.PairFloors.advantage_deriv Methods.PairFloors.below_single Methods.PairFloors.below_both | For K = 2, q = √p, a common randomized rule beats the literal per-record and combined boundary floors for all sufficiently small positive p. |
 | A.7 | Proportional plateau | Distance.Plateau.all_records Distance.Plateau.group_counts Distance.Plateau.proportional_plateau | All 64 records for c ≥ 1. The 12 collision records are grouped together. |
 | B.1–3 | Numerical calibration | witnessLaws_noisy_margins_exact noiseless_hoeffding_budget_22112 Sequential.NoisyBox.noisy_budget | Independent proofs of both sufficient sample sizes. |
 | C.1 | Capped renewal and stationary projection | Methods.Age.exact_mixture Methods.Age.pair_marginals Methods.Age.pair_nonneg Methods.Markov.preserves | Exact finite-word contraction and stationary block laws. |
@@ -75,7 +76,7 @@ The second column gives the source location or interpretation. The third lists p
 
 ## Scope and open checks
 
-- In the three-site example of Proposition S1(iii), interpret the two absolute floors as leading coefficients. For every constant strictly below 1/6 for a single record or 1/3 for both, the corresponding multiple of p is an eventual absolute floor uniformly over all randomized rules. A literal finite-rate lower bound needs additional control of the remainder.
+- In the three-site example of Proposition S1(iii), interpret the two absolute floors as leading coefficients. For every constant strictly below 1/6 for a single record or 1/3 for both, the corresponding multiple of p is an eventual absolute floor uniformly over all randomized rules. The literal per-record inequality fails even arbitrarily close to zero, as shown by the counterexample above.
 - B.2 describes constrained maximum likelihood at a boundary. The local normal approximation, tangent-cone limit and Fisher efficiency calculations are outside the finite-sample coverage proof.
 - The source uses probability masses. The sequential results cover discrete observations. They do not extend to arbitrary continuous observation densities by this proof.
 - Circuit extraction, graph fitting, run times, numerical precision, simulation and hardware outcomes are empirical or implementation claims. They are not certified by a theorem over abstract tables. See [the reproduction guide](../REPRODUCIBILITY.md).

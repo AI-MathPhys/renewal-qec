@@ -1042,3 +1042,21 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 
 -- Supplement A.6, MethodsBoundary
 #print axioms RenewalQEC.Methods.Reversal.both_masses
+
+-- Supplement A.6, MethodsPairSlope
+#print axioms RenewalQEC.Methods.PairFloors.scaled_eq
+#print axioms RenewalQEC.Methods.PairFloors.amp_diff
+#print axioms RenewalQEC.Methods.PairFloors.em_diff
+#print axioms RenewalQEC.Methods.PairFloors.term_diff
+
+-- Supplement A.6, MethodsPairDerivative
+#print axioms RenewalQEC.Methods.PairFloors.reduced
+#print axioms RenewalQEC.Methods.PairFloors.channel
+#print axioms RenewalQEC.Methods.PairFloors.mass_derivative
+
+-- Supplement A.6, MethodsPairStrict
+#print axioms RenewalQEC.Methods.PairFloors.advantage_deriv
+#print axioms RenewalQEC.Methods.PairFloors.advantage_zero
+#print axioms RenewalQEC.Methods.PairFloors.strict_gap
+#print axioms RenewalQEC.Methods.PairFloors.below_single
+#print axioms RenewalQEC.Methods.PairFloors.below_both

@@ -144,6 +144,10 @@ import RenewalQEC.DistanceRemainder
 import RenewalQEC.MethodsReversal
 import RenewalQEC.MethodsBoundary
 
+import RenewalQEC.MethodsPairSlope
+import RenewalQEC.MethodsPairDerivative
+import RenewalQEC.MethodsPairStrict
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 
