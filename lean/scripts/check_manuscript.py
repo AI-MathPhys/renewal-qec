@@ -55,10 +55,7 @@ def index() -> tuple[Counter[str], set[str]]:
         for key in anchor.split():
             if ":" in key or POSITION.fullmatch(key):
                 labels.update([key])
-        if proofs == "-":
-            require(topic.endswith("definition") or topic.endswith("definitions"),
-                    f"Missing proof entry for {anchor}")
-            continue
+        require(proofs != "-", f"Missing proof entry for {anchor}")
         references.update(proofs.split())
     missing = references - audited
     require(not missing, f"Missing audit entries {sorted(missing)}")

@@ -1985,3 +1985,14 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Methods.Patch.subadditive
 #print axioms RenewalQEC.Methods.Patch.vertical
 #print axioms RenewalQEC.Methods.Patch.horizontal
+
+-- Supplements C–E, MethodsEmpirical
+#print axioms RenewalQEC.Methods.Scores.frequency
+#print axioms RenewalQEC.Methods.Scores.guard
+#print axioms RenewalQEC.Methods.Scores.impact
+#print axioms RenewalQEC.Methods.Scores.interaction
+#print axioms RenewalQEC.Methods.Scores.crossover
+#print axioms RenewalQEC.Methods.Scores.range
+#print axioms RenewalQEC.Methods.Scores.suppression_ratio
+#print axioms RenewalQEC.Methods.Scores.accumulation
+#print axioms RenewalQEC.Methods.Scores.reset_identity

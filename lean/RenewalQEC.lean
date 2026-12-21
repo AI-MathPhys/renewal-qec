@@ -266,6 +266,8 @@ import RenewalQEC.MethodsPatchLimits
 import RenewalQEC.MethodsPatchColumns
 import RenewalQEC.MethodsPatchDistance
 
+import RenewalQEC.MethodsEmpirical
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 

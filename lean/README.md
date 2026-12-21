@@ -4,7 +4,7 @@ Self-contained Lean **4.30.0** / Mathlib **`v4.30.0`** formalization accompanyin
 
 > ***Temporal fault memory and the limits of local noise calibration in quantum error correction*** — Aurélien Pélissier (2026)
 
-The [source-linked inventory](MANUSCRIPT.md) covers 23 numbered results, 55 equation labels, all 68 remaining displays and selected statements in prose. It lists assumptions and remaining differences. The original proofs cover the main theorems and selected supplementary results on identifiability, noisy checks, calibration and logical risk. The [Supplement F extension](#supplement-f) covers the five numbered results on growing distance and noisy readout. Its proof map records additional asymptotic statements and the boundary with the numerical work. The theorem ledger below preserves the original Lean names.
+The [source-linked inventory](MANUSCRIPT.md) covers 23 numbered results, 55 equation labels, all 68 remaining displays and selected statements in prose. It links [two corrections](MANUSCRIPT.md#corrections-and-scope) and distinguishes properties of fitting formulas from estimates obtained on data. The original proofs cover the main theorems and selected supplementary results on identifiability, noisy checks, calibration and logical risk. The [Supplement F extension](#supplement-f) covers the five numbered results on growing distance and noisy readout. Its proof map records additional asymptotic statements and the boundary with the numerical work. The theorem ledger below preserves the original Lean names.
 
 ---
 
@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 223 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 224 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,7 +31,7 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 1512 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 1521 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Supplement F
 
@@ -154,6 +154,10 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 
 - [Posterior acquisition](RenewalQEC/MethodsAcquisition.lean) characterizes zero regret by the existence of a common maximizing class at each record. It proves the exact disagreement filter and zero expected gain from observations with the same likelihood for all supported candidates.
 
+### Validation scores and fitted curves
+
+[MethodsEmpirical](RenewalQEC/MethodsEmpirical.lean) proves that the absolute change in validation error from a single edit is bounded by the fraction of predictions it changes. Two additions can have zero individual scores and jointly change every prediction. Separate algebraic results give the fitted crossover, suppression ratio, round recurrence and reset contrast. These identities do not establish that an empirical curve fits the data.
+
 ## Scope Notes
 
 - The [source inventory](MANUSCRIPT.md) pairs the mathematical claims with Lean statements and records two corrections in A.3 and A.6. The sequential results use discrete observation laws. Proofs about idealized models do not certify circuit extraction, floating-point routines, or measured outcomes.
@@ -195,11 +199,11 @@ lean/
 │   ├── Distance*.lean                      # 72 Supplement F modules and 15 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S5 (thm:supp_interval, SI B.3), N = 22,112 (SI B.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 1512 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 1521 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 223 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 224 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

@@ -61,7 +61,7 @@ The second column gives the source location or interpretation. The third lists p
 | eq:supp_uncertain_risk_bound eq:supp_alpha_total | Estimated risks | Sequential.Run.S8_paired Sequential.Run.S8_marginal | Both error budgets. |
 | eq:supp_ref_disagreement | Validation | Sequential.S4_deployment | Exact upper tail inversion. |
 | eq:supp_cost_model eq:supp_acquisition | Acquisition | Methods.Acquisition.unchanged Methods.Acquisition.no_gain Methods.Acquisition.batch_zero Methods.Acquisition.gain_identity Methods.Acquisition.decision_value Methods.Acquisition.best_action | A finite batch has positive gain exactly when some record has no common optimal class across its possible posterior tables. Costs are supplied positive numbers. |
-| eq:supp_delta_reset | Empirical definition | - | Difference of measured gains. |
+| eq:supp_delta_reset | Reset contrast | Methods.Scores.reset_identity | Algebra and sign of the difference of measured gains. |
 | A.3 | Compact-interval correction | rep5_leading_pairs Methods.CompactCSS.peak_expansion Methods.CompactCSS.corrected Methods.CompactCSS.counts Methods.CompactCSS.endpoint_test Methods.CompactCSS.peak_limit Methods.CompactCSS.refutation | Original estimate refuted on the five-site repetition code. Corrected estimate proved for arbitrary admissible CSS codes. |
 | A.6 | Pair geometry | Methods.Cosets.parity Methods.Cosets.automatic Methods.Patch.vertical Methods.Patch.horizontal | For a single logical qubit and even X stabilizers, matching pairs share a class. On the 3 by 3 patch two vertical events cannot span. A horizontal pair and a singleton suffice. |
 | A.6 | Distance-preserving linear pairs | linearPairs_net_remainder Methods.Preserving.sandwich Methods.Preserving.comparison Methods.Preserving.all_firings Methods.Preserving.leading Methods.Preserving.contrast_limit Methods.Preserving.other_classes Methods.Preserving.exact_crossing | The total witness mass from all firings is o(p²), including cancellations. For finite readout scaling the normalized limits are unchanged. The exact switch converges to the subcritical root. |
@@ -126,8 +126,8 @@ These positions include unlabelled numbered equations. M and F denote the starti
 | M1665 | Capped hazard | Methods.Age.exact_mixture | Edge-emitting representation. |
 | M1702 | Categorical transforms | Distance.categorical_factor Distance.exact_transform | Finite binary signatures. |
 | M1706 | Minimax constraints | Methods.LP.iff_decoder Methods.LP.optimal | Relative normalization by positive global oracle risks. |
-| M1783 | Edge ranking definitions | - | Leave-one-out and addition frequencies on validation shots. |
-| M1906 M1913 M1920 | Empirical fit definitions | - | Assumed finite-size scaling, distance suppression and round dependence for regression. |
+| M1783 | Edge ranking | Methods.Scores.frequency Methods.Scores.guard Methods.Scores.impact Methods.Scores.interaction | Each score bounds the absolute change in empirical error from that edit. Two zero add-one scores can coexist with a unit joint change. |
+| M1906 M1913 M1920 | Empirical fit definitions | Methods.Scores.crossover Methods.Scores.range Methods.Scores.suppression_ratio Methods.Scores.accumulation | Conditional on the specified forms, the crossover is independent of distance, a distance increase of two divides fitted risk by Λ, and the round law satisfies the affine recursion. |
 | M2247 | Pair inversion | spitz_parity_inversion | Independent microscopic XOR components in the identifiable branch. |
 | F6 | One-site law | Distance.word_law Distance.waiting_source Distance.source_one | Zero mass outside the indicated support. |
 | F13 | Common rule | Distance.minimax_attained Distance.minimax_le | Randomized minimax attainment. |
@@ -144,7 +144,7 @@ These positions include unlabelled numbered equations. M and F denote the starti
 | F182 F189 | Fractional powers | Distance.classify_even Distance.endpoint_signs Distance.common_tilt Distance.class_exact Distance.path_partition Distance.noisy_moment | All even shifts, including shifts with a zero likelihood. |
 | F196 | Risk root lower bound | Methods.TiltB.finite_lower Methods.TiltB.liminf_bound Methods.TiltB.small_noise Methods.TiltB.numerical_bound | The exact sampling base, with a fixed readout restriction independent of the approach to that base. |
 
-## Scope and open checks
+## Corrections and scope
 
 - In the [proof of Theorem 2, line 862](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/34331a371ab058a03533dc44b3c4fe2241761f93/main.tex#L862), the leading constant is too large. For distance five, both multiplicities are one and the threshold is 1/2. At ε = 0.1 and v = 0.9 the limiting maximum is 0.009, strictly below 0.0729. No fixed O(p) allowance closes this gap. With A and B the two multiplicities, use ε^m AB/(A+B) − Mp instead. This is eventually positive and suffices for the crossing proof.
 
