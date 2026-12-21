@@ -1720,3 +1720,55 @@ of Supplement F, including hypotheses of conditional results, see lean/README.md
 -- Supplement F.4, MethodsTest
 #print axioms RenewalQEC.Methods.TiltB.small_noise
 #print axioms RenewalQEC.Methods.TiltB.numerical_bound
+
+-- Supplements A.2 and F.1, MethodsRight
+#print axioms RenewalQEC.Methods.Rate.of_meromorphic
+#print axioms RenewalQEC.Methods.Rate.sign
+#print axioms RenewalQEC.Methods.Rate.Germ.sub
+#print axioms RenewalQEC.Methods.Rate.Germ.div
+#print axioms RenewalQEC.Methods.Rate.Germ.ordered
+#print axioms RenewalQEC.Methods.Rate.Germ.congr
+#print axioms RenewalQEC.Methods.Rate.Germ.min
+#print axioms RenewalQEC.Methods.Rate.Germ.max
+#print axioms RenewalQEC.Methods.Rate.sum
+
+-- Supplements A.2 and F.1, MethodsRemovable
+#print axioms RenewalQEC.Methods.Rate.remove
+#print axioms RenewalQEC.Methods.Rate.Germ.extend
+#print axioms RenewalQEC.Methods.Rate.Germ.linear
+
+-- Supplements A.2 and F.1, MethodsPrice
+#print axioms RenewalQEC.Methods.Rate.price_le
+#print axioms RenewalQEC.Methods.Rate.price_hit
+#print axioms RenewalQEC.Methods.Rate.dual_price
+
+-- Supplements A.2 and F.1, MethodsFinite
+#print axioms RenewalQEC.Methods.Rate.Germ.add
+#print axioms RenewalQEC.Methods.Rate.Germ.mul
+#print axioms RenewalQEC.Methods.Rate.Germ.abs
+#print axioms RenewalQEC.Methods.Rate.Germ.lt
+#print axioms RenewalQEC.Methods.Rate.maximum
+#print axioms RenewalQEC.Methods.Rate.Regular.bayes
+#print axioms RenewalQEC.Methods.Rate.Regular.margin
+#print axioms RenewalQEC.Methods.Rate.stable
+#print axioms RenewalQEC.Methods.Rate.minimax_germ
+
+-- Supplements A.2 and F.1, MethodsCodeRate
+#print axioms RenewalQEC.Methods.Rate.point
+#print axioms RenewalQEC.Methods.Rate.experiment_regular
+#print axioms RenewalQEC.Methods.Rate.penalty_germ
+#print axioms RenewalQEC.Methods.Rate.ideal_linear
+#print axioms RenewalQEC.Methods.Rate.plateau_linear
+#print axioms RenewalQEC.Methods.Rate.horizon_regular
+#print axioms RenewalQEC.Methods.Rate.horizon_pos
+#print axioms RenewalQEC.Methods.Rate.horizon_linear
+
+-- Supplements A.2 and F.1, MethodsSix
+#print axioms RenewalQEC.Methods.Rate.split_limit
+#print axioms RenewalQEC.Methods.Rate.gaps
+
+-- Supplements A.2 and F.1, MethodsSplitRisk
+#print axioms RenewalQEC.Methods.Rate.complementary
+#print axioms RenewalQEC.Methods.Rate.charge
+#print axioms RenewalQEC.Methods.Rate.uniform
+#print axioms RenewalQEC.Methods.Rate.split_risk

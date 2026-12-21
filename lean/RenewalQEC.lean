@@ -219,6 +219,14 @@ import RenewalQEC.MethodsBase
 import RenewalQEC.MethodsChange
 import RenewalQEC.MethodsTest
 
+import RenewalQEC.MethodsRight
+import RenewalQEC.MethodsRemovable
+import RenewalQEC.MethodsPrice
+import RenewalQEC.MethodsFinite
+import RenewalQEC.MethodsCodeRate
+import RenewalQEC.MethodsSix
+import RenewalQEC.MethodsSplitRisk
+
 /-!
 # Temporal Fault Memory & Local Noise Calibration in QEC — Lean 4 Formalization
 
