@@ -59,7 +59,13 @@ $$D_d^{[2]}(\{v,w\})\le C\sqrt{d+1}\,\exp(-0.000225\,d(v-w)^2).$$
 2. [`pay_ratio`](RenewalQEC/GGrid.lean) controls a change of recurrence by less than $a/100$. The two calibration records, deployment and inverse oracle risk together cost a factor of at most $\exp(4ad)$ on one plus the excess.
 3. Given $\epsilon>0$, take $a=\epsilon/5$ and cover $J$ at that resolution. The linear cost of the fixed menu is eventually absorbed by $\exp(ad)$. Thus $1+D_d^{[2]}\le\exp(\epsilon d)$ eventually. The menu size can depend on $\epsilon$.
 
-[`fixed_budget`](RenewalQEC/GRecordExponent.lean) shows that every fixed budget $k\ge2$ gives exponential recovery on the endpoints, but a positive lower bound on excess and zero log rate on the interval. The proof gives **subexponential** growth control. The stronger uniform $O(1)$ upper bound in the paper still needs a sharper argument.
+[`fixed_budget`](RenewalQEC/GRecordExponent.lean) shows that every fixed budget $k\ge2$ gives exponential recovery on the endpoints, but a positive lower bound on excess and zero log rate on the interval.
+
+[`constant_order`](RenewalQEC/GConstant.lean) sharpens this to $c_k\le D_d^{[k]}(J)\le C$ for all sufficiently large odd $d$. Here $K=2$, $p=0.03$ and $J=[0.03,0.10]$. The upper constant works for every $k\ge2$ since additional records may be ignored. The positive lower constant can depend on $k$. The proof does not bound excess away from zero for growing budgets.
+
+1. The [shifted concentration estimate](RenewalQEC/GOffset.lean) and [uniform half tilt](RenewalQEC/GUniformHalf.lean) give the $1/\sqrt{d+1}$ factor for weighted product overlaps uniformly in the calibration weights. [Weighted minima](RenewalQEC/GWeightedMin.lean) and [the two shifts](RenewalQEC/GHalfFamily.lean) let [the oracle prefactor cancel it](RenewalQEC/GSharpPoint.lean).
+2. The [simultaneous rule](RenewalQEC/GSharpMenu.lean) pays a sum of terms bounded by $A\exp(-0.000225d(v-w)^2)$. On a [mesh](RenewalQEC/GMesh.lean) of $\lceil\sqrt d\rceil$ subintervals the sum is bounded independently of $d$.
+3. For an off-grid parameter, [supporting inequalities](RenewalQEC/GTangents.lean) apply jointly to three histories and the normalization by the active affinity. The sign of the combined slope selects an adjacent endpoint for each hidden triple. [Summing both endpoint costs](RenewalQEC/GInterpolate.lean) bounds the very same syndrome rule throughout the interval. The interpolation cost $\exp(6000)$ suffices for the order result and is too large to give a useful practical performance estimate.
 
 ## G.4 and G.5. Noisy experiments and the localized square
 
