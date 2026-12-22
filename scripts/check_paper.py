@@ -330,7 +330,7 @@ def render(data: dict) -> str:
         "Replots go to `figures_reproduced/` and can differ in typography and layout. "
         "Figure 1 recomputes the [rational witness](../src/renewal_qec/exact.py) directly. "
         "Figure 3 uses the distance CSV for a–b, experiment 04 for c–d and experiment 05 for e–h. "
-        "S11 crops a single file on pages 97 and 98.",
+        "S11 uses two crops of one source file on successive pages.",
         "",
         "Figure | Page | Artwork | Results and upstream scripts", "---|---|---|---",
     ]
@@ -370,7 +370,9 @@ def render(data: dict) -> str:
         "", "## Mathematical results", "",
         "The [Lean coverage map](../lean/MANUSCRIPT.md) lists all contributing declarations, hypotheses "
         "and limits of each proof. Below, the first declaration is an entry point. The Lean proofs address "
-        "the mathematical statements, not empirical estimates, model fit or simulation code.",
+        "the statements specified in that map. Theorem 3 has partial Lean coverage. "
+        "The [G.1–G.5 reproduction guide](../experiments/transition/README.md) separates written proofs, "
+        "computer-assisted bounds and exact finite checks.",
         "",
         "Use source labels for stable references. The former distance supplement F is now B. "
         "Distance.S9, S5, S10, S11 and S12 correspond respectively to Theorem S5, Proposition S2 "

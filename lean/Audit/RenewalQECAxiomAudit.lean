@@ -2006,3 +2006,18 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 -- Main Theorem 3 and the selection rule in F.1
 #print axioms RenewalQEC.Distance.distance_separation
 #print axioms RenewalQEC.Methods.Scores.order_spec
+
+-- Theorem 3 and Supplement G
+#print axioms RenewalQEC.Transition.crossover_identity
+#print axioms RenewalQEC.Transition.crossover_strict
+#print axioms RenewalQEC.Transition.crossover_unique
+#print axioms RenewalQEC.Transition.cutoff_certified
+#print axioms RenewalQEC.Transition.tilt_difference
+#print axioms RenewalQEC.Transition.pointwise
+#print axioms RenewalQEC.Transition.conflict_lower
+#print axioms RenewalQEC.Transition.retain_lower
+#print axioms RenewalQEC.Transition.explicit_root
+#print axioms RenewalQEC.Transition.cutoff_side
+#print axioms RenewalQEC.Transition.coordinate_order
+#print axioms RenewalQEC.Transition.cutoff_recurrence
+#print axioms RenewalQEC.Distance.recurrence_log_ratio

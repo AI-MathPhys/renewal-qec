@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA256 = {
-    "references.bib": "11f323e3ea9d8a7ed05ea6bbb3e730c5b14e466f781c1f0da68cb0e522dd8ea5",
-    "main.tex": "b6248739125e1b1c273d006892fc40db8ae6eab35a045f8bc0a0f8bc6c0ebbe9",
+    "references.bib": "988370ec94b4bca14079f6c7cbd1faf783b0526dd66e7622b619824dad71bdb9",
+    "main.tex": "964cd15b8e27ec60a2351964ad39f4d438157024960280ff39a8287a5823d1c1",
     "structure.tex": "8b53d9b145f9ec536208b35c0752a95c97db9c96e058f964c92c0a41dc58d4e7",
 }
 START = re.compile(r"\\begin\{(theorem|lemma|corollary|proposition)\}")
@@ -23,6 +23,17 @@ DISPLAY = re.compile(
     r".*?\\end\{\1\}|(?<!\\)\\\[.*?\\\]|\$\$.*?\$\$", re.S
 )
 DISPLAY_PREFIX = {"main.tex": "M", "structure.tex": "S"}
+PAPER_TOPICS = {
+    "Finite lists",
+    "Interval proof",
+    "Finite lists versus their interval",
+    "Independent calibration records",
+    "Two readout channels",
+    "Localized column",
+    "Exposed block construction",
+    "Continuity and overlap",
+    "Positive background signs",
+}
 POSITION = re.compile(r"[MS]\d+$")
 
 
@@ -56,7 +67,12 @@ def index() -> tuple[Counter[str], set[str]]:
             if ":" in key or POSITION.fullmatch(key):
                 labels.update([key])
         require(proofs != "-", f"Missing proof entry for {anchor}")
-        references.update(proofs.split())
+        if proofs == "Paper":
+            require(topic in PAPER_TOPICS and all(POSITION.fullmatch(k) for k in anchor.split()),
+                    f"Review written-only row {anchor}")
+            require(all(int(k[1:]) >= 2846 for k in anchor.split()), "Only new G displays use Paper")
+        else:
+            references.update(proofs.split())
     missing = references - audited
     require(not missing, f"Missing audit entries {sorted(missing)}")
     require(all(v == 1 for v in labels.values()), "A source position or label is listed more than once")
@@ -92,7 +108,7 @@ def main() -> None:
     results = sum(k.split(":")[0] in PREFIX for k in labels)
     equations = sum(k.startswith("eq:") for k in labels)
     positions = sum(bool(POSITION.fullmatch(k)) for k in labels)
-    require((results, equations, positions) == (24, 55, 70),
+    require((results, equations, positions) == (24, 55, 136),
             f"Check counts {results}, {equations}, {positions}")
     print(f"Index contains {results} numbered results, {equations} equation labels, "
           f"{positions} unlabelled displays "

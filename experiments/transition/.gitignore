@@ -1,0 +1,5 @@
+*.so
+*.dll
+*.lib
+*.exp
+__pycache__/

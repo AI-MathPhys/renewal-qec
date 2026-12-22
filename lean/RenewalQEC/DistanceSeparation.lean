@@ -1,7 +1,7 @@
 import RenewalQEC.DistanceUniform
 import RenewalQEC.DistanceTiltedSite
 
-/-! # Main Theorem 3, separation at odd distances
+/-! # Theorem 3, original two-law specialization at odd distances
 
 With d = 2m+1 there are 2m checks. Both limits use the same fixed p.
 The first limit concerns a common randomized rule optimized over the two

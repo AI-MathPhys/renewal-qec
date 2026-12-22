@@ -1,5 +1,7 @@
 # Reproducibility Guide
 
+See the [Supplement G guide](experiments/transition/README.md) for the interval and finite-list criteria, calibration records, noisy readout and localized square. The [paper index](manuscript/INDEX.md) follows the revised PDF. The Zenodo preprint is an earlier version.
+
 This document maps every analytical theorem, lemma, proposition, corollary, main figure (`Fig. 1`–`Fig. 6`), supplementary figure (`Fig. S1`–`Fig. S13`), main Table 1, and supplementary table (`Table S1`–`Table S15`) in the revised manuscript:
 
 > **Temporal fault memory and the limits of local noise calibration in quantum error correction**  
@@ -72,13 +74,13 @@ The cross-law transfer test in B.4 certifies vanishing relative excess at q = 0.
 
 ### Theorem references and Lean scope
 
-The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 1527 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
+The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 1540 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
 
 | Finalized Paper Reference | SI Section | Summary | Python Script & Result JSON | Lean 4 Module *(original identifiers preserved)* |
 | :--- | :---: | :--- | :--- | :--- |
 | **Theorem 1** (`thm:general_d`) | A.2 | Arbitrary-horizon $K$ non-identifiability & minimax relative excess risk $\frac{10}{21K-7}$ | `experiments/02_general_theory_and_mle.py` → `results/general_theory_and_calibration.json` | `lean/RenewalQEC/HorizonNonIdentifiability.lean` |
 | **Theorem 2** (`thm:css_universal`) | A.3 | Universal arbitrary-rate CSS & qLDPC finite-horizon reversal ($v_* = N_0/(N_0+N_{\ell(\bar L)})$) | `experiments/03_css_and_qldpc_verification.py` → `results/multilogical_css_qldpc.json`, `results/validation_css_burst_bootstrap.json` | `lean/RenewalQEC/CSSNonIdentifiability.lean`, [uniform mass bound](lean/RenewalQEC/MethodsCompact.lean) |
-| **Theorem 3** (`thm:distance_separation`) | B.2, B.3 | Two limits at fixed p over odd distances | `experiments/check_truncation.py` → `results/truncation_risks.csv` (illustrative points only) | [Both limits and positivity](lean/RenewalQEC/DistanceSeparation.lean) |
+| **Theorem 3** (thm:distance_separation) | B.2, B.3 and G.1–G.2 | Uniform recovery cutoff and general Markov log ratio, including the original pair | [G.1–G.5 guide](experiments/transition/README.md) and [original pair](results/truncation_risks.csv) | [General log ratio, crossover algebra and original pair](lean/MANUSCRIPT.md#theorem-3-and-supplement-g). Uniform interval argument on paper. |
 | **Lemma S1** (`lem:common_minimax`) | A.1 | Single-record two-law minimax lower bound $\frac{g_A g_B}{g_A+g_B}$ & low-rate relative minimax bound $\frac{ab}{B(a+b)} > 0$ | `renewal_qec.exact` | `lean/RenewalQEC/MathlibExt/BayesDecision.lean` (`minimax_single_record_two_law`, `lemma_S1_asymptotic_relative_risk`) |
 | **Corollary S1** (`cor:minimax_regret`) | A.1 | Three-round witness (`Law A` vs `Law B`, $29/45$ vs $1024/1755$) & minimax floor $3809/469476$ ($0.8113$ pp) | `experiments/01_exact_theory_and_witness.py` → `results/exact_theory_verification.json` | `lean/RenewalQEC/ThreeRoundWitness.lean` |
 | **Theorem S1** (`thm:switch`) | A.1 | Two-round switching boundary ($2b^d > a^{d-w}c^w + a^w c^{d-w}$), split-syndrome reversal & excess risk $1/24$ | `experiments/01_exact_theory_and_witness.py`, `experiments/02_general_theory_and_mle.py` | `lean/RenewalQEC/TwoRoundSwitching.lean` |

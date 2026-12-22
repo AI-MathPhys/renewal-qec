@@ -1,5 +1,5 @@
 {
-  "latex_commit": "716ae6d742ca446e3d4888a2927dcb7ea997f3ab",
+  "latex_commit": "3dfbcacdde42b84ae84750e090320e695dc106fa",
   "labels": {
     "fig:witness": {
       "number": "1",
@@ -63,7 +63,7 @@
     },
     "eq:main_cost_bound": {
       "number": "9",
-      "page": 11
+      "page": 12
     },
     "fig:decision_calibration": {
       "number": "5",
@@ -71,399 +71,399 @@
     },
     "fig:hardware": {
       "number": "6",
-      "page": 15
+      "page": 16
     },
     "tab:experimental_data_sources": {
       "number": "1",
-      "page": 21
+      "page": 22
     },
     "lem:common_minimax": {
       "number": "S1",
-      "page": 27
+      "page": 29
     },
     "eq:common_minimax": {
       "number": "S1",
-      "page": 28
+      "page": 29
     },
     "cor:minimax_regret": {
       "number": "S1",
-      "page": 28
+      "page": 29
     },
     "eq:minimax_floor": {
       "number": "S2",
-      "page": 28
+      "page": 29
     },
     "thm:switch": {
       "number": "S1",
-      "page": 28
+      "page": 29
     },
     "eq:cubic_switch": {
       "number": "S3",
-      "page": 28
+      "page": 29
     },
     "fig:supp_recurrence_switching": {
       "number": "S1",
-      "page": 29
+      "page": 30
     },
     "cor:css_relative_risk": {
       "number": "S2",
-      "page": 34
+      "page": 35
     },
     "eq:css_absolute_risk": {
       "number": "S14",
-      "page": 34
+      "page": 35
     },
     "eq:css_relative_risk_bound": {
       "number": "S15",
-      "page": 34
+      "page": 35
     },
     "eq:common_terminal_risk": {
       "number": "S16",
-      "page": 34
+      "page": 36
     },
     "eq:supp_phenom_syndrome": {
       "number": "S17",
-      "page": 35
+      "page": 36
     },
     "eq:supp_noisy_witness_rec": {
       "number": "S18",
-      "page": 35
+      "page": 36
     },
     "eq:supp_mu_min": {
       "number": "S19",
-      "page": 35
+      "page": 36
     },
     "eq:supp_Q_ro": {
       "number": "S20",
-      "page": 35
+      "page": 36
     },
     "thm:supp_noisy_css": {
       "number": "S2",
-      "page": 35
+      "page": 37
     },
     "eq:supp_kappa_subcrit": {
       "number": "S21",
-      "page": 36
+      "page": 37
     },
     "eq:supp_noisy_leading": {
       "number": "S22",
-      "page": 36
+      "page": 37
     },
     "eq:supp_noisy_rel_minimax": {
       "number": "S23",
-      "page": 36
+      "page": 37
     },
     "eq:supp_term_bayes_ub": {
       "number": "S24",
-      "page": 37
+      "page": 38
     },
     "cor:supp_joint_scaling_dichotomy": {
       "number": "S3",
-      "page": 37
+      "page": 38
     },
     "eq:supp_fixed_q_zero": {
       "number": "S25",
-      "page": 37
+      "page": 38
     },
     "thm:supp_terminal_readout": {
       "number": "S3",
-      "page": 38
+      "page": 39
     },
     "eq:supp_term_witness_rec": {
       "number": "S26",
-      "page": 38
+      "page": 39
     },
     "eq:supp_term_leading": {
       "number": "S27",
-      "page": 38
+      "page": 39
     },
     "eq:supp_term_boundary_signs": {
       "number": "S28",
-      "page": 38
+      "page": 39
     },
     "eq:supp_term_data_bayes_ub": {
       "number": "S29",
-      "page": 38
+      "page": 40
     },
     "eq:supp_term_data_rel_minimax": {
       "number": "S30",
-      "page": 39
+      "page": 40
     },
     "eq:supp_bg_superposition": {
       "number": "S31",
-      "page": 39
+      "page": 40
     },
     "eq:supp_bg_critical": {
       "number": "S32",
-      "page": 39
+      "page": 41
     },
     "eq:supp_corr_polys": {
       "number": "S33",
-      "page": 40
+      "page": 41
     },
     "thm:supp_spatial_corr": {
       "number": "S4",
-      "page": 40
+      "page": 41
     },
     "eq:supp_deadtime_exclusivity": {
       "number": "S34",
-      "page": 40
+      "page": 41
     },
     "eq:supp_corr_limits": {
       "number": "S35",
-      "page": 40
+      "page": 41
     },
     "eq:supp_rep5_quad_invariance": {
       "number": "S36",
-      "page": 41
+      "page": 42
     },
     "prop:supp_linear_pairs": {
       "number": "S1",
-      "page": 42
+      "page": 43
     },
     "eq:supp_linear_pair_window": {
       "number": "S37",
-      "page": 42
+      "page": 43
     },
     "eq:supp_linear_pair_order_p": {
       "number": "S38",
-      "page": 42
+      "page": 43
     },
     "eq:supp_linear_pair_rel_minimax": {
       "number": "S39",
-      "page": 42
+      "page": 43
     },
     "fig:supp_css_verification": {
       "number": "S2",
-      "page": 46
+      "page": 47
     },
     "tab:supp_multilogical_css": {
       "number": "S1",
-      "page": 47
+      "page": 48
     },
     "fig:supp_noisy_correlated": {
       "number": "S3",
-      "page": 49
+      "page": 50
     },
     "fig:supp_circuit_spatial": {
       "number": "S4",
-      "page": 51
+      "page": 52
     },
     "thm:distance_count": {
       "number": "S5",
-      "page": 53
+      "page": 54
     },
     "prop:distance_css": {
       "number": "S2",
-      "page": 54
+      "page": 55
     },
     "thm:distance_exponent": {
       "number": "S6",
-      "page": 55
+      "page": 56
     },
     "thm:noisy_compare": {
       "number": "S7",
-      "page": 57
+      "page": 58
     },
     "thm:noisy_gap": {
       "number": "S8",
-      "page": 57
+      "page": 58
     },
     "tab:distance_policies": {
       "number": "S2",
-      "page": 59
+      "page": 60
     },
     "eq:parity_moments": {
       "number": "S40",
-      "page": 61
+      "page": 62
     },
     "eq:moment_inversion": {
       "number": "S41",
-      "page": 61
+      "page": 62
     },
     "prop:identification": {
       "number": "S3",
-      "page": 61
+      "page": 62
     },
     "eq:supp_inclusion_exclusion": {
       "number": "S42",
-      "page": 61
+      "page": 62
     },
     "prop:noisy_readout": {
       "number": "S4",
-      "page": 61
+      "page": 62
     },
     "eq:noisy_cancellation": {
       "number": "S43",
-      "page": 62
+      "page": 63
     },
     "eq:supp_renewal_cone": {
       "number": "S44",
-      "page": 62
+      "page": 63
     },
     "tab:supp_calibration_ladder": {
       "number": "S3",
-      "page": 63
+      "page": 64
     },
     "fig:supp_calibration_reliability": {
       "number": "S5",
-      "page": 64
+      "page": 65
     },
     "thm:supp_interval": {
       "number": "S9",
-      "page": 65
+      "page": 66
     },
     "thm:supp_sequential_cert": {
       "number": "S10",
-      "page": 65
+      "page": 66
     },
     "eq:supp_eprocess": {
       "number": "S45",
-      "page": 65
+      "page": 66
     },
     "eq:supp_conf_set": {
       "number": "S46",
-      "page": 66
+      "page": 67
     },
     "eq:supp_risk_bound": {
       "number": "S47",
-      "page": 66
+      "page": 67
     },
     "thm:supp_cost_lb": {
       "number": "S11",
-      "page": 67
+      "page": 68
     },
     "eq:supp_cost_lb": {
       "number": "S48",
-      "page": 67
+      "page": 68
     },
     "thm:supp_uncertain_risk": {
       "number": "S12",
-      "page": 67
+      "page": 68
     },
     "eq:supp_uncertain_risk_bound": {
       "number": "S49",
-      "page": 67
+      "page": 68
     },
     "eq:supp_alpha_total": {
       "number": "S50",
-      "page": 68
+      "page": 69
     },
     "prop:supp_ref_guard": {
       "number": "S5",
-      "page": 68
+      "page": 69
     },
     "eq:supp_ref_disagreement": {
       "number": "S51",
-      "page": 68
+      "page": 69
     },
     "eq:supp_posterior_decoder": {
       "number": "S52",
-      "page": 71
+      "page": 72
     },
     "eq:supp_expected_regret": {
       "number": "S53",
-      "page": 72
+      "page": 73
     },
     "eq:supp_cost_model": {
       "number": "S54",
-      "page": 72
+      "page": 73
     },
     "eq:supp_acquisition": {
       "number": "S55",
-      "page": 72
+      "page": 73
     },
     "tab:supp_exact_bayes": {
       "number": "S4",
-      "page": 77
+      "page": 78
     },
     "tab:supp_memory_hierarchy": {
       "number": "S5",
-      "page": 78
+      "page": 79
     },
     "tab:memory_hierarchy": {
       "number": "S5",
-      "page": 78
+      "page": 79
     },
     "tab:supp_fss": {
       "number": "S6",
-      "page": 79
+      "page": 80
     },
     "fig:supp_threshold_robustness": {
       "number": "S6",
-      "page": 80
+      "page": 81
     },
     "fig:supp_all4_layouts": {
       "number": "S7",
-      "page": 81
+      "page": 82
     },
     "fig:supp_matched_replay": {
       "number": "S8",
-      "page": 83
+      "page": 84
     },
     "tab:supp_adaptive_rep": {
       "number": "S7",
-      "page": 85
+      "page": 86
     },
     "tab:supp_adaptive_surface": {
       "number": "S8",
-      "page": 86
+      "page": 87
     },
     "tab:supp_kl_bounds": {
       "number": "S9",
-      "page": 87
+      "page": 88
     },
     "tab:supp_risk_matrix": {
       "number": "S10",
-      "page": 87
+      "page": 88
     },
     "tab:supp_robust_and_bounds": {
       "number": "S11",
-      "page": 88
+      "page": 89
     },
     "fig:supp_adaptive_robustness": {
       "number": "S9",
-      "page": 89
+      "page": 90
     },
     "fig:supp_robust_and_bounds": {
       "number": "S10",
-      "page": 90
+      "page": 91
     },
     "tab:supp_xhw_nested": {
       "number": "S12",
-      "page": 93
+      "page": 94
     },
     "eq:supp_delta_reset": {
       "number": "S56",
-      "page": 94
+      "page": 95
     },
     "tab:supp_rigetti_mechanisms": {
       "number": "S13",
-      "page": 95
+      "page": 96
     },
     "tab:supp_hw_readout_geometry": {
       "number": "S14",
-      "page": 96
+      "page": 97
     },
     "fig:supp_hw_readout_geometry": {
       "number": "S11",
-      "page": 97
+      "page": 98
     },
     "tab:supp_hardware_summary": {
       "number": "S15",
-      "page": 99
+      "page": 100
     },
     "tab:hardware_summary": {
       "number": "S15",
-      "page": 99
+      "page": 100
     },
     "fig:supp_google_hardware": {
       "number": "S12",
-      "page": 101
+      "page": 102
     },
     "fig:supp_cross_hardware": {
       "number": "S13",
-      "page": 102
+      "page": 103
     }
   },
   "figures": {
@@ -620,7 +620,7 @@
     "tab:supp_hardware_summary": "manuscript/tables/table_S15.tex"
   },
   "sha256": {
-    "manuscript/renewal_qec_manuscript.pdf": "2d563bdcedb28e5f952e56940580e1c01e83c8acc1a81908d02b296b9076984f",
+    "manuscript/renewal_qec_manuscript.pdf": "986c842ffd89cf2fae7f3491a75cb0b1e987a2ac81690f9497c37bc69681646e",
     "figures/fig1_witness.png": "f61dd97373844070b316f8d8ee8a20d0cec36e6a728aca3b1e4961c24e9bbd7f",
     "figures/fig1_witness.pdf": "9cbfe5baf465e5029eaaa07bc51328f4b5199939804ae2d10bcc67ca998aaef1",
     "figures/fig2_general_theory.pdf": "15ee39400a6047f3a66979b027b9bc400b5c1729bea17c6f52c22eff65bb9f4f",

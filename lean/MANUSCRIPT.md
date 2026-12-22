@@ -1,6 +1,6 @@
 # Manuscript coverage
 
-This index tracks the [LaTeX source at 716ae6d](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/716ae6d742ca446e3d4888a2927dcb7ea997f3ab). The [proof map](README.md) describes the mathematical models. The label is the stable identifier because some Lean names predate the journal numbering. Each proof name below omits the namespace `RenewalQEC.`.
+This index tracks the [LaTeX source at 3dfbcac](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/3dfbcacdde42b84ae84750e090320e695dc106fa). The [proof map](README.md) describes the mathematical models. The label is the stable identifier because some Lean names predate the journal numbering. Each proof name below omits the namespace `RenewalQEC.`.
 
 Run `python scripts/check_manuscript.py` here to check the index against the axiom ledger. Pass the LaTeX checkout as an argument to check the inventory of theorem environments, equation labels, unlabelled display positions and source hashes. The script checks names and source drift. Comparing the meaning of the statements with their Lean types requires mathematical review.
 
@@ -10,7 +10,7 @@ Run `python scripts/check_manuscript.py` here to check the index against the axi
 | --- | --- | --- | --- |
 | thm:general_d | Theorem 1 | horizon_k_theorem1_waitingTimeLaws horizon_k_indistinguishable horizon_bayesRisk_asymptotics horizon_k_minimax_relative_risk horizon_exists_minimax_decoder | Arbitrary calibration horizon on the three-site model. |
 | thm:css_universal | Theorem 2 | CSSCode.exists_witnessPartition cssWitnessMass_uniform_expansion Methods.CompactCSS.corrected css_universal_crossing css_universal_reversal | The uniform lower bound in A.3 excludes all other classes near the crossing. |
-| thm:distance_separation | Theorem 3 | Distance.distance_separation Distance.uniform_convergence Distance.exact_B_log_ratio | Odd distance 2m+1, ideal checks, fixed K ≥ 2 and 0 < p ≤ 1/(K+17). Distinguishes the minimax excess from the Markov risk ratio under B. |
+| thm:distance_separation | Theorem 3 | Distance.recurrence_log_ratio Distance.distance_separation Distance.uniform_convergence Transition.crossover_identity Transition.explicit_root Transition.cutoff_side Transition.coordinate_order Transition.cutoff_recurrence | General Markov log ratio and strictness, original two-law specialization, and threshold algebra. The probabilistic proof of the interval equivalence in G.2 is on paper. |
 | lem:common_minimax | Lemma S1 | minimax_single_record_two_law lemma_S1_asymptotic_relative_risk | Randomized rules, single-record floor and relative limit. |
 | cor:minimax_regret | Corollary S1 | witnessLaws_two_round_identical witnessLaws_allZero_exact_values three_round_minimax_regret_floor | Exact rational three-round floor. |
 | thm:switch | Theorem S1 | existsUnique_two_round_switch_threshold two_round_switch_sign_regime switchThreshold_small_p_asymptotic switchThreshold_half_distance_tendsto theorem_S1_waitingTimeLaw_realization splitBurstThreshold_tendsto table_S1_exact_rational_examples | Thresholds, realizations and examples. |
@@ -99,60 +99,84 @@ The second column describes each formula or procedure. The third gives the relev
 
 ## Displays without equation labels
 
-M denotes the starting line in [main.tex](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/716ae6d742ca446e3d4888a2927dcb7ea997f3ab/main.tex), including Section B. The 124 outer displays have 54 labelled and 70 unlabelled positions. One alignment carries two labels.
+M denotes the starting line in [main.tex](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/3dfbcacdde42b84ae84750e090320e695dc106fa/main.tex), including Supplement G. The 190 outer displays have 54 with equation labels and 136 without. The latter include locally tagged formulas in G. One alignment carries two labels.
 
 | Source lines | Topic | Audited declarations | Coverage |
 | --- | --- | --- | --- |
-| M1406 | Odd-distance minimax | Distance.S9 Distance.S9_three Distance.S9_larger Distance.penalty_equivalent | Includes the separate d = 3 value. |
-| M247 | Theorem 3, common penalty and log ratio | Distance.distance_separation | At the same positive rate, on odd distances, with ideal extraction. |
-| M1482 | Relative exponent | Distance.exact_B_log_ratio | The active law is B. |
-| M436 | Renewal parameters | returnProb_zero sum_wordProb_at_round sum_wordProb_at_pair | Rate is defined from the mean waiting time. One- and two-time probabilities follow from the finite word construction. |
+| M1423 | Odd-distance minimax | Distance.S9 Distance.S9_three Distance.S9_larger Distance.penalty_equivalent | Includes the separate d = 3 value. |
+| M1499 | Relative exponent | Distance.exact_B_log_ratio | The active law is B. |
+| M450 | Renewal parameters | returnProb_zero sum_wordProb_at_round sum_wordProb_at_pair | Rate is defined from the mean waiting time. One- and two-time probabilities follow from the finite word construction. |
 | Methods | Oracle rules | exists_bayesOptimal_decoder bayesRisk_le_risk truncation_regret_pos_iff | Bayes optimization for finite records. |
-| M668 M678 | Two-law margins | minimax_single_record_two_law lemma_S1_asymptotic_relative_risk | Mass differences and their relative-risk consequence. |
-| M711 | Threshold equivalent | switchThreshold_small_p_asymptotic | Explicit linear relative error. |
-| M742 M749 | Horizon construction | deadTimeWaitingLaw_mean deadTimeWaitingLaw_rate deadTimeWaitingLaw_returnProb wordProb_deadTime_horizon | Mean adjustment and complete calibration law. |
-| M781 M791 M798 | Split records | splitRecord_masses card_boundarySplitRecords horizon_bayesRisk_asymptotics horizon_k_minimax_relative_risk Methods.Rate.split_limit Methods.Rate.gaps Methods.Rate.split_risk Methods.Rate.horizon_linear | Six split records with a common O(p) error bound for both inequalities and every randomized decoder, plus a linear bound for the optimum. |
-| M818 M822 M826 | CSS model | CSSCode.exists_witnessPartition cssRefCorr_witness | Odd distance, specified witness and reference frame. |
-| M837 | History weights | multiWordProb_cssDeadTime_exact multiWordProb_cssDeadTime_le_pow | Exact factorization on admissible histories. |
-| M857 M887 M902 | Leading terms | cssWitnessMass_exact_decomp cssWitnessMass_uniform_expansion css_universal_crossing | Exact finite remainder and uniform bounds used for the perturbed crossing. |
-| M863 M876 M883 | Geometry | two_mul_card_union_eq boundary_card_bounds css_stage2_stage3_classification cssMult_other_eq_zero | Boundary classification and exclusion of other leading classes. |
-| M896 | Uniform lower bound | Methods.CompactCSS.envelope Methods.CompactCSS.peak_expansion Methods.CompactCSS.corrected | The leading maximum is at least $\varepsilon^m N_0 N_L/(N_0+N_L)$. The rescaled remainder is bounded by $Mp$ uniformly in $v$. |
-| M915 | Relative-risk parameters | css_relative_risk_corollary css_bayesRisk_le_union | Positive constants for the prescribed fixed code. |
-| M1016 | Readout-assisted terms | weightM_traj_structure muMin_le_flipCount Methods.Readout.structure_of_thin Methods.Readout.factor Methods.Readout.expansion | Explicit uniform two-variable remainder, including both polynomial endpoints. |
-| M1022 M1052 | Rescaled margin | noisyLimitingMargin_eq_mul_scaled noisyScaledMargin_strictMono Methods.Readout.scaled_derivative Methods.Readout.contrast_poly Methods.Interp.convergence Methods.Interp.crossing Methods.Readout.exact_crossing Q_ro_ge_Q_ro_zero_mul corollary_S3_supercritical_witness_disappearance | Strict crossing and eventual supercritical sign on the specified compact interval. |
-| M1705 M1711 | Readout cancellation | prefixXor_telescoping noisyCrossMoment_factor prop_noisy_readout_cancellation | Independent classical flips under the readout convention of Proposition S4. |
-| M1725 M1745 | Finite-window feasibility | admissible_three_round_cone_iff wordProb_three | Exact cone and eight word probabilities. |
-| M1809 M1813 M1819 | Finite-sample intervals | hoeffding_simultaneous_moments certBounds_attained finite_sample_certified_decision_interval | Joint moment radius and compact extremization. |
-| M1854 | Certification event | Sequential.Run.S6_stopping | The error event includes certification. |
-| M1864 | Likelihood update | Sequential.Run.test_ratio Sequential.Run.cylinder_mass Sequential.Run.prefix_bound Sequential.Run.anytime_bound Methods.Update.candidate Methods.Update.mixture | Exact conditional updates on every positive-probability prefix, including loss of support and equality under absolute continuity. The coverage proof uses a direct first-crossing argument. |
-| M1925 M1937 | Estimated risks | theorem_S8_uncertain_risk_paired_event Sequential.Counts.paired_identity Sequential.Counts.joint_paired Sequential.Run.paired_counts | Paired interval arithmetic with a jointly covered oracle risk. |
-| M1976 | Capped hazard | Methods.Age.exact_mixture | Edge-emitting representation. |
-| M2013 | Categorical transforms | Distance.categorical_factor Distance.exact_transform | Finite binary signatures. |
-| M2017 | Minimax constraints | Methods.LP.iff_decoder Methods.LP.optimal | Relative normalization by positive global oracle risks. |
-| M491 M2097 | Edge ranking | Methods.Scores.frequency Methods.Scores.guard Methods.Scores.impact Methods.Scores.interaction | Each score bounds the absolute change in empirical error from that edit. Two zero add-one scores can coexist with a unit joint change. |
-| M2220 M463 M2227 M2234 | Empirical fit definitions | Methods.Scores.crossover Methods.Scores.range Methods.Scores.suppression_ratio Methods.Scores.accumulation | Conditional on the specified forms, the crossover is independent of distance, a distance increase of two divides fitted risk by Λ, and the round law satisfies the affine recursion. |
-| M2563 | Pair inversion | spitz_parity_inversion | Independent microscopic XOR components in the identifiable branch. |
-| M2570 | Unlabelled order selector | Methods.Scores.order_spec | Definition by cases from experiment 17, including equality at each threshold. This rule has no accuracy guarantee. |
-| M1388 | One-site law | Distance.word_law Distance.waiting_source Distance.source_one | Zero mass outside the indicated support. |
-| M1395 | Common rule | Distance.minimax_attained Distance.minimax_le | Randomized minimax attainment. |
-| M1421 M1427 | Split counts and coefficients | Distance.mixed_scores Distance.split_count Distance.split_AB Distance.table_limits Distance.charge_limit | Exact weights and leading coefficients, including the doubled term when m = 1. |
-| M1440 | Spatial statistic | Distance.endpoint_probability Distance.product_affinity Distance.block_endpoint Distance.endpoint_separation | Disjoint equal-weight checks. |
-| M1456 | Two uniform inequalities | Distance.average_bound Distance.average_uniform | The equal-prior rule yields both minimax bounds. |
-| M1469 M1477 | Affinities and root limits | Distance.H_max Distance.overlap_root Distance.ideal_oracle_root Distance.markov_root Distance.S10 Methods.Overlap.cross_min Methods.Overlap.sandwich Methods.Overlap.centered Methods.Overlap.exact_tilt Methods.Overlap.zero Methods.Overlap.concentrate Methods.Overlap.weak_law | Finite overlap inequalities and the tilted expectation identity with a direct exponential bound for the weak law. |
-| M1490 | Binomial tail | Distance.sum_maj Distance.top_le_maj Distance.maj_le_top Distance.tail_equiv Methods.Ends.moment Methods.Ends.marginal Methods.Ends.xor_loss Methods.Ends.renewal_weight Methods.Ends.markov_loss Methods.Ends.geometric Methods.Ends.vanishes | Exact odd-distance tail, XOR and exponential estimate for the ratio of simultaneous majorities to one specified majority, for fixed p < h and 0 < v < 1. |
-| M1500 M1505 M1512 | Orders and joint limit | Distance.fixed_ratio Distance.low_first Distance.odd_distance_first Distance.joint_equivalent Distance.joint_crossover | No speed restriction on the vanishing positive rates for the joint equivalent. |
-| M1520 | Marked contribution | Distance.Law.self_rho Distance.Law.boundary_small Distance.oracleCost_zero Distance.oracle_remainder | Geometric envelope gives a vanishing normalized remainder. |
-| M1531 M1539 M1548 | Transfer sum | Distance.pair_paths Distance.path_recursion Distance.chain_transfer Distance.walk_vector Distance.oracle_spectral Distance.common_spectral Distance.S11 | The geometric sum over ordered opposite histories bounds the class-level expression. |
-| M1560 | Positive noisy gap | Distance.noisy_markov_gap Distance.S12 Distance.Numerical.S12_explicit | Eventual strictly positive lower bound on the normalized log ratio. |
-| M1568 | Exact change of measure | Distance.boundary_B Methods.TiltB.log_change Methods.TiltB.exp_entropy Methods.TiltB.half | The KL sum uses the true masses on the full support of the sampling law. |
-| M1574 M1581 | Fractional powers | Distance.classify_even Distance.endpoint_signs Distance.common_tilt Distance.class_exact Distance.path_partition Distance.noisy_moment | All even shifts, including shifts with a zero likelihood. |
-| M1588 | Risk root lower bound | Methods.TiltB.finite_lower Methods.TiltB.liminf_bound Methods.TiltB.small_noise Methods.TiltB.numerical_bound | The exact sampling base, with a fixed readout restriction independent of the approach to that base. |
+| M685 M695 | Two-law margins | minimax_single_record_two_law lemma_S1_asymptotic_relative_risk | Mass differences and their relative-risk consequence. |
+| M728 | Threshold equivalent | switchThreshold_small_p_asymptotic | Explicit linear relative error. |
+| M759 M766 | Horizon construction | deadTimeWaitingLaw_mean deadTimeWaitingLaw_rate deadTimeWaitingLaw_returnProb wordProb_deadTime_horizon | Mean adjustment and complete calibration law. |
+| M798 M808 M815 | Split records | splitRecord_masses card_boundarySplitRecords horizon_bayesRisk_asymptotics horizon_k_minimax_relative_risk Methods.Rate.split_limit Methods.Rate.gaps Methods.Rate.split_risk Methods.Rate.horizon_linear | Six split records with a common O(p) error bound for both inequalities and every randomized decoder, plus a linear bound for the optimum. |
+| M835 M839 M843 | CSS model | CSSCode.exists_witnessPartition cssRefCorr_witness | Odd distance, specified witness and reference frame. |
+| M854 | History weights | multiWordProb_cssDeadTime_exact multiWordProb_cssDeadTime_le_pow | Exact factorization on admissible histories. |
+| M874 M904 M919 | Leading terms | cssWitnessMass_exact_decomp cssWitnessMass_uniform_expansion css_universal_crossing | Exact finite remainder and uniform bounds used for the perturbed crossing. |
+| M880 M893 M900 | Geometry | two_mul_card_union_eq boundary_card_bounds css_stage2_stage3_classification cssMult_other_eq_zero | Boundary classification and exclusion of other leading classes. |
+| M913 | Uniform lower bound | Methods.CompactCSS.envelope Methods.CompactCSS.peak_expansion Methods.CompactCSS.corrected | The leading maximum is at least $\varepsilon^m N_0 N_L/(N_0+N_L)$. The rescaled remainder is bounded by $Mp$ uniformly in $v$. |
+| M932 | Relative-risk parameters | css_relative_risk_corollary css_bayesRisk_le_union | Positive constants for the prescribed fixed code. |
+| M1033 | Readout-assisted terms | weightM_traj_structure muMin_le_flipCount Methods.Readout.structure_of_thin Methods.Readout.factor Methods.Readout.expansion | Explicit uniform two-variable remainder, including both polynomial endpoints. |
+| M1039 M1069 | Rescaled margin | noisyLimitingMargin_eq_mul_scaled noisyScaledMargin_strictMono Methods.Readout.scaled_derivative Methods.Readout.contrast_poly Methods.Interp.convergence Methods.Interp.crossing Methods.Readout.exact_crossing Q_ro_ge_Q_ro_zero_mul corollary_S3_supercritical_witness_disappearance | Strict crossing and eventual supercritical sign on the specified compact interval. |
+| M1722 M1728 | Readout cancellation | prefixXor_telescoping noisyCrossMoment_factor prop_noisy_readout_cancellation | Independent classical flips under the readout convention of Proposition S4. |
+| M1742 M1762 | Finite-window feasibility | admissible_three_round_cone_iff wordProb_three | Exact cone and eight word probabilities. |
+| M1826 M1830 M1836 | Finite-sample intervals | hoeffding_simultaneous_moments certBounds_attained finite_sample_certified_decision_interval | Joint moment radius and compact extremization. |
+| M1871 | Certification event | Sequential.Run.S6_stopping | The error event includes certification. |
+| M1881 | Likelihood update | Sequential.Run.test_ratio Sequential.Run.cylinder_mass Sequential.Run.prefix_bound Sequential.Run.anytime_bound Methods.Update.candidate Methods.Update.mixture | Exact conditional updates on every positive-probability prefix, including loss of support and equality under absolute continuity. The coverage proof uses a direct first-crossing argument. |
+| M1942 M1954 | Estimated risks | theorem_S8_uncertain_risk_paired_event Sequential.Counts.paired_identity Sequential.Counts.joint_paired Sequential.Run.paired_counts | Paired interval arithmetic with a jointly covered oracle risk. |
+| M1993 | Capped hazard | Methods.Age.exact_mixture | Edge-emitting representation. |
+| M2030 | Categorical transforms | Distance.categorical_factor Distance.exact_transform | Finite binary signatures. |
+| M2034 | Minimax constraints | Methods.LP.iff_decoder Methods.LP.optimal | Relative normalization by positive global oracle risks. |
+| M505 M2114 | Edge ranking | Methods.Scores.frequency Methods.Scores.guard Methods.Scores.impact Methods.Scores.interaction | Each score bounds the absolute change in empirical error from that edit. Two zero add-one scores can coexist with a unit joint change. |
+| M2237 M477 M2244 M2251 | Empirical fit definitions | Methods.Scores.crossover Methods.Scores.range Methods.Scores.suppression_ratio Methods.Scores.accumulation | Conditional on the specified forms, the crossover is independent of distance, a distance increase of two divides fitted risk by Λ, and the round law satisfies the affine recursion. |
+| M2580 | Pair inversion | spitz_parity_inversion | Independent microscopic XOR components in the identifiable branch. |
+| M2587 | Unlabelled order selector | Methods.Scores.order_spec | Definition by cases from experiment 17, including equality at each threshold. This rule has no accuracy guarantee. |
+| M1405 | One-site law | Distance.word_law Distance.waiting_source Distance.source_one | Zero mass outside the indicated support. |
+| M1412 | Common rule | Distance.minimax_attained Distance.minimax_le | Randomized minimax attainment. |
+| M1438 M1444 | Split counts and coefficients | Distance.mixed_scores Distance.split_count Distance.split_AB Distance.table_limits Distance.charge_limit | Exact weights and leading coefficients, including the doubled term when m = 1. |
+| M1457 | Spatial statistic | Distance.endpoint_probability Distance.product_affinity Distance.block_endpoint Distance.endpoint_separation | Disjoint equal-weight checks. |
+| M1473 | Two uniform inequalities | Distance.average_bound Distance.average_uniform | The equal-prior rule yields both minimax bounds. |
+| M1486 M1494 | Affinities and root limits | Distance.H_max Distance.overlap_root Distance.ideal_oracle_root Distance.markov_root Distance.S10 Methods.Overlap.cross_min Methods.Overlap.sandwich Methods.Overlap.centered Methods.Overlap.exact_tilt Methods.Overlap.zero Methods.Overlap.concentrate Methods.Overlap.weak_law | Finite overlap inequalities and the tilted expectation identity with a direct exponential bound for the weak law. |
+| M1507 | Binomial tail | Distance.sum_maj Distance.top_le_maj Distance.maj_le_top Distance.tail_equiv Methods.Ends.moment Methods.Ends.marginal Methods.Ends.xor_loss Methods.Ends.renewal_weight Methods.Ends.markov_loss Methods.Ends.geometric Methods.Ends.vanishes | Exact odd-distance tail, XOR and exponential estimate for the ratio of simultaneous majorities to one specified majority, for fixed p < h and 0 < v < 1. |
+| M1517 M1522 M1529 | Orders and joint limit | Distance.fixed_ratio Distance.low_first Distance.odd_distance_first Distance.joint_equivalent Distance.joint_crossover | No speed restriction on the vanishing positive rates for the joint equivalent. |
+| M1537 | Marked contribution | Distance.Law.self_rho Distance.Law.boundary_small Distance.oracleCost_zero Distance.oracle_remainder | Geometric envelope gives a vanishing normalized remainder. |
+| M1548 M1556 M1565 | Transfer sum | Distance.pair_paths Distance.path_recursion Distance.chain_transfer Distance.walk_vector Distance.oracle_spectral Distance.common_spectral Distance.S11 | The geometric sum over ordered opposite histories bounds the class-level expression. |
+| M1577 | Positive noisy gap | Distance.noisy_markov_gap Distance.S12 Distance.Numerical.S12_explicit | Eventual strictly positive lower bound on the normalized log ratio. |
+| M1585 | Exact change of measure | Distance.boundary_B Methods.TiltB.log_change Methods.TiltB.exp_entropy Methods.TiltB.half | The KL sum uses the true masses on the full support of the sampling law. |
+| M1591 M1598 | Fractional powers | Distance.classify_even Distance.endpoint_signs Distance.common_tilt Distance.class_exact Distance.path_partition Distance.noisy_moment | All even shifts, including shifts with a zero likelihood. |
+| M1605 | Risk root lower bound | Methods.TiltB.finite_lower Methods.TiltB.liminf_bound Methods.TiltB.small_noise Methods.TiltB.numerical_bound | The exact sampling base, with a fixed readout restriction independent of the approach to that base. |
+
+## Theorem 3 and Supplement G
+
+The new [Lean module](RenewalQEC/Transition.lean) builds on the actual distance model. Its general ratio theorem takes the true recurrence v, passes from both root limits to the log ratio at odd distance, and proves positivity exactly away from the matched law. The algebraic lemmas identify the root, order and sign change in the scaled recurrence coordinate. The independent variables in these lemmas must satisfy the displayed coordinate equations. The randomized conflict inequality is a lower bound.
+
+The rows marked **Paper** have written proofs or numerical checks only. The inventory checks that each display is accounted for. A source position is not a certificate of its mathematical validity. See the [checks and audit notes](../experiments/transition/README.md).
+
+| Source lines | Topic | Audited declarations | Coverage |
+| --- | --- | --- | --- |
+| M244 | Explicit threshold | Transition.crossover_unique Transition.explicit_root Transition.cutoff_recurrence Transition.cutoff_certified | Algebra, uniqueness, and a bracket at the benchmark. |
+| M248 | Uniform recovery on an interval | Transition.cutoff_side Transition.coordinate_order Transition.conflict_lower | Partial. Algebra and a randomized lower bound. The stability estimate and moving-pair construction are analytic. |
+| M254 | General log ratio | Distance.recurrence_log_ratio | Full log limit and strictness on odd distances for 0 < v < 1. |
+| M2833 | Binary decision conflict | Transition.pointwise Transition.conflict_lower Transition.retain_lower | Lower bound under randomization. The exact minimax dual uses finite minimax on paper. |
+| M2841 | Interior and endpoint bases | Distance.H_max Distance.S10 | Ideal oracle exponent with its active branches. |
+| M2846 M2853 M2865 M2873 M2881 M2885 | Finite lists | Paper | Normalized overlap criterion, prefactors and strict margin at equality. |
+| M2902 | Crossover | Transition.crossover_identity Transition.crossover_strict Transition.cutoff_side | Polynomial identity and order on the scaled unit interval. |
+| M2908 M2916 M2926 M2930 M2935 M2939 M2949 M2958 | Interval proof | Paper | Tilted concentration, stability and necessity through moving pairs. |
+| M2976 M2984 | Finite lists versus their interval | Paper | Interval arithmetic and a grid bound. |
+| M3001 M3005 M3022 M3026 M3032 M3037 M3041 M3046 | Independent calibration records | Paper | Asymptotic budgets and the two-record example. |
+| M3064 M3070 M3074 M3078 M3083 M3087 | Two readout channels | Paper | Observed moments and grid enclosures for selected pairs. |
+| M3129 | Three-round increments | Distance.word_law | Site probabilities before readout. |
+| M3136 M3145 M3150 M3156 M3163 M3168 M3177 M3181 | Localized column | Paper | Square-patch criterion and sublinear corrections. |
+| M3192 M3197 M3201 M3214 M3218 M3241 M3248 M3256 M3263 M3267 | Exposed block construction | Paper | Gluing, posterior coupling and the one-sided estimate. |
+| M3275 M3280 M3290 | Continuity and overlap | Paper | Readout derivative and convex optimization. |
+| M3304 M3317 M3325 M3328 M3343 M3350 M3356 M3362 M3374 | Positive background signs | Paper | Transfer inequalities and computer-assisted examples at extremely low noise. |
 
 ## Corrections and scope
 
-- [Theorem 2, A.3](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/716ae6d742ca446e3d4888a2927dcb7ea997f3ab/main.tex#L895-L901) uses the common value of the two affine factors at the crossing. At distance five with both multiplicities equal to one, ε = 0.1 and v = 0.9, the limiting maximum is 0.009. The [earlier constant](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/34331a371ab058a03533dc44b3c4fe2241761f93/main.tex#L862-L865) was 0.0729. The revised constant is 0.005, which suffices to exclude all other classes for sufficiently small p.
+- [Theorem 2, A.3](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/3dfbcacdde42b84ae84750e090320e695dc106fa/main.tex#L912-L918) uses the common value of the two affine factors at the crossing. At distance five with both multiplicities equal to one, ε = 0.1 and v = 0.9, the limiting maximum is 0.009. The [earlier constant](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/34331a371ab058a03533dc44b3c4fe2241761f93/main.tex#L862-L865) was 0.0729. The revised constant is 0.005, which suffices to exclude all other classes for sufficiently small p.
 
-- [Proposition S1(iii), A.6](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/716ae6d742ca446e3d4888a2927dcb7ea997f3ab/main.tex#L1227) and its [proof](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/716ae6d742ca446e3d4888a2927dcb7ea997f3ab/main.tex#L1238-L1244) give absolute minimax excess $p/6+o(p)$ on either boundary record and $p/3+o(p)$ on both records or the full table. At $K=2$ and $q=\sqrt p$ the exact optima can fall strictly below the leading terms, even arbitrarily close to zero. The relative limit $2/(3K+1)$ is unchanged.
+- [Proposition S1(iii), A.6](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/3dfbcacdde42b84ae84750e090320e695dc106fa/main.tex#L1244) and its [proof](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/3dfbcacdde42b84ae84750e090320e695dc106fa/main.tex#L1255-L1261) give absolute minimax excess $p/6+o(p)$ on either boundary record and $p/3+o(p)$ on both records or the full table. At $K=2$ and $q=\sqrt p$ the exact optima can fall strictly below the leading terms, even arbitrarily close to zero. The relative limit $2/(3K+1)$ is unchanged.
 - C.2 uses iid observed records, the two specified sources and positive model probabilities. Full empirical support and existence of a global maximizer hold with probability tending to one. Finite-difference efficiency estimates and the numerical optimizer are outside this proof.
 - The source uses probability masses. The sequential results cover discrete observations. They do not extend to arbitrary continuous observation densities by this proof.
 - Circuit extraction, graph fitting, run times, numerical precision, simulation and hardware outcomes are empirical or implementation claims. They are not certified by a theorem over abstract tables. See [the reproduction guide](../REPRODUCIBILITY.md).
