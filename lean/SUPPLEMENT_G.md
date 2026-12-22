@@ -49,7 +49,17 @@ Combining the [weighted decision inequality](RenewalQEC/GWeighted.lean) with G3,
 
 $$D_d^{[2]}(\{v,w\})\le C\sqrt{d+1}\,\exp(-0.000225\,d(v-w)^2).$$
 
-[`pair_exponential`](RenewalQEC/GTwoBudget.lean) gives eventual geometric decay for any **fixed distinct pair**, including the paper's endpoints. As the pair approaches the diagonal the displayed decay rate goes to zero. Together these results prove [the endpoint threshold](RenewalQEC/GOneBudget.lean). The matching grid upper bound for a whole interval remains a separate step. The general diverging-record equivalence above does not settle the fixed-budget exponent.
+[`pair_exponential`](RenewalQEC/GTwoBudget.lean) gives eventual geometric decay for any **fixed distinct pair**, including the paper's endpoints. As the pair approaches the diagonal the displayed decay rate goes to zero. Together these results prove [the endpoint threshold](RenewalQEC/GOneBudget.lean).
+
+### The full interval
+
+[`interval_threshold`](RenewalQEC/GRecordExponent.lean) proves the same threshold of two records for matching the error exponent on $J=[0.03,0.10]$. In fact [`interval_exponent`](RenewalQEC/GRecordExponent.lean) gives zero log rate for every nonempty subset of $J$ at budget two. The bound uses one finite cover for each target exponent.
+
+1. [`choose_rule`](RenewalQEC/GMenuRule.lean) selects a candidate by its weighted history score. For each true candidate, the excess of this rule is bounded by the sum of the excesses of the corresponding pair rules. By G3, the cost on any fixed menu is at most linear in distance.
+2. [`pay_ratio`](RenewalQEC/GGrid.lean) controls a change of recurrence by less than $a/100$. The two calibration records, deployment and inverse oracle risk together cost a factor of at most $\exp(4ad)$ on one plus the excess.
+3. Given $\epsilon>0$, take $a=\epsilon/5$ and cover $J$ at that resolution. The linear cost of the fixed menu is eventually absorbed by $\exp(ad)$. Thus $1+D_d^{[2]}\le\exp(\epsilon d)$ eventually. The menu size can depend on $\epsilon$.
+
+[`fixed_budget`](RenewalQEC/GRecordExponent.lean) shows that every fixed budget $k\ge2$ gives exponential recovery on the endpoints, but a positive lower bound on excess and zero log rate on the interval. The proof gives **subexponential** growth control. The stronger uniform $O(1)$ upper bound in the paper still needs a sharper argument.
 
 ## G.4 and G.5. Noisy experiments and the localized square
 

@@ -2477,3 +2477,19 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.OneRecord.flag_bound
 #print axioms RenewalQEC.Distance.OneRecord.low_bound
 #print axioms RenewalQEC.Distance.OneRecord.high_bound
+
+-- Supplement G. The fixed calibration budget on the entire interval
+#print axioms RenewalQEC.Distance.TwoRecords.net
+#print axioms RenewalQEC.Distance.TwoRecords.atom_ratio
+#print axioms RenewalQEC.Distance.TwoRecords.word_ratio
+#print axioms RenewalQEC.Distance.TwoRecords.risk_ratio
+#print axioms RenewalQEC.Distance.TwoRecords.cal_ratio
+#print axioms RenewalQEC.Distance.TwoRecords.pay_ratio
+#print axioms RenewalQEC.Distance.TwoRecords.choose_rule
+#print axioms RenewalQEC.Distance.TwoRecords.menu_bound
+#print axioms RenewalQEC.Distance.TwoRecords.linear_small
+#print axioms RenewalQEC.Distance.TwoRecords.arbitrarily_small
+#print axioms RenewalQEC.Distance.TwoRecords.interval_exponent
+#print axioms RenewalQEC.Distance.TwoRecords.interval_threshold
+#print axioms RenewalQEC.Distance.TwoRecords.more_records
+#print axioms RenewalQEC.Distance.TwoRecords.fixed_budget
