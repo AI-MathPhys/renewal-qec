@@ -34,7 +34,14 @@ The proof needs no distance-dependent remainder. It bounds [both likelihood dire
 
 The [estimator](RenewalQEC/GEstimator.lean) combines G1 with a [quadratic exponential moment](RenewalQEC/GSubgaussian.lean). The [converse](RenewalQEC/GConverse.lean) uses [product affinity](RenewalQEC/GAffinity.lean) and the [moving pair](RenewalQEC/IntervalCutoff.lean). Each complete syndrome record [provides $m$ independent probes](RenewalQEC/GRecords.lean) on disjoint edges. A [common side law](RenewalQEC/GCalibration.lean) leaves minimax excess exactly unchanged by averaging the rules. This last argument requires the side law to be independent of deployment. It does not apply to overlapping windows.
 
-### Two extra syndrome records
+### One versus two extra records
+
+[`OneRecord.one_record`](RenewalQEC/GOneBudget.lean) proves an eventual excess of at least $c\exp(0.00006d)$ for some $c>0$ with zero or one record, for **every** subset of $(0,1)$ containing $0.03$ and $0.10$, with $K=2$ and $p=0.03$. The one-record bound holds even with the full calibration faults revealed.
+
+* A [rational four-atom distribution](RenewalQEC/GCertificate.lean) supplies lower log scores for the two opposed normalized deployment laws. A Taylor remainder bound checks the exponentials. Both score means are at least $0.00046$, so [every deployment tilt](RenewalQEC/GEntropy.lean) has moment at least $\exp(0.00046)$. The finite-list theorem gives the uncalibrated lower bound.
+* On the [calibration alphabet](RenewalQEC/GReference.lean), use the physical source at $v=0.059$ as a common law. Both mean scores are at least $-0.00036$. A [second-moment bound](RenewalQEC/GProductFloor.lean) gives overlap at least $\tfrac12\exp(-0.0004d)$ eventually. The product of this overlap and the deployment conflict bounds the calibrated minimax excess from below up to a constant factor.
+
+This proves the required strict sign using exact inequalities. It gives a conservative rate and leaves the paper's narrow decimal enclosure to the numerical script.
 
 For $K=2$, $p=0.03$ and $v,w\in[0.03,0.10]$, [G3](RenewalQEC/GThree.lean) proves the half-tilt inequality with coefficient $0.03p/4$. It uses [analytic bounds](RenewalQEC/GCoordinates.lean) on the whole interval. [All eight shifts](RenewalQEC/GTranslate.lean) of a site word are controlled. [`syndrome_cap`](RenewalQEC/GSyndrome.lean) bounds the affinity of one observed record by $8\rho^d$. Independence squares the bound for two records.
 
@@ -42,7 +49,7 @@ Combining the [weighted decision inequality](RenewalQEC/GWeighted.lean) with G3,
 
 $$D_d^{[2]}(\{v,w\})\le C\sqrt{d+1}\,\exp(-0.000225\,d(v-w)^2).$$
 
-[`pair_exponential`](RenewalQEC/GTwoBudget.lean) gives eventual geometric decay for any **fixed distinct pair**, including the paper's endpoints. As the pair approaches the diagonal the displayed decay rate goes to zero. The one-record numerical lower certificate and the grid upper bound for a whole interval remain separate written steps. The general diverging-record equivalence above does not settle the fixed-budget exponent.
+[`pair_exponential`](RenewalQEC/GTwoBudget.lean) gives eventual geometric decay for any **fixed distinct pair**, including the paper's endpoints. As the pair approaches the diagonal the displayed decay rate goes to zero. Together these results prove [the endpoint threshold](RenewalQEC/GOneBudget.lean). The matching grid upper bound for a whole interval remains a separate step. The general diverging-record equivalence above does not settle the fixed-budget exponent.
 
 ## G.4 and G.5. Noisy experiments and the localized square
 

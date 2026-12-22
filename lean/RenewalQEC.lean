@@ -95,6 +95,7 @@ import RenewalQEC.GPaths
 import RenewalQEC.GVariational
 import RenewalQEC.GCorrection
 import RenewalQEC.GTwoBudget
+import RenewalQEC.GOneBudget
 import RenewalQEC.GCoupled
 import RenewalQEC.GTransfer
 import RenewalQEC.ReferenceDeployment

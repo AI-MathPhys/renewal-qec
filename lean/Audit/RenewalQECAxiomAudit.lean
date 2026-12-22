@@ -2447,3 +2447,33 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.log_slope
 #print axioms RenewalQEC.Distance.Surface.path_limit
 #print axioms RenewalQEC.Distance.Surface.square_transfer
+
+-- Supplement G. One-record impossibility by rational score bounds
+#print axioms RenewalQEC.Distance.OneRecord.check_exp
+#print axioms RenewalQEC.Distance.OneRecord.witness_nn
+#print axioms RenewalQEC.Distance.OneRecord.witness_one
+#print axioms RenewalQEC.Distance.OneRecord.leftJ
+#print axioms RenewalQEC.Distance.OneRecord.rightJ
+#print axioms RenewalQEC.Distance.OneRecord.midJ
+#print axioms RenewalQEC.Distance.OneRecord.left_mean
+#print axioms RenewalQEC.Distance.OneRecord.left_base
+#print axioms RenewalQEC.Distance.OneRecord.left_site
+#print axioms RenewalQEC.Distance.OneRecord.right_mean
+#print axioms RenewalQEC.Distance.OneRecord.right_base
+#print axioms RenewalQEC.Distance.OneRecord.right_site
+#print axioms RenewalQEC.Distance.OneRecord.tilted_score
+#print axioms RenewalQEC.Distance.OneRecord.base_floor
+#print axioms RenewalQEC.Distance.OneRecord.inside
+#print axioms RenewalQEC.Distance.OneRecord.deployment
+#print axioms RenewalQEC.Distance.OneRecord.calibration
+#print axioms RenewalQEC.Distance.OneRecord.one_record
+#print axioms RenewalQEC.Distance.OneRecord.two_threshold
+#print axioms RenewalQEC.Distance.OneRecord.below_tail
+#print axioms RenewalQEC.Distance.OneRecord.moment_tail
+#print axioms RenewalQEC.Distance.OneRecord.product_floor
+#print axioms RenewalQEC.Distance.OneRecord.flag_mean
+#print axioms RenewalQEC.Distance.OneRecord.low_mean
+#print axioms RenewalQEC.Distance.OneRecord.high_mean
+#print axioms RenewalQEC.Distance.OneRecord.flag_bound
+#print axioms RenewalQEC.Distance.OneRecord.low_bound
+#print axioms RenewalQEC.Distance.OneRecord.high_bound
