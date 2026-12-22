@@ -84,6 +84,19 @@ import RenewalQEC.RateTheorem
 import RenewalQEC.RateInterior
 import RenewalQEC.CutoffExpansion
 import RenewalQEC.ConflictDual
+
+-- Supplement G, finite lists, calibration and noisy experiments
+import RenewalQEC.GListFloor
+import RenewalQEC.GRecordBudget
+import RenewalQEC.GThree
+import RenewalQEC.GRiskRate
+import RenewalQEC.GConvolution
+import RenewalQEC.GPaths
+import RenewalQEC.GVariational
+import RenewalQEC.GCorrection
+import RenewalQEC.GTwoBudget
+import RenewalQEC.GCoupled
+import RenewalQEC.GTransfer
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 

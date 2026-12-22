@@ -83,4 +83,4 @@ python scripts/check_axioms.py
 python scripts/check_manuscript.py
 ```
 
-The [axiom ledger](Audit/RenewalQECAxiomAudit.lean) includes both entry points. Supplying the LaTeX checkout path to `check_manuscript.py` also checks source hashes and display locations. See the [coverage map](MANUSCRIPT.md#theorem-3-and-supplement-g) for the remaining written arguments in Supplement G.
+The [axiom ledger](Audit/RenewalQECAxiomAudit.lean) includes both entry points. Supplying the LaTeX checkout path to `check_manuscript.py` also checks source hashes and display locations. See the [Supplement G proof guide](SUPPLEMENT_G.md) for G1–G3, the finite-list theorem and calibration thresholds. The [coverage map](MANUSCRIPT.md#theorem-3-and-supplement-g) records remaining written arguments.

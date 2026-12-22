@@ -1,6 +1,6 @@
 # Reproducibility Guide
 
-See the [Supplement G guide](experiments/transition/README.md) for the interval and finite-list criteria, calibration records, noisy readout and localized square. The [paper index](manuscript/INDEX.md) follows the revised PDF. The Zenodo preprint is an earlier version.
+For proof coverage see [Supplement G in Lean](lean/SUPPLEMENT_G.md). See the [Supplement G guide](experiments/transition/README.md) for the interval and finite-list criteria, calibration records, noisy readout and localized square. The [paper index](manuscript/INDEX.md) follows the revised PDF. The Zenodo preprint is an earlier version.
 
 This document maps every analytical theorem, lemma, proposition, corollary, main figure (`Fig. 1`–`Fig. 6`), supplementary figure (`Fig. S1`–`Fig. S13`), main Table 1, and supplementary table (`Table S1`–`Table S15`) in the revised manuscript:
 
@@ -74,7 +74,7 @@ The cross-law transfer test in B.4 certifies vanishing relative excess at q = 0.
 
 ### Theorem references and Lean scope
 
-The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 1723 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
+The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 1952 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
 
 | Finalized Paper Reference | SI Section | Summary | Python Script & Result JSON | Lean 4 Module *(original identifiers preserved)* |
 | :--- | :---: | :--- | :--- | :--- |

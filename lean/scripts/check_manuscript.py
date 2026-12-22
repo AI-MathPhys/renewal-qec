@@ -29,9 +29,7 @@ PAPER_TOPICS = {
     "Finite lists versus their interval",
     "Independent calibration records",
     "Two readout channels",
-    "Localized column",
     "Exposed block construction",
-    "Continuity and overlap",
     "Positive background signs",
 }
 POSITION = re.compile(r"[MS]\d+$")

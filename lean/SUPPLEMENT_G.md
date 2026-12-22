@@ -1,0 +1,66 @@
+# Supplement G in Lean
+
+The [display inventory](MANUSCRIPT.md#theorem-3-and-supplement-g) follows the [pinned supplement](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/3dfbcacdde42b84ae84750e090320e695dc106fa/main.tex#L2820-L3380). This guide groups the proofs by dependency. Names below omit the prefix `RenewalQEC.Distance`. The [interval guide](INTERVAL.md) covers the main Theorem 3 and its uniform rate.
+
+## G.1. Finite lists
+
+[`SuppG.finite_list`](RenewalQEC/GListFloor.lean) concerns the paper's minimax **relative excess** over all randomized rules. Take odd distance $d=2m+1$, $K\ge 2$, $0<p\le 1/(K+17)$ and a finite subset $V\subset(0,1)$ with at least two elements. Define $B$ by maximizing [`pairBase`](RenewalQEC/GPairBase.lean) over distinct candidates. The theorem gives positive constants independent of distance. For all sufficiently large odd distances,
+
+$$D_d(V)\le C B^d,\qquad B\ge 1\ \Longrightarrow\ c B^d\le D_d(V).$$
+
+Thus $B<1$ gives exponential recovery, $B=1$ gives bounded excess separated from zero, and $B>1$ gives exponential growth. There is no matching lower bound asserted here for $B<1$.
+
+1. [`sharp_at_minimum`](RenewalQEC/GSharp.lean) bounds the product overlap above and below by constant multiples of $Z^d/\sqrt{d+1}$ for distinct positive finite weights at an interior minimizing tilt. The proof uses [centered sums](RenewalQEC/GCentered.lean), a [central slab](RenewalQEC/GSlab.lean) and a [weighted upper estimate](RenewalQEC/GUpper.lean). Discrete scores are allowed. [`Box.oracle_sharp`](RenewalQEC/GSharp.lean) proves the analogous bound for both branches of the oracle with uniform constants on [compact interior sets](RenewalQEC/GCompact.lean).
+2. [`finite_rule`](RenewalQEC/GList.lean) chooses a candidate by its best compatible history mass divided by its oracle base to power $d$, then uses that candidate's optimal label. The loss is charged to opposite-label shifts of other candidates. [`list_upper`](RenewalQEC/GListCap.lean) sums these costs.
+3. The lower bound keeps a maximizing pair. [`distinct_tilts`](RenewalQEC/GStrict.lean) and the [triple overlap](RenewalQEC/GTriple.lean) control competing histories within each law. Their contributions and the [constant histories](RenewalQEC/GExceptional.lean) are exponentially smaller when $B\ge 1$. The [record-level bound](RenewalQEC/GDebit.lean) handles multiplicities and randomized decisions. This argument also covers the equality case. It bypasses the entropy calculation in the paper.
+
+## G.2. Uniform stability
+
+[`Interval.Model.G1` and `Interval.Model.G2`](RenewalQEC/GStability.lean) use the same restrictions on $K,p$. On any compact $J\subset(0,1)$, G1 bounds the excess of the class MAP rule designed at $w$ under truth $v$, uniformly for $v,w\in J$ and sufficiently large odd $d$. With $\Delta=v-w$, the bound is
+
+$$C e^{C d\Delta^2}\big(\sqrt d\,|\Delta|+d\Delta^2\big).$$
+
+The proof needs no distance-dependent remainder. It bounds [both likelihood directions](RenewalQEC/GQuadratic.lean) and [the decision loss](RenewalQEC/GOne.lean). [G2](RenewalQEC/GTwo.lean) bounds the tilted truncated exponential moment, including the sum of absolute centered count fluctuations divided by $\sqrt d$, by $C/\sqrt d$. Its sample length is any positive integer, separate from the odd code size used to define the law. The estimate splits the sample into two parts, using concentration in one and [first absolute moments](RenewalQEC/GCounts.lean) in the other. The intermediate Gaussian estimates in the text are unnecessary for these proofs.
+
+## G.3. Independent calibration
+
+[`paid` and `cost`](RenewalQEC/GCalibration.lean) let the calibration outcome select an arbitrary randomized decision rule on the entire deployment syndrome. The deployment record is independent of calibration conditional on the common parameter. Assume a compact nondegenerate interval $J\subset(0,1)$ with its lower end strictly below the cutoff.
+
+| Independent observation | Necessary and sufficient for uniform relative excess to vanish |
+| --- | --- |
+| $N_d$ lag-$K$ probes | [`Model.probe_iff`](RenewalQEC/GProbe.lean) gives $N_d/d\to\infty$. |
+| $N_d$ full-width syndrome records of length $K+1$ | [`Model.records_iff`](RenewalQEC/GRecordBudget.lean) gives $N_d\to\infty$. |
+| Complete calibration fault words for those records | The second equivalence in `Model.records_iff` gives the same condition. |
+
+The [estimator](RenewalQEC/GEstimator.lean) combines G1 with a [quadratic exponential moment](RenewalQEC/GSubgaussian.lean). The [converse](RenewalQEC/GConverse.lean) uses [product affinity](RenewalQEC/GAffinity.lean) and the [moving pair](RenewalQEC/IntervalCutoff.lean). Each complete syndrome record [provides $m$ independent probes](RenewalQEC/GRecords.lean) on disjoint edges. A [common side law](RenewalQEC/GCalibration.lean) leaves minimax excess exactly unchanged by averaging the rules. This last argument requires the side law to be independent of deployment. It does not apply to overlapping windows.
+
+### Two extra syndrome records
+
+For $K=2$, $p=0.03$ and $v,w\in[0.03,0.10]$, [G3](RenewalQEC/GThree.lean) proves the half-tilt inequality with coefficient $0.03p/4$. It uses [analytic bounds](RenewalQEC/GCoordinates.lean) on the whole interval. [All eight shifts](RenewalQEC/GTranslate.lean) of a site word are controlled. [`syndrome_cap`](RenewalQEC/GSyndrome.lean) bounds the affinity of one observed record by $8\rho^d$. Independence squares the bound for two records.
+
+Combining the [weighted decision inequality](RenewalQEC/GWeighted.lean) with G3, [`TwoRecords.pair_budget`](RenewalQEC/GTwoBudget.lean) gives
+
+$$D_d^{[2]}(\{v,w\})\le C\sqrt{d+1}\,\exp(-0.000225\,d(v-w)^2).$$
+
+[`pair_exponential`](RenewalQEC/GTwoBudget.lean) gives eventual geometric decay for any **fixed distinct pair**, including the paper's endpoints. As the pair approaches the diagonal the displayed decay rate goes to zero. The one-record numerical lower certificate and the grid upper bound for a whole interval remain separate written steps. The general diverging-record equivalence above does not settle the fixed-budget exponent.
+
+## G.4 and G.5. Noisy experiments and the localized square
+
+For any two finite binary tables with positive oracle risks, [`Comparison.sandwich`](RenewalQEC/GComparison.lean) compares normalized opposite-label overlap $U$ and minimax excess $D$ via $U/2\le 1+D$ and $0\le D\le U$. [`experiment_rate`](RenewalQEC/GRiskRate.lean) allows the record space to change with distance. Given a log overlap rate $\gamma$, it gives the rate $\max(0,\gamma)$ for $1+D$ and the upper root bound for $D$. [`corrections` and `correction_limit`](RenewalQEC/GCorrection.lean) quantify which changes of normalization preserve a rate.
+
+The following results are in `Distance.Surface`. The physical square requires more than these finite-table and limit arguments.
+
+| Part | What Lean checks | Additional input for the square |
+| --- | --- | --- |
+| P1–P2 | [Exact benchmark checks and likelihood comparison](RenewalQEC/GSurface.lean). For $p_b=0.005,r=0.008$ the bulk mass is $0.0226924$ and $\rho<0.894$. At $p_b=0.01,r=0.008$ the criterion fails. | A pairing of column histories with common exterior weights and bounded site ratios. |
+| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Construct admissible blocks, embed mixtures in the square and prove both asymptotic comparisons. Derive the physical oracle and moment limits. |
+| P6–P7 | [Choice of box scale and exponential tail](RenewalQEC/GPaths.lean) after enumeration. [Union and height correction](RenewalQEC/GBlock.lean) give the one-sided error $(\log J+\log 2+2C\sqrt d)/d$ under the selected mass bounds. | Construct the adaptive posterior coupling, count paths and cuts, and verify the mass hypotheses. |
+| Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | Supply a common coupling with the two posterior means and at most four changed readout bits per differing site. A uniform disagreement estimate is needed for continuity of the limits. |
+| P9–P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Identify the physical reduced channel, justify contact and piece costs, enumerate exterior paths and establish the line limits. |
+| Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | The line enclosures and rate comparisons are hypotheses. Crossings also require continuity. |
+
+The [numerical checks](../experiments/transition/README.md) include finite-list examples and the noisy line calculations. The Lean library does not certify the floating-point enclosures. In particular the perturbation series used for signs at $p_b=10^{-16},r=10^{-20}$ fails its convergence test at $p_b=0.005$. Passing P1 at that rate gives no sign conclusion.
+
+## Verification
+
+Run the [library checks](README.md#quick-verification) from `lean/`. To compare against a local checkout of the paper, pass its directory to `python scripts/check_manuscript.py`. The index check tests source hashes, display positions and declaration references. Inspect theorem signatures to check mathematical scope. All proof entry points are imported by [`RenewalQEC.lean`](RenewalQEC.lean) and the public theorem and lemma names appear in the [axiom ledger](Audit/RenewalQECAxiomAudit.lean).

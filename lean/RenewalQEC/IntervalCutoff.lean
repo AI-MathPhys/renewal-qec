@@ -12,9 +12,11 @@ noncomputable section
 open Real Filter Topology
 variable {K m : ℕ} {p v u : ℝ} {V : Set ℝ}
 
-theorem Model.local_floor (G : Model K p) (hV : V ⊆ Set.Ico 0 1)
+theorem Model.moving_pair_floor (G : Model K p) (hV : V ⊆ Set.Ico 0 1)
     (hv : v ∈ Set.Ioo (0:ℝ) (cutoff K p)) (hi : V ∈ 𝓝 v) :
-    ∃ c : ℝ, 0 < c ∧ ∀ᶠ m in atTop, c ≤ penalty K m p V := by
+    ∃ u c : ℝ, 0 < u ∧ 0 < c ∧ ∀ᶠ m in atTop,
+      v+displacement u m ∈ V ∧ v-displacement u m ∈ V ∧
+      c ≤ minimax (table K m p (v+displacement u m)) (table K m p (v-displacement u m)) := by
   have hv' : v ∈ Set.Ioo (0:ℝ) 1 := ⟨hv.1,hv.2.trans G.critical.2⟩
   let q := group K p v
   let A := first K p v
@@ -34,7 +36,7 @@ theorem Model.local_floor (G : Model K p) (hV : V ⊆ Set.Ico 0 1)
   have hB' : 3*R+4 ≤ B*((1-q)/2) := by unfold B; rw [div_mul_cancel₀ _ (by positivity)]
   have hH : 0 < H := div_pos (by positivity) hv.1
   have hD : 0 < D := exp_pos _
-  refine ⟨share K B D/16,div_pos (share_pos K B hD) (by norm_num),?_⟩
+  refine ⟨u,share K B D/16,hu,div_pos (share_pos K B hD) (by norm_num),?_⟩
   filter_upwards [G.alternatives hv hi hu, distance_grows K,large_distance 16,
     large_distance (8*B/((1-q)/2)),large_distance (H/(q*(1-q)/2))]
     with m hm hd hs hroom hchange
@@ -80,9 +82,17 @@ theorem Model.local_floor (G : Model K p) (hV : V ⊆ Set.Ico 0 1)
     · rw [sub_right_comm,sub_self,zero_sub,abs_neg,abs_of_pos
         (show 0 < displacement u m from div_pos hu hsp)]
       rfl
-  have hh := hw.total.trans ((lower_sum P Q hP hQ).trans
-    (mul_le_mul_of_nonneg_left (G.pair_lower hV hr hl m) (by norm_num)))
-  linarith
+  refine ⟨hr,hl,?_⟩
+  change share K B D/16 ≤ minimax P.tab Q.tab
+  linarith only [hw.total.trans (lower_sum P Q hP hQ)]
+
+theorem Model.local_floor (G : Model K p) (hV : V ⊆ Set.Ico 0 1)
+    (hv : v ∈ Set.Ioo (0:ℝ) (cutoff K p)) (hi : V ∈ 𝓝 v) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ m in atTop, c ≤ penalty K m p V := by
+  obtain ⟨u,c,_,hc,hu⟩ := G.moving_pair_floor hV hv hi
+  refine ⟨c,hc,?_⟩
+  filter_upwards [hu] with m hm
+  exact hm.2.2.trans (G.pair_lower hV hm.1 hm.2.1 m)
 
 theorem Model.necessity (G : Model K p) (hV : V ⊆ Set.Ico 0 1)
     (ho : Set.OrdConnected V) (hn : ∃ a ∈ V, ∃ b ∈ V, a < b)
