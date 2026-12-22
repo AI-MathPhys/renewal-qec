@@ -63,7 +63,7 @@ At the 10% budget, subtracting the displayed IBM configuration means gives 0.427
 
 ## Mathematical results
 
-The [Lean coverage map](../lean/MANUSCRIPT.md) lists all contributing declarations, hypotheses and limits of each proof. Below, the first declaration is an entry point. The Lean proofs address the statements specified in that map. The [proof of Theorem 3](../lean/INTERVAL.md) covers both directions of the interval cutoff. The [G.1–G.5 reproduction guide](../experiments/transition/README.md) separates written proofs, computer-assisted bounds and exact finite checks.
+The [Lean coverage map](../lean/MANUSCRIPT.md) lists all contributing declarations, hypotheses and limits of each proof. Below, the first declaration is an entry point. The Lean proofs address the statements specified in that map. The [proof of Theorem 3](../lean/INTERVAL.md) covers both directions of the interval cutoff and the [uniform rate in G.2](../lean/RenewalQEC/RateTheorem.lean). The [G.1–G.5 reproduction guide](../experiments/transition/README.md) separates written proofs, computer-assisted bounds and exact finite checks.
 
 Use source labels for stable references. The former distance supplement F is now B. Distance.S9, S5, S10, S11 and S12 correspond respectively to Theorem S5, Proposition S2 and Theorems S6–S8. Earlier supplements B–E are now C–F. The former Theorems S5–S8 are now S9–S12 and former Propositions S2–S4 are now S3–S5. Some Lean names and historical comments retain the earlier numbering.
 
@@ -92,7 +92,7 @@ Theorem S9 | [66](renewal_qec_manuscript.pdf#page=66) | `thm:supp_interval` | `i
 Theorem S10 | [66](renewal_qec_manuscript.pdf#page=66) | `thm:supp_sequential_cert` | `Sequential.Run.test_ratio`
 Theorem S11 | [68](renewal_qec_manuscript.pdf#page=68) | `thm:supp_cost_lb` | `Sequential.S7`
 Theorem S12 | [68](renewal_qec_manuscript.pdf#page=68) | `thm:supp_uncertain_risk` | `Sequential.Run.S8_paired`
-Proposition S5 | [69](renewal_qec_manuscript.pdf#page=69) | `prop:supp_ref_guard` | `prop_S4_reference_disagreement_bound`
+Proposition S5 | [69](renewal_qec_manuscript.pdf#page=69) | `prop:supp_ref_guard` | `Sequential.reference_guard`
 
 ## Equations
 

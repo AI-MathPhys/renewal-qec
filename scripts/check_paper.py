@@ -370,7 +370,8 @@ def render(data: dict) -> str:
         "", "## Mathematical results", "",
         "The [Lean coverage map](../lean/MANUSCRIPT.md) lists all contributing declarations, hypotheses "
         "and limits of each proof. Below, the first declaration is an entry point. The Lean proofs address "
-        "the statements specified in that map. The [proof of Theorem 3](../lean/INTERVAL.md) covers both directions of the interval cutoff. "
+        "the statements specified in that map. The [proof of Theorem 3](../lean/INTERVAL.md) covers both directions "
+        "of the interval cutoff and the [uniform rate in G.2](../lean/RenewalQEC/RateTheorem.lean). "
         "The [G.1–G.5 reproduction guide](../experiments/transition/README.md) separates written proofs, "
         "computer-assisted bounds and exact finite checks.",
         "",

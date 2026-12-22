@@ -17,7 +17,7 @@ SHA256 = {
 }
 START = re.compile(r"\\begin\{(theorem|lemma|corollary|proposition)\}")
 LABEL = re.compile(r"\\label\{((?:thm|lem|cor|prop|eq):[^}]+)\}")
-PREFIX = {"thm", "lem", "cor", "prop"}
+PREFIX = {"thm": "theorem", "lem": "lemma", "cor": "corollary", "prop": "proposition"}
 DISPLAY = re.compile(
     r"\\begin\{(equation\*?|align\*?|gather\*?|multline\*?|displaymath)\}"
     r".*?\\end\{\1\}|(?<!\\)\\\[.*?\\\]|\$\$.*?\$\$", re.S
@@ -50,12 +50,13 @@ def require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def index() -> tuple[Counter[str], set[str]]:
+def index() -> tuple[Counter[str], set[str], dict[str, str]]:
     proof_file = ROOT / "Audit" / "RenewalQECAxiomAudit.lean"
     audited = set(re.findall(r"^#print axioms RenewalQEC\.(\S+)",
                              proof_file.read_text(encoding="utf-8"), re.M))
     references: set[str] = set()
     labels: Counter[str] = Counter()
+    numbered: dict[str, str] = {}
     for line in (ROOT / "MANUSCRIPT.md").read_text(encoding="utf-8").splitlines():
         if not line.startswith("| ") or line.startswith(("| Source ", "| ---")):
             continue
@@ -66,6 +67,9 @@ def index() -> tuple[Counter[str], set[str]]:
         for key in anchor.split():
             if ":" in key or POSITION.fullmatch(key):
                 labels.update([key])
+            if key.split(":")[0] in PREFIX:
+                require(key == anchor and proofs != "Paper", f"Expected a proof row for {key}")
+                numbered[key] = topic
         require(proofs != "-", f"Missing proof entry for {anchor}")
         if proofs == "Paper":
             require(topic in PAPER_TOPICS and all(POSITION.fullmatch(k) for k in anchor.split()),
@@ -76,10 +80,10 @@ def index() -> tuple[Counter[str], set[str]]:
     missing = references - audited
     require(not missing, f"Missing audit entries {sorted(missing)}")
     require(all(v == 1 for v in labels.values()), "A source position or label is listed more than once")
-    return labels, references
+    return labels, references, numbered
 
 
-def compare(folder: Path, labels: Counter[str]) -> None:
+def compare(folder: Path, labels: Counter[str], numbered: dict[str, str]) -> None:
     actual: Counter[str] = Counter()
     count = 0
     changed = []
@@ -90,7 +94,20 @@ def compare(folder: Path, labels: Counter[str]) -> None:
         if file.endswith(".bib"):
             continue
         content = re.sub(r"(?<!\\)%[^\n]*", "", source)
-        count += len(START.findall(content))
+        # The pinned manuscript resets each result counter at the supplement.
+        for part, section in enumerate(content.split(r"\setcounter{theorem}{0}")):
+            numbers: Counter[str] = Counter()
+            for start in START.finditer(section):
+                kind = start[1]
+                end = section.index(r"\end{" + kind + "}", start.end())
+                keys = [k for k in LABEL.findall(section, start.end(), end)
+                        if k.split(":")[0] in PREFIX]
+                require(len(keys) == 1 and PREFIX[keys[0].split(":")[0]] == kind,
+                        f"Check the label inside {kind} in {file}: {keys}")
+                numbers[kind] += 1
+                name = f"{kind.title()} {'S' if part else ''}{numbers[kind]}"
+                require(numbered.get(keys[0]) == name, f"Expected {name} for {keys[0]}")
+                count += 1
         actual.update(LABEL.findall(content))
         actual.update(unlabelled(file, content))
     require(actual == labels,
@@ -104,7 +121,7 @@ def compare(folder: Path, labels: Counter[str]) -> None:
 def main() -> None:
     if len(sys.argv) > 2:
         raise SystemExit("Usage: check_manuscript.py [latex-directory]")
-    labels, proofs = index()
+    labels, proofs, numbered = index()
     results = sum(k.split(":")[0] in PREFIX for k in labels)
     equations = sum(k.startswith("eq:") for k in labels)
     positions = sum(bool(POSITION.fullmatch(k)) for k in labels)
@@ -114,7 +131,7 @@ def main() -> None:
           f"{positions} unlabelled displays "
           f"and {len(proofs)} audited proof references.")
     if len(sys.argv) == 2:
-        compare(Path(sys.argv[1]), labels)
+        compare(Path(sys.argv[1]), labels, numbered)
     else:
         print("Source comparison skipped. Supply the LaTeX directory to check it.")
 

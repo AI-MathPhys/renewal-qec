@@ -11,10 +11,12 @@ def prefactor (K : ℕ) (p : ℝ) :=
   let w := cutoff K p
   16*coeff K p w * (inner K p w)^2/(p*(slope K p w)^2)
 
-theorem Model.finite_upper (G : Model K p) (hd : (K:ℝ)+1 < 2^(2*m+1))
-    (hv : v ∈ Set.Ico (cutoff K p) 1) (he : 0 < ε) :
-    excess p (design K m p (cutoff K p)) v ≤
-    ε + (1+1/ε)*prefactor K p / √((m:ℝ)+1) := by
+theorem Model.power_relative (G : Model K p) (hd : (K:ℝ)+1 < 2^(2*m+1))
+    (hv : v ∈ Set.Ico (cutoff K p) 1) :
+    let P := G.law hd (show v ∈ Set.Ioo (0:ℝ) 1 from ⟨G.critical.1.trans_le hv.1,hv.2⟩)
+    let Q := G.law hd G.critical
+    4*((P.tiltSum Q)^(2*m+1)-P.aff^(2*m+1))*√((m:ℝ)+1) ≤
+      prefactor K p * bayesRisk P.tab := by
   let w := cutoff K p
   have hw := G.critical
   have hv' : v ∈ Set.Ioo (0:ℝ) 1 := ⟨hw.1.trans_le hv.1,hv.2⟩
@@ -41,7 +43,6 @@ theorem Model.finite_upper (G : Model K p) (hd : (K:ℝ)+1 < 2^(2*m+1))
   have hf : p*I^(2*m) ≤ 2*√((m:ℝ)+1)*bayesRisk P.tab :=
     (oracle_scale hp Q.posA m).trans
       (mul_le_mul_of_nonneg_left (P.floor Q.posA ha) (by positivity))
-  have hpos : 0 < bayesRisk P.tab := G.pos ⟨hv'.1.le,hv'.2⟩ m
   have hr : 4*D*√((m:ℝ)+1) ≤ prefactor K p * bayesRisk P.tab := by
     let r := √((m:ℝ)+1)
     have hr : 0 < r := by unfold r; positivity
@@ -55,6 +56,20 @@ theorem Model.finite_upper (G : Model K p) (hd : (K:ℝ)+1 < 2^(2*m+1))
     rw [← hr2] at hdif
     linarith only [mul_le_mul_of_nonneg_left hdif hp.le,
       mul_le_mul_of_nonneg_left hf (by positivity : 0 ≤ C*I^2)]
+  exact hr
+
+theorem Model.finite_upper (G : Model K p) (hd : (K:ℝ)+1 < 2^(2*m+1))
+    (hv : v ∈ Set.Ico (cutoff K p) 1) (he : 0 < ε) :
+    excess p (design K m p (cutoff K p)) v ≤
+    ε + (1+1/ε)*prefactor K p / √((m:ℝ)+1) := by
+  let w := cutoff K p
+  have hw := G.critical
+  have hv' : v ∈ Set.Ioo (0:ℝ) 1 := ⟨hw.1.trans_le hv.1,hv.2⟩
+  let P := G.law hd hv'
+  let Q := G.law hd hw
+  have hpos : 0 < bayesRisk P.tab := G.pos ⟨hv'.1.le,hv'.2⟩ m
+  have hr := G.power_relative hd hv
+  dsimp only at hr
   change (risk P.tab (deterministicDecoder Q.opt) - bayesRisk P.tab)/bayesRisk P.tab ≤ _
   rw [div_le_iff₀ hpos,add_mul]
   refine (P.relative_transfer Q he).trans (add_le_add le_rfl ?_)

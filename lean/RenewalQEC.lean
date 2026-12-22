@@ -80,6 +80,11 @@ import RenewalQEC.DistanceUniform
 import RenewalQEC.DistanceSeparation
 import RenewalQEC.Transition
 import RenewalQEC.IntervalTheorem
+import RenewalQEC.RateTheorem
+import RenewalQEC.RateInterior
+import RenewalQEC.CutoffExpansion
+import RenewalQEC.ConflictDual
+import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
 import RenewalQEC.DistanceAxisBound
@@ -343,6 +348,8 @@ retain their original names for backward compatibility.
   with the joint conclusions at the same fixed rate and on the same odd-distance sequence.
 * `RenewalQEC.Distance.Interval.theorem3` proves both directions of the sharp cutoff,
   uniform recovery by the critical design, the positive liminf and the Markov exponent.
+* `RenewalQEC.Distance.Interval.uniform_rate` proves the uniform inverse square-root
+  rate of Supplement G.2 for the critical decoder and the minimax risk.
 * `RenewalQEC.Distance` — Supplement B. See `RenewalQEC.Distance.S9` (file `DistanceReduction.lean`)
   and `DistanceTheorems.lean` for the principal results. The scope table in `lean/README.md`
   identifies the statements and the separate numerical checks.

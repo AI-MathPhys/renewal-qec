@@ -28,12 +28,30 @@ theorem gap_nn {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 < c) (hd : 
   rw [gap_id ha hb hc hd]
   exact sq_nonneg _
 
-theorem gap_cost {a b c d S ε : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+/-- Keep the design likelihood ratio when charging a bad decision.
+Both factors in the minimum are needed for summability. -/
+def balance (c d : ℝ) := min (√c/√d) (√d/√c)
+
+theorem balance_nn (c d : ℝ) : 0 ≤ balance c d :=
+  le_min (by positivity) (by positivity)
+
+theorem balance_le {c d : ℝ} (hc : 0 < c) (hd : 0 < d) : balance c d ≤ 1 := by
+  rcases le_total c d with h|h
+  · exact (min_le_left _ _).trans ((div_le_one (by positivity)).mpr (sqrt_le_sqrt h))
+  · exact (min_le_right _ _).trans ((div_le_one (by positivity)).mpr (sqrt_le_sqrt h))
+
+theorem balanced_cost {a b c d S ε : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hc : 0 < c) (hd : 0 < d) (hc' : c ≤ S) (hd' : d ≤ S) (he : 0 < ε) :
-    a*d - (1+ε)*b*c ≤ S*((1+1/ε)*gap a b c d) := by
-  have hs : √c * √d ≤ S := by
-    rw [← sqrt_mul hc.le]
-    exact (sqrt_le_iff.mpr ⟨hc.le.trans hc',by rw [sq]; gcongr; exact hc.le.trans hc'⟩)
+    a*d - (1+ε)*b*c ≤ S*((1+1/ε)*(balance c d * gap a b c d)) := by
+  have hs : √c * √d ≤ S * balance c d := by
+    rw [balance,mul_min_of_nonneg _ _ (hc.le.trans hc')]
+    apply le_min
+    · rw [← mul_div_assoc,le_div_iff₀ (by positivity),mul_assoc,mul_self_sqrt hd.le,mul_comm]
+      gcongr
+    · rw [← mul_div_assoc,le_div_iff₀ (by positivity),mul_comm (√c),mul_assoc,mul_self_sqrt hc.le,mul_comm]
+      gcongr
+  rw [show S*((1+1/ε)*(balance c d * gap a b c d)) =
+    S * balance c d * ((1+1/ε)*gap a b c d) by ring]
   have h := gap_nn ha hb hc hd
   refine le_trans ?_ (mul_le_mul_of_nonneg_right hs (by positivity :
     0 ≤ (1+1/ε)*gap a b c d))
@@ -44,6 +62,13 @@ theorem gap_cost {a b c d S ε : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
   have h2 := sq_sqrt (mul_nonneg hb hc.le)
   field_simp
   linear_combination -ε*h1 + ε*(1+ε)*h2 + sq_nonneg (√(a*d)-(1+ε)*√(b*c))
+
+theorem gap_cost {a b c d S ε : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hc : 0 < c) (hd : 0 < d) (hc' : c ≤ S) (hd' : d ≤ S) (he : 0 < ε) :
+    a*d - (1+ε)*b*c ≤ S*((1+1/ε)*gap a b c d) := by
+  refine (balanced_cost ha hb hc hd hc' hd' he).trans ?_
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+    (mul_le_of_le_one_left (gap_nn ha hb hc hd) (balance_le hc hd)) (by positivity)) (hc.le.trans hc')
 
 end Interval
 
@@ -57,12 +82,13 @@ def pairGap (x u : Pattern K m) :=
 def bill (y : Row K m) (x u : Pattern K m) :=
   if P.opt y ≠ Q.opt y ∧ clean x = y ∧ label x = P.opt y ∧
       clean u = y ∧ label u = Q.opt y ∧ 0 < iidMass Q.prob x ∧ 0 < iidMass Q.prob u
-  then P.pairGap Q x u else 0
+  then balance (iidMass Q.prob x) (iidMass Q.prob u) * P.pairGap Q x u else 0
 
 theorem bill_nn (y : Row K m) (x u : Pattern K m) : 0 ≤ P.bill Q y x u := by
   unfold bill
   split
   · rename_i h
+    apply mul_nonneg (balance_nn _ _)
     exact gap_nn (Finset.prod_nonneg fun _ _ => P.prob_nn _)
       (Finset.prod_nonneg fun _ _ => P.prob_nn _) h.2.2.2.2.2.1 h.2.2.2.2.2.2
   · exact le_rfl
@@ -137,7 +163,7 @@ theorem class_bill (y : Row K m) {ε : ℝ} (he : 0 < ε) (h : P.opt y ≠ Q.opt
             rw [bill,if_pos ⟨h,h1,h2,h4,h5,h3,h6⟩]
             simp only [cell,if_pos (And.intro h1 h2),if_pos (And.intro h4 h5)]
             rw [mul_comm (iidMass Q.prob x)]
-            exact gap_cost (a := iidMass P.prob x) (b := iidMass P.prob u) (Finset.prod_nonneg fun _ _ => P.prob_nn _)
+            exact balanced_cost (a := iidMass P.prob x) (b := iidMass P.prob u) (Finset.prod_nonneg fun _ _ => P.prob_nn _)
               (Finset.prod_nonneg fun _ _ => P.prob_nn _) h3 h6 h7 h8 he
           · exact (sub_nonpos.mpr ((mul_nonpos_of_nonneg_of_nonpos hx.le (le_of_not_gt hu)).trans hl)).trans hr
         · exact (sub_nonpos.mpr ((mul_nonpos_of_nonpos_of_nonneg (le_of_not_gt hx)
@@ -151,8 +177,11 @@ def edgeGap (z : EdgeVec m) (t : Bool) := gap (P.edgeWeight z)
 theorem edgeGap_nn (z : EdgeVec m) (t : Bool) : 0 ≤ P.edgeGap Q z t :=
   gap_nn (P.edge_pos _).le (P.edge_pos _).le (Q.edge_pos _) (Q.edge_pos _)
 
-theorem bill_sum :
-    (∑ y, ∑ x, ∑ u, P.bill Q y x u) ≤ ∑ z, ∑ t, P.edgeGap Q z t := by
+def balancedGap (z : EdgeVec m) (t : Bool) :=
+  balance (Q.edgeWeight z) (Q.edgeWeight (toggle t ∘ z)) * P.edgeGap Q z t
+
+theorem balanced_sum :
+    (∑ y, ∑ x, ∑ u, P.bill Q y x u) ≤ ∑ z, ∑ t, P.balancedGap Q z t := by
   classical
   let f (r : EdgeVec m × Bool) : Row K m × Pattern K m × Pattern K m :=
     (clean (boundaryHist K r.1),boundaryHist K r.1,boundaryHist K (toggle r.2 ∘ r.1))
@@ -179,13 +208,22 @@ theorem bill_sum :
   dsimp only [B,f]
   unfold bill
   split
-  · simp only [pairGap,edgeGap,P.edge_mass,Q.edge_mass,le_refl]
-  · exact P.edgeGap_nn Q _ _
+  · simp only [pairGap,balancedGap,edgeGap,P.edge_mass,Q.edge_mass,le_refl]
+  · exact mul_nonneg (balance_nn _ _) (P.edgeGap_nn Q _ _)
 
-theorem transfer {ε : ℝ} (he : 0 < ε) :
+theorem balanced_le :
+    (∑ z, ∑ t, P.balancedGap Q z t) ≤ ∑ z, ∑ t, P.edgeGap Q z t :=
+  Finset.sum_le_sum fun z _ => Finset.sum_le_sum fun t _ =>
+    mul_le_of_le_one_left (P.edgeGap_nn Q z t) (balance_le (Q.edge_pos _) (Q.edge_pos _))
+
+theorem bill_sum :
+    (∑ y, ∑ x, ∑ u, P.bill Q y x u) ≤ ∑ z, ∑ t, P.edgeGap Q z t :=
+  (P.balanced_sum Q).trans (P.balanced_le Q)
+
+theorem balanced_transfer {ε : ℝ} (he : 0 < ε) :
     risk P.tab (deterministicDecoder Q.opt) - (1+ε)*bayesRisk P.tab ≤
-      (1+1/ε)*∑ z, ∑ t, P.edgeGap Q z t := by
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left (P.bill_sum Q) (by positivity :
+      (1+1/ε)*∑ z, ∑ t, P.balancedGap Q z t := by
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left (P.balanced_sum Q) (by positivity :
     0 ≤ 1+1/ε))
   rw [← optimal_zero P.tab,policy_loss,policy_loss,Finset.mul_sum,← Finset.sum_sub_distrib,
     Finset.mul_sum]
@@ -201,6 +239,11 @@ theorem transfer {ε : ℝ} (he : 0 < ε) :
   · have ht := P.class_bill Q y he h
     revert h ht
     cases P.opt y <;> cases Q.opt y <;> simp
+
+theorem transfer {ε : ℝ} (he : 0 < ε) :
+    risk P.tab (deterministicDecoder Q.opt) - (1+ε)*bayesRisk P.tab ≤
+      (1+1/ε)*∑ z, ∑ t, P.edgeGap Q z t :=
+  (P.balanced_transfer Q he).trans (mul_le_mul_of_nonneg_left (P.balanced_le Q) (by positivity))
 
 end Law
 end
