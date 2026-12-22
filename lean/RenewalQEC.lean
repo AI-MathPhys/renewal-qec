@@ -92,6 +92,7 @@ import RenewalQEC.GThree
 import RenewalQEC.GRiskRate
 import RenewalQEC.GConvolution
 import RenewalQEC.GPaths
+import RenewalQEC.GPosterior
 import RenewalQEC.GVariational
 import RenewalQEC.GCorrection
 import RenewalQEC.GTwoBudget

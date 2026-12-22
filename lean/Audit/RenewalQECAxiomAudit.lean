@@ -2493,3 +2493,20 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.TwoRecords.interval_threshold
 #print axioms RenewalQEC.Distance.TwoRecords.more_records
 #print axioms RenewalQEC.Distance.TwoRecords.fixed_budget
+
+-- Supplement G. Measured words and the probability estimate for sparse cuts
+#print axioms RenewalQEC.Distance.Surface.boost_mean
+#print axioms RenewalQEC.Distance.Surface.score_mean
+#print axioms RenewalQEC.Distance.Surface.boost_pos
+#print axioms RenewalQEC.Distance.Surface.either_nonzero
+#print axioms RenewalQEC.Distance.Surface.tilt_cap
+#print axioms RenewalQEC.Distance.Surface.tilted_mean
+#print axioms RenewalQEC.Distance.Surface.measured_zero
+#print axioms RenewalQEC.Distance.Surface.measured_one
+#print axioms RenewalQEC.Distance.Surface.measured_flag
+#print axioms RenewalQEC.Distance.Surface.joint_cap
+#print axioms RenewalQEC.Distance.Surface.joint_swap
+#print axioms RenewalQEC.Distance.Surface.coupled_P6
+#print axioms RenewalQEC.Distance.Surface.path_score
+#print axioms RenewalQEC.Distance.Surface.P6
+#print axioms RenewalQEC.Distance.Surface.expected_disagreements
