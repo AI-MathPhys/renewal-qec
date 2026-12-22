@@ -63,7 +63,7 @@ At the 10% budget, subtracting the displayed IBM configuration means gives 0.427
 
 ## Mathematical results
 
-The [Lean coverage map](../lean/MANUSCRIPT.md) lists all contributing declarations, hypotheses and limits of each proof. Below, the first declaration is an entry point. The Lean proofs address the statements specified in that map. Theorem 3 has partial Lean coverage. The [G.1–G.5 reproduction guide](../experiments/transition/README.md) separates written proofs, computer-assisted bounds and exact finite checks.
+The [Lean coverage map](../lean/MANUSCRIPT.md) lists all contributing declarations, hypotheses and limits of each proof. Below, the first declaration is an entry point. The Lean proofs address the statements specified in that map. The [proof of Theorem 3](../lean/INTERVAL.md) covers both directions of the interval cutoff. The [G.1–G.5 reproduction guide](../experiments/transition/README.md) separates written proofs, computer-assisted bounds and exact finite checks.
 
 Use source labels for stable references. The former distance supplement F is now B. Distance.S9, S5, S10, S11 and S12 correspond respectively to Theorem S5, Proposition S2 and Theorems S6–S8. Earlier supplements B–E are now C–F. The former Theorems S5–S8 are now S9–S12 and former Propositions S2–S4 are now S3–S5. Some Lean names and historical comments retain the earlier numbering.
 
@@ -71,7 +71,7 @@ Statement | Page | TeX label | Lean entry under RenewalQEC
 ---|---|---|---
 Theorem 1 | [4](renewal_qec_manuscript.pdf#page=4) | `thm:general_d` | `horizon_k_theorem1_waitingTimeLaws`
 Theorem 2 | [4](renewal_qec_manuscript.pdf#page=4) | `thm:css_universal` | `CSSCode.exists_witnessPartition`
-Theorem 3 | [7](renewal_qec_manuscript.pdf#page=7) | `thm:distance_separation` | `Distance.recurrence_log_ratio`
+Theorem 3 | [7](renewal_qec_manuscript.pdf#page=7) | `thm:distance_separation` | `Distance.Interval.theorem3`
 Lemma S1 | [29](renewal_qec_manuscript.pdf#page=29) | `lem:common_minimax` | `minimax_single_record_two_law`
 Corollary S1 | [29](renewal_qec_manuscript.pdf#page=29) | `cor:minimax_regret` | `witnessLaws_two_round_identical`
 Theorem S1 | [29](renewal_qec_manuscript.pdf#page=29) | `thm:switch` | `existsUnique_two_round_switch_threshold`

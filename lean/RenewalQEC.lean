@@ -79,6 +79,7 @@ import RenewalQEC.DistanceEnvelope
 import RenewalQEC.DistanceUniform
 import RenewalQEC.DistanceSeparation
 import RenewalQEC.Transition
+import RenewalQEC.IntervalTheorem
 import RenewalQEC.OrderSelection
 
 import RenewalQEC.DistanceAxisBound
@@ -340,8 +341,8 @@ retain their original names for backward compatibility.
   and SI Section C.2 sharp noiseless Hoeffding budget `N ≥ 22,112`.
 * `RenewalQEC.Distance.distance_separation` — original two-law specialization of Theorem 3 (`thm:distance_separation`),
   with the joint conclusions at the same fixed rate and on the same odd-distance sequence.
-* `RenewalQEC.Distance.recurrence_log_ratio` proves the Markov part of Theorem 3.
-  `RenewalQEC.Transition` contains the crossover and conflict lemmas.
+* `RenewalQEC.Distance.Interval.theorem3` proves both directions of the sharp cutoff,
+  uniform recovery by the critical design, the positive liminf and the Markov exponent.
 * `RenewalQEC.Distance` — Supplement B. See `RenewalQEC.Distance.S9` (file `DistanceReduction.lean`)
   and `DistanceTheorems.lean` for the principal results. The scope table in `lean/README.md`
   identifies the statements and the separate numerical checks.

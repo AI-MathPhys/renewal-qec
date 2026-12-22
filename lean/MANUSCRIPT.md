@@ -10,7 +10,7 @@ Run `python scripts/check_manuscript.py` here to check the index against the axi
 | --- | --- | --- | --- |
 | thm:general_d | Theorem 1 | horizon_k_theorem1_waitingTimeLaws horizon_k_indistinguishable horizon_bayesRisk_asymptotics horizon_k_minimax_relative_risk horizon_exists_minimax_decoder | Arbitrary calibration horizon on the three-site model. |
 | thm:css_universal | Theorem 2 | CSSCode.exists_witnessPartition cssWitnessMass_uniform_expansion Methods.CompactCSS.corrected css_universal_crossing css_universal_reversal | The uniform lower bound in A.3 excludes all other classes near the crossing. |
-| thm:distance_separation | Theorem 3 | Distance.recurrence_log_ratio Distance.distance_separation Distance.uniform_convergence Transition.crossover_identity Transition.explicit_root Transition.cutoff_side Transition.coordinate_order Transition.cutoff_recurrence | General Markov log ratio and strictness, original two-law specialization, and threshold algebra. The probabilistic proof of the interval equivalence in G.2 is on paper. |
+| thm:distance_separation | Theorem 3 | Distance.Interval.theorem3 Distance.Interval.sharp_cutoff Distance.Interval.Model.paper_penalty Distance.Interval.Model.pair_eq Distance.recurrence_log_ratio Distance.distance_separation Distance.uniform_convergence Transition.explicit_root Transition.cutoff_recurrence | Full statement for positive-length intervals, including the endpoint, positive lower limit, Markov exponent and original pair. |
 | lem:common_minimax | Lemma S1 | minimax_single_record_two_law lemma_S1_asymptotic_relative_risk | Randomized rules, single-record floor and relative limit. |
 | cor:minimax_regret | Corollary S1 | witnessLaws_two_round_identical witnessLaws_allZero_exact_values three_round_minimax_regret_floor | Exact rational three-round floor. |
 | thm:switch | Theorem S1 | existsUnique_two_round_switch_threshold two_round_switch_sign_regime switchThreshold_small_p_asymptotic switchThreshold_half_distance_tendsto theorem_S1_waitingTimeLaw_realization splitBurstThreshold_tendsto table_S1_exact_rational_examples | Thresholds, realizations and examples. |
@@ -149,20 +149,22 @@ M denotes the starting line in [main.tex](https://github.com/Aurelien-Pelissier/
 
 ## Theorem 3 and Supplement G
 
-The new [Lean module](RenewalQEC/Transition.lean) builds on the actual distance model. Its general ratio theorem takes the true recurrence v, passes from both root limits to the log ratio at odd distance, and proves positivity exactly away from the matched law. The algebraic lemmas identify the root, order and sign change in the scaled recurrence coordinate. The independent variables in these lemmas must satisfy the displayed coordinate equations. The randomized conflict inequality is a lower bound.
+[Theorem 3](RenewalQEC/IntervalTheorem.lean) uses the paper's infimum over randomized decoders and supremum over recurrence probabilities. The [proof guide](INTERVAL.md) explains the alternative proof of both directions and its finite-distance bounds. The [Markov result](RenewalQEC/Transition.lean) is pointwise in the true recurrence. The sharp interval cutoff concerns uniform relative risk. The general stability estimates and the sharper $O(d^{-1/2})$ upper rate in the proof of G.2 remain on paper.
 
 The rows marked **Paper** have written proofs or numerical checks only. The inventory checks that each display is accounted for. A source position is not a certificate of its mathematical validity. See the [checks and audit notes](../experiments/transition/README.md).
 
 | Source lines | Topic | Audited declarations | Coverage |
 | --- | --- | --- | --- |
 | M244 | Explicit threshold | Transition.crossover_unique Transition.explicit_root Transition.cutoff_recurrence Transition.cutoff_certified | Algebra, uniqueness, and a bracket at the benchmark. |
-| M248 | Uniform recovery on an interval | Transition.cutoff_side Transition.coordinate_order Transition.conflict_lower | Partial. Algebra and a randomized lower bound. The stability estimate and moving-pair construction are analytic. |
+| M248 | Uniform recovery on an interval | Distance.Interval.sharp_cutoff Distance.Interval.Model.finite_upper Distance.Interval.Model.sufficiency Distance.Interval.Model.uniform Distance.Interval.Model.design_limit Distance.Interval.Model.necessity Distance.Interval.Model.liminf_pos | Critical rule on the entire upper interval. Below the cutoff a real positive constant eventually bounds minimax excess from below. |
 | M254 | General log ratio | Distance.recurrence_log_ratio | Full log limit and strictness on odd distances for 0 < v < 1. |
 | M2833 | Binary decision conflict | Transition.pointwise Transition.conflict_lower Transition.retain_lower | Lower bound under randomization. The exact minimax dual uses finite minimax on paper. |
 | M2841 | Interior and endpoint bases | Distance.H_max Distance.S10 | Ideal oracle exponent with its active branches. |
 | M2846 M2853 M2865 M2873 M2881 M2885 | Finite lists | Paper | Normalized overlap criterion, prefactors and strict margin at equality. |
-| M2902 | Crossover | Transition.crossover_identity Transition.crossover_strict Transition.cutoff_side | Polynomial identity and order on the scaled unit interval. |
-| M2908 M2916 M2926 M2930 M2935 M2939 M2949 M2958 | Interval proof | Paper | Tilted concentration, stability and necessity through moving pairs. |
+| M2902 | Crossover | Transition.crossover_identity Transition.crossover_strict Transition.cutoff_side Distance.Interval.Model.at_root Distance.Interval.Model.below_iff | Polynomial identity, equality at the explicit root and branch order in the physical parameter. |
+| M2908 M2916 M2926 M2930 M2935 M2939 | Interval proof | Paper | The Lean proof bypasses the general stability and concentration estimates (G1)–(G2) and subsidiary bounds. |
+| M2949 | Critical slope | Distance.Interval.Model.linear Distance.Interval.Model.slope_pos Distance.Interval.Model.quadratic | Affine tilt with negative slope and quadratic gap to the endpoint base. |
+| M2958 | Moving alternatives | Distance.Interval.Model.sign Distance.Interval.Model.odds_growth Distance.Interval.Model.local_floor Distance.Interval.Window.total Distance.Interval.lower_sum | Opposite class margins and a positive normalized conflict. Lean uses finite differences of log odds in place of derivatives. |
 | M2976 M2984 | Finite lists versus their interval | Paper | Interval arithmetic and a grid bound. |
 | M3001 M3005 M3022 M3026 M3032 M3037 M3041 M3046 | Independent calibration records | Paper | Asymptotic budgets and the two-record example. |
 | M3064 M3070 M3074 M3078 M3083 M3087 | Two readout channels | Paper | Observed moments and grid enclosures for selected pairs. |
