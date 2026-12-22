@@ -101,6 +101,7 @@ import RenewalQEC.GRecordExponent
 import RenewalQEC.GCoupled
 import RenewalQEC.GTransfer
 import RenewalQEC.GConstant
+import RenewalQEC.GCutScale
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
