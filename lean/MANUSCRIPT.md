@@ -1,5 +1,7 @@
 # Manuscript coverage
 
+For the revised edition see [CURRENT.md](CURRENT.md). This inventory keeps the numbering of the archived PDF.
+
 This index tracks the [LaTeX source at 3dfbcac](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/3dfbcacdde42b84ae84750e090320e695dc106fa). The [proof map](README.md) describes the mathematical models. The label is the stable identifier because some Lean names predate the journal numbering. Each proof name below omits the namespace `RenewalQEC.`.
 
 Run `python scripts/check_manuscript.py` here to check the index against the axiom ledger. Pass the LaTeX checkout as an argument to check the kind, label and number of each mathematical result, equation labels, unlabelled display positions and source hashes. The script checks names and source drift. Comparing the meaning of the statements with their Lean types requires mathematical review.

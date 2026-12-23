@@ -74,7 +74,9 @@ The cross-law transfer test in B.4 certifies vanishing relative excess at q = 0.
 
 ### Theorem references and Lean scope
 
-The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 3724 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
+For the revised numbering, use the [current proof inventory](lean/CURRENT.md). From `lean/` run `python scripts/check_manuscript.py /path/to/latex` with a clean source checkout at either 7c9ff28 or 3dfbcac. The figure and table tests are tied to the latter.
+
+The following map distinguishes exact rational/FWHT arithmetic in Python (`renewal_qec.exact`, `renewal_qec.css`, `renewal_qec.noisy_correlated`) from machine-checked Lean 4 proofs (`lean/`, Lean 4.30.0 / Mathlib v4.30.0, 0 `sorry`, 3748 audited declarations using strictly `[propext, Classical.choice, Quot.sound]`):
 
 | Finalized Paper Reference | SI Section | Summary | Python Script & Result JSON | Lean 4 Module *(original identifiers preserved)* |
 | :--- | :---: | :--- | :--- | :--- |

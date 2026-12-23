@@ -4,11 +4,9 @@ Self-contained Lean **4.30.0** / Mathlib **`v4.30.0`** formalization accompanyin
 
 > ***Temporal fault memory and the limits of local noise calibration in quantum error correction*** — Aurélien Pélissier (2026)
 
-The [source-linked inventory](MANUSCRIPT.md) covers 24 numbered results, 55 equation labels, all 136 remaining displays and selected statements in prose. It links [two corrections](MANUSCRIPT.md#corrections-and-scope) and distinguishes properties of fitting formulas from estimates obtained on data. The library proves all 15 theorems, 5 propositions, 3 corollaries and 1 lemma under the assumptions listed there. The [Supplement B extension](#supplement-b) covers the five supplementary results on growing distance and noisy readout. Its proof map records additional asymptotic statements and the boundary with the numerical work. The theorem ledger below preserves the original Lean names.
+The [revised proof map](CURRENT.md) covers 37 numbered mathematical results, 71 equation labels and 127 unlabelled displays at [7c9ff28](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/7c9ff285d6e33fbd23bc6585657fd57520782611). Its first table uses the current numbering. The [archived inventory](MANUSCRIPT.md) and the detailed ledger below retain the numbering of the bundled manuscript at 3dfbcac. The checker accepts either exact checkout.
 
----
-
-The [revised C.4](MANUSCRIPT.md#additions-in-the-revised-c4) includes a kernel-checked bound for substituting full calibration words for syndrome records and the exact Fourier kernel.
+Start with the [full localized-column statement](RenewalQEC/GColumnTheorem.lean), [strip minimax limit](RenewalQEC/GStripMinimax.lean), [calibration threshold](RenewalQEC/GThresholdIff.lean), [constant-order interval excess](RenewalQEC/GConstant.lean) and [all-distance stability lemma](RenewalQEC/GAllDistances.lean). The [technical guide](SUPPLEMENT_G.md) uses G.1–G.5 for the material now in C and D. The [finite calibration substitution bound](RenewalQEC/GWordCost.lean) and [Fourier kernel](RenewalQEC/GFourierKernel.lean) cover the additional mathematics in C.4. The [two earlier corrections](MANUSCRIPT.md#corrections-and-scope) and the distinction between proofs and measured results remain relevant.
 
 ## Quick Verification
 
@@ -24,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 738 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 749 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -33,7 +31,7 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 3724 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 3748 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Theorem 3 and Supplement G
 
@@ -214,11 +212,11 @@ lean/
 │   ├── Distance*.lean                      # 73 distance modules and 15 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S9 (thm:supp_interval, SI C.3), N = 22,112 (SI C.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 3724 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 3748 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 738 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 749 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

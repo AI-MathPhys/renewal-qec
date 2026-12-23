@@ -4317,3 +4317,31 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.TwoRecords.Words.holder
 #print axioms RenewalQEC.Distance.TwoRecords.Words.iid_support
 #print axioms RenewalQEC.Distance.TwoRecords.Words.transfer
+
+-- Revised C.1–2 and D.4. Complete fibers, sharp stability and finite patch corrections
+#print axioms RenewalQEC.Distance.Box.scaled_bill
+#print axioms RenewalQEC.Distance.Box.scaled_excess
+#print axioms RenewalQEC.Distance.Interval.Model.exact_stability
+#print axioms RenewalQEC.Distance.flat_lift
+#print axioms RenewalQEC.Distance.Law.class_lifts
+#print axioms RenewalQEC.Distance.Law.two_lifts
+#print axioms RenewalQEC.Distance.Law.four_lifts
+#print axioms RenewalQEC.Distance.Law.opposed_bound
+#print axioms RenewalQEC.Distance.Law.localized_transfer
+#print axioms RenewalQEC.Distance.Surface.Square.patch_correction
+
+-- Revised C and D. Uniform constants, budgets, widening strip and localized column
+#print axioms RenewalQEC.Distance.Interval.Model.S5
+#print axioms RenewalQEC.Distance.Interval.Model.uniform_interior
+#print axioms RenewalQEC.Distance.Interval.Model.ratio_bounds
+#print axioms RenewalQEC.Distance.Surface.root_limsup
+#print axioms RenewalQEC.Distance.Surface.Line.readout_limsup
+#print axioms RenewalQEC.Distance.Surface.Square.localized_column
+#print axioms RenewalQEC.Distance.Interval.prefix_independent
+#print axioms RenewalQEC.Distance.Interval.Model.short_blocks
+#print axioms RenewalQEC.Distance.Interval.Model.cost_monotone
+#print axioms RenewalQEC.Distance.TwoRecords.diverging_records
+#print axioms RenewalQEC.Distance.Surface.Square.Strip.strip_minimax
+#print axioms RenewalQEC.Distance.TwoRecords.zero_records
+#print axioms RenewalQEC.Distance.TwoRecords.threshold_iff
+#print axioms RenewalQEC.Distance.TwoRecords.Words.oracle_chain

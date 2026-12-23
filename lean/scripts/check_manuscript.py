@@ -15,6 +15,14 @@ SHA256 = {
     "main.tex": "964cd15b8e27ec60a2351964ad39f4d438157024960280ff39a8287a5823d1c1",
     "structure.tex": "8b53d9b145f9ec536208b35c0752a95c97db9c96e058f964c92c0a41dc58d4e7",
 }
+CURRENT_SHA256 = {
+    **SHA256,
+    "main.tex": "3ce6c20ea80b7bce4901581367f48d4c1bb6558e9a94780b1039963c61c1b303",
+}
+EDITIONS = {
+    "MANUSCRIPT.md": (SHA256, (24, 55, 136)),
+    "CURRENT.md": (CURRENT_SHA256, (37, 71, 127)),
+}
 START = re.compile(r"\\begin\{(theorem|lemma|corollary|proposition)\}")
 LABEL = re.compile(r"\\label\{((?:thm|lem|cor|prop|eq):[^}]+)\}")
 PREFIX = {"thm": "theorem", "lem": "lemma", "cor": "corollary", "prop": "proposition"}
@@ -23,15 +31,6 @@ DISPLAY = re.compile(
     r".*?\\end\{\1\}|(?<!\\)\\\[.*?\\\]|\$\$.*?\$\$", re.S
 )
 DISPLAY_PREFIX = {"main.tex": "M", "structure.tex": "S"}
-PAPER_TOPICS = {
-    "Finite lists",
-    "Interval proof",
-    "Finite lists versus their interval",
-    "Independent calibration records",
-    "Two readout channels",
-    "Exposed block construction",
-    "Positive background signs",
-}
 POSITION = re.compile(r"[MS]\d+$")
 
 
@@ -48,14 +47,14 @@ def require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def index() -> tuple[Counter[str], set[str], dict[str, str]]:
+def index(file: str = "MANUSCRIPT.md") -> tuple[Counter[str], set[str], dict[str, str]]:
     proof_file = ROOT / "Audit" / "RenewalQECAxiomAudit.lean"
     audited = set(re.findall(r"^#print axioms RenewalQEC\.(\S+)",
                              proof_file.read_text(encoding="utf-8"), re.M))
     references: set[str] = set()
     labels: Counter[str] = Counter()
     numbered: dict[str, str] = {}
-    for line in (ROOT / "MANUSCRIPT.md").read_text(encoding="utf-8").splitlines():
+    for line in (ROOT / file).read_text(encoding="utf-8").splitlines():
         if not line.startswith("| ") or line.startswith(("| Source ", "| ---")):
             continue
         cells = [s.strip() for s in line.strip("|").split("|")]
@@ -68,24 +67,20 @@ def index() -> tuple[Counter[str], set[str], dict[str, str]]:
             if key.split(":")[0] in PREFIX:
                 require(key == anchor and proofs != "Paper", f"Expected a proof row for {key}")
                 numbered[key] = topic
-        require(proofs != "-", f"Missing proof entry for {anchor}")
-        if proofs == "Paper":
-            require(topic in PAPER_TOPICS and all(POSITION.fullmatch(k) for k in anchor.split()),
-                    f"Review written-only row {anchor}")
-            require(all(int(k[1:]) >= 2846 for k in anchor.split()), "Only new G displays use Paper")
-        else:
-            references.update(proofs.split())
+        require(proofs not in {"-", "Paper"}, f"Missing proof entry for {anchor}")
+        references.update(proofs.split())
     missing = references - audited
     require(not missing, f"Missing audit entries {sorted(missing)}")
     require(all(v == 1 for v in labels.values()), "A source position or label is listed more than once")
     return labels, references, numbered
 
 
-def compare(folder: Path, labels: Counter[str], numbered: dict[str, str]) -> None:
+def compare(folder: Path, labels: Counter[str], numbered: dict[str, str],
+            hashes: dict[str, str] = SHA256) -> None:
     actual: Counter[str] = Counter()
     count = 0
     changed = []
-    for file, expected in SHA256.items():
+    for file, expected in hashes.items():
         source = (folder / file).read_text(encoding="utf-8")
         if hashlib.sha256(source.encode()).hexdigest() != expected:
             changed.append(file)
@@ -119,18 +114,24 @@ def compare(folder: Path, labels: Counter[str], numbered: dict[str, str]) -> Non
 def main() -> None:
     if len(sys.argv) > 2:
         raise SystemExit("Usage: check_manuscript.py [latex-directory]")
-    labels, proofs, numbered = index()
-    results = sum(k.split(":")[0] in PREFIX for k in labels)
-    equations = sum(k.startswith("eq:") for k in labels)
-    positions = sum(bool(POSITION.fullmatch(k)) for k in labels)
-    require((results, equations, positions) == (24, 55, 136),
-            f"Check counts {results}, {equations}, {positions}")
-    print(f"Index contains {results} numbered results, {equations} equation labels, "
-          f"{positions} unlabelled displays "
-          f"and {len(proofs)} audited proof references.")
-    if len(sys.argv) == 2:
-        compare(Path(sys.argv[1]), labels, numbered)
-    else:
+    folder = Path(sys.argv[1]) if len(sys.argv) == 2 else None
+    if folder is not None:
+        main_tex = (folder / "main.tex").read_text(encoding="utf-8")
+        digest = hashlib.sha256(main_tex.encode()).hexdigest()
+        require(any(digest == hashes["main.tex"] for hashes, _ in EDITIONS.values()),
+                f"Unrecognized main.tex ({digest}). Review the source changes first.")
+    for file, (hashes, expected) in EDITIONS.items():
+        labels, proofs, numbered = index(file)
+        results = sum(k.split(":")[0] in PREFIX for k in labels)
+        equations = sum(k.startswith("eq:") for k in labels)
+        positions = sum(bool(POSITION.fullmatch(k)) for k in labels)
+        require((results, equations, positions) == expected,
+                f"Check {file} counts {results}, {equations}, {positions}")
+        print(f"{file} contains {results} numbered results, {equations} equation labels, "
+              f"{positions} unlabelled displays and {len(proofs)} audited proof references.")
+        if folder is not None and digest == hashes["main.tex"]:
+            compare(folder, labels, numbered, hashes)
+    if folder is None:
         print("Source comparison skipped. Supply the LaTeX directory to check it.")
 
 

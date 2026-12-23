@@ -149,6 +149,8 @@ import RenewalQEC.GSharpSlope
 import RenewalQEC.GUpperRate
 import RenewalQEC.GExactTesting
 import RenewalQEC.GFourierKernel
+import RenewalQEC.GPatchCorrection
+import RenewalQEC.GThresholdIff
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
