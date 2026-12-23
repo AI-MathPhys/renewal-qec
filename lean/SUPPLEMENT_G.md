@@ -134,6 +134,32 @@ $$
 
 The scripts in [experiments/transition](../experiments/transition/README.md) remain the numerical evidence. The results above do not establish a correspondence with compiled C or NumPy, normal-range evaluation, rounded final padding, or the concrete test vectors, destinations and inequalities for every row. Those obligations are separate from the implications proved in Lean.
 
+### Which raw bounds still need verification
+
+[`readout_signs` and `localized_signs`](RenewalQEC/GRawCrossings.lean) take six collections of unnormalized row bounds. The following table specifies the four [decay tests](RenewalQEC/GRawTargets.lean). The first two numbers in each row are lower bounds for the two self comparisons. The third is an upper bound for the cross comparison. The required inequalities apply to **every** row of the corresponding mesh for a positive test vector. All tests use $v=0.03$.
+
+| Input | $w$ | $q$ | $r$ | Grid order used by script | Self $v$ | Self $w$ | Cross |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `readoutOne` | .50 | .001 | .008 | 14 | .3821139761 | .3442105291 | .3621234050 |
+| `readoutTwo` | .50 | .002 | .008 | 19 | .3862404132 | .3500042835 | .3676484865 |
+| `perfectOne` | .30 | .001 | 0 | 18 | .3533267692 | .3418459539 | .3472469991 |
+| `perfectEight` | .75 | .008 | 0 | 10 | .3881719322 | .3445394001 | .3613096751 |
+
+For growth the two self comparisons are upper bounds. The cross tests must share the same ordinary mesh at three tilts, each with its own test vector. Here $q=0.008$.
+
+| Input | $w$ | $r$ | Grid order | Self $v$ | Self $w$ | $256t$ | Raw cross interval |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `readoutGrowth` | .50 | .008 | 17 | .4069115078 | .3708753650 | 131 | [.3890817207, .3890817226] |
+| | | | | | | 132 | [.3891655825, .3891655844] |
+| | | | | | | 133 | [.3893102573, .3893102591] |
+| `perfectGrowth` | .30 | 0 | 24 | .3888708663 | .3725087236 | 129 | [.3808447988, .3808447997] |
+| | | | | | | 130 | [.3808731882, .3808731891] |
+| | | | | | | 131 | [.3809630363, .3809630373] |
+
+[`normalized`](RenewalQEC/GRawRatios.lean) compares 256th powers, eliminating final floating point operations from the normalization proof. The rational targets were chosen by widening the raw outputs of `check_readout.py` and `noisy_bounds.make`. The grid orders describe that calculation. Lean accepts any witnesses meeting the specified inequalities. The existence of such witnesses for these six inputs remains open in Lean.
+
+[`Fold.expand`](RenewalQEC/GFold.lean) restores both orientations from even and odd rows when the laws agree and $t=1/2$. [`Fold.low` and `Fold.high`](RenewalQEC/GFoldTransfer.lean) check the permutation of the inputs, output coordinates, weights and starts. [`initial_active` and `forward_pos`](RenewalQEC/GGridSupport.lean) characterize support, including the missing even coordinate at perfect terminal readout. [`exact_update`](RenewalQEC/GIdealEntry.lean) identifies the perfect-terminal numerator and verifies the scale bounds.
+
 ## G.5. Noisy experiments and the localized square
 
 ### A widening region
