@@ -123,6 +123,7 @@ import RenewalQEC.GLineGrowth
 import RenewalQEC.GPhysicalP9
 import RenewalQEC.GIntervalP10
 import RenewalQEC.GSignInputs
+import RenewalQEC.GContactTotal
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 

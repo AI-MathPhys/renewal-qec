@@ -3248,3 +3248,24 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.Column.trial_upper
 #print axioms RenewalQEC.Distance.Surface.Square.Column.trial_lower
 #print axioms RenewalQEC.Distance.Surface.Square.Column.transition
+
+-- Supplement G. Exterior edge charges and the full contact product under independent site assignments
+#print axioms RenewalQEC.Distance.Surface.Square.Column.affinity_unit
+#print axioms RenewalQEC.Distance.Surface.Square.Column.remnant_total
+#print axioms RenewalQEC.Distance.Surface.Square.Column.remnant_nn
+#print axioms RenewalQEC.Distance.Surface.Square.Column.atom_le
+#print axioms RenewalQEC.Distance.Surface.Square.Column.other_atom
+#print axioms RenewalQEC.Distance.Surface.Square.Column.shift_charge
+#print axioms RenewalQEC.Distance.Surface.Square.Column.pair_prob
+#print axioms RenewalQEC.Distance.Surface.Square.Column.pair_bad
+#print axioms RenewalQEC.Distance.Surface.Square.Column.toll_nn
+#print axioms RenewalQEC.Distance.Surface.Square.Column.untouched
+#print axioms RenewalQEC.Distance.Surface.Square.Column.early_zero
+#print axioms RenewalQEC.Distance.Surface.Square.Column.terminal_law
+#print axioms RenewalQEC.Distance.Surface.Square.Column.bulk_bounds
+#print axioms RenewalQEC.Distance.Surface.Square.Column.edge_charge
+#print axioms RenewalQEC.Distance.Surface.Square.Column.bulk_charge
+#print axioms RenewalQEC.Distance.Surface.Square.Column.touched
+#print axioms RenewalQEC.Distance.Surface.Square.Column.toll_cost
+#print axioms RenewalQEC.Distance.Surface.Square.Column.localFactor_one
+#print axioms RenewalQEC.Distance.Surface.Square.Column.product_charge

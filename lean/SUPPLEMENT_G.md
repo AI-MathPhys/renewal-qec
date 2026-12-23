@@ -102,7 +102,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
 | P9 | [Exact reduction of the physical square](RenewalQEC/GPhysicalP9.lean) and [all-tilt lower bound](RenewalQEC/GColumnChannel.lean). | No path estimate is used. |
 | P10 | [Physical shifted line for any family of covering intervals](RenewalQEC/GIntervalP10.lean). | The construction of the path family from square trials is part of the exterior estimate. |
-| P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Justify contact costs, enumerate exterior paths and bound their contribution to the P9 sum. |
+| P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Link the conditional contact laws to path assignments, enumerate exterior paths and bound their contribution to the P9 sum. |
 | Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | The line enclosures and rate comparisons are hypotheses. Crossings also require continuity. |
 
 ### Physical likelihoods and coupling
@@ -310,3 +310,9 @@ The upper bound applies as soon as the intervals cover the shifted sites. P11 st
 | 0.75 | 0.008 | Cross pair | Half-tilt ratio below 0.988 |
 
 The four upper comparisons are evaluated at the exact constants in P11. The three line inputs are inequalities for the limiting line model. No floating-point output is introduced as a Lean axiom.
+
+### Edge and contact costs in P11
+
+[`terminal_law`](RenewalQEC/GContactSource.lean) computes the terminal bit law for arbitrary site parameters. For $r\le p_b$ it gives the bound $4\sqrt{p_b}$ on the two assignments of opposite terminal bits. The mass of the zero intermediate mask is exactly $1-2p_b$.
+
+[`pair_bad`](RenewalQEC/GContactLocal.lean) bounds the nonzero mask probability for two independent exterior sites by $4p_b$. [`shift_charge`](RenewalQEC/GContactAffinity.lean) bounds its affinity under a nonzero shift by $5\sqrt{p_b}$ for $p_b\le1/16$. [`product_charge`](RenewalQEC/GContactTotal.lean) gives $(1+15\sqrt{p_b}/c)^{d-1}16^{m_b}$ by summing all shifts with their exact P10 charges. This theorem takes the product of the local affinities as input, with at most $2m_b$ exceptional factors incident to covered rows. The physical identification of that product after fixing path assignments is separate.
