@@ -125,6 +125,12 @@ d^{-1}\log H_d^{vw}(t)\le G(t)+(\log J_d+\log 2+2B\sqrt d)/d.
 $$
 [`overhead_zero`](RenewalQEC/GUp.lean) checks the correction tends to zero. [`limit_of_repetition`](RenewalQEC/GUp.lean) isolates the unproved lower comparison. For each fixed block $T$ and each $b<g_T(t)$ it needs the normalized log moment to exceed $b$ eventually. The mixed-block lower comparison for P3 is stronger.
 
+### Lifting a block report to physical trials
+
+[`Block.paired`](RenewalQEC/GBlockLift.lean) extends each common report $j$ by two full physical trials drawn from their conditional laws given that report. The second law uses the shifted report. Both weights are multiplied by this same conditional kernel. Zero-mass fibres contribute zero, including at tilt endpoints. On the support of either weight, [`Block.matching`](RenewalQEC/GBlockLift.lean) gives equality of the internal observations and the specified boundary differences. For any finite list of blocks, even of different widths, `menu_product` gives the exact product moment and `menu_left` and `menu_right` bound the two marginal integrals against every nonnegative test function.
+
+[`place_group`](RenewalQEC/GEmbedWidth.lean) verifies the phase rule $(M-m+I)\bmod 2=i\bmod 2$ for placing a row of width $2m+1$ inside width $2M+1$. The center site stays central and the law on every placed site is unchanged. The [paired sign identities](RenewalQEC/GPadTop.lean) retain each difference on the placed groups, force zero difference outside and preserve the product of the two row signs. These results concern horizontal placement. The full probability comparison for a stack still needs a vertical construction and bounds for the cost of the end rows.
+
 ### Connecting rows and local readout continuity
 
 [`connector`](RenewalQEC/GConnector.lean) solves the two alternating clipped partitions for every odd width. All odd-phase bits and all but the last even-phase bit determine the row. Their count is exactly the number of data bits. The omitted bit is forced by agreement of the two total parities. [`attainable`](RenewalQEC/GSupportSquare.lean) realizes any requested record and label with strictly positive mass for $0<q,r<1$ and the interior site assumptions. It sets earlier site bits to zero, uses the independent readout flips and solves successive terminal rows. This does not yet bound the cost of embedding a block in a larger square.
