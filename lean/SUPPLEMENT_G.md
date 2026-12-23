@@ -116,7 +116,15 @@ $$
 4. The [grid rate](RenewalQEC/GGridRate.lean) is the infimum of $a\ge0$ for which every row sum of every power $n$ is at most $C a^n$ for one finite positive $C$. [`row_bounds`](RenewalQEC/GGridTest.lean) proves both row-ratio tests. [`norm_blend`](RenewalQEC/GGridConvex.lean) proves log convexity for a fixed lower graph normalized by fixed upper bounds on the self comparisons. [`noisy_secant`](RenewalQEC/GOppositeSecant.lean) gives the exact lower bound $1.00017837$ from the three quoted intervals for that one graph.
 5. [`Decays`](RenewalQEC/GGridRows.lean) requires two self lower certificates and a cross upper certificate. [`Samples`](RenewalQEC/GGridGrowth.lean) requires two self upper certificates and three tests on one lower graph. For G.4 the lower tests are at $256t=131,132,133$. For G.5 the tested values are $129,130,131$. Each row test permits its own positive vector.
 
-The scripts in [experiments/transition](../experiments/transition/README.md) remain the numerical evidence. The abstract mesh conditions do not verify their cell selection, coordinate identities, row ratios or rounding errors. In particular, the crossing implications alone cannot certify the displayed signs.
+### Exact identities and conditional error budget
+
+[`Integer.update_eq`](RenewalQEC/GIntegerEntry.lean) identifies the physical forward vector on the three supported masks with the integer update divided by $100000 R Q^2 n^4$ for the noisy terminal channel. [`Integer.reported`](RenewalQEC/GIntegerScale.lean) checks the 64-bit denominator condition in all three reported noisy-terminal cases. The general bounds include the wide products for choosing a cell.
+
+[Ordinary and rationalized fractions](RenewalQEC/GCellWeights.lean) reproduce the normalized coordinate or its square root. The [corner product](RenewalQEC/GCorner.lean) and [`Cell`](RenewalQEC/GCornerMesh.lean) give the two mesh identities from per-coordinate conditions. A destination with weight zero can be arbitrary. [`eight`](RenewalQEC/GDyadic.lean) verifies the exact dyadic power recurrence for $0\le m<256$.
+
+[`Rounded`](RenewalQEC/GRowRounding.lean) is a hypothesis on the operations, with unit $2^{-51}$ in log error. The model assumes nonnegative outputs and exact zeros. For the operations in this model, [the dyadic recurrence](RenewalQEC/GRoundedPower.lean) costs at most six units including the initial divisions. [The interpolation bounds](RenewalQEC/GRoundedCell.lean) allow twenty units per fraction with exact small integer factors. [`coefficient_error` and `graph_padded`](RenewalQEC/GRoundedRows.lean) prove a bound of ninety units for the product and the graph implication of outward row bounds. The more conservative allowance of 600 units for a coefficient gives 730 units for a row of up to 128 terms, including division by the represented test value. The padding comparison is in exact reals.
+
+The scripts in [experiments/transition](../experiments/transition/README.md) remain the numerical evidence. The results above do not establish a correspondence with compiled C or NumPy, normal-range evaluation, rounded final padding, or the concrete test vectors, destinations and inequalities for every row. Those obligations are separate from the implications proved in Lean.
 
 ## G.5. Noisy experiments and the localized square
 

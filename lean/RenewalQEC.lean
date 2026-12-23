@@ -133,6 +133,7 @@ import RenewalQEC.GNarrowInterval
 import RenewalQEC.GPairedLower
 import RenewalQEC.GEntropyBoth
 import RenewalQEC.GOutsideSlab
+import RenewalQEC.GIntegerScale
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
