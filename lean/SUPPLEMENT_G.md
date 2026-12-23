@@ -160,6 +160,14 @@ For growth the two self comparisons are upper bounds. The cross tests must share
 
 [`Fold.expand`](RenewalQEC/GFold.lean) restores both orientations from even and odd rows when the laws agree and $t=1/2$. [`Fold.low` and `Fold.high`](RenewalQEC/GFoldTransfer.lean) check the permutation of the inputs, output coordinates, weights and starts. [`initial_active` and `forward_pos`](RenewalQEC/GGridSupport.lean) characterize support, including the missing even coordinate at perfect terminal readout. [`exact_update`](RenewalQEC/GIdealEntry.lean) identifies the perfect-terminal numerator and verifies the scale bounds.
 
+### Fixed grid orders and reachable rows
+
+[`Lattice.grid`](RenewalQEC/GLatticeMesh.lean) constructs the finite meshes at any positive order. Each [side of a node](RenewalQEC/GLatticeNode.lean) has three integer coordinates between zero and $n$, at least one equal to $n$, and exactly zero in an inactive position. Nodes store the two candidates in fixed law order and keep the current bit. Shared chart faces represent the same point. The two starts are the all-ones rows on the active coordinates.
+
+[`decompose`](RenewalQEC/GLatticeSplit.lean) divides a forward vector by its positive maximum and constructs a [product distribution](RenewalQEC/GLatticeProduct.lean) on [adjacent grid points](RenewalQEC/GLatticeAxis.lean). [`axis`](RenewalQEC/GLatticeInterp.lean) pins both endpoints so every child is valid even on a zero-weight branch. [`grid_ordinary`](RenewalQEC/GLatticeMesh.lean) and [`grid_powered`](RenewalQEC/GLatticeRoot.lean) then establish both interpolation identities. Lean uses finite real choices for cell selection. This construction does not assume the outputs of a floating point implementation.
+
+[`reach_min`](RenewalQEC/GGridReach.lean) gives the smallest subset containing both starts and closed under nonzero interpolation weights. [Restriction to that set](RenewalQEC/GGridRestrict.lean) preserves both identities and the weighted action on every retained row. [`Lattice.samples`](RenewalQEC/GLatticeTests.lean) uses one such subset at all three sample tilts. [`Lattice.readout_signs` and `Lattice.localized_signs`](RenewalQEC/GLatticeCrossings.lean) specialize the construction to the six orders in the tables. Their remaining inputs are positive test vectors satisfying the specified row inequalities on the reachable states. The existence and verification of those vectors are open.
+
 ## G.5. Noisy experiments and the localized square
 
 ### A widening region

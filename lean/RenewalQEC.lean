@@ -136,6 +136,7 @@ import RenewalQEC.GOutsideSlab
 import RenewalQEC.GIntegerScale
 import RenewalQEC.GPairHalf
 import RenewalQEC.GGridSupport
+import RenewalQEC.GLatticeCrossings
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
