@@ -112,7 +112,7 @@ $$
 
 [`base_at` and `line_result`](RenewalQEC/GLineResult.lean) prove the minimum and all three claims of M3087. The index $n$ counts edges, so distance is $n+1$. The limsup conclusion is stated as an eventual bound for each strict upper target. [`decay`](RenewalQEC/GLineResult.lean) gives an exponential upper bound when $B<1$, and [`growth`](RenewalQEC/GLineGrowth.lean) gives an exponential lower bound for every base strictly between one and $B$.
 
-[`family_uniform`](RenewalQEC/GLineContinuity.lean) only needs a positive lower bound on $q$ over the parameter family. [`B_continuous`](RenewalQEC/GLineCrossing.lean) includes $r=0$. At $r=0.008$, continuity gives a crossing in $(0.002,0.008)$ **conditional on the two endpoint inequalities**. The three numerical enclosures in M3064 and their floating-point implementation are outside this proof.
+[`family_uniform`](RenewalQEC/GLineContinuity.lean) only needs a positive lower bound on $q$ over the parameter family. [`B_continuous`](RenewalQEC/GLineCrossing.lean) includes $r=0$. At $r=0.008$, continuity gives a crossing in $(0.002,0.008)$ **conditional on the growth inequality**. The two decay signs in M3064 have [independent proofs](RenewalQEC/GReadResult.lean).
 
 ### From finite row tests to the limiting comparisons
 
@@ -156,7 +156,7 @@ For growth the two self comparisons are upper bounds. The cross tests must share
 | | | | | | | 130 | [.3808731882, .3808731891] |
 | | | | | | | 131 | [.3809630363, .3809630373] |
 
-[`normalized`](RenewalQEC/GRawRatios.lean) compares 256th powers, eliminating final floating point operations from the normalization proof. The rational targets were chosen by widening the raw outputs of `check_readout.py` and `noisy_bounds.make`. The grid orders describe that calculation. Lean accepts any witnesses meeting the specified inequalities. The exact-interpolation witnesses for these six inputs remain separate from the one-sided certificates below. The order-10 physical sign now has an independent integer proof.
+[`normalized`](RenewalQEC/GRawRatios.lean) compares 256th powers, eliminating final floating point operations from the normalization proof. The rational targets were chosen by widening the raw outputs of `check_readout.py` and `noisy_bounds.make`. The grid orders describe that calculation. Lean accepts any witnesses meeting the specified inequalities. The exact-interpolation witnesses for these six inputs remain separate from the one-sided certificates below. All four physical decay signs now have independent integer proofs.
 
 [`Fold.expand`](RenewalQEC/GFold.lean) restores both orientations from even and odd rows when the laws agree and $t=1/2$. [`Fold.low` and `Fold.high`](RenewalQEC/GFoldTransfer.lean) check the permutation of the inputs, output coordinates, weights and starts. [`initial_active` and `forward_pos`](RenewalQEC/GGridSupport.lean) characterize support, including the missing even coordinate at perfect terminal readout. [`exact_update`](RenewalQEC/GIdealEntry.lean) identifies the perfect-terminal numerator and verifies the scale bounds.
 
@@ -194,6 +194,18 @@ As an end-to-end verifier test, take $v=w=0.03$, $q=0.001$, $r=0.008$, $n=14$ an
 
 From `lean/`, run `lake build --wfail RenewalQEC.GTenResult`. The integer literals are part of the checked sources. Lean uses `decide +kernel` for the Boolean tests. No external calculation is trusted. To regenerate candidate witnesses, run `python scripts/line_witness.py` with NumPy and SciPy. The script overwrites the three data modules. It uses sparse iteration to propose test vectors and packs consecutive integers in little-endian order. The denominators of the transition weights and lower test vectors are $10^{12}$ and $10^{14}$. Slightly different proposals can require adjusting the last digits of the stated bounds before rebuilding. The numerical code and its particular interpolation graph are outside the proof.
 
+### Adaptive certificates for the other three decay signs
+
+The same checker accepts irregularly spaced integer points. The [generator](scripts/adaptive_witness.py) adds points near updates with high interpolation error, using left and right iterates to prioritize them. It recomputes simplexes on each face and proposes rational weights. The proof needs no assumption about the triangulation, probability estimates, convergence of iteration, or numerical accuracy. It checks the actual integers.
+
+| Line parameters $(w,q,r)$ with $v=0.03$ | First rate ≥ | Second rate ≥ | Cross rate ≤ | Paired rows | Verified conclusion |
+|---|---:|---:|---:|---:|---|
+| $(0.30,0.001,0)$ | 0.353368047181 | 0.341850392479 | 0.347195672005 | 5,358 | [Half ratio below 0.99917 and square base below 0.99931](RenewalQEC/GOneResult.lean) |
+| $(0.50,0.001,0.008)$ | 0.382078344307 | 0.344157039480 | 0.362030050100 | 5,508 | [Line base below 0.99851](RenewalQEC/GReadResult.lean) |
+| $(0.50,0.002,0.008)$ | 0.386232773842 | 0.349977825730 | 0.367622621786 | 13,628 | [Line base below 0.99993](RenewalQEC/GReadResult.lean) |
+
+The square uses the same perturbative background as the order-10 example. The other two cases refer to the noisy line itself. Run `lake build --wfail RenewalQEC.GReadResult` from `lean/` to check all four signs, or `python scripts/adaptive_witness.py` to regenerate the nine adaptive data files. The three rate bounds in each row are at half tilt. They suffice for the stated upper bounds on the minima. The growth direction requires a lower bound valid for every tilt. [`via_growth`](RenewalQEC/GOneResult.lean) and [`via_noisy_growth`](RenewalQEC/GReadResult.lean) isolate these two remaining inputs.
+
 ## G.5. Noisy experiments and the localized square
 
 ### A widening region
@@ -219,7 +231,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | P9 | [Exact reduction of the physical square](RenewalQEC/GPhysicalP9.lean) and [all-tilt lower bound](RenewalQEC/GColumnChannel.lean). | No path estimate is used. |
 | P10 | [Physical shifted line for any family of covering intervals](RenewalQEC/GIntervalP10.lean). | The construction of the path family from square trials is part of the exterior estimate. |
 | P11 | [Physical comparisons](RenewalQEC/GPhysicalP11.lean) and [transfer to normalized limits](RenewalQEC/GSquareTransition.lean). | The finite bound needs path summability. The limits also use P1. |
-| Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | [Two line inequalities](RenewalQEC/GTenResult.lean) remain inputs to both crossings. The third is proved. |
+| Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | Only the [growth inequality](RenewalQEC/GOneResult.lean) remains an input to both crossings. |
 
 ### Physical likelihoods and coupling
 
@@ -425,7 +437,7 @@ The upper bound applies as soon as the intervals cover the shifted sites. The ph
 | 0.30 | 0.008 | Both same-law pairs | Minimized base above 1.00028 |
 | 0.75 | 0.008 | Cross pair | Half-tilt ratio below 0.988 |
 
-Lean proves all four upper comparisons at the exact constants in P11. The transfer theorem takes three inequalities for the limiting line model. The order-10 proof discharges the third. No floating-point output is introduced as a Lean axiom.
+Lean proves all four upper comparisons at the exact constants in P11. The transfer theorem takes three inequalities for the limiting line model. The adaptive proof discharges the first and the order-10 proof discharges the third. No floating-point output is introduced as a Lean axiom.
 
 ### Edge and contact costs in P11
 
