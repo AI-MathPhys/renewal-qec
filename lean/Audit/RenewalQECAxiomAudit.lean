@@ -3676,3 +3676,25 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.OneRecord.Paired.rbox
 #print axioms RenewalQEC.Distance.OneRecord.Paired.all_tilts
 #print axioms RenewalQEC.Distance.OneRecord.Paired.test_value
+
+-- Supplement G. Entropy equality and strict dominance, probe deviations and risk
+#print axioms RenewalQEC.Distance.Interval.small_mgf
+#print axioms RenewalQEC.Distance.Interval.tail_mgf
+#print axioms RenewalQEC.Distance.SuppG.Entropy.both_laws
+#print axioms RenewalQEC.Distance.SuppG.Entropy.physical_gap
+#print axioms RenewalQEC.Distance.SuppG.Entropy.log_mix
+#print axioms RenewalQEC.Distance.SuppG.Entropy.affine
+#print axioms RenewalQEC.Distance.SuppG.Entropy.optimal
+#print axioms RenewalQEC.Distance.SuppG.Entropy.half_J
+#print axioms RenewalQEC.Distance.SuppG.Entropy.symmetric
+#print axioms RenewalQEC.Distance.Interval.ordinary_cost
+#print axioms RenewalQEC.Distance.Interval.probe_deriv
+#print axioms RenewalQEC.Distance.Interval.Model.probe_split
+#print axioms RenewalQEC.Distance.SuppG.Entropy.value_eq
+#print axioms RenewalQEC.Distance.SuppG.Entropy.normalized
+#print axioms RenewalQEC.Distance.SuppG.Entropy.normalized_value
+#print axioms RenewalQEC.Distance.SuppG.Entropy.strict
+#print axioms RenewalQEC.Distance.SuppG.Entropy.entropy_bound
+#print axioms RenewalQEC.Distance.Interval.estimatePower_pos
+#print axioms RenewalQEC.Distance.Interval.weighted_moments
+#print axioms RenewalQEC.Distance.Interval.far_cost
