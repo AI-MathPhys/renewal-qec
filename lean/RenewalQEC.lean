@@ -127,6 +127,7 @@ import RenewalQEC.GContactTotal
 import RenewalQEC.GAssigned
 import RenewalQEC.GShiftCover
 import RenewalQEC.GSquareTransition
+import RenewalQEC.GWidening
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 

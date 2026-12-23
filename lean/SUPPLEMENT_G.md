@@ -90,6 +90,16 @@ $$
 
 ## G.5. Noisy experiments and the localized square
 
+### A widening region
+
+[`Strip.widening`](RenewalQEC/GWidening.lean) proves the result on the actual odd square for every sequence of contiguous strips containing the central column whose widths tend to infinity. The left and right extents may differ. The recurrence is drawn from any fixed nonempty finite subset of $[0,1]$. [`Good`](RenewalQEC/GStripLaw.lean) uses $0<p_b\le 0.01$, $0\le r<1/2$, $0\le q\le 1$, central rate $0.03$ and known exterior recurrence $0.03$.
+
+* [`enough`](RenewalQEC/GStrip.lean) selects $N\ge dw_d/24$ disjoint four-site checks on the longer side when $w_d\ge16$. [`face_value`](RenewalQEC/GStripChecks.lean) reads each from the actual observed syndrome. [`push_obs`](RenewalQEC/GStripProduct.lean) computes the product Bernoulli law with mean $[1-(1-2u)^4]/2$. [`separated`](RenewalQEC/GFaceMean.lean) proves distinct means.
+* [`same_record` and `opposite_class`](RenewalQEC/GStripPair.lean) pair the quiet column with a column of middle-round increments, preserving all readout flips. [`oracle_floor`](RenewalQEC/GStripFloor.lean) sums the paired weights to give $R_v^*\ge0.03^d$.
+* [`rule`](RenewalQEC/GNearestStrip.lean) chooses a nearest expected count and applies that candidate's oracle on the full record. Take $0<t\le1$ with every pair of distinct means separated by at least $4t$. A direct [exponential moment estimate](RenewalQEC/GStripDeviation.lean) gives [absolute excess](RenewalQEC/GStripCost.lean) at most $2\exp(-t^2 N)$. The ratio to the oracle floor tends to zero uniformly over the list. This calculation uses a conservative exponent.
+
+### From tables to a single uncertain column
+
 For any two finite binary tables with positive oracle risks, [`Comparison.sandwich`](RenewalQEC/GComparison.lean) compares normalized opposite-label overlap $U$ and minimax excess $D$ via $U/2\le 1+D$ and $0\le D\le U$. [`experiment_rate`](RenewalQEC/GRiskRate.lean) allows the record space to change with distance. Given a log overlap rate $\gamma$, it gives the rate $\max(0,\gamma)$ for $1+D$ and the upper root bound for $D$. [`corrections` and `correction_limit`](RenewalQEC/GCorrection.lean) quantify which changes of normalization preserve a rate.
 
 The following results are in `Distance.Surface`. The physical square requires more than these finite-table and limit arguments.
