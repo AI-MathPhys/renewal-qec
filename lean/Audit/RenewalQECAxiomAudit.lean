@@ -3024,3 +3024,23 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.side_large
 #print axioms RenewalQEC.Distance.Surface.Square.sublinear_ratio
 #print axioms RenewalQEC.Distance.Surface.Square.growing
+
+-- Supplement G. Physical continuity in recurrence and readout with conditional sign crossings
+#print axioms RenewalQEC.Distance.Surface.Square.minimum_lip
+#print axioms RenewalQEC.Distance.Surface.Square.affine_lip
+#print axioms RenewalQEC.Distance.Surface.Square.gamma_cont_t
+#print axioms RenewalQEC.Distance.Surface.Square.gamma_q
+#print axioms RenewalQEC.Distance.Surface.Square.gamma_recur
+#print axioms RenewalQEC.Distance.Surface.Square.gamma_q_cont
+#print axioms RenewalQEC.Distance.Surface.Square.gamma_w_cont
+#print axioms RenewalQEC.Distance.Surface.Square.tiny_bulk
+#print axioms RenewalQEC.Distance.Surface.Square.example_continuous
+#print axioms RenewalQEC.Distance.Surface.Square.physical_crossings
+#print axioms RenewalQEC.Distance.Surface.Square.ratios
+#print axioms RenewalQEC.Distance.Surface.Square.center_ratio
+#print axioms RenewalQEC.Distance.Surface.Square.measured_ratio
+#print axioms RenewalQEC.Distance.Surface.Square.recur_mass
+#print axioms RenewalQEC.Distance.Surface.Square.two_sided
+#print axioms RenewalQEC.Distance.Surface.Square.interior_rate
+#print axioms RenewalQEC.Distance.Surface.Square.recur_moment
+#print axioms RenewalQEC.Distance.Surface.Square.recur_limit
