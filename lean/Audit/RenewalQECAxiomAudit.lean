@@ -3978,3 +3978,30 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Line.Grid.Check.check_all
 #print axioms RenewalQEC.Distance.Surface.Line.Grid.Check.symbol_sum
 #print axioms RenewalQEC.Distance.Surface.Line.Grid.Check.first_row
+
+-- Supplement G. Separate single-vector transition tables and one-sided half-tilt certificates
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.ordinary
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.powered
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.lower_rate
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.upper_rate
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.avg_nn
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.root_nn
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.below
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.closed
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.nodes
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.includes
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.pair_ne
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.pair_ordinary
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.pair_powered
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.pair_row
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.action_eq
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.lower
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.upper
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.raw
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.above
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.next_lower
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.next_upper
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.mono
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.linear
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.finite_lower
+#print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.finite_upper

@@ -138,6 +138,7 @@ import RenewalQEC.GPairHalf
 import RenewalQEC.GGridSupport
 import RenewalQEC.GLatticeCrossings
 import RenewalQEC.GCheckDemo
+import RenewalQEC.GFactorLimit
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 

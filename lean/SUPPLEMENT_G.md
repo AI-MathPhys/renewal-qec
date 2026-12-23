@@ -174,6 +174,12 @@ For growth the two self comparisons are upper bounds. The cross tests must share
 
 As an end-to-end verifier test, take $v=w=0.03$, $q=0.001$, $r=0.008$, $n=14$ and $t=1/2$. Lean checks the full action on either all-ones starting state $i$ for two input vectors. With $z=1$, [`first_row`](RenewalQEC/GCheckStart.lean) encloses $(Gz)_i$ in $[1.0985589168524856,1.0985589168524864]$. With $z$ equal to one plus the index of the third mask in the left vector, [`marginal_bound`](RenewalQEC/GCheckMarginal.lean) checks all eight symbol-specific means. [`ordinary_demo` and `powered_demo`](RenewalQEC/GCheckDemo.lean) enclose the two row sums near $7.46849550106319$ and $7.55822504322709$, respectively. The checked intervals have width below $10^{-14}$. The varying vector tests the interpolation weights as well as the normalizers. These tests are limited to the two starts and these particular vectors. They do not bound the radius of the full mesh.
 
+### Separate tables and one-sided moment tests
+
+[`GFactor`](RenewalQEC/GFactor.lean) and [`GFactorPairs`](RenewalQEC/GFactorPairs.lean) build the two-vector interpolation from single-vector tables and prove closure on the opposite terminal bits. At half tilt this yields a simpler certificate with rational weights. For one site update $u$ and proposed successors $x_j$ with nonnegative weights $a_j$, check each component $k$ separately. The lower test is $(\sum_j a_j)(\sum_j a_j x_{jk})\le u_k$. The upper test is $u_k\le(\sum_j a_j\sqrt{x_{jk}})^2$. The weights incorporate the square root of the normalizer, so they need not sum to one.
+
+[`below`](RenewalQEC/GFactorLoose.lean) and [`above`](RenewalQEC/GFactorUpper.lean) justify the tests, including zero components. Each paired row uses products of the two weights, with opposite terminal bits and identical early symbols. [`lower_rate` and `upper_rate`](RenewalQEC/GFactorLimit.lean) transfer row inequalities on all such pairs to the physical line rate. The lower test uses a bounded vector positive somewhere. The upper test uses a vector bounded below by four. These are sufficient conditions for proving a rate bound independently of any floating-point implementation.
+
 ## G.5. Noisy experiments and the localized square
 
 ### A widening region
