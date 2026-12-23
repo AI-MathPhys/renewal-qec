@@ -148,6 +148,7 @@ import RenewalQEC.GVille
 import RenewalQEC.GSharpSlope
 import RenewalQEC.GUpperRate
 import RenewalQEC.GExactTesting
+import RenewalQEC.GFourierKernel
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
