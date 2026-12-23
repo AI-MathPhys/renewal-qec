@@ -121,6 +121,7 @@ import RenewalQEC.GLineOverlap
 import RenewalQEC.GLineRate
 import RenewalQEC.GLineGrowth
 import RenewalQEC.GPhysicalP9
+import RenewalQEC.GIntervalP10
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 

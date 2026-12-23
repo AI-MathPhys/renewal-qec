@@ -101,7 +101,8 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | P6–P7 | [Tilted marginal control](RenewalQEC/GPosterior.lean), the [path cover probability](RenewalQEC/GSparse.lean) and the [exponential tail](RenewalQEC/GPaths.lean) given the geometric inputs. [Union and height correction](RenewalQEC/GBlock.lean) give the one-sided error $(\log J+\log 2+2C\sqrt d)/d$ under the selected mass bounds. | The selected rectangle and P7 are proved below. The reverse direction follows by fixed-block repetition. |
 | Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
 | P9 | [Exact reduction of the physical square](RenewalQEC/GPhysicalP9.lean) and [all-tilt lower bound](RenewalQEC/GColumnChannel.lean). | No path estimate is used. |
-| P10–P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Justify contact and piece costs, enumerate exterior paths and transfer the line estimates to the physical square. |
+| P10 | [Physical shifted line for any family of covering intervals](RenewalQEC/GIntervalP10.lean). | The construction of the path family from square trials is part of the exterior estimate. |
+| P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Justify contact costs, enumerate exterior paths and transfer the line estimates to the physical square. |
 | Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | The line enclosures and rate comparisons are hypotheses. Crossings also require continuity. |
 
 ### Physical likelihoods and coupling
@@ -285,3 +286,13 @@ Run the [library checks](README.md#quick-verification) from `lean/`. To compare 
 [`rows_exact`](RenewalQEC/GRecoverRows.lean) recovers each row parity from the top label and interface products. [`projected`](RenewalQEC/GRecoverContact.lean) retains the noncontact terminal observations with a fixed false bit in each omitted contact slot. The row parities and early contact masks are the line record plus an exterior vector, with addition given by Boolean XOR. [`reduced_left` and `reduced_right`](RenewalQEC/GActualConvolution.lean) compute the two projected laws exactly.
 
 [`physical_P9`](RenewalQEC/GPhysicalP9.lean) proves the upper sum for the physical patch, including the terminal flips and the exterior observations. The shift $s$ in Lean combines both $s$ and $t'$ in P9. [`unshifted`](RenewalQEC/GPhysicalP9.lean) identifies $J(0,0)$ with the perfect-terminal reference moment. These statements hold for every positive odd width under `Params` and $0<q\le1/2$. The estimate of the remaining sum is a separate step.
+
+### P10 for arbitrary overlapping intervals
+
+[`interval_P10`](RenewalQEC/GIntervalP10.lean) takes a finite family of half-open row intervals $[a_i,b_i)$ whose union covers the nonzero terminal shifts. Each interval has an assigned length at least $b_i-a_i$. For $v,w\le0.75$, perfect terminal readout and $0<q\le1/2$ it bounds the actual $J$ in P9 by the unshifted line moment divided by $0.15^k[4q(1-q)]^{2m+j}$. Here $k$ is the sum of assigned lengths, $m$ is the family size and $j$ counts nonzero early shifts on contacts with both adjacent rows outside the union. This includes the empty family.
+
+* [`edge_lower`](RenewalQEC/GEdgeAffinity.lean) and [`mix_lower`](RenewalQEC/GMixture.lean) prove the bridge factor for two-bit noise with arbitrary mixtures of endpoint masks. [`disintegrate`](RenewalQEC/GJoinEdge.lean) supplies those mixtures from the line law.
+* [`cost_cut` and `cost_glue`](RenewalQEC/GCostCut.lean) bound shifted and ordinary joins. [`cost_floor`](RenewalQEC/GCostFloor.lean) keeps only the all-zero hidden mask and sums its normalized independent readings.
+* [`cost_partition`](RenewalQEC/GPhysicalP10.lean) treats covered components as whole pieces. [`changes_bound`](RenewalQEC/GIntervalCount.lean) charges at most two boundaries per interval, including overlapping and repeated intervals.
+
+The upper bound applies as soon as the intervals cover the shifted sites. P11 still needs a construction and probability estimate for the exterior paths producing those intervals.
