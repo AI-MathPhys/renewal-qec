@@ -3078,3 +3078,24 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Line.joint_pos
 #print axioms RenewalQEC.Distance.Surface.Line.erase_mask
 #print axioms RenewalQEC.Distance.Surface.Line.H_joint
+
+-- Supplement G. Noisy line uniform convergence, half-tilt optimality and weighted overlap exponent
+#print axioms RenewalQEC.Distance.Surface.Line.bill_lower
+#print axioms RenewalQEC.Distance.Surface.Line.line_overlap
+#print axioms RenewalQEC.Distance.Surface.Line.test_power
+#print axioms RenewalQEC.Distance.Surface.Line.line_uniform
+#print axioms RenewalQEC.Distance.Surface.Line.slope_cont
+#print axioms RenewalQEC.Distance.Surface.Line.rate_at
+#print axioms RenewalQEC.Distance.Surface.Line.slope_convex
+#print axioms RenewalQEC.Distance.Surface.Line.half_min
+#print axioms RenewalQEC.Distance.Surface.Line.repeat_test
+#print axioms RenewalQEC.Distance.Surface.Line.shared_H
+#print axioms RenewalQEC.Distance.Surface.Line.H_cont
+#print axioms RenewalQEC.Distance.Surface.Line.test_pos
+#print axioms RenewalQEC.Distance.Surface.Line.test_upper
+#print axioms RenewalQEC.Distance.Surface.Line.cut_sum
+#print axioms RenewalQEC.Distance.Surface.Line.test_cut
+#print axioms RenewalQEC.Distance.Surface.Line.copies_lower
+#print axioms RenewalQEC.Distance.Surface.Line.bill_floor
+#print axioms RenewalQEC.Distance.Surface.Line.bill_limit
+#print axioms RenewalQEC.Distance.Surface.Line.bill_upper

@@ -78,6 +78,10 @@ $$
 $$
 [`slope_limit`](RenewalQEC/GLineLimit.lean) gives the log limit and this enclosure. [`joint_limit`](RenewalQEC/GLineOverlap.lean) gives the root limit on the exact observation space. These bounds establish existence without certifying the numerical grids.
 
+[`line_uniform`](RenewalQEC/GLineRegular.lean) proves uniform convergence in tilt. Continuity, convexity and same-law optimality at one half follow. For real $b,c$, [`line_overlap` and `test_power`](RenewalQEC/GLineRate.lean) give the log and root limits of $\sum\min(e^{-nb}F_v,e^{-nc}F_w\circ\mathrm{flip})$. The log rate is $\min_t[\log L(t)-tb-(1-t)c]$.
+
+[`test_cut`](RenewalQEC/GLineTest.lean) gives a lower bound for the test of two successive blocks. The weighted log overlap then has a limit by [one-sided subadditivity](RenewalQEC/GTestLimit.lean). For each block size $k$, [`repeat_test`](RenewalQEC/GLineRepeat.lean) pays $4q^2$ per copy to compare actual observations with a product experiment. [`copies_lower`](RenewalQEC/GTestFloor.lean) bounds the product loss by a fixed score radius times the square root of the number of copies. Letting that number grow and then sending $k$ to infinity identifies the limit. This argument also covers $r=0$ and endpoint tilt minimizers.
+
 ## G.5. Noisy experiments and the localized square
 
 For any two finite binary tables with positive oracle risks, [`Comparison.sandwich`](RenewalQEC/GComparison.lean) compares normalized opposite-label overlap $U$ and minimax excess $D$ via $U/2\le 1+D$ and $0\le D\le U$. [`experiment_rate`](RenewalQEC/GRiskRate.lean) allows the record space to change with distance. Given a log overlap rate $\gamma$, it gives the rate $\max(0,\gamma)$ for $1+D$ and the upper root bound for $D$. [`corrections` and `correction_limit`](RenewalQEC/GCorrection.lean) quantify which changes of normalization preserve a rate.
