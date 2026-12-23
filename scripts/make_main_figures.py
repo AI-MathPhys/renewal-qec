@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Replot the six main-text figures using ``results/*.json``, ``results/truncation_risks.csv``
-and ``renewal_qec.exact``.
+and ``renewal_qec.exact``. Add --revised for the Theorem 3 version of Fig. 3.
 
 Figures produced:
   - ``fig1_witness.pdf`` (+ ``fig1_witness.png``)
@@ -18,7 +18,6 @@ so no multi-GB raw data archives are required to regenerate the main figures.
 from __future__ import annotations
 
 import argparse
-import csv
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -30,7 +29,12 @@ import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 
-import renewal_qec as rq
+if __package__:
+    from . import plot_theorem3
+else:
+    import plot_theorem3
+
+figure3_distances = plot_theorem3.figure3_distances
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESULTS_DIR = ROOT / "results"
@@ -168,6 +172,8 @@ def _style_card_axes(ax: plt.Axes) -> None:
 
 def build_fig1_witness(results_dir: Path, out_dir: Path, also_png: bool = True) -> None:
     """Figure 1: Three-round ambiguity witness (Corollary S1) from exact rational arithmetic."""
+    import renewal_qec as rq
+
     _ = results_dir
     tab_a = rq.two_round_difference_table(rq.LAW_A)
     tab_b = rq.two_round_difference_table(rq.LAW_B)
@@ -446,158 +452,9 @@ def build_fig2_general_theory(results_dir: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "fig2_general_theory")
 
 
-def figure3_distances(results_dir: Path) -> list[dict[str, float]]:
-    """The seven ideal-check points in Fig. 3a,b (Section B.5)."""
-    with (results_dir / "truncation_risks.csv").open(encoding="utf-8", newline="") as src:
-        rows = [dict((k, float(v)) for k, v in row.items()) for row in csv.DictReader(src)]
-    points = sorted((r for r in rows if r["K"] == 2 and r["p"] == .03 and 3 <= r["d"] <= 15),
-                    key=lambda r: r["d"])
-    if [r["d"] for r in points] != list(range(3, 16, 2)):
-        raise ValueError("Expected each odd distance 3 through 15 once at K=2, p=0.03")
-    for r in points:
-        if not np.isclose(r["markov_over_oracle_B"], r["markov_on_B"] / r["oracle_B"],
-                          rtol=2e-9, atol=0):
-            raise ValueError(f"Inconsistent Markov risk ratio at distance {r['d']}")
-    return points
-
-
 def build_fig3_memory_hierarchy(results_dir: Path, out_dir: Path) -> None:
-    """Replot Fig. 3a–h from the exact distance, d=3 and hierarchy archives."""
-    points = figure3_distances(results_dir)
-    data = json.loads((results_dir / "memory_hierarchy_summary.json").read_text(encoding="utf-8"))
-    ex_data = json.loads((results_dir / "exact_bayes_d3_validation.json").read_text(
-        encoding="utf-8"))["part_a_exact_bayes_d3"]
-    fig = plt.figure(figsize=(7.2, 8.6))
-    blue, red, teal = "#206cb0", "#bf493e", "#168672"
-
-    def panel(i: int, title: str) -> plt.Axes:
-        row, col = divmod(i, 2)
-        x = 0.008 + col * .497
-        y = (.758, .476, .264, .052)[row]
-        h = (.234, .273, .204, .204)[row]
-        _draw_card(fig, x, y, .487, h, "abcdefgh"[i], title, header_h=.035)
-        left = .172 if i == 3 else .081
-        ax = fig.add_axes([x + left, y + .052, .457 - left, h - .100 - (.018 if i in (2, 3) else 0)])
-        _style_card_axes(ax)
-        ax.grid(axis="y", color=CARD["grid"], lw=.65, ls=":")
-        ax.set_axisbelow(True)
-        return ax
-
-    ds = [int(r["d"]) for r in points]
-    p, k = points[0]["p"], points[0]["K"]
-    exponent = .5 * np.log((1-k*p) / (1-(k+.25)*p))
-    for i, (title, ylabel, ys, color, marker) in enumerate([
-        ("Cost of calibration uncertainty", "Minimax excess (%)",
-         [100*r["minimax_relative"] for r in points], blue, "o"),
-        ("Temporal truncation under law B", r"Error ratio $\mathcal{R}_d$",
-         [r["markov_over_oracle_B"] for r in points], red, "s"),
-    ]):
-        ax = panel(i, title)
-        ax.plot(ds, ys, marker=marker, lw=1.65, ms=4.6, color=color, mec="white", mew=.5)
-        ax.set(xticks=ds, xlabel="Code distance $d$", ylabel=ylabel)
-        ax.set_ylim((1, 3.2) if i else (0, 30))
-        for j, dx, dy in [(0, 5, -10 if i else 0), (-1, -15, 6)]:
-            v = f"{ys[j]:.2f}×" if i else f"{ys[j]:.{1 if j == 0 else 2}f}%"
-            ax.annotate(v, (ds[j], ys[j]), xytext=(dx, dy), textcoords="offset points",
-                        color=color, fontsize=8, weight="bold")
-        note = rf"$(\ln\mathcal{{R}}_d)/d\to {exponent:.4f}\ldots$" if i else r"$D_d\to 0$"
-        ax.text(.94, .23 if i else .81, note, ha="right", color=CARD["title"],
-                transform=ax.transAxes, fontsize=9)
-
-    ax = panel(2, "Exact logical error")
-    ax.text(0, 1.08, r"$d=3,\ T=4,\ q=0.2\%$", transform=ax.transAxes, color=CARD["subtitle"])
-    for key, name, c1, c2, m1, m2 in [
-        ("lag2_shared_x_t4_q002", "Coupled X", red, blue, "s", "o"),
-        ("lag2_indep_z_t4_q002", "Indep. Z", CARD["amber"], teal, "^", "D"),
-    ]:
-        rows = ex_data["exact_p_sweeps"][key]
-        for field, label, color, marker, ls in [
-            ("markov_1_pct", "Markov-1", c1, m1, "--"), ("full_pct", "full renewal", c2, m2, "-")
-        ]:
-            ax.semilogy([100*r["p"] for r in rows], [r[field] for r in rows], ls=ls,
-                        marker=marker, color=color, ms=3.6, lw=1.35, label=f"{name}: {label}")
-    for r in rows:
-        if r["p"] in (.005, .03):
-            ax.annotate(f"{r['markov_1_pct']/r['full_pct']:.2f}×", (100*r["p"], r["full_pct"]),
-                        xytext=(17, -11 if r["p"] == .03 else 1), textcoords="offset points",
-                        color=teal, weight="bold", fontsize=7,
-                        arrowprops={"arrowstyle": "->", "color": teal, "lw": .7})
-    ax.set(xlabel="Stationary fault rate $p$ (%)", ylabel="Logical error (%)",
-           xticks=[.5, 1, 2, 3, 5, 8], xticklabels=["0.5", "1", "2", "3", "5", "8"],
-           xlim=(.2, 8.4), ylim=(.035, 32))
-    ax.legend(frameon=False, loc="lower right", fontsize=6.15, labelspacing=.1, handletextpad=.3)
-
-    ax = panel(3, "Exact vs. approximate gain")
-    paired = ex_data["paired_16384_shots"]
-    conditions = [
-        ("lag2_shared_x_p05_t4_q002", "Cpl. X, T=4, p=5%"),
-        ("lag2_shared_x_t4_q002", "Cpl. X, T=4, p=3%"),
-        ("lag2_indep_z_p06_t4_q002", "Ind. Z, T=4, p=6%"),
-        ("lag2_indep_z_t4_q002", "Ind. Z, T=4, p=3%"),
-        ("lag2_shared_x_t3_q010", "Cpl. X, T=3, q=1%"),
-        ("lag2_shared_x_t3_q002", "Cpl. X, T=3, p=3%"),
-        ("lag2_indep_z_t3_q002", "Ind. Z, T=3, p=3%"),
-        ("lag3_shared_x_t4_q002", "Lag-3 coupled X"),
-        ("nominal_shared_x_t3_q002", "Lag-1 control"),
-    ]
-    records = [paired[k]["decomposition"] for k, _ in conditions]
-    approx = [r["fe_trunc_m1_minus_full_samp"] for r in records]
-    ys = np.arange(len(records))[::-1]
-    ax.barh(ys+.18, [r["intrinsic_trunc_m1_minus_full_exact_pp"] for r in records], .36,
-            color=blue, label="Exact Bayes")
-    ax.barh(ys-.18, [r["delta_pp"] for r in approx], .36, xerr=[1.96*r["se_pp"] for r in approx],
-            color="#80B6DE", error_kw={"elinewidth": .75, "capsize": 1.3}, label="FastExchange")
-    ax.set_yticks(ys, [s for _, s in conditions], fontsize=6.25)
-    ax.set(xticks=range(7), xlim=(-.1, 6.2), xlabel="Markov-1 minus full renewal (pp)", ylim=(-.5, 8.5))
-    ax.tick_params(axis="y", length=0)
-    ax.grid(axis="y", visible=False)
-    ax.grid(axis="x", ls=":", lw=.65, color=CARD["grid"])
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(.45, 1), ncol=2, fontsize=6.6,
-              handlelength=1.4, columnspacing=1, handletextpad=.4)
-
-    regimes = [
-        ("lag2_shared_x", "Lag-2 recurrence, coupled $X$"),
-        ("lag2_indep_x", "Lag-2 recurrence, independent $X$"),
-        ("lag3_shared_x", "Lag-3 recurrence, coupled $X$"),
-        ("nominal_shared_x", "Bursty control, coupled $X$"),
-    ]
-    arm_style = {
-        "independent": ("Independent", "#7F8C8D", ":", "x", 1.25, 3.8),
-        "spatial_only": ("Spatial only", PALETTE["slate"], "--", "^", 1.35, 3.6),
-        "markov_1": ("Markov-1", red, "-", "s", 1.75, 4.2),
-        "markov_2": ("Markov-2", PALETTE["orange"], "-", "D", 1.60, 3.8),
-        "markov_3": ("Markov-3", PALETTE["purple"], "-", "v", 1.60, 3.8),
-        "renewal_fit": ("Renewal fit", PALETTE["blue"], "-", "o", 1.80, 4.1),
-        "hmm_fit": ("HMM fit", PALETTE["teal"], "--", "P", 1.40, 3.8),
-        "oracle": ("Model oracle", "#111111", ":", ".", 1.35, 3.8),
-    }
-    handles_all: dict[str, mpl.lines.Line2D] = {}
-    for i, (key, title) in enumerate(regimes, 4):
-        ax = panel(i, title)
-        reg = data["regimes"][key]
-        ds = reg["spec"]["distances"]
-        for arm in reg["arms"]:
-            label, color, ls, mk, lw, ms = arm_style[arm]
-            vals = [reg["distances"][str(d)]["error_rate_pct"][arm] for d in ds]
-            line, = ax.plot(ds, [v["mean_pp"] for v in vals], ls=ls, marker=mk, color=color,
-                            lw=lw*.85, ms=ms*.9, label=label)
-            if arm in ("markov_1", "renewal_fit") or (i == 6 and arm == "markov_2"):
-                ax.fill_between(ds, [v["lo_pp"] for v in vals], [v["hi_pp"] for v in vals],
-                                color=color, alpha=.11, lw=0)
-            handles_all.setdefault(arm, line)
-        ax.set(xticks=ds, xlim=(2.6, 11.85), ylim=(0, [13.2, 7.2, 18, 17][i-4]),
-               xlabel="Code distance $d$", ylabel="Logical error (%)")
-        if i == 4:
-            ax.set_yticks(range(0, 13, 3))
-        if i < 7:
-            v = reg["distances"]["11"]["error_rate_pct"]
-            a, b = (v[k]["mean_pp"] for k in ("markov_1", "renewal_fit"))
-            ax.annotate("", (11, a), (11, b), arrowprops={"arrowstyle": "<->", "color": CARD["title"]})
-            ax.text(10.78, (a+b)/2, f"{a/b:.1f}×", color=CARD["title"], fontsize=7,
-                    ha="right", va="center", weight="bold")
-    fig.legend(handles=[handles_all[k] for k in arm_style], loc="lower center",
-               ncol=4, frameon=False, fontsize=7.3, labelspacing=.45, handlelength=2)
-    _save(fig, out_dir, "fig3_memory_hierarchy")
+    """Use the layout of the pinned preprint unless --revised is requested."""
+    plot_theorem3.build_fig3_memory_hierarchy(results_dir, out_dir, revised=False)
 
 
 def build_fig4_scaling_phase(results_dir: Path, out_dir: Path) -> None:
@@ -787,6 +644,8 @@ def build_fig4_scaling_phase(results_dir: Path, out_dir: Path) -> None:
 
 def build_fig5_decision_calibration(results_dir: Path, out_dir: Path) -> None:
     """Figure 5: Sequential decision-oriented calibration framework, repetition-code savings, and surface codes."""
+    import renewal_qec as rq
+
     rep = json.loads((results_dir / "adaptive_repetition.json").read_text())
     rac = json.loads((results_dir / "robust_adaptive_calibration.json").read_text())
     asc = json.loads((results_dir / "adaptive_surface_code.json").read_text())
@@ -1285,13 +1144,19 @@ BUILDERS = {
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
-    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument("--out-dir", type=Path)
+    parser.add_argument("--revised", action="store_true",
+                        help="Use the interval and calibration panels in revised Figure 3.")
     parser.add_argument("--figures", nargs="*", choices=sorted(BUILDERS), default=sorted(BUILDERS))
     args = parser.parse_args()
 
+    out_dir = args.out_dir or (DEFAULT_OUT_DIR / "revised" if args.revised else DEFAULT_OUT_DIR)
+    builders = BUILDERS.copy()
+    if args.revised:
+        builders["3"] = plot_theorem3.build_fig3_memory_hierarchy
     for fid in args.figures:
-        BUILDERS[fid](args.results_dir, args.out_dir)
-        print(f"Generated main Figure {fid} -> {args.out_dir}")
+        builders[fid](args.results_dir, out_dir)
+        print(f"Generated main Figure {fid} -> {out_dir}")
 
 
 if __name__ == "__main__":

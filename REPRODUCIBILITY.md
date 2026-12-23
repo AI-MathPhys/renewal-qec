@@ -106,6 +106,35 @@ python3 scripts/check_manuscript.py
 
 ## 3. Main Figures
 
+### Revised Theorem 3 figures
+
+The archived preprint and its checksums remain reproducible with the default commands below. Use the following command from the repository root for the four changed figures in the new LaTeX revision. This path needs only NumPy and Matplotlib. It uses the tracked JSON and CSV results and requires no original artwork or raw hardware archives.
+
+```bash
+python scripts/plot_theorem3.py --out-dir figures_reproduced/revised
+```
+
+The two standard entry points also support the revised numbering.
+
+```bash
+python scripts/make_main_figures.py --revised --figures 3
+python scripts/make_supplementary_figures.py --revised --figures S5 S7 S16
+python -m unittest discover -s tests -p test_theorem3_figures.py
+```
+
+With `--revised`, the default output directory is `figures_reproduced/revised`. Omitting `--figures` selects all six main or all sixteen supplementary figures with their LaTeX source filenames. The additional panels move old S5 to S6 and old S6–S13 to S8–S15. Copy the four changed PDFs into the LaTeX project's `figures/` directory. Keep the original files for the other panels when building the manuscript.
+
+| Revised figure | LaTeX asset | Sources in `results/` |
+| --- | --- | --- |
+| 3 | `fig3_memory_hierarchy.pdf` | a uses the analytical overlap factors at K = 2 and p = 0.03. b uses `theorem3/interval.csv` and `theorem3/pairs.csv`. c uses `theorem3/budgets.csv`. d uses `truncation_risks.csv`. e–h use `memory_hierarchy_summary.json`. |
+| S5 | `figS_uniform_controls.pdf` | `theorem3/interval.csv` and `theorem3/budgets.csv` |
+| S7 | `figS6_exact_bayes_validation.pdf` | `exact_bayes_d3_validation.json`, previously the two exact panels of Figure 3 |
+| S16 | `figS_companion_chains.pdf` | `theorem3/ibm_summary.csv` for the balanced cohort and `theorem3/ibm_paired.csv` for gains and paired bootstrap intervals |
+
+The interval curves use the refined 1,601-point numerical scan. The two calibration curves use the width-12 computation for fixed and moving pairs, each within the same interval. S16 uses synthetic injections on archived IBM backgrounds. See the [experiment guide](experiments/theorem3/README.md) for the numerical error checks and the paired intervention design.
+
+### Archived main figures
+
 The [figure guide](figures/README.md) links each printed figure number to the original vector PDF, its manuscript pages and its TeX source filename. Nine TeX filenames reflect earlier numbering. The archived files in `figures/` use the printed numbers. The plotting scripts write separate analytical reconstructions. Fonts, annotations and layout can differ from the originals.
 
 Replot all six main figures using exact calculations and `results/*.json` and `results/truncation_risks.csv` into a chosen output directory:

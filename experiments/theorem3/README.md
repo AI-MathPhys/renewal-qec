@@ -2,7 +2,9 @@
 
 [Tables and standalone figures](../../results/theorem3) · [Exact boundary orbits](../transition/finite.py) · [Exact small-distance calibration](../transition/calibration.py)
 
-These follow-up experiments are separate from the manuscript figures. Throughout the ideal repetition experiments, the horizon is three, K = 2 and p = 0.03. The reported **relative excess** is the minimum over randomized decoders of the worst-case ratio of logical risk to the law-specific oracle risk, minus one. A value of 0.1 in a CSV means 10% excess. The IBM experiment uses empirical error counts and **absolute** differences in rates.
+The [revised manuscript plots](../../REPRODUCIBILITY.md#revised-theorem-3-figures) use these tables for Figure 3 and Supplementary Figures S5 and S16. Run `python scripts/plot_theorem3.py` at the repository root to regenerate them and the relocated distance-three comparison in S7. The standalone figures below and the archived preprint remain available separately.
+
+Throughout the ideal repetition experiments, the horizon is three, K = 2 and p = 0.03. The reported **relative excess** is the minimum over randomized decoders of the worst-case ratio of logical risk to the law-specific oracle risk, minus one. A value of 0.1 in a CSV means 10% excess. The IBM experiment uses empirical error counts and **absolute** differences in rates.
 
 ## What changes when the decoder must cover an interval?
 
