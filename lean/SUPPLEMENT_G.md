@@ -76,7 +76,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | Part | What Lean checks | Additional input for the square |
 | --- | --- | --- |
 | P1–P2 | [Measured word probabilities](RenewalQEC/GPosterior.lean), [exact benchmark checks and likelihood comparison](RenewalQEC/GSurface.lean). For $p_b=0.005,r=0.008$ the bulk mass is $0.0226924$ and $\rho<0.894$. At $p_b=0.01,r=0.008$ the criterion fails. | None beyond the model parameters. The [column involution](RenewalQEC/GSquare.lean) and [physical P2](RenewalQEC/GColumnRatio.lean) include both orientations. |
-| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Fixed-block gluing, uniform convergence of the physical moments in log scale and the Z limit are proved below. The oracle exponent and the root upper bound follow as well. The general P3 lower bound and the positive excess exponent remain open. |
+| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Fixed-block gluing, uniform convergence of the physical moments in log scale and the Z limit are proved below. The oracle exponent and the root upper bound follow as well. The physical weighted P3 limit and the minimax exponent for all signs are proved below. |
 | P6–P7 | [Tilted marginal control](RenewalQEC/GPosterior.lean), the [path cover probability](RenewalQEC/GSparse.lean) and the [exponential tail](RenewalQEC/GPaths.lean) given the geometric inputs. [Union and height correction](RenewalQEC/GBlock.lean) give the one-sided error $(\log J+\log 2+2C\sqrt d)/d$ under the selected mass bounds. | The selected rectangle and P7 are proved below. The reverse direction follows by fixed-block repetition. |
 | Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
 | P9–P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Identify the physical reduced channel, justify contact and piece costs, enumerate exterior paths and establish the line limits. |
@@ -191,7 +191,7 @@ $$
 \gamma<0\ \Longrightarrow\ \exists a\in(0,1),\ 0\le D_d<a^d\text{ eventually},
 \qquad \gamma\le0\ \Longrightarrow\ d^{-1}\log(1+D_d)\to0.
 $$
-These are implications under the physical model and P1. They do not determine a numerical sign. For positive $\gamma$ the matching lower bound on $D_d$ still requires a cross-law comparison.
+These are implications under the physical model and P1. They do not determine a numerical sign. The cross-law comparison below supplies the matching lower bound for positive $\gamma$.
 
 ### Two types and the finite cost of passing to risk
 
@@ -212,6 +212,23 @@ $$
 * [`bridge`](RenewalQEC/GBridgeRow.lean) centers the cap patterns in the wider strip. Their total terminal parities agree. One new row matches the upper pattern at the preceding partition and the lower pattern at the next partition. The result holds after padding to the full square.
 * [`paired_inj`](RenewalQEC/GSplicePin.lean) and [`Splice.valid`](RenewalQEC/GSpliceWire.lean) show that private input coordinates cannot collide across the two runs, and the shared exterior can only supply its own coordinate. [`Splice.cost`](RenewalQEC/GSpliceCost.lean) charges data pins only to rows free in both plans. [`two_pins`](RenewalQEC/GTwoRuns.lean) counts these rows by disjointness.
 * [`Splice.paired`](RenewalQEC/GSpliceProof.lean) verifies the terminal logical flip and equality of the complete observed syndrome, including both checks adjacent to the new row. [`Splice.placement`](RenewalQEC/GSplicePlace.lean) combines this with coordinate legality and the pin count.
+
+### Physical weighted P3 and the exact excess exponent
+
+[`physical_P3`](RenewalQEC/GPhysicalP3.lean) has only the physical model assumptions, P1 and convergence of the two weight rates. For $d=2m+1$, $B_m/d\to b$, $C_m/d\to c$ it proves
+$$
+\lim_m d^{-1}\log\sum_o\min\{e^{-B_m}P(o),e^{-C_m}Q(\bar o)\}
+=\min_{0\le t\le 1} [f_{vw}(t)-tb-(1-t)c].
+$$
+Here $Q$ is the unflipped second law and $\bar o$ flips its orientation. The model has independent site words, one exceptional column, two independently corrupted intermediate rounds and exact final checks after terminal data noise. The assumptions are `Params` for the first law, $w,q\in(0,1)$, bulk fault probability below $1/2$ and $\rho<1$. The center rate is fixed to $0.03$. No sign is imposed on $b,c$.
+
+[`upper_rate`](RenewalQEC/GUpperRisk.lean) evaluates the moment bound at the limiting optimizer. For every strict target below that value, two blocks and a fixed proportion suffice. [`round_floor` and `small_loss`](RenewalQEC/GMixedLoss.lean) control rounding and the score ranges. [`mixed_lower`](RenewalQEC/GMixedLower.lean) uses the physical join and uniform convergence of the weighted two-profile objectives. This lets the minimizing tilt vary with distance.
+
+[`cross_limit` and `physical_excess`](RenewalQEC/GPhysicalP3.lean) take the weights directly from the oracle risks. The exact factor-two comparisons give
+$$
+\lim_d d^{-1}\log(1+D_d)=\max(0,\gamma).
+$$
+[`positive_rate`](RenewalQEC/GPhysicalRates.lean) proves that if $\gamma>0$, eventually $D_d>1$, $d^{-1}\log D_d\to\gamma$ and $D_d^{1/d}\to e^\gamma$. The same module checks $k_i/d\to0$ and $k_\times/d\to0$ separately. The zero case gives a subexponential rate for $1+D_d$. Determining the signs at the numerical points requires the separate line and background estimates.
 
 ### Connecting rows and local readout continuity
 

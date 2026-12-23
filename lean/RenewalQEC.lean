@@ -114,6 +114,8 @@ import RenewalQEC.GZLimit
 import RenewalQEC.GNegative
 import RenewalQEC.GSelectMenu
 import RenewalQEC.GJoinRuns
+import RenewalQEC.GPhysicalP3
+import RenewalQEC.GPhysicalRates
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 

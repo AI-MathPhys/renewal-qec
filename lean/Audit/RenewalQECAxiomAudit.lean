@@ -2998,3 +2998,29 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.Rail.used_size
 #print axioms RenewalQEC.Distance.Surface.Square.Rail.used_band
 #print axioms RenewalQEC.Distance.Surface.Square.two_pins
+
+-- Supplement G. Physical weighted P3 and the two-law minimax exponent
+#print axioms RenewalQEC.Distance.Surface.Square.radius_bound
+#print axioms RenewalQEC.Distance.Surface.Square.range_total
+#print axioms RenewalQEC.Distance.Surface.Square.copy_log
+#print axioms RenewalQEC.Distance.Surface.Square.round_floor
+#print axioms RenewalQEC.Distance.Surface.Square.small_loss
+#print axioms RenewalQEC.Distance.Surface.Square.realized_lower
+#print axioms RenewalQEC.Distance.Surface.Square.blend_cont
+#print axioms RenewalQEC.Distance.Surface.Square.mixed_lower
+#print axioms RenewalQEC.Distance.Surface.Square.physical_P3
+#print axioms RenewalQEC.Distance.Surface.Square.cross_eq
+#print axioms RenewalQEC.Distance.Surface.Square.cross_limit
+#print axioms RenewalQEC.Distance.Surface.Square.physical_excess
+#print axioms RenewalQEC.Distance.Surface.Square.weighted_pos
+#print axioms RenewalQEC.Distance.Surface.Square.weighted_upper
+#print axioms RenewalQEC.Distance.Surface.Square.upper_rate
+
+-- Supplement G. Sublinear corrections and the exact positive-regime root
+#print axioms RenewalQEC.Distance.Surface.Square.affinity_pos
+#print axioms RenewalQEC.Distance.Surface.Square.single_small
+#print axioms RenewalQEC.Distance.Surface.Square.cross_small
+#print axioms RenewalQEC.Distance.Surface.Square.positive_rate
+#print axioms RenewalQEC.Distance.Surface.Square.side_large
+#print axioms RenewalQEC.Distance.Surface.Square.sublinear_ratio
+#print axioms RenewalQEC.Distance.Surface.Square.growing
