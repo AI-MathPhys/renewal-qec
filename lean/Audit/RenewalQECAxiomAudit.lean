@@ -2707,3 +2707,32 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.trail_count
 #print axioms RenewalQEC.Distance.Surface.Square.extract
 #print axioms RenewalQEC.Distance.Surface.Square.witness
+
+-- Supplement G. Odd connectors, support and uniform readout continuity of the physical log moments
+#print axioms RenewalQEC.Distance.Surface.Square.stripe_exact
+#print axioms RenewalQEC.Distance.Surface.Square.stripe_total
+#print axioms RenewalQEC.Distance.Surface.Square.left_end
+#print axioms RenewalQEC.Distance.Surface.Square.stripe_pair
+#print axioms RenewalQEC.Distance.Surface.Square.all_pairs
+#print axioms RenewalQEC.Distance.Surface.Square.sign_inj
+#print axioms RenewalQEC.Distance.Surface.Square.independent
+#print axioms RenewalQEC.Distance.Surface.Square.connector
+#print axioms RenewalQEC.Distance.Surface.Square.join_odd
+#print axioms RenewalQEC.Distance.Surface.Square.flipData_twice
+#print axioms RenewalQEC.Distance.Surface.Square.flipNoise_twice
+#print axioms RenewalQEC.Distance.Surface.Square.flip_observed
+#print axioms RenewalQEC.Distance.Surface.Square.record_swap
+#print axioms RenewalQEC.Distance.Surface.Square.raw_slope
+#print axioms RenewalQEC.Distance.Surface.Square.mass_slope
+#print axioms RenewalQEC.Distance.Surface.Square.uniform_q
+#print axioms RenewalQEC.Distance.Surface.Square.limit_q
+#print axioms RenewalQEC.Distance.Surface.Square.affected
+#print axioms RenewalQEC.Distance.Surface.Square.four_bits
+#print axioms RenewalQEC.Distance.Surface.Square.swap_ratio
+#print axioms RenewalQEC.Distance.Surface.Square.mean_eq
+#print axioms RenewalQEC.Distance.Surface.Square.physical_slope
+#print axioms RenewalQEC.Distance.Surface.Square.row_surjective
+#print axioms RenewalQEC.Distance.Surface.Square.prescribed
+#print axioms RenewalQEC.Distance.Surface.Square.attainable
+#print axioms RenewalQEC.Distance.Surface.Square.uniform_mean
+#print axioms RenewalQEC.Distance.Surface.Square.differentiable_q

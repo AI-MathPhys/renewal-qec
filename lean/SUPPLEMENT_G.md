@@ -76,9 +76,9 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | Part | What Lean checks | Additional input for the square |
 | --- | --- | --- |
 | P1–P2 | [Measured word probabilities](RenewalQEC/GPosterior.lean), [exact benchmark checks and likelihood comparison](RenewalQEC/GSurface.lean). For $p_b=0.005,r=0.008$ the bulk mass is $0.0226924$ and $\rho<0.894$. At $p_b=0.01,r=0.008$ the criterion fails. | None beyond the model parameters. The [column involution](RenewalQEC/GSquare.lean) and [physical P2](RenewalQEC/GColumnRatio.lean) include both orientations. |
-| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Construct admissible blocks, embed mixtures in the square and prove both asymptotic comparisons. Derive the physical oracle and moment limits. |
+| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Embed reflected runs and mixtures of blocks in the square and prove the reverse comparison. Derive the physical oracle and moment limits. |
 | P6–P7 | [Tilted marginal control](RenewalQEC/GPosterior.lean), the [path cover probability](RenewalQEC/GSparse.lean) and the [exponential tail](RenewalQEC/GPaths.lean) given the geometric inputs. [Union and height correction](RenewalQEC/GBlock.lean) give the one-sided error $(\log J+\log 2+2C\sqrt d)/d$ under the selected mass bounds. | The selected rectangle and P7 are proved below. The reverse, gluing direction in P5 is separate. |
-| Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | Supply a common coupling with the two posterior means and at most four changed readout bits per differing site. A uniform disagreement estimate is needed for continuity of the limits. |
+| Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. For the limiting statement, supply pointwise convergence. |
 | P9–P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Identify the physical reduced channel, justify contact and piece costs, enumerate exterior paths and establish the line limits. |
 | Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | The line enclosures and rate comparisons are hypotheses. Crossings also require continuity. |
 
@@ -113,7 +113,17 @@ There is an alternative proof of the posterior coupling. Given the same record a
 
 [`physical_P7`](RenewalQEC/GPhysicalP7.lean) proves for every odd $d$ and tilt that some admissible rectangle with odd boundary shifts and positive common overlap $H_T$ satisfies
 $(1-e^{-d})H_d^{vw}(t)\le J_d H_T(t),\qquad n_T\ge d-2\lfloor\sqrt d\rfloor.$
-The count $J_d$ is bounded above as described above. This is an upper comparison. Reusing such a block in arbitrarily large squares and mixing different block types require further gluing proofs.
+Here $J_d$ counts the candidate cuts and shifts. This is an upper comparison. Reusing such a block in arbitrarily large squares and mixing different block types require further gluing proofs.
+
+### Connecting rows and local readout continuity
+
+[`connector`](RenewalQEC/GConnector.lean) solves the two alternating clipped partitions for every odd width. All odd-phase bits and all but the last even-phase bit determine the row. Their count is exactly the number of data bits. The omitted bit is forced by agreement of the two total parities. [`attainable`](RenewalQEC/GSupportSquare.lean) realizes any requested record and label with strictly positive mass for $0<q,r<1$ and the interior site assumptions. It sets earlier site bits to zero, uses the independent readout flips and solves successive terminal rows. This does not yet bound the cost of embedding a block in a larger square.
+
+[`mass_slope`](RenewalQEC/GFlipRead.lean) differentiates the physical product law. [`swap_ratio` and `four_bits`](RenewalQEC/GNoiseSites.lean) give its posterior flip ratio and the incidence bound. Two compatible trials with different noise at a check must differ at some incident site. Each site touches at most two checks with two noisy readings each. Applying the common posterior coupling, [`physical_slope`](RenewalQEC/GPhysicalSlope.lean) gives
+$$
+\frac{|\partial_q\log H_d^{vw}(t)|}{d}\le\frac{4\,\mathbb E_t D}{dq(1-q)},\qquad 0<q<1/2.
+$$
+Under P1, [`uniform_mean`](RenewalQEC/GUniformNoise.lean) puts the constant outside the quantifiers for $q$, $d$ and $t$. [`uniform_q`](RenewalQEC/GLipschitzQ.lean) then supplies a single Lipschitz constant on each closed subinterval of $(0,1/2)$, for every tilt and distance. [`limit_q`](RenewalQEC/GLipschitzQ.lean) passes that estimate to any pointwise limit. Existence of the limit is a separate question.
 
 ### Probability estimate for a given cover
 

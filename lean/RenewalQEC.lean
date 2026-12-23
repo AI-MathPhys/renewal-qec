@@ -103,6 +103,7 @@ import RenewalQEC.GTransfer
 import RenewalQEC.GConstant
 import RenewalQEC.GCutScale
 import RenewalQEC.GPhysicalP7
+import RenewalQEC.GLipschitzQ
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
