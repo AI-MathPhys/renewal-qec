@@ -102,7 +102,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
 | P9 | [Exact reduction of the physical square](RenewalQEC/GPhysicalP9.lean) and [all-tilt lower bound](RenewalQEC/GColumnChannel.lean). | No path estimate is used. |
 | P10 | [Physical shifted line for any family of covering intervals](RenewalQEC/GIntervalP10.lean). | The construction of the path family from square trials is part of the exterior estimate. |
-| P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Construct the exterior path cover and bound the sum of its assignment charges. |
+| P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Convert the trail families into assignment indices and bound the sum of their charges. |
 | Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | The line enclosures and rate comparisons are hypotheses. Crossings also require continuity. |
 
 ### Physical likelihoods and coupling
@@ -295,7 +295,7 @@ Run the [library checks](README.md#quick-verification) from `lean/`. To compare 
 * [`cost_cut` and `cost_glue`](RenewalQEC/GCostCut.lean) bound shifted and ordinary joins. [`cost_floor`](RenewalQEC/GCostFloor.lean) keeps only the all-zero hidden mask and sums its normalized independent readings.
 * [`cost_partition`](RenewalQEC/GPhysicalP10.lean) treats covered components as whole pieces. [`changes_bound`](RenewalQEC/GIntervalCount.lean) charges at most two boundaries per interval, including overlapping and repeated intervals.
 
-The upper bound applies as soon as the intervals cover the shifted sites. P11 still needs a construction and probability estimate for the exterior paths producing those intervals.
+The upper bound applies as soon as the intervals cover the shifted sites. The physical construction of the intervals is below.
 
 ### Exact inputs to the positive-background crossings
 
@@ -323,4 +323,12 @@ The four upper comparisons are evaluated at the exact constants in P11. The thre
 
 [`marked_pair`](RenewalQEC/GPinProject.lean) sums out the other coordinates by Cauchy-Schwarz. [`pattern_cost`](RenewalQEC/GPinCost.lean) then pays for all early shifts with the actual P10 multiplicities. [`union_product`](RenewalQEC/GPatternCover.lean) works directly with joint masses so zero-probability observations require no posterior convention. [`covered_P9`](RenewalQEC/GPatternUnion.lean) sums each assignment only at its prescribed terminal shift.
 
-[`assigned_sum`](RenewalQEC/GAssigned.lean) bounds the physical square affinity by the line affinity times $(1+15\sqrt{p_b}/c)^{d-1}$ times the sum of assignment charges. Each assignment specifies the two terminal patterns, their shift, intervals, lengths and exceptional contacts. The input `Covers` means that every pair of exterior trials with matching noncontact checks is covered by at least one assignment with the corresponding row shift. **The theorem does not yet construct or count this cover.** Both are needed to deduce the finite P11 upper comparison.
+[`assigned_sum`](RenewalQEC/GAssigned.lean) bounds the physical square affinity by the line affinity times $(1+15\sqrt{p_b}/c)^{d-1}$ times the sum of assignment charges. Each assignment specifies the two terminal patterns, their shift, intervals, lengths and exceptional contacts. The input `Covers` means that every pair of exterior trials with matching noncontact checks is covered by at least one assignment with the corresponding row shift. The geometric extraction of trails is below. Turning each cover into terminal assignments and summing their charges are additional steps.
+
+### Physical trail extraction
+
+[`differences_balance`](RenewalQEC/GDisagreements.lean) uses agreement on the noncontact terminal readings. The disagreement edges have even incidence at each constrained check. [`drain`](RenewalQEC/GDrain.lean) erases one edge at a time, moving the parity defect until it exits at a free end. The unused set strictly decreases. [`decompose`](RenewalQEC/GDecompose.lean) extracts disjoint trails. [`closed_even`](RenewalQEC/GClosedRows.lean) multiplies the checks on each level to propagate even parity through the closed remainder, starting at the top.
+
+[`physical_cover`](RenewalQEC/GShiftCover.lean) gives the actual row shift as the parity of the retained sites and parallel flips. This construction allows repeated vertices, never repeated edges. It can retain same-level trails. [`trail_span`](RenewalQEC/GRowSpan.lean) uses the entire interval of visited rows, whose length is bounded by the edge count. This covers both the nonzero shift and all contact endpoints, as required for P10.
+
+[`candidates_bound`](RenewalQEC/GBorderStarts.lean) counts at most $8d\,3^{\ell-1}$ possible supports for a trail of length $\ell$. [`no_ports`](RenewalQEC/GInnerPorts.lean) and [`short_size`](RenewalQEC/GShort.lean) bound the number of exceptional one-edge supports by four. [`peel`](RenewalQEC/GPeel.lean) ensures each extracted trail has at most two sites incident to free ends.
