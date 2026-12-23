@@ -2935,3 +2935,27 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.optimal_upper
 #print axioms RenewalQEC.Distance.Surface.Square.optimal_lower
 #print axioms RenewalQEC.Distance.Surface.Square.large_placement
+
+-- Supplement G. Two-type selection and finite-distance physical product risk
+#print axioms RenewalQEC.Distance.Surface.Square.Block.common
+#print axioms RenewalQEC.Distance.Surface.Square.Block.shared_eq
+#print axioms RenewalQEC.Distance.Surface.Square.menuObj_cont
+#print axioms RenewalQEC.Distance.Surface.Square.Placement.menu_bound
+#print axioms RenewalQEC.Distance.Surface.Match.menu_floor
+#print axioms RenewalQEC.Distance.Surface.Match.range_floor
+#print axioms RenewalQEC.Distance.Surface.Match.law_total
+#print axioms RenewalQEC.Distance.Surface.Match.law_nn
+#print axioms RenewalQEC.Distance.Surface.Match.log_slope
+#print axioms RenewalQEC.Distance.Surface.Match.endpoints
+#print axioms RenewalQEC.Distance.Surface.Match.factors
+#print axioms RenewalQEC.Distance.Surface.Match.diagonal
+#print axioms RenewalQEC.Distance.Surface.Match.off_diagonal
+#print axioms RenewalQEC.Distance.Surface.Match.independent_squares
+#print axioms RenewalQEC.Distance.Surface.Match.variance_total
+#print axioms RenewalQEC.Distance.Surface.Match.popoviciu
+#print axioms RenewalQEC.Distance.Surface.Match.objective_slope
+#print axioms RenewalQEC.Distance.Surface.Match.product_factors
+#print axioms RenewalQEC.Distance.Surface.Square.convex_cost
+#print axioms RenewalQEC.Distance.Surface.Square.select_menu
+#print axioms RenewalQEC.Distance.Surface.two_cover
+#print axioms RenewalQEC.Distance.Surface.two_menu

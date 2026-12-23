@@ -193,6 +193,18 @@ $$
 $$
 These are implications under the physical model and P1. They do not determine a numerical sign. For positive $\gamma$ the matching lower bound on $D_d$ still requires a cross-law comparison.
 
+### Two types and the finite cost of passing to risk
+
+[`two_cover` and `two_menu`](RenewalQEC/GTwoMenu.lean) apply to any family of continuous convex functions on the unit interval. If each tilt admits a profile strictly above a target, two profiles suffice. Otherwise all the closed sublevel intervals meet pairwise. The supremum of their left endpoints would belong to every interval. The two-element minimax theorem then gives one mixing weight valid simultaneously for all tilts. [`select_menu`](RenewalQEC/GSelectMenu.lean) applies this argument to the physical profiles with both exponential weights.
+
+For any valid physical placement with pin budget $N$ and pin probability floor $c$, write $W(t)=\sum_i\log H_{T_i}(t)-tB-(1-t)C$. If the score of each paired block lies in $[l_i,u_i]$ on its positive support, [`Placement.menu_bound`](RenewalQEC/GMenuBound.lean) gives
+$$
+\sum_o \min\{e^{-B}P(o),e^{-C}Q(\bar o)\}
+\ge c^N\exp\left(\min_t W(t)-\sqrt{V}\right),
+\qquad V\ge\sum_i (u_i-l_i)^2/4.
+$$
+[Common-support differentiation](RenewalQEC/GMenuTilt.lean) gives the two one-sided signs at any constrained minimum. [Independent centered scores](RenewalQEC/GMenuVariance.lean) give the sum of variances for different alphabets and the squared-range bound. [The tilted product](RenewalQEC/GProductTilt.lean) and [the overlap estimate](RenewalQEC/GMenuFloor.lean) retain the two weights exactly. In particular if $(u_i-l_i)^2\le 4C_1n_i$ and the used heights sum to at most $d$, one may take $V=C_1d$. This controls the finite loss relative to a chosen product. The comparison to the limiting objective also requires placements realizing the chosen height proportions.
+
 ### Connecting rows and local readout continuity
 
 [`connector`](RenewalQEC/GConnector.lean) solves the two alternating clipped partitions for every odd width. All odd-phase bits and all but the last even-phase bit determine the row. Their count is exactly the number of data bits. The omitted bit is forced by agreement of the two total parities. [`attainable`](RenewalQEC/GSupportSquare.lean) realizes any requested record and label with strictly positive mass for $0<q,r<1$ and the interior site assumptions. It sets earlier site bits to zero, uses the independent readout flips and solves successive terminal rows. This does not yet bound the cost of embedding a block in a larger square.
