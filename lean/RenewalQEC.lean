@@ -120,6 +120,7 @@ import RenewalQEC.GPhysicalCrossing
 import RenewalQEC.GLineOverlap
 import RenewalQEC.GLineRate
 import RenewalQEC.GLineGrowth
+import RenewalQEC.GPhysicalP9
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
