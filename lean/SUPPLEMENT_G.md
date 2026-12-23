@@ -203,7 +203,15 @@ $$
 \ge c^N\exp\left(\min_t W(t)-\sqrt{V}\right),
 \qquad V\ge\sum_i (u_i-l_i)^2/4.
 $$
-[Common-support differentiation](RenewalQEC/GMenuTilt.lean) gives the two one-sided signs at any constrained minimum. [Independent centered scores](RenewalQEC/GMenuVariance.lean) give the sum of variances for different alphabets and the squared-range bound. [The tilted product](RenewalQEC/GProductTilt.lean) and [the overlap estimate](RenewalQEC/GMenuFloor.lean) retain the two weights exactly. In particular if $(u_i-l_i)^2\le 4C_1n_i$ and the used heights sum to at most $d$, one may take $V=C_1d$. This controls the finite loss relative to a chosen product. The comparison to the limiting objective also requires placements realizing the chosen height proportions.
+[Common-support differentiation](RenewalQEC/GMenuTilt.lean) gives the two one-sided signs at any constrained minimum. [Independent centered scores](RenewalQEC/GMenuVariance.lean) give the sum of variances for different alphabets and the squared-range bound. [The tilted product](RenewalQEC/GProductTilt.lean) and [the overlap estimate](RenewalQEC/GMenuFloor.lean) retain the two weights exactly. In particular if $(u_i-l_i)^2\le 4C_1n_i$ and the used heights sum to at most $d$, one may take $V=C_1d$. This controls the finite loss relative to a chosen product. The construction below realizes the chosen height proportions.
+
+### Joining two reflected runs
+
+[`mixed_placement`](RenewalQEC/GJoinRuns.lean) proves that any two fixed blocks admit simultaneous placements for every sufficiently large square, with a fixed pin budget `joinBudget`. For heights $m,n$, [`portions`](RenewalQEC/GPortions.lean) reserves $m+n+4$ pairs of rows before rounding. Both runs get at least one reflected pair, even at a mixing endpoint. The surplus of either run over its target is at most twice its block height. Only a bounded number of rows remain uncovered.
+
+* [`bridge`](RenewalQEC/GBridgeRow.lean) centers the cap patterns in the wider strip. Their total terminal parities agree. One new row matches the upper pattern at the preceding partition and the lower pattern at the next partition. The result holds after padding to the full square.
+* [`paired_inj`](RenewalQEC/GSplicePin.lean) and [`Splice.valid`](RenewalQEC/GSpliceWire.lean) show that private input coordinates cannot collide across the two runs, and the shared exterior can only supply its own coordinate. [`Splice.cost`](RenewalQEC/GSpliceCost.lean) charges data pins only to rows free in both plans. [`two_pins`](RenewalQEC/GTwoRuns.lean) counts these rows by disjointness.
+* [`Splice.paired`](RenewalQEC/GSpliceProof.lean) verifies the terminal logical flip and equality of the complete observed syndrome, including both checks adjacent to the new row. [`Splice.placement`](RenewalQEC/GSplicePlace.lean) combines this with coordinate legality and the pin count.
 
 ### Connecting rows and local readout continuity
 
