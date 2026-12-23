@@ -102,7 +102,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
 | P9 | [Exact reduction of the physical square](RenewalQEC/GPhysicalP9.lean) and [all-tilt lower bound](RenewalQEC/GColumnChannel.lean). | No path estimate is used. |
 | P10 | [Physical shifted line for any family of covering intervals](RenewalQEC/GIntervalP10.lean). | The construction of the path family from square trials is part of the exterior estimate. |
-| P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Justify contact costs, enumerate exterior paths and transfer the line estimates to the physical square. |
+| P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Justify contact costs, enumerate exterior paths and bound their contribution to the P9 sum. |
 | Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | The line enclosures and rate comparisons are hypotheses. Crossings also require continuity. |
 
 ### Physical likelihoods and coupling
@@ -296,3 +296,17 @@ Run the [library checks](README.md#quick-verification) from `lean/`. To compare 
 * [`cost_partition`](RenewalQEC/GPhysicalP10.lean) treats covered components as whole pieces. [`changes_bound`](RenewalQEC/GIntervalCount.lean) charges at most two boundaries per interval, including overlapping and repeated intervals.
 
 The upper bound applies as soon as the intervals cover the shifted sites. P11 still needs a construction and probability estimate for the exterior paths producing those intervals.
+
+### Exact inputs to the positive-background crossings
+
+[`transfer`](RenewalQEC/GActualTransfer.lean) applies the actual square and line limits, the lower bound at every tilt and the minimizers. It assumes eventual finite upper bounds at one half of the form $H_\square/H_0\le\exp(C+d k)$ for the cross pair and both same-law pairs. The proof eliminates the boundary constant $C$.
+
+[`transition`](RenewalQEC/GSignInputs.lean) gives the three stated square inequalities and both crossings. It is **conditional** on the following inputs at $p_b=10^{-16}$ and $r=10^{-20}$.
+
+| $w$ | $q$ | P11 upper comparison required | Perfect-terminal line enclosure required |
+| --- | --- | --- | --- |
+| 0.30 | 0.001 | Cross pair | Half-tilt ratio below 0.99917 |
+| 0.30 | 0.008 | Both same-law pairs | Minimized base above 1.00028 |
+| 0.75 | 0.008 | Cross pair | Half-tilt ratio below 0.988 |
+
+The four upper comparisons are evaluated at the exact constants in P11. The three line inputs are inequalities for the limiting line model. No floating-point output is introduced as a Lean axiom.

@@ -241,7 +241,8 @@ Rows marked **Paper** retain written or numerical steps. Rows marked **Condition
 | M3343 | Physical line comparison | Distance.Surface.P10 Distance.Surface.Line.hit_bound Distance.Surface.Line.endpoints Distance.Surface.Line.changes_bound Distance.Surface.Line.cuts_bound Distance.Surface.Line.interval_P10 | Arbitrary finite family of covering intervals with assigned lengths. Allows overlaps and cancellations. |
 | M3362 | Conditional path estimates | Distance.Surface.collections Distance.Surface.long_paths Distance.Surface.P11 | Summation given path counts and the exterior estimate. |
 | M3350 M3356 | Positive background signs | Paper | Path and contact estimates for the exterior sum. |
-| M3374 | Conditional normalized limits | Distance.Surface.path_limit Distance.Surface.square_transfer | The constant boundary cost disappears in the limit. The two-sided transfer uses the assumed line and square limits with their unnormalized comparisons. |
+| M3374 | Normalized comparison | Distance.Surface.path_limit Distance.Surface.square_transfer Distance.Surface.Square.Column.half_comparison Distance.Surface.Square.Column.transfer | Actual line and square limits. Assumes the eventual finite P11 upper bounds only, beyond the model parameters. |
+| G.5 | Inputs to the two crossings | Distance.Surface.Square.Column.trial_upper Distance.Surface.Square.Column.trial_lower Distance.Surface.Square.Column.transition | Requires four upper comparisons and three numerical line signs. |
 
 ## Corrections and scope
 

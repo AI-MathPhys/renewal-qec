@@ -3241,3 +3241,10 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Line.cost_le_one
 #print axioms RenewalQEC.Distance.Surface.Line.append_sub
 #print axioms RenewalQEC.Distance.Surface.Line.flip_segment
+
+-- Supplement G. Transfer and signs with explicit remaining inequalities
+#print axioms RenewalQEC.Distance.Surface.Square.Column.half_comparison
+#print axioms RenewalQEC.Distance.Surface.Square.Column.transfer
+#print axioms RenewalQEC.Distance.Surface.Square.Column.trial_upper
+#print axioms RenewalQEC.Distance.Surface.Square.Column.trial_lower
+#print axioms RenewalQEC.Distance.Surface.Square.Column.transition
