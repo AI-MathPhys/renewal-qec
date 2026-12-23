@@ -106,6 +106,7 @@ import RenewalQEC.GPhysicalP7
 import RenewalQEC.GLipschitzQ
 import RenewalQEC.GUp
 import RenewalQEC.GPadTop
+import RenewalQEC.GRepeat
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 

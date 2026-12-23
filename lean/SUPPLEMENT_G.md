@@ -131,6 +131,19 @@ $$
 
 [`place_group`](RenewalQEC/GEmbedWidth.lean) verifies the phase rule $(M-m+I)\bmod 2=i\bmod 2$ for placing a row of width $2m+1$ inside width $2M+1$. The center site stays central and the law on every placed site is unchanged. The [paired sign identities](RenewalQEC/GPadTop.lean) retain each difference on the placed groups, force zero difference outside and preserve the product of the two row signs. These results concern horizontal placement. The full probability comparison for a stack still needs a vertical construction and bounds for the cost of the end rows.
 
+### Comparing placements with the square law
+
+A [wire](RenewalQEC/GPin.lean) selects distinct source coordinates and can set a subset of its outputs to prescribed values. [`flatten_law`](RenewalQEC/GSourceBank.lean) rewrites independent trials of different widths and one common exterior trial as two arrays of independent variables. [`Wiring.dom`](RenewalQEC/GWireDom.lean) compares any nonnegative test on the resulting data and readout to its true expectation. Copied coordinates must have their physical laws. Each prescribed value must have physical probability at least $0<c\le 1$. If at most $N$ values are prescribed, multiplication by $c^N$ suffices.
+
+A [`Placement`](RenewalQEC/GPlacement.lean) consists of one such pair of array maps for each candidate. They must yield equal observations and opposite labels on every compatible input pair with the same exterior trial. `Placement.caps` constructs the common output channel and checks its two pointwise bounds. `Placement.lower` and `Placement.risk` prove
+$$
+H_d(t)\ge c^N\prod_i H_{T_i}(t),\qquad
+\sum_o\min(aP_d(o),bQ_d(o))\ge c^N\sum_z\min(aL(z),bR(z))
+$$
+for every tilt in the closed interval and all nonnegative weights $a,b$. Here $L,R$ are the products of the conditional lifts. The weights can depend on distance.
+
+For $k$ copies with $k n_T\le d$, [`repetition_bound`](RenewalQEC/GRepeat.lean) gives $d^{-1}\log H_d(t)\ge g_T(t)+d^{-1}\log(c^N)$, since $g_T(t)\le0$. `limit_of_placements` therefore reduces P4 to producing a placement of bounded cost for each fixed block at every sufficiently large odd distance. These comparison theorems are conditional on the construction of such maps.
+
 ### Connecting rows and local readout continuity
 
 [`connector`](RenewalQEC/GConnector.lean) solves the two alternating clipped partitions for every odd width. All odd-phase bits and all but the last even-phase bit determine the row. Their count is exactly the number of data bits. The omitted bit is forced by agreement of the two total parities. [`attainable`](RenewalQEC/GSupportSquare.lean) realizes any requested record and label with strictly positive mass for $0<q,r<1$ and the interior site assumptions. It sets earlier site bits to zero, uses the independent readout flips and solves successive terminal rows. This does not yet bound the cost of embedding a block in a larger square.

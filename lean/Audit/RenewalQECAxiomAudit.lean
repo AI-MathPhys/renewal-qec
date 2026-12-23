@@ -2798,3 +2798,21 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.crossRow_outside
 #print axioms RenewalQEC.Distance.Surface.Square.pad_total
 #print axioms RenewalQEC.Distance.Surface.Square.top_flip
+
+-- Supplement G. Independent coordinate sampling and the two physical placement inequalities
+#print axioms RenewalQEC.Distance.Surface.Match.Wire.dom
+#print axioms RenewalQEC.Distance.Surface.Square.Placement.caps
+#print axioms RenewalQEC.Distance.Surface.Square.Placement.lower
+#print axioms RenewalQEC.Distance.Surface.Square.Placement.risk
+#print axioms RenewalQEC.Distance.Surface.Match.sample_product
+#print axioms RenewalQEC.Distance.Surface.Match.sample_dom
+#print axioms RenewalQEC.Distance.Surface.Square.repetition_bound
+#print axioms RenewalQEC.Distance.Surface.Square.Repeatable.lower
+#print axioms RenewalQEC.Distance.Surface.Square.limit_of_placements
+#print axioms RenewalQEC.Distance.Surface.Square.dataWeight_one
+#print axioms RenewalQEC.Distance.Surface.Square.dataWeight_nn
+#print axioms RenewalQEC.Distance.Surface.Square.flatten_law
+#print axioms RenewalQEC.Distance.Surface.Square.wireKernel_nn
+#print axioms RenewalQEC.Distance.Surface.Square.wireKernel_total
+#print axioms RenewalQEC.Distance.Surface.Square.Wiring.cap
+#print axioms RenewalQEC.Distance.Surface.Square.Wiring.dom
