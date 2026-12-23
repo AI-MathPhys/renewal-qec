@@ -8,6 +8,8 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/AI-MathPhys/renewal-qec/blob/main/pyproject.toml)
 [![Manuscript](https://img.shields.io/badge/Manuscript-PDF-1B365D.svg)](https://github.com/AI-MathPhys/renewal-qec/blob/main/manuscript/renewal_qec_manuscript.pdf)
 
+**Manuscript revision.** The [six revised vector figures and reproduction instructions](manuscript/revised/README.md) cover the low-rate bound, burst-noise control, spatial evidence, calibration budgets and distinct IBM cohorts. Run `python scripts/make_main_figures.py --revised` to redraw them from tracked results. The preprint links and preview below refer to the archived version.
+
 **Renewal Quantum Error Correction (`renewal-qec`)** is a Python library, Lean 4 formalization, and reproducible research suite investigating the temporal information required for optimal logical recovery in quantum error correction.
 
 **[Theorem 3 follow-up experiments](experiments/theorem3/README.md)** cover interval minimax risk, fixed and moving calibration alternatives, an intervention on archived IBM records, noisy readout and spatial extent on rotated patches. [Results and standalone figures](results/theorem3)

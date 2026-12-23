@@ -108,23 +108,22 @@ python3 scripts/check_manuscript.py
 
 ## 3. Main Figures
 
-### Revised Theorem 3 figures
+### Revised figures and consecutive-fault control
 
-The archived preprint and its checksums remain reproducible with the default commands below. Use the following command from the repository root for the four changed figures in the new LaTeX revision. This path needs only NumPy and Matplotlib. It uses the tracked JSON and CSV results and requires no original artwork or raw hardware archives.
+See [the figure guide](manuscript/revised/README.md) for the six current PDF files, data provenance and the distinction between the two IBM cohorts. The earlier manuscript, artwork and checksums remain available in the archived inventory.
 
-```bash
-python scripts/plot_theorem3.py --out-dir figures_reproduced/revised
-```
+    python experiments/burst_control.py > results/burst_results.csv
+    python experiments/burst_control.py --witness
+    python scripts/make_main_figures.py --revised
+    python scripts/make_supplementary_figures.py --revised --figures S5 S7 S16
+    python -m unittest discover -s tests -p test_burst_control.py
+    python -m unittest discover -s tests -p test_theorem3_figures.py
 
-The two standard entry points also support the revised numbering.
+The first command uses only the standard library. It writes the two oracle risks normalized by the squared fault rate and the minimax relative excess in percent. The second prints the two posteriors used in Supplementary Section A.8. The tests compare independent path enumeration and linear programming against exact rational arithmetic. The [five-round IBM transfer study](experiments/ibm_transfer.md) is a protocol with a verified metadata inventory. No measurements from this cohort enter Figure 6.
 
-```bash
-python scripts/make_main_figures.py --revised --figures 3
-python scripts/make_supplementary_figures.py --revised --figures S5 S7 S16
-python -m unittest discover -s tests -p test_theorem3_figures.py
-```
+The revision flag writes to figures_reproduced/revised. Omitting the figure list selects all six main or all sixteen supplementary figures with their LaTeX source filenames. The standalone Theorem 3 command regenerates 3, S5, S7 and S16.
 
-With `--revised`, the default output directory is `figures_reproduced/revised`. Omitting `--figures` selects all six main or all sixteen supplementary figures with their LaTeX source filenames. The additional panels move old S5 to S6 and old S6–S13 to S8–S15. Copy the four changed PDFs into the LaTeX project's `figures/` directory. Keep the original files for the other panels when building the manuscript.
+    python scripts/plot_theorem3.py --out-dir figures_reproduced/revised
 
 | Revised figure | LaTeX asset | Sources in `results/` |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Replot the six main-text figures using ``results/*.json``, ``results/truncation_risks.csv``
-and ``renewal_qec.exact``. Add --revised for the Theorem 3 version of Fig. 3.
+and ``renewal_qec.exact``. Use --revised for the current manuscript.
 
 Figures produced:
   - ``fig1_witness.pdf`` (+ ``fig1_witness.png``)
@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 from fractions import Fraction
+from functools import partial
 import json
 from pathlib import Path
 
@@ -30,9 +31,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 if __package__:
-    from . import plot_theorem3
+    from . import plot_calibration_limits, plot_theorem3
 else:
-    import plot_theorem3
+    import plot_calibration_limits, plot_theorem3
 
 figure3_distances = plot_theorem3.figure3_distances
 
@@ -92,7 +93,7 @@ def _save(fig: plt.Figure, out_dir: Path, stem: str, also_png: bool = False) -> 
     if out_dir.resolve().is_relative_to((ROOT / "figures").resolve()):
         raise ValueError("Choose a replot directory outside the archived figures/ folder")
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_dir / f"{stem}.pdf")
+    fig.savefig(out_dir / f"{stem}.pdf", metadata={"CreationDate": None})
     if also_png:
         fig.savefig(out_dir / f"{stem}.png", dpi=250)
     plt.close(fig)
@@ -566,7 +567,11 @@ def build_fig4_scaling_phase(results_dir: Path, out_dir: Path) -> None:
     ax_c = fig.add_axes([0.100, 0.175, 0.355, 0.220], zorder=2)
     _style_card_axes(ax_c)
     cmap_c = mpl.colors.ListedColormap(["#F2DCD6", "#E5EBEF", "#9FD4C4", "#0E7C66", "#D2E4F1"])
-    ax_c.imshow(mat_cat, origin="lower", aspect="auto", cmap=cmap_c, vmin=-0.5, vmax=4.5)
+    # Draw each of the 36 categorical cells as a vector path in the PDF.
+    ax_c.pcolormesh(np.arange(len(p_grid)+1)-.5, np.arange(len(v_grid)+1)-.5,
+                    mat_cat, shading="flat", cmap=cmap_c, vmin=-.5, vmax=4.5,
+                    rasterized=False, antialiased=False)
+    ax_c.set(xlim=(-.5, len(p_grid)-.5), ylim=(-.5, len(v_grid)-.5))
     for x in np.arange(-0.5, len(p_grid), 1.0):
         ax_c.axvline(x, color="white", lw=1.2)
     for y in np.arange(-0.5, len(v_grid), 1.0):
@@ -642,7 +647,7 @@ def build_fig4_scaling_phase(results_dir: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "fig4_scaling_phase_diagram")
 
 
-def build_fig5_decision_calibration(results_dir: Path, out_dir: Path) -> None:
+def build_fig5_decision_calibration(results_dir: Path, out_dir: Path, *, revised=False) -> None:
     """Figure 5: Sequential decision-oriented calibration framework, repetition-code savings, and surface codes."""
     import renewal_qec as rq
 
@@ -682,7 +687,7 @@ def build_fig5_decision_calibration(results_dir: Path, out_dir: Path) -> None:
         ax_a.add_patch(mpatches.Rectangle((0.72 + i * 0.25, 2.15), 0.18, h_b, facecolor=CARD["amber"] if i == 3 else "#7EA6C9", edgecolor="none"))
     ax_a.plot([0.62, 2.05], [2.72, 2.72], color=CARD["title"], ls="--", lw=1.1)
     ax_a.text(2.35, 2.68, "Check the recovery", fontsize=8.8, fontweight="bold", color=CARD["title"], va="center")
-    ax_a.text(2.35, 2.24, r"Is excess risk within tolerance across $\mathcal{C}_t$?", fontsize=7.6, color=CARD["subtitle"], va="center")
+    ax_a.text(2.35, 2.24, r"Test excess risk against tolerance on $\mathcal{C}_t$." if revised else r"Is excess risk within tolerance across $\mathcal{C}_t$?", fontsize=7.6, color=CARD["subtitle"], va="center")
     # Vertical arrows connecting steps
     ax_a.annotate("", xy=(1.35, 4.48), xytext=(1.35, 4.86), arrowprops={"arrowstyle": "-|>", "color": CARD["blue"], "lw": 1.1})
     ax_a.annotate("", xy=(1.35, 2.98), xytext=(1.35, 3.48), arrowprops={"arrowstyle": "-|>", "color": CARD["blue"], "lw": 1.1})
@@ -927,7 +932,7 @@ def build_fig5_decision_calibration(results_dir: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "fig5_decision_calibration")
 
 
-def build_fig6_experimental_hardware(results_dir: Path, out_dir: Path) -> None:
+def build_fig6_experimental_hardware(results_dir: Path, out_dir: Path, *, revised=False) -> None:
     """Figure 6: Cross-vendor hardware validation across IBM Heron, Rigetti Ankaa-2, and Google Willow
     (frozen selection, Rigetti native span & soft readout, readout perturbations, and fixed-budget selection)."""
     nested = json.loads((results_dir / "nested_cross_hardware.json").read_text())
@@ -936,11 +941,11 @@ def build_fig6_experimental_hardware(results_dir: Path, out_dir: Path) -> None:
     gs = json.loads((results_dir / "hardware_geometry_selection.json").read_text())
 
     fig = plt.figure(figsize=(9.4, 8.6), facecolor="white")
-    _draw_card(fig, 0.012, 0.678, 0.480, 0.310, "a", "Frozen selection on IBM Heron", header_h=0.040)
+    _draw_card(fig, 0.012, 0.678, 0.480, 0.310, "a", "IBM order selection · 9 confirmatory cases" if revised else "Frozen selection on IBM Heron", header_h=0.040)
     _draw_card(fig, 0.508, 0.678, 0.480, 0.310, "b", "Detector span and native edges", header_h=0.040)
     _draw_card(fig, 0.012, 0.344, 0.480, 0.320, "c", "Readout-noise perturbations", header_h=0.040)
     _draw_card(fig, 0.508, 0.344, 0.480, 0.320, "d", "Matched hard and soft readout", header_h=0.040)
-    _draw_card(fig, 0.012, 0.010, 0.480, 0.320, "e", "IBM selection at fixed budget", header_h=0.040)
+    _draw_card(fig, 0.012, 0.010, 0.480, 0.320, "e", "IBM edge selection · 5 exploratory cases" if revised else "IBM selection at fixed budget", header_h=0.040)
     _draw_card(fig, 0.508, 0.010, 0.480, 0.320, "f", "Limits of sparse augmentation", header_h=0.040)
 
     # Panel a: Frozen selection on 9 untouched IBM Heron configurations
@@ -985,7 +990,7 @@ def build_fig6_experimental_hardware(results_dir: Path, out_dir: Path) -> None:
     leg_a = [
         mpl.lines.Line2D([], [], color=CARD["blue"], ls="none", marker="o", ms=3.8, label="Unlabeled"),
         mpl.lines.Line2D([], [], color=CARD["teal"], ls="none", marker="s", ms=3.8, label="Labeled"),
-        mpl.lines.Line2D([], [], color=CARD["amber"], ls="none", marker="D", ms=3.8, label="Best fixed"),
+        mpl.lines.Line2D([], [], color=CARD["amber"], ls="none", marker="D", ms=3.8, label="Best on test" if revised else "Best fixed"),
     ]
     ax_a.legend(handles=leg_a, loc="lower center", bbox_to_anchor=(0.32, 1.03), ncol=3, frameon=False, fontsize=7.2)
 
@@ -1090,9 +1095,16 @@ def build_fig6_experimental_hardware(results_dir: Path, out_dir: Path) -> None:
         ax_e.plot(xf, [b_ibm[fk][mk]["mean_gain_pp"] for fk in f_keys], ls=ls, marker=mkr, color=col, lw=1.35, ms=3.4, label=lbl)
     ax_e.axhline(b_ibm["100pct"]["unlab_loo_decision"]["mean_gain_pp"], color=CARD["title"], ls=":", lw=0.9, label="Full graph")
     ax_e.set_xticks([10, 20, 50, 100])
-    ax_e.set_xlabel("Candidate edges retained (%)", fontsize=7.8)
+    ax_e.set_xlabel("Additional temporal edges retained (%)" if revised else "Candidate edges retained (%)", fontsize=7.8)
     ax_e.set_ylabel("Mean gain (pp)", fontsize=7.8)
     ax_e.set_ylim(0.0, 0.58)
+    if revised:
+        kept = b_ibm["20pct"]["unlab_loo_decision"]["mean_gain_pp"]
+        full = b_ibm["100pct"]["unlab_loo_decision"]["mean_gain_pp"]
+        ax_e.scatter([20], [kept], s=35, facecolor="white", edgecolor=CARD["blue"], zorder=6)
+        ax_e.annotate(f"{100*kept/full:.1f}% of full gain", (20, kept), xytext=(47, .125),
+                      arrowprops=dict(arrowstyle="-", lw=.75, color=CARD["blue"]),
+                      color=CARD["blue"], fontsize=7.4, weight="bold")
     ax_e.legend(loc="upper center", bbox_to_anchor=(0.48, -0.32), ncol=3, frameon=False, fontsize=6.8, columnspacing=0.7)
 
     # Panel f: Limits of sparse augmentation (Rigetti no-reset & Google SI1000)
@@ -1146,14 +1158,18 @@ def main() -> None:
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--revised", action="store_true",
-                        help="Use the interval and calibration panels in revised Figure 3.")
+                        help="Use the low-rate, burst, interval and calibration panels and cohort labels in the revised manuscript.")
     parser.add_argument("--figures", nargs="*", choices=sorted(BUILDERS), default=sorted(BUILDERS))
     args = parser.parse_args()
 
     out_dir = args.out_dir or (DEFAULT_OUT_DIR / "revised" if args.revised else DEFAULT_OUT_DIR)
     builders = BUILDERS.copy()
     if args.revised:
+        builders["1"] = plot_calibration_limits.build_fig1_witness
+        builders["2"] = plot_calibration_limits.build_fig2_general_theory
         builders["3"] = plot_theorem3.build_fig3_memory_hierarchy
+        builders["5"] = partial(build_fig5_decision_calibration, revised=True)
+        builders["6"] = partial(build_fig6_experimental_hardware, revised=True)
     for fid in args.figures:
         builders[fid](args.results_dir, out_dir)
         print(f"Generated main Figure {fid} -> {out_dir}")

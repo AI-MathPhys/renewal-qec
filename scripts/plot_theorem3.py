@@ -138,9 +138,9 @@ def _plot_percent(ax, rows, field, color, marker, label, ls="-"):
 
 
 def _theory(fig, results_dir):
-    a = _panel(fig, 0, 5.4, 155, "a", "Which histories dominate?", left=47, above=43)
-    b = _panel(fig, 1, 5.4, 155, "b", "Which laws must one rule cover?", above=43)
-    c = _panel(fig, 0, 167.4, 156, "c", "Two extra calibration records", right=19, above=43)
+    a = _panel(fig, 0, 5.4, 155, "a", "Dominant fault histories", left=47, above=43)
+    b = _panel(fig, 1, 5.4, 155, "b", "Uncertainty over pairs and intervals", above=43)
+    c = _panel(fig, 0, 167.4, 156, "c", "Two full-width calibration records", right=19, above=43)
     p, vc = .03, _cutoff()
     v = np.linspace(0, .2, 1001)
     mass = 1 - 3*p + p*v
@@ -342,7 +342,7 @@ def build_fig3_memory_hierarchy(results_dir: Path, out_dir: Path, *, revised=Tru
     points = figure3_distances(results_dir)
     with mpl.rc_context(STYLE):
         fig = plt.figure(figsize=(7.2, 619/72))
-        title = "Temporal truncation under law B"
+        title = "Error cost of temporal truncation" if revised else "Temporal truncation under law B"
         if revised:
             _theory(fig, results_dir)
             _markov(_panel(fig, 1, 167.4, 156, "d", title, above=34), points)
