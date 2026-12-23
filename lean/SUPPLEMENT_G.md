@@ -76,7 +76,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | Part | What Lean checks | Additional input for the square |
 | --- | --- | --- |
 | P1–P2 | [Measured word probabilities](RenewalQEC/GPosterior.lean), [exact benchmark checks and likelihood comparison](RenewalQEC/GSurface.lean). For $p_b=0.005,r=0.008$ the bulk mass is $0.0226924$ and $\rho<0.894$. At $p_b=0.01,r=0.008$ the criterion fails. | None beyond the model parameters. The [column involution](RenewalQEC/GSquare.lean) and [physical P2](RenewalQEC/GColumnRatio.lean) include both orientations. |
-| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Fixed-block gluing and pointwise convergence of the physical moments are proved below. Mixed-block gluing, the P3 risk lower bound and the oracle limits remain open. |
+| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Fixed-block gluing, uniform convergence of the physical moments in log scale and the Z limit are proved below. Mixed-block gluing, the P3 risk lower bound and the oracle limits remain open. |
 | P6–P7 | [Tilted marginal control](RenewalQEC/GPosterior.lean), the [path cover probability](RenewalQEC/GSparse.lean) and the [exponential tail](RenewalQEC/GPaths.lean) given the geometric inputs. [Union and height correction](RenewalQEC/GBlock.lean) give the one-sided error $(\log J+\log 2+2C\sqrt d)/d$ under the selected mass bounds. | The selected rectangle and P7 are proved below. The reverse direction follows by fixed-block repetition. |
 | Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
 | P9–P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Identify the physical reduced channel, justify contact and piece costs, enumerate exterior paths and establish the line limits. |
@@ -167,6 +167,16 @@ $$
 With $c$ from `affordable_both` this proves the fixed-block lower bound with an explicit correction $\log(c^N)/(2M+1)$.
 
 [`physical_P5` and `physical_P4`](RenewalQEC/GPhysicalP5.lean) establish the lower comparison and, under P1, the pointwise limit of the normalized log moment at every tilt, including zero and one. All inputs are model parameters and inequalities. There is no geometric or convergence hypothesis. The supremum is over the cut family defined above. It suffices to prove existence of the physical limit. Equality with the supremum extended to independently specified taller rectangles would need a separate inclusion argument. The weighted minimum in P3 requires a further argument because its minimizing tilt can vary with the block.
+
+### Uniform convergence and the normalized minimum
+
+[`tilt_lip`](RenewalQEC/GTiltLimit.lean) applies the two likelihood bounds to each summand of the physical moment. The normalized log moment is Lipschitz in tilt with the same constant at every odd distance. The limiting profile inherits that bound and is convex as a supremum of convex profiles. [`physical_uniform`](RenewalQEC/GUniformTilt.lean) uses a finite cover to upgrade pointwise convergence to uniform convergence on $[0,1]$.
+
+[`weight_uniform`](RenewalQEC/GWeightedTilt.lean) applies to arbitrary convergent endpoint weights. In particular take the two normalized same-law log moments at tilt one half. The objective then equals the normalized logarithm of the finite ratio defining $Z_d$. [`Z_limit`](RenewalQEC/GZLimit.lean) proves positivity, attainment via `Z_at` and `gamma_at`, and
+$$
+\lim_{d\to\infty} d^{-1}\log Z_d=\gamma.
+$$
+The proof does not require uniqueness or convergence of minimizing tilts. The comparison with the logical risks needs an additional lower bound on the weighted overlap.
 
 ### Connecting rows and local readout continuity
 

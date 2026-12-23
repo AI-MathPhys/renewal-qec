@@ -2890,3 +2890,26 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.Rail.legal
 #print axioms RenewalQEC.Distance.Surface.Square.Rail.pins
 #print axioms RenewalQEC.Distance.Surface.Square.Rail.marked
+
+-- Supplement G. Uniform convergence, regularity in the tilt and the physical Z exponent
+#print axioms RenewalQEC.Distance.Surface.Square.tilt_log_range
+#print axioms RenewalQEC.Distance.Surface.Square.tilt_term
+#print axioms RenewalQEC.Distance.Surface.Square.tilt_comparison
+#print axioms RenewalQEC.Distance.Surface.Square.tilt_lip
+#print axioms RenewalQEC.Distance.Surface.Square.ceiling_lip
+#print axioms RenewalQEC.Distance.Surface.Square.ceiling_cont
+#print axioms RenewalQEC.Distance.Surface.Square.ceiling_convex
+#print axioms RenewalQEC.Distance.Surface.Square.tilt_uniform
+#print axioms RenewalQEC.Distance.Surface.Square.physical_uniform
+#print axioms RenewalQEC.Distance.Surface.Square.min_limit
+#print axioms RenewalQEC.Distance.Surface.Square.weight_uniform
+#print axioms RenewalQEC.Distance.Surface.Square.normalized_cont
+#print axioms RenewalQEC.Distance.Surface.Square.minimum_exists
+#print axioms RenewalQEC.Distance.Surface.Square.logTilt_cont
+#print axioms RenewalQEC.Distance.Surface.Square.z_uniform
+#print axioms RenewalQEC.Distance.Surface.Square.z_algebra
+#print axioms RenewalQEC.Distance.Surface.Square.z_identity
+#print axioms RenewalQEC.Distance.Surface.Square.least_eq
+#print axioms RenewalQEC.Distance.Surface.Square.Z_at
+#print axioms RenewalQEC.Distance.Surface.Square.gamma_at
+#print axioms RenewalQEC.Distance.Surface.Square.Z_limit
