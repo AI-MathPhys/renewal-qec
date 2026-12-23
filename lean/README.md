@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 683 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 707 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,11 +31,11 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 3525 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 3608 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Theorem 3 and Supplement G
 
-[IntervalTheorem.lean](RenewalQEC/IntervalTheorem.lean) proves Theorem 3 for every positive-length interval in $[0,1)$. The [proof guide](INTERVAL.md) traces the minimax risk through the critical Bayes rule, the moving alternatives below the cutoff, the Markov exponent and the original pair. Lean uses a direct bound on disagreements and finite sums over histories. [`uniform_rate`](RenewalQEC/RateTheorem.lean) gives the $O(d^{-1/2})$ bound in G.2. [`Model.geometric`](RenewalQEC/RateInterior.lean) proves exponential decay on intervals separated from the cutoff. The [exact binary minimax formula](RenewalQEC/ConflictDual.lean) allows empty conflict sets and ties. The [Supplement G guide](SUPPLEMENT_G.md) traces the finite-list theorem, G1–G3, the calibration budgets and the physical square, posterior coupling and conditional limit arguments for localized columns. See the [coverage map](MANUSCRIPT.md#theorem-3-and-supplement-g) and [numerical checks](../experiments/transition/README.md).
+[IntervalTheorem.lean](RenewalQEC/IntervalTheorem.lean) proves Theorem 3 for every positive-length interval in $[0,1)$. The [proof guide](INTERVAL.md) traces the minimax risk through the critical Bayes rule, the moving alternatives below the cutoff, the Markov exponent and the original pair. Lean uses a direct bound on disagreements and finite sums over histories. [`uniform_rate`](RenewalQEC/RateTheorem.lean) gives the $O(d^{-1/2})$ bound in G.2. [`Model.geometric`](RenewalQEC/RateInterior.lean) proves exponential decay on intervals separated from the cutoff. The [exact binary minimax formula](RenewalQEC/ConflictDual.lean) allows empty conflict sets and ties. The [Supplement G guide](SUPPLEMENT_G.md) traces the finite-list theorem, G1–G3, the calibration budgets and the physical square, posterior coupling and limit arguments for localized columns. [The joint conclusions](RenewalQEC/GTiltResult.lean) include both localized crossings and the noisy-line crossing, with no numerical hypotheses. See the [coverage map](MANUSCRIPT.md#theorem-3-and-supplement-g) and [numerical checks](../experiments/transition/README.md).
 
 ## Supplement B
 
@@ -210,11 +210,11 @@ lean/
 │   ├── Distance*.lean                      # 73 distance modules and 15 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S9 (thm:supp_interval, SI C.3), N = 22,112 (SI C.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 3525 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 3608 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 683 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 707 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

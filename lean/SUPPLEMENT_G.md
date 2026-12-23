@@ -112,11 +112,11 @@ $$
 
 [`base_at` and `line_result`](RenewalQEC/GLineResult.lean) prove the minimum and all three claims of M3087. The index $n$ counts edges, so distance is $n+1$. The limsup conclusion is stated as an eventual bound for each strict upper target. [`decay`](RenewalQEC/GLineResult.lean) gives an exponential upper bound when $B<1$, and [`growth`](RenewalQEC/GLineGrowth.lean) gives an exponential lower bound for every base strictly between one and $B$.
 
-[`family_uniform`](RenewalQEC/GLineContinuity.lean) only needs a positive lower bound on $q$ over the parameter family. [`B_continuous`](RenewalQEC/GLineCrossing.lean) includes $r=0$. At $r=0.008$, continuity gives a crossing in $(0.002,0.008)$ **conditional on the growth inequality**. The two decay signs in M3064 have [independent proofs](RenewalQEC/GReadResult.lean).
+[`family_uniform`](RenewalQEC/GLineContinuity.lean) only needs a positive lower bound on $q$ over the parameter family. [`B_continuous`](RenewalQEC/GLineCrossing.lean) includes $r=0$. At $r=0.008$, continuity gives a crossing in $(0.002,0.008)$ by [the verified growth and decay bounds](RenewalQEC/GTiltResult.lean). The two decay signs in M3064 have [independent proofs](RenewalQEC/GReadResult.lean).
 
 ### From finite row tests to the limiting comparisons
 
-[`line_from_rows` and `square_from_rows`](RenewalQEC/GGridCrossings.lean) reduce the two examples to **six finite certificate obligations**. The implications are formalized. The numerical witnesses have yet to be supplied in Lean. No script output, floating-point assumption or external numerical solver is introduced as an axiom.
+[`line_from_rows` and `square_from_rows`](RenewalQEC/GGridCrossings.lean) reduce the two examples to **six finite certificate obligations**. The original exact-interpolation route is formalized as an implication. The independent one-sided witnesses below prove the physical conclusions. No script output, floating-point assumption or external numerical solver is introduced as an axiom.
 
 1. [`start_sum`](RenewalQEC/GForwardStart.lean) gives the physical moment at length $n+1$ as the sum of two orientations of the exact [forward recursion](RenewalQEC/GForwardMoment.lean) at horizon $n$. `unitRow` has ones precisely on positive coordinates. This includes the $r=0$ case with a missing coordinate. [`horizon`](RenewalQEC/GGridHorizon.lean) gives upper and lower exponential bounds uniform in $n$.
 2. A [`Mesh`](RenewalQEC/GGridMesh.lean) supplies normalized forward vectors, positive scales, nonnegative weights and a destination for each symbol and interpolation choice. For `Ordinary` the weighted vectors recover the exact updates after rescaling. For `Powered` the weighted **products** of the two square-root coordinates recover the corresponding products for every pair of coordinates. Independently interpolating the two vectors suffices for this identity. A physical row vector may have zero entries. The proof uses both orientations. An implementation identifying symmetric nodes must supply their two orientations or prove a lifting argument.
@@ -132,7 +132,7 @@ $$
 
 [`Rounded`](RenewalQEC/GRowRounding.lean) is a hypothesis on the operations, with unit $2^{-51}$ in log error. The model assumes nonnegative outputs and exact zeros. For the operations in this model, [the dyadic recurrence](RenewalQEC/GRoundedPower.lean) costs at most six units including the initial divisions. [The interpolation bounds](RenewalQEC/GRoundedCell.lean) allow twenty units per fraction with exact small integer factors. [`coefficient_error` and `graph_padded`](RenewalQEC/GRoundedRows.lean) prove a bound of ninety units for the product and the graph implication of outward row bounds. The more conservative allowance of 600 units for a coefficient gives 730 units for a row of up to 128 terms, including division by the represented test value. The padding comparison is in exact reals.
 
-The scripts in [experiments/transition](../experiments/transition/README.md) remain the numerical evidence. The results above do not establish a correspondence with compiled C or NumPy, normal-range evaluation, rounded final padding, or the concrete test vectors, destinations and inequalities for every row. Those obligations are separate from the implications proved in Lean.
+The scripts in [experiments/transition](../experiments/transition/README.md) give a separate numerical calculation. The results above do not establish a correspondence with compiled C or NumPy, normal-range evaluation, rounded final padding, or the concrete test vectors, destinations and inequalities for every row. Those obligations are separate from the implications proved in Lean.
 
 ### Which raw bounds still need verification
 
@@ -156,7 +156,7 @@ For growth the two self comparisons are upper bounds. The cross tests must share
 | | | | | | | 130 | [.3808731882, .3808731891] |
 | | | | | | | 131 | [.3809630363, .3809630373] |
 
-[`normalized`](RenewalQEC/GRawRatios.lean) compares 256th powers, eliminating final floating point operations from the normalization proof. The rational targets were chosen by widening the raw outputs of `check_readout.py` and `noisy_bounds.make`. The grid orders describe that calculation. Lean accepts any witnesses meeting the specified inequalities. The exact-interpolation witnesses for these six inputs remain separate from the one-sided certificates below. All four physical decay signs now have independent integer proofs.
+[`normalized`](RenewalQEC/GRawRatios.lean) compares 256th powers, eliminating final floating point operations from the normalization proof. The rational targets were chosen by widening the raw outputs of `check_readout.py` and `noisy_bounds.make`. The grid orders describe that calculation. Lean accepts any witnesses meeting the specified inequalities. The exact-interpolation witnesses for these six inputs remain separate from the one-sided certificates below. All six physical signs now have independent integer proofs.
 
 [`Fold.expand`](RenewalQEC/GFold.lean) restores both orientations from even and odd rows when the laws agree and $t=1/2$. [`Fold.low` and `Fold.high`](RenewalQEC/GFoldTransfer.lean) check the permutation of the inputs, output coordinates, weights and starts. [`initial_active` and `forward_pos`](RenewalQEC/GGridSupport.lean) characterize support, including the missing even coordinate at perfect terminal readout. [`exact_update`](RenewalQEC/GIdealEntry.lean) identifies the perfect-terminal numerator and verifies the scale bounds.
 
@@ -166,7 +166,7 @@ For growth the two self comparisons are upper bounds. The cross tests must share
 
 [`decompose`](RenewalQEC/GLatticeSplit.lean) divides a forward vector by its positive maximum and constructs a [product distribution](RenewalQEC/GLatticeProduct.lean) on [adjacent grid points](RenewalQEC/GLatticeAxis.lean). [`axis`](RenewalQEC/GLatticeInterp.lean) pins both endpoints so every child is valid even on a zero-weight branch. [`grid_ordinary`](RenewalQEC/GLatticeMesh.lean) and [`grid_powered`](RenewalQEC/GLatticeRoot.lean) then establish both interpolation identities. Lean uses finite real choices for cell selection. This construction does not assume the outputs of a floating point implementation.
 
-[`reach_min`](RenewalQEC/GGridReach.lean) gives the smallest subset containing both starts and closed under nonzero interpolation weights. [Restriction to that set](RenewalQEC/GGridRestrict.lean) preserves both identities and the weighted action on every retained row. [`Lattice.samples`](RenewalQEC/GLatticeTests.lean) uses one such subset at all three sample tilts. [`Lattice.readout_signs` and `Lattice.localized_signs`](RenewalQEC/GLatticeCrossings.lean) specialize the construction to the six orders in the tables. Their remaining inputs are positive test vectors satisfying the specified row inequalities on the reachable states. The existence and verification of those vectors are open.
+[`reach_min`](RenewalQEC/GGridReach.lean) gives the smallest subset containing both starts and closed under nonzero interpolation weights. [Restriction to that set](RenewalQEC/GGridRestrict.lean) preserves both identities and the weighted action on every retained row. [`Lattice.samples`](RenewalQEC/GLatticeTests.lean) uses one such subset at all three sample tilts. [`Lattice.readout_signs` and `Lattice.localized_signs`](RenewalQEC/GLatticeCrossings.lean) specialize the construction to the six orders in the tables. Their remaining inputs are positive test vectors satisfying the specified row inequalities on the reachable states. The integer proofs below bypass those particular vectors and graphs.
 
 ### Checked initial rows
 
@@ -204,7 +204,28 @@ The same checker accepts irregularly spaced integer points. The [generator](scri
 | $(0.50,0.001,0.008)$ | 0.382078344307 | 0.344157039480 | 0.362030050100 | 5,508 | [Line base below 0.99851](RenewalQEC/GReadResult.lean) |
 | $(0.50,0.002,0.008)$ | 0.386232773842 | 0.349977825730 | 0.367622621786 | 13,628 | [Line base below 0.99993](RenewalQEC/GReadResult.lean) |
 
-The square uses the same perturbative background as the order-10 example. The other two cases refer to the noisy line itself. Run `lake build --wfail RenewalQEC.GReadResult` from `lean/` to check all four signs, or `python scripts/adaptive_witness.py` to regenerate the nine adaptive data files. The three rate bounds in each row are at half tilt. They suffice for the stated upper bounds on the minima. The growth direction requires a lower bound valid for every tilt. [`via_growth`](RenewalQEC/GOneResult.lean) and [`via_noisy_growth`](RenewalQEC/GReadResult.lean) isolate these two remaining inputs.
+The square uses the same perturbative background as the order-10 example. The other two cases refer to the noisy line itself. Run `lake build --wfail RenewalQEC.GReadResult` from `lean/` to check all four signs, or `python scripts/adaptive_witness.py` to regenerate the nine adaptive data files. The three rate bounds in each row are at half tilt. They suffice for the stated upper bounds on the minima. The growth direction requires a lower bound valid for every tilt. [`via_growth`](RenewalQEC/GOneResult.lean) and [`via_noisy_growth`](RenewalQEC/GReadResult.lean) isolate these two inputs, discharged below.
+
+### Uniform growth and end-to-end statements
+
+[`line_signs`, `square_signs`, `line_risks` and `square_risks`](RenewalQEC/GTiltResult.lean) have no numerical premises. For the noisy line they give a crossing for $q\in(0.002,0.008)$. For the localized square they give a crossing for $q\in(0.001,0.008)$ at $w=0.30$ and a crossing for $w\in(0.30,0.75)$ at $q=0.008$. These are existence results. No uniqueness or monotonicity is assumed. The risk statements apply eventually and give no explicit starting distance.
+
+The main step for growth is keeping **one graph fixed** while the tilt varies. Given a lower table with rounded weights $a_j$ and positive sum $s$, [`normTable`](RenewalQEC/GTiltTable.lean) takes probabilities $a_j/s$ and normalizer $s^2$. [`comparison`](RenewalQEC/GTiltPair.lean) proves the paired mean is dominated by the actual forward vector on each side. [`normalized`](RenewalQEC/GTiltMesh.lean) transfers the comparison to the limit for every tilt. [`conclude`](RenewalQEC/GTiltGrowth.lean) then applies the opposite-secant argument to this graph.
+
+For each side the tilted coefficient is $a_j s^{2t-1}$, with $1-t$ replacing $t$ on the right. [`bracket`](RenewalQEC/GTiltScale.lean) checks the factor by raising to the 256th power. [`enclose`](RenewalQEC/GTiltEnclose.lean) uses denominators $10^{10}$ and $10^{10}-10$ and the same integer numerator for both bounds. [`raw`](RenewalQEC/GTiltCheck.lean) checks positive test vectors and every row in both orientations.
+
+| Adaptive lower graph | $256t$ | Normalized radius interval | Paired rows per tilt |
+|---|---:|---:|---:|
+| [Perfect terminal](RenewalQEC/GIdealGrowth.lean) | 129 | [1.00050711, 1.00050714] | 5,334 |
+| Perfect terminal | 130 | [1.00040989, 1.00040992] | 5,334 |
+| Perfect terminal | 131 | [1.00047348, 1.00047351] | 5,334 |
+| [Noisy terminal](RenewalQEC/GLateGrowth.lean) | 131 | [1.00058750, 1.00058753] | 6,048 |
+| Noisy terminal | 132 | [1.00043691, 1.00043695] | 6,048 |
+| Noisy terminal | 133 | [1.00044212, 1.00044216] | 6,048 |
+
+Both use $q=0.008$ and $v=0.03$. For $w=0.30,r=0$ the self upper bounds are $0.388854179270$ and $0.372507101355$. For $w=0.50,r=0.008$ they are $0.406829693253$ and $0.370873368912$. The secants prove the required strict lower bounds $1.00028$ and $1.00017$ on the physical minima. These intervals describe the new graphs. They do not certify the precise intermediate grid radii or the compiled code printed in the manuscript.
+
+From `lean/` run `lake build --wfail RenewalQEC.GTiltResult` to verify the entire chain. The optional [growth witness generator](scripts/growth_witness.py) overwrites twelve data modules. It uses the other two witness scripts as libraries. Regeneration can vary across numerical libraries. The committed Lean checks need no Python or floating-point computation.
 
 ## G.5. Noisy experiments and the localized square
 
@@ -231,7 +252,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | P9 | [Exact reduction of the physical square](RenewalQEC/GPhysicalP9.lean) and [all-tilt lower bound](RenewalQEC/GColumnChannel.lean). | No path estimate is used. |
 | P10 | [Physical shifted line for any family of covering intervals](RenewalQEC/GIntervalP10.lean). | The construction of the path family from square trials is part of the exterior estimate. |
 | P11 | [Physical comparisons](RenewalQEC/GPhysicalP11.lean) and [transfer to normalized limits](RenewalQEC/GSquareTransition.lean). | The finite bound needs path summability. The limits also use P1. |
-| Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | Only the [growth inequality](RenewalQEC/GOneResult.lean) remains an input to both crossings. |
+| Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | [All inputs and both crossings](RenewalQEC/GTiltResult.lean) are proved. |
 
 ### Physical likelihoods and coupling
 
@@ -399,7 +420,7 @@ For a path choice witnessing the event, at least one history is nonzero at each 
 
 [`recur_limit`](RenewalQEC/GRecurrenceLimit.lean) bounds the change of $f_{vw}(t)$ as both recurrences vary in $[a,b]\subset(0,1)$. The bound is $\max(|v-x|,|w-y|)/\min(a,1-b)$ at every tilt. It follows by comparing [site probabilities](RenewalQEC/GRecurrence.lean) at fixed label and charging only the exceptional column. [`gamma_recur`](RenewalQEC/GGammaRecurrence.lean) gives three times this bound for $\gamma$. [`gamma_q`](RenewalQEC/GGammaLip.lean) gives the analogous local Lipschitz result in $q\in(0,1/2)$ by adding the three physical moment bounds and comparing attained minima.
 
-[`tiny_bulk` and `example_continuous`](RenewalQEC/GPhysicalCrossing.lean) check P1 at the stated perturbative background and continuity on both parameter segments. `physical_crossings` needs only the three sign enclosures from the table. It then gives two interior zeros without an assumption of uniqueness. The sign enclosures are still external to that theorem.
+[`tiny_bulk` and `example_continuous`](RenewalQEC/GPhysicalCrossing.lean) check P1 at the stated perturbative background and continuity on both parameter segments. `physical_crossings` needs only the three sign enclosures from the table. It then gives two interior zeros without an assumption of uniqueness. The [integer certificates](RenewalQEC/GTiltResult.lean) supply the three enclosures.
 
 The [numerical checks](../experiments/transition/README.md) include finite-list examples and the noisy line calculations. The Lean library does not certify the floating-point enclosures. In particular the perturbation series used for signs at $p_b=10^{-16},r=10^{-20}$ fails its convergence test at $p_b=0.005$. Passing P1 at that rate gives no sign conclusion.
 
@@ -429,7 +450,7 @@ The upper bound applies as soon as the intervals cover the shifted sites. The ph
 
 [`transfer`](RenewalQEC/GActualTransfer.lean) applies the actual square and line limits, the lower bound at every tilt and the minimizers. It assumes eventual finite upper bounds at one half of the form $H_\square/H_0\le\exp(C+d k)$ for the cross pair and both same-law pairs. The proof eliminates the boundary constant $C$.
 
-[`from_line_signs`](RenewalQEC/GSquareTransition.lean) gives the three stated square inequalities and both crossings. It is **conditional** on the following inputs at $p_b=10^{-16}$ and $r=10^{-20}$.
+[`from_line_signs`](RenewalQEC/GSquareTransition.lean) gives the three stated square inequalities and both crossings. It uses the following verified inputs at $p_b=10^{-16}$ and $r=10^{-20}$.
 
 | $w$ | $q$ | P11 upper comparison proved | Perfect-terminal line enclosure required |
 | --- | --- | --- | --- |
@@ -437,7 +458,7 @@ The upper bound applies as soon as the intervals cover the shifted sites. The ph
 | 0.30 | 0.008 | Both same-law pairs | Minimized base above 1.00028 |
 | 0.75 | 0.008 | Cross pair | Half-tilt ratio below 0.988 |
 
-Lean proves all four upper comparisons at the exact constants in P11. The transfer theorem takes three inequalities for the limiting line model. The adaptive proof discharges the first and the order-10 proof discharges the third. No floating-point output is introduced as a Lean axiom.
+Lean proves all four upper comparisons at the exact constants in P11. The transfer theorem takes three inequalities for the limiting line model. The adaptive proofs discharge the first two and the order-10 proof discharges the third. No floating-point output is introduced as a Lean axiom.
 
 ### Edge and contact costs in P11
 
