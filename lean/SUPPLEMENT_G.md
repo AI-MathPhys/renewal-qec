@@ -88,6 +88,18 @@ $$
 
 [`family_uniform`](RenewalQEC/GLineContinuity.lean) only needs a positive lower bound on $q$ over the parameter family. [`B_continuous`](RenewalQEC/GLineCrossing.lean) includes $r=0$. At $r=0.008$, continuity gives a crossing in $(0.002,0.008)$ **conditional on the two endpoint inequalities**. The three numerical enclosures in M3064 and their floating-point implementation are outside this proof.
 
+### From finite row tests to the limiting comparisons
+
+[`line_from_rows` and `square_from_rows`](RenewalQEC/GGridCrossings.lean) reduce the two examples to **six finite certificate obligations**. The implications are formalized. The numerical witnesses have yet to be supplied in Lean. No script output, floating-point assumption or external numerical solver is introduced as an axiom.
+
+1. [`start_sum`](RenewalQEC/GForwardStart.lean) gives the physical moment at length $n+1$ as the sum of two orientations of the exact [forward recursion](RenewalQEC/GForwardMoment.lean) at horizon $n$. `unitRow` has ones precisely on positive coordinates. This includes the $r=0$ case with a missing coordinate. [`horizon`](RenewalQEC/GGridHorizon.lean) gives upper and lower exponential bounds uniform in $n$.
+2. A [`Mesh`](RenewalQEC/GGridMesh.lean) supplies normalized forward vectors, positive scales, nonnegative weights and a destination for each symbol and interpolation choice. For `Ordinary` the weighted vectors recover the exact updates after rescaling. For `Powered` the weighted **products** of the two square-root coordinates recover the corresponding products for every pair of coordinates. Independently interpolating the two vectors suffices for this identity. A physical row vector may have zero entries. The proof uses both orientations. An implementation identifying symmetric nodes must supply their two orientations or prove a lifting argument.
+3. [`interpolate_lower`](RenewalQEC/GGridLower.lean) applies Hölder to a common finite mixture at every tilt. [`interpolate_upper`](RenewalQEC/GGridNorm.lean) writes the half-tilt moment for one observed future as the Euclidean norm of an array indexed by pairs of hidden paths, then applies the triangle inequality. [`lower_walk` and `upper_walk`](RenewalQEC/GGridIterate.lean) iterate these comparisons on the exact functions. [`lower_limit` and `upper_limit`](RenewalQEC/GGridTransfer.lean) pass to the physical rate.
+4. The [grid rate](RenewalQEC/GGridRate.lean) is the infimum of $a\ge0$ for which every row sum of every power $n$ is at most $C a^n$ for one finite positive $C$. [`row_bounds`](RenewalQEC/GGridTest.lean) proves both row-ratio tests. [`norm_blend`](RenewalQEC/GGridConvex.lean) proves log convexity for a fixed lower graph normalized by fixed upper bounds on the self comparisons. [`noisy_secant`](RenewalQEC/GOppositeSecant.lean) gives the exact lower bound $1.00017837$ from the three quoted intervals for that one graph.
+5. [`Decays`](RenewalQEC/GGridRows.lean) requires two self lower certificates and a cross upper certificate. [`Samples`](RenewalQEC/GGridGrowth.lean) requires two self upper certificates and three tests on one lower graph. For G.4 the lower tests are at $256t=131,132,133$. For G.5 the tested values are $129,130,131$. Each row test permits its own positive vector.
+
+The scripts in [experiments/transition](../experiments/transition/README.md) remain the numerical evidence. The abstract mesh conditions do not verify their cell selection, coordinate identities, row ratios or rounding errors. In particular, the crossing implications alone cannot certify the displayed signs.
+
 ## G.5. Noisy experiments and the localized square
 
 ### A widening region
