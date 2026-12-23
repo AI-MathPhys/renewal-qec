@@ -168,6 +168,12 @@ For growth the two self comparisons are upper bounds. The cross tests must share
 
 [`reach_min`](RenewalQEC/GGridReach.lean) gives the smallest subset containing both starts and closed under nonzero interpolation weights. [Restriction to that set](RenewalQEC/GGridRestrict.lean) preserves both identities and the weighted action on every retained row. [`Lattice.samples`](RenewalQEC/GLatticeTests.lean) uses one such subset at all three sample tilts. [`Lattice.readout_signs` and `Lattice.localized_signs`](RenewalQEC/GLatticeCrossings.lean) specialize the construction to the six orders in the tables. Their remaining inputs are positive test vectors satisfying the specified row inequalities on the reachable states. The existence and verification of those vectors are open.
 
+### Checked initial rows
+
+[`power_bounds`](RenewalQEC/GCheckPower.lean) checks a proposed lower and upper integer bound for a dyadic power product by cross multiplication and 256th powers. [`step_bounds`](RenewalQEC/GCheckRow.lean) propagates scaled bounds through a complete weighted sum. [`noisy_scale` and `ideal_scale`](RenewalQEC/GCheckMax.lean) identify the physical normalizers directly from integer updates. [`ordinary_frac` and `root_frac`](RenewalQEC/GCheckFraction.lean) check both sorts of interpolation by integer inequalities. The [axis calculation](RenewalQEC/GCheckAxis.lean) and [index calculation](RenewalQEC/GCheckIndex.lean) recover the expected grid index for an interior coordinate.
+
+As an end-to-end verifier test, take $v=w=0.03$, $q=0.001$, $r=0.008$, $n=14$ and $t=1/2$. Lean checks the full action on either all-ones starting state $i$ for two input vectors. With $z=1$, [`first_row`](RenewalQEC/GCheckStart.lean) encloses $(Gz)_i$ in $[1.0985589168524856,1.0985589168524864]$. With $z$ equal to one plus the index of the third mask in the left vector, [`marginal_bound`](RenewalQEC/GCheckMarginal.lean) checks all eight symbol-specific means. [`ordinary_demo` and `powered_demo`](RenewalQEC/GCheckDemo.lean) enclose the two row sums near $7.46849550106319$ and $7.55822504322709$, respectively. The checked intervals have width below $10^{-14}$. The varying vector tests the interpolation weights as well as the normalizers. These tests are limited to the two starts and these particular vectors. They do not bound the radius of the full mesh.
+
 ## G.5. Noisy experiments and the localized square
 
 ### A widening region
