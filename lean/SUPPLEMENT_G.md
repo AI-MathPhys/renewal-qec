@@ -144,6 +144,12 @@ for every tilt in the closed interval and all nonnegative weights $a,b$. Here $L
 
 For $k$ copies with $k n_T\le d$, [`repetition_bound`](RenewalQEC/GRepeat.lean) gives $d^{-1}\log H_d(t)\ge g_T(t)+d^{-1}\log(c^N)$, since $g_T(t)\le0$. `limit_of_placements` therefore reduces P4 to producing a placement of bounded cost for each fixed block at every sufficiently large odd distance. These comparison theorems are conditional on the construction of such maps.
 
+### Local tests for a vertical stack
+
+[`same_reading`](RenewalQEC/GJoinBits.lean) characterizes equality of a raw check by a product of two half differences and a readout difference. It handles the terminal reading with zero readout difference. [`copiesGate.inner`](RenewalQEC/GInnerGate.lean) proves the test for an internal gate of a copied block in either orientation. At a join, [`adjacent_join`](RenewalQEC/GPlacedRow.lean) applies when the two exposed shifts coincide. [`joinRead.correct`](RenewalQEC/GInnerGate.lean) allows unequal early shifts if their difference is also applied to the two readout bits. The terminal shifts must still coincide. [`carries.oddRow`](RenewalQEC/GPlacedRow.lean) recovers the opposite logical labels at a top row carrying an odd shift.
+
+[`cap_solution`](RenewalQEC/GFiller.lean) chooses one terminal row that transmits the same prescribed terminal vector across either phase. With zero earlier bits, `cap_carries` proves its padded half differences. For interior readout parameters, `affordable_both` gives a common positive lower bound across both candidates, all distances, all sites with the specified zero early word and either terminal bit, and both readout bit values. A bound for the **number** of prescribed coordinates requires a global layout.
+
 ### Connecting rows and local readout continuity
 
 [`connector`](RenewalQEC/GConnector.lean) solves the two alternating clipped partitions for every odd width. All odd-phase bits and all but the last even-phase bit determine the row. Their count is exactly the number of data bits. The omitted bit is forced by agreement of the two total parities. [`attainable`](RenewalQEC/GSupportSquare.lean) realizes any requested record and label with strictly positive mass for $0<q,r<1$ and the interior site assumptions. It sets earlier site bits to zero, uses the independent readout flips and solves successive terminal rows. This does not yet bound the cost of embedding a block in a larger square.

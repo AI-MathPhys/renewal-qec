@@ -2816,3 +2816,24 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.wireKernel_total
 #print axioms RenewalQEC.Distance.Surface.Square.Wiring.cap
 #print axioms RenewalQEC.Distance.Surface.Square.Wiring.dom
+
+-- Supplement G. Reflection, joined half shifts and a common uniform cap cost
+#print axioms RenewalQEC.Distance.Surface.Square.blank_odd
+#print axioms RenewalQEC.Distance.Surface.Square.cap_solution
+#print axioms RenewalQEC.Distance.Surface.Square.cap_sign
+#print axioms RenewalQEC.Distance.Surface.Square.cap_carries
+#print axioms RenewalQEC.Distance.Surface.Square.affordable
+#print axioms RenewalQEC.Distance.Surface.Square.affordable_both
+#print axioms RenewalQEC.Distance.Surface.Square.copiesGate.correct
+#print axioms RenewalQEC.Distance.Surface.Square.copiesGate.inner
+#print axioms RenewalQEC.Distance.Surface.Square.joinRead.correct
+#print axioms RenewalQEC.Distance.Surface.Square.half_exact
+#print axioms RenewalQEC.Distance.Surface.Square.flux_of_shift
+#print axioms RenewalQEC.Distance.Surface.Square.read_parity
+#print axioms RenewalQEC.Distance.Surface.Square.same_reading
+#print axioms RenewalQEC.Distance.Surface.Square.paired_flux
+#print axioms RenewalQEC.Distance.Surface.Square.copies.padded
+#print axioms RenewalQEC.Distance.Surface.Square.copies.signs
+#print axioms RenewalQEC.Distance.Surface.Square.copies.carry
+#print axioms RenewalQEC.Distance.Surface.Square.adjacent_join
+#print axioms RenewalQEC.Distance.Surface.Square.carries.oddRow
