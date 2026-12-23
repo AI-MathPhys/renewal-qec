@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 396 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 401 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,7 +31,7 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 2343 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 2369 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Theorem 3 and Supplement G
 
@@ -210,11 +210,11 @@ lean/
 │   ├── Distance*.lean                      # 73 distance modules and 15 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S9 (thm:supp_interval, SI C.3), N = 22,112 (SI C.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 2343 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 2369 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 396 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 401 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

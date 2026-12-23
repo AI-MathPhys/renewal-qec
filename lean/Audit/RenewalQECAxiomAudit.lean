@@ -2862,3 +2862,31 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.endpoint.emit
 #print axioms RenewalQEC.Distance.Surface.Square.internal.emit
 #print axioms RenewalQEC.Distance.Surface.Square.Plan.valid
+
+-- Supplement G. Fixed-block repetition and the physical normalized moment limit
+#print axioms RenewalQEC.Distance.Surface.Square.rail_exists
+#print axioms RenewalQEC.Distance.Surface.Square.repeatable
+#print axioms RenewalQEC.Distance.Surface.Square.physical_P5
+#print axioms RenewalQEC.Distance.Surface.Square.physical_P4
+#print axioms RenewalQEC.Distance.Surface.Square.physical_q
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.band
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.index_inj
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.cover
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.selects
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.reads
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.slots_unique
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.gates_unique
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.clear
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.nonempty
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.skip_row
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.skip_gate
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.forward
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.backward
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.first_endpoint
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.middle
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.turn
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.final_turn
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.free_edge
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.legal
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.pins
+#print axioms RenewalQEC.Distance.Surface.Square.Rail.marked

@@ -76,9 +76,9 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | Part | What Lean checks | Additional input for the square |
 | --- | --- | --- |
 | P1–P2 | [Measured word probabilities](RenewalQEC/GPosterior.lean), [exact benchmark checks and likelihood comparison](RenewalQEC/GSurface.lean). For $p_b=0.005,r=0.008$ the bulk mass is $0.0226924$ and $\rho<0.894$. At $p_b=0.01,r=0.008$ the criterion fails. | None beyond the model parameters. The [column involution](RenewalQEC/GSquare.lean) and [physical P2](RenewalQEC/GColumnRatio.lean) include both orientations. |
-| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Embed reflected runs and mixtures of blocks in the square and prove the reverse comparison. Derive the physical oracle and moment limits. |
-| P6–P7 | [Tilted marginal control](RenewalQEC/GPosterior.lean), the [path cover probability](RenewalQEC/GSparse.lean) and the [exponential tail](RenewalQEC/GPaths.lean) given the geometric inputs. [Union and height correction](RenewalQEC/GBlock.lean) give the one-sided error $(\log J+\log 2+2C\sqrt d)/d$ under the selected mass bounds. | The selected rectangle and P7 are proved below. The reverse, gluing direction in P5 is separate. |
-| Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. For the limiting statement, supply pointwise convergence. |
+| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Fixed-block gluing and pointwise convergence of the physical moments are proved below. Mixed-block gluing, the P3 risk lower bound and the oracle limits remain open. |
+| P6–P7 | [Tilted marginal control](RenewalQEC/GPosterior.lean), the [path cover probability](RenewalQEC/GSparse.lean) and the [exponential tail](RenewalQEC/GPaths.lean) given the geometric inputs. [Union and height correction](RenewalQEC/GBlock.lean) give the one-sided error $(\log J+\log 2+2C\sqrt d)/d$ under the selected mass bounds. | The selected rectangle and P7 are proved below. The reverse direction follows by fixed-block repetition. |
+| Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
 | P9–P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Identify the physical reduced channel, justify contact and piece costs, enumerate exterior paths and establish the line limits. |
 | Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | The line enclosures and rate comparisons are hypotheses. Crossings also require continuity. |
 
@@ -113,7 +113,7 @@ There is an alternative proof of the posterior coupling. Given the same record a
 
 [`physical_P7`](RenewalQEC/GPhysicalP7.lean) proves for every odd $d$ and tilt that some admissible rectangle with odd boundary shifts and positive common overlap $H_T$ satisfies
 $(1-e^{-d})H_d^{vw}(t)\le J_d H_T(t),\qquad n_T\ge d-2\lfloor\sqrt d\rfloor.$
-Here $J_d$ counts the candidate cuts and shifts. This is an upper comparison. Reusing such a block in arbitrarily large squares and mixing different block types require further gluing proofs.
+Here $J_d$ counts the candidate cuts and shifts. This is an upper comparison. The lower bound uses the reflected pairs constructed below.
 
 ### Upper comparison with the physical block family
 
@@ -123,13 +123,13 @@ Here $J_d$ counts the candidate cuts and shifts. This is an upper comparison. Re
 $$
 d^{-1}\log H_d^{vw}(t)\le G(t)+(\log J_d+\log 2+2B\sqrt d)/d.
 $$
-[`overhead_zero`](RenewalQEC/GUp.lean) checks the correction tends to zero. [`limit_of_repetition`](RenewalQEC/GUp.lean) isolates the unproved lower comparison. For each fixed block $T$ and each $b<g_T(t)$ it needs the normalized log moment to exceed $b$ eventually. The mixed-block lower comparison for P3 is stronger.
+[`overhead_zero`](RenewalQEC/GUp.lean) checks the correction tends to zero. [`limit_of_repetition`](RenewalQEC/GUp.lean) isolates the lower comparison proved in physical P5. For each fixed block $T$ and each $b<g_T(t)$ it needs the normalized log moment to exceed $b$ eventually. The mixed-block lower comparison for P3 is stronger.
 
 ### Lifting a block report to physical trials
 
 [`Block.paired`](RenewalQEC/GBlockLift.lean) extends each common report $j$ by two full physical trials drawn from their conditional laws given that report. The second law uses the shifted report. Both weights are multiplied by this same conditional kernel. Zero-mass fibres contribute zero, including at tilt endpoints. On the support of either weight, [`Block.matching`](RenewalQEC/GBlockLift.lean) gives equality of the internal observations and the specified boundary differences. For any finite list of blocks, even of different widths, `menu_product` gives the exact product moment and `menu_left` and `menu_right` bound the two marginal integrals against every nonnegative test function.
 
-[`place_group`](RenewalQEC/GEmbedWidth.lean) verifies the phase rule $(M-m+I)\bmod 2=i\bmod 2$ for placing a row of width $2m+1$ inside width $2M+1$. The center site stays central and the law on every placed site is unchanged. The [paired sign identities](RenewalQEC/GPadTop.lean) retain each difference on the placed groups, force zero difference outside and preserve the product of the two row signs. These results concern horizontal placement. The full probability comparison for a stack still needs a vertical construction and bounds for the cost of the end rows.
+[`place_group`](RenewalQEC/GEmbedWidth.lean) verifies the phase rule $(M-m+I)\bmod 2=i\bmod 2$ for placing a row of width $2m+1$ inside width $2M+1$. The center site stays central and the law on every placed site is unchanged. The [paired sign identities](RenewalQEC/GPadTop.lean) retain each difference on the placed groups, force zero difference outside and preserve the product of the two row signs. These results concern horizontal placement. The construction below adds the vertical placement and end costs.
 
 ### Comparing placements with the square law
 
@@ -154,7 +154,19 @@ For $k$ copies with $k n_T\le d$, [`repetition_bound`](RenewalQEC/GRepeat.lean) 
 
 A [`Plan`](RenewalQEC/GPlan.lean) assigns rows and gates to a copy and a source index, or leaves them unassigned. No source row or gate can appear twice and only unassigned gates can be marked as borders. The [two coordinate maps](RenewalQEC/GPlanWire.lean) use a common exterior and copy the central strip. Every unassigned row uses a cap inside the strip. At unassigned gates only marked borders require prescribed noise. [`Plan.cost`](RenewalQEC/GPlanCost.lean) bounds the number of prescribed values by $(2m+1)R+2(m+1)J$, where $R$ counts cap rows and $J$ counts marked borders. The bound uses the **copied** half-width $m$, independent of the ambient half-width $M$.
 
-[`follows`](RenewalQEC/GPlanRules.lean) requires the first row to be a cap or a correctly oriented endpoint. Each gate must be internal to a copy in either orientation, a seam with matching shifts, or a marked transition from a cap to an upper endpoint or conversely. [`plan_placement`](RenewalQEC/GPlanProof.lean) constructs both physical maps from these rules and the budget bound. The remaining single-block construction is combinatorial. It must assign the indices at every sufficiently large distance with a bounded number of unassigned rows and marked borders.
+[`follows`](RenewalQEC/GPlanRules.lean) requires the first row to be a cap or a correctly oriented endpoint. Each gate must be internal to a copy in either orientation, a seam with matching shifts, or a marked transition from a cap to an upper endpoint or conversely. [`plan_placement`](RenewalQEC/GPlanProof.lean) constructs both physical maps from these rules and the budget bound. The next construction supplies these rules and the budget at every sufficiently large distance.
+
+### Fixed-block repetition and the physical limit
+
+[`Rail`](RenewalQEC/GRail.lean) indexes alternating forward and reversed copies by a copy number and an offset within the block. [`middle`](RenewalQEC/GRailPhase.lean) verifies both internal checkerboard phases. [`turn` and `final_turn`](RenewalQEC/GRailSeams.lean) verify the shared shift at a reflection and the transition to the final cap. [`legal`](RenewalQEC/GRailValid.lean) exhausts the positions of a gate. It includes height one, where there are no internal gates.
+
+Let a fixed shifted cut have height $n$ and width $2m+1$. In a square of side $2M+1$ with $M\ge\max(m,n+1)$, [`rail_exists`](RenewalQEC/GPhysicalP5.lean) takes $\lfloor(M-1)/n\rfloor$ reflected pairs. Using one or two initial rows fixes the phase. There are at most $2n+2$ cap rows and two marked interfaces. The number of prescribed coordinates is bounded by
+$$
+N=(2n+2)(2m+1)+4(m+1).
+$$
+With $c$ from `affordable_both` this proves the fixed-block lower bound with an explicit correction $\log(c^N)/(2M+1)$.
+
+[`physical_P5` and `physical_P4`](RenewalQEC/GPhysicalP5.lean) establish the lower comparison and, under P1, the pointwise limit of the normalized log moment at every tilt, including zero and one. All inputs are model parameters and inequalities. There is no geometric or convergence hypothesis. The supremum is over the cut family defined above. It suffices to prove existence of the physical limit. Equality with the supremum extended to independently specified taller rectangles would need a separate inclusion argument. The weighted minimum in P3 requires a further argument because its minimizing tilt can vary with the block.
 
 ### Connecting rows and local readout continuity
 
@@ -164,7 +176,7 @@ A [`Plan`](RenewalQEC/GPlan.lean) assigns rows and gates to a copy and a source 
 $$
 \frac{|\partial_q\log H_d^{vw}(t)|}{d}\le\frac{4\,\mathbb E_t D}{dq(1-q)},\qquad 0<q<1/2.
 $$
-Under P1, [`uniform_mean`](RenewalQEC/GUniformNoise.lean) puts the constant outside the quantifiers for $q$, $d$ and $t$. [`uniform_q`](RenewalQEC/GLipschitzQ.lean) then supplies a single Lipschitz constant on each closed subinterval of $(0,1/2)$, for every tilt and distance. [`limit_q`](RenewalQEC/GLipschitzQ.lean) passes that estimate to any pointwise limit. Existence of the limit is a separate question.
+Under P1, [`uniform_mean`](RenewalQEC/GUniformNoise.lean) puts the constant outside the quantifiers for $q$, $d$ and $t$. [`uniform_q`](RenewalQEC/GLipschitzQ.lean) then supplies a single Lipschitz constant on each closed subinterval of $(0,1/2)$, for every tilt and distance. [`limit_q`](RenewalQEC/GLipschitzQ.lean) passes that estimate to any pointwise limit. [`physical_q`](RenewalQEC/GPhysicalP5.lean) applies this to the physical limit without a convergence hypothesis.
 
 ### Probability estimate for a given cover
 
