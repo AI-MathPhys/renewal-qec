@@ -115,6 +115,16 @@ There is an alternative proof of the posterior coupling. Given the same record a
 $(1-e^{-d})H_d^{vw}(t)\le J_d H_T(t),\qquad n_T\ge d-2\lfloor\sqrt d\rfloor.$
 Here $J_d$ counts the candidate cuts and shifts. This is an upper comparison. Reusing such a block in arbitrarily large squares and mixing different block types require further gluing proofs.
 
+### Upper comparison with the physical block family
+
+[`Block`](RenewalQEC/GBlocks.lean) ranges over all ordered cuts of all finite odd ambient squares with odd shifts and nonempty common support. Its field `width` is the half-width parameter $m$ of the ambient square. This family suffices for the upper estimate because it contains every cut selected by P7. It does not automatically include an independently specified rectangle taller than its width.
+
+[The common-support calculation](RenewalQEC/GProfile.lean) proves positivity at every tilt from positivity at a single tilt, continuity and convexity of the logarithm. Each profile $g_T$ is nonpositive. The supremum $G(t)$ is bounded below uniformly by the minimum of a single nonempty profile. [`finite_upper`](RenewalQEC/GUp.lean) proves, for constants $C,B$ independent of distance and tilt,
+$$
+d^{-1}\log H_d^{vw}(t)\le G(t)+(\log J_d+\log 2+2B\sqrt d)/d.
+$$
+[`overhead_zero`](RenewalQEC/GUp.lean) checks the correction tends to zero. [`limit_of_repetition`](RenewalQEC/GUp.lean) isolates the unproved lower comparison. For each fixed block $T$ and each $b<g_T(t)$ it needs the normalized log moment to exceed $b$ eventually. The mixed-block lower comparison for P3 is stronger.
+
 ### Connecting rows and local readout continuity
 
 [`connector`](RenewalQEC/GConnector.lean) solves the two alternating clipped partitions for every odd width. All odd-phase bits and all but the last even-phase bit determine the row. Their count is exactly the number of data bits. The omitted bit is forced by agreement of the two total parities. [`attainable`](RenewalQEC/GSupportSquare.lean) realizes any requested record and label with strictly positive mass for $0<q,r<1$ and the interior site assumptions. It sets earlier site bits to zero, uses the independent readout flips and solves successive terminal rows. This does not yet bound the cost of embedding a block in a larger square.

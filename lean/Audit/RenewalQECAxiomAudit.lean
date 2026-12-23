@@ -2736,3 +2736,25 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.attainable
 #print axioms RenewalQEC.Distance.Surface.Square.uniform_mean
 #print axioms RenewalQEC.Distance.Surface.Square.differentiable_q
+
+-- Supplement G. Physical exposed profiles, uniform upper bound and reduction to block repetition
+#print axioms RenewalQEC.Distance.Surface.Square.report_one
+#print axioms RenewalQEC.Distance.Surface.Square.report_nn
+#print axioms RenewalQEC.Distance.Surface.Square.block_cap
+#print axioms RenewalQEC.Distance.Surface.Square.block_pos
+#print axioms RenewalQEC.Distance.Surface.Square.Block.size
+#print axioms RenewalQEC.Distance.Surface.Square.Block.sign
+#print axioms RenewalQEC.Distance.Surface.Square.Block.cont
+#print axioms RenewalQEC.Distance.Surface.Square.Block.convex
+#print axioms RenewalQEC.Distance.Surface.Square.block_exists
+#print axioms RenewalQEC.Distance.Surface.Square.block_lub
+#print axioms RenewalQEC.Distance.Surface.shared_positive
+#print axioms RenewalQEC.Distance.Surface.shared_cont
+#print axioms RenewalQEC.Distance.Surface.blend
+#print axioms RenewalQEC.Distance.Surface.shared_convex
+#print axioms RenewalQEC.Distance.Surface.shared_cap
+#print axioms RenewalQEC.Distance.Surface.shared_log_cont
+#print axioms RenewalQEC.Distance.Surface.Square.overhead_zero
+#print axioms RenewalQEC.Distance.Surface.Square.ceiling_box
+#print axioms RenewalQEC.Distance.Surface.Square.finite_upper
+#print axioms RenewalQEC.Distance.Surface.Square.limit_of_repetition
