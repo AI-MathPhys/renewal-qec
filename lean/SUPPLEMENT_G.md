@@ -67,7 +67,18 @@ $$D_d^{[2]}(\{v,w\})\le C\sqrt{d+1}\,\exp(-0.000225\,d(v-w)^2).$$
 2. The [simultaneous rule](RenewalQEC/GSharpMenu.lean) pays a sum of terms bounded by $A\exp(-0.000225d(v-w)^2)$. On a [mesh](RenewalQEC/GMesh.lean) of $\lceil\sqrt d\rceil$ subintervals the sum is bounded independently of $d$.
 3. For an off-grid parameter, [supporting inequalities](RenewalQEC/GTangents.lean) apply jointly to three histories and the normalization by the active affinity. The sign of the combined slope selects an adjacent endpoint for each hidden triple. [Summing both endpoint costs](RenewalQEC/GInterpolate.lean) bounds the very same syndrome rule throughout the interval. The interpolation cost $\exp(6000)$ suffices for the order result and is too large to give a useful practical performance estimate.
 
-## G.4 and G.5. Noisy experiments and the localized square
+## G.4. Line moments with two readout stages
+
+[`Line.joint`](RenewalQEC/GLineRecord.lean) is the sum over hidden site masks of the product of the measured site laws and the noisy two-bit edge factors. A `Record n` has $n+1$ effective terminal bits and $n$ observed edge masks. For concatenation [`Line.F`](RenewalQEC/GLine.lean) adds one independent uniform two-bit observation at the first site. [`F_augment` and `H_joint`](RenewalQEC/GLineRecord.lean) prove that this divides each likelihood by four and leaves the moment unchanged after summation. [`test_joint`](RenewalQEC/GLineOverlap.lean) gives the same equality for arbitrary weighted overlaps.
+
+The assumptions are $0<v,w<1$, $0<q\le1/2$ and $0\le r<1$, with center probability $0.03$. Thus the reference line at $r=0$ is included. The first factor of the second block is the only one replaced at a join. [`piece`](RenewalQEC/GLineJoin.lean), [`F_cut`](RenewalQEC/GLineCut.lean) and [`H_cut`](RenewalQEC/GLineMoment.lean) bound the change of both likelihood and moment by the factors $4q^2$ and $4(1-q)^2$. The [two-sided additive defect lemma](RenewalQEC/GAlmostAdd.lean) applies subadditivity to both signs of the log moment. For every $k\ge1$,
+$$
+\frac{\log H_k(t)+\log(4q^2)}k \le \log L(t)
+\le \frac{\log H_k(t)+\log(4(1-q)^2)}k.
+$$
+[`slope_limit`](RenewalQEC/GLineLimit.lean) gives the log limit and this enclosure. [`joint_limit`](RenewalQEC/GLineOverlap.lean) gives the root limit on the exact observation space. These bounds establish existence without certifying the numerical grids.
+
+## G.5. Noisy experiments and the localized square
 
 For any two finite binary tables with positive oracle risks, [`Comparison.sandwich`](RenewalQEC/GComparison.lean) compares normalized opposite-label overlap $U$ and minimax excess $D$ via $U/2\le 1+D$ and $0\le D\le U$. [`experiment_rate`](RenewalQEC/GRiskRate.lean) allows the record space to change with distance. Given a log overlap rate $\gamma$, it gives the rate $\max(0,\gamma)$ for $1+D$ and the upper root bound for $D$. [`corrections` and `correction_limit`](RenewalQEC/GCorrection.lean) quantify which changes of normalization preserve a rate.
 
@@ -79,7 +90,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Fixed-block gluing, uniform convergence of the physical moments in log scale and the Z limit are proved below. The oracle exponent and the root upper bound follow as well. The physical weighted P3 limit and the minimax exponent for all signs are proved below. |
 | P6–P7 | [Tilted marginal control](RenewalQEC/GPosterior.lean), the [path cover probability](RenewalQEC/GSparse.lean) and the [exponential tail](RenewalQEC/GPaths.lean) given the geometric inputs. [Union and height correction](RenewalQEC/GBlock.lean) give the one-sided error $(\log J+\log 2+2C\sqrt d)/d$ under the selected mass bounds. | The selected rectangle and P7 are proved below. The reverse direction follows by fixed-block repetition. |
 | Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
-| P9–P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Identify the physical reduced channel, justify contact and piece costs, enumerate exterior paths and establish the line limits. |
+| P9–P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Identify the physical reduced channel, justify contact and piece costs, enumerate exterior paths and transfer the line estimates to the physical square. |
 | Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | The line enclosures and rate comparisons are hypotheses. Crossings also require continuity. |
 
 ### Physical likelihoods and coupling

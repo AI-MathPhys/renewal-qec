@@ -3044,3 +3044,37 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.interior_rate
 #print axioms RenewalQEC.Distance.Surface.Square.recur_moment
 #print axioms RenewalQEC.Distance.Surface.Square.recur_limit
+
+-- Supplement G. Physical line observation formula, finite-size enclosures and exact moment limit
+#print axioms RenewalQEC.Distance.Surface.Line.linear_majorant
+#print axioms RenewalQEC.Distance.Surface.Line.bounded_quotient
+#print axioms RenewalQEC.Distance.Surface.Line.defect_limit
+#print axioms RenewalQEC.Distance.Surface.Line.flip_twice
+#print axioms RenewalQEC.Distance.Surface.Line.emission_range
+#print axioms RenewalQEC.Distance.Surface.Line.measured_nn
+#print axioms RenewalQEC.Distance.Surface.Line.weight_nn
+#print axioms RenewalQEC.Distance.Surface.Line.F_pos
+#print axioms RenewalQEC.Distance.Surface.Line.link_range
+#print axioms RenewalQEC.Distance.Surface.Line.F_cut
+#print axioms RenewalQEC.Distance.Surface.Line.H_pos
+#print axioms RenewalQEC.Distance.Surface.Line.H_zero
+#print axioms RenewalQEC.Distance.Surface.Line.merge_power
+#print axioms RenewalQEC.Distance.Surface.Line.flip_append
+#print axioms RenewalQEC.Distance.Surface.Line.emit_left
+#print axioms RenewalQEC.Distance.Surface.Line.emit_right
+#print axioms RenewalQEC.Distance.Surface.Line.piece
+#print axioms RenewalQEC.Distance.Surface.Line.log_cut
+#print axioms RenewalQEC.Distance.Surface.Line.slope_limit
+#print axioms RenewalQEC.Distance.Surface.Line.line_limit
+#print axioms RenewalQEC.Distance.Surface.Line.power_mono
+#print axioms RenewalQEC.Distance.Surface.Line.word_cut
+#print axioms RenewalQEC.Distance.Surface.Line.H_cut
+#print axioms RenewalQEC.Distance.Surface.Line.test_joint
+#print axioms RenewalQEC.Distance.Surface.Line.joint_limit
+#print axioms RenewalQEC.Distance.Surface.Line.H_swap
+#print axioms RenewalQEC.Distance.Surface.Line.slope_swap
+#print axioms RenewalQEC.Distance.Surface.Line.augment_flip
+#print axioms RenewalQEC.Distance.Surface.Line.F_augment
+#print axioms RenewalQEC.Distance.Surface.Line.joint_pos
+#print axioms RenewalQEC.Distance.Surface.Line.erase_mask
+#print axioms RenewalQEC.Distance.Surface.Line.H_joint
