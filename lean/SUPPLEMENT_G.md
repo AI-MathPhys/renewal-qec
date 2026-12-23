@@ -156,7 +156,7 @@ For growth the two self comparisons are upper bounds. The cross tests must share
 | | | | | | | 130 | [.3808731882, .3808731891] |
 | | | | | | | 131 | [.3809630363, .3809630373] |
 
-[`normalized`](RenewalQEC/GRawRatios.lean) compares 256th powers, eliminating final floating point operations from the normalization proof. The rational targets were chosen by widening the raw outputs of `check_readout.py` and `noisy_bounds.make`. The grid orders describe that calculation. Lean accepts any witnesses meeting the specified inequalities. The existence of such witnesses for these six inputs remains open in Lean.
+[`normalized`](RenewalQEC/GRawRatios.lean) compares 256th powers, eliminating final floating point operations from the normalization proof. The rational targets were chosen by widening the raw outputs of `check_readout.py` and `noisy_bounds.make`. The grid orders describe that calculation. Lean accepts any witnesses meeting the specified inequalities. The exact-interpolation witnesses for these six inputs remain separate from the one-sided certificates below. The order-10 physical sign now has an independent integer proof.
 
 [`Fold.expand`](RenewalQEC/GFold.lean) restores both orientations from even and odd rows when the laws agree and $t=1/2$. [`Fold.low` and `Fold.high`](RenewalQEC/GFoldTransfer.lean) check the permutation of the inputs, output coordinates, weights and starts. [`initial_active` and `forward_pos`](RenewalQEC/GGridSupport.lean) characterize support, including the missing even coordinate at perfect terminal readout. [`exact_update`](RenewalQEC/GIdealEntry.lean) identifies the perfect-terminal numerator and verifies the scale bounds.
 
@@ -179,6 +179,20 @@ As an end-to-end verifier test, take $v=w=0.03$, $q=0.001$, $r=0.008$, $n=14$ an
 [`GFactor`](RenewalQEC/GFactor.lean) and [`GFactorPairs`](RenewalQEC/GFactorPairs.lean) build the two-vector interpolation from single-vector tables and prove closure on the opposite terminal bits. At half tilt this yields a simpler certificate with rational weights. For one site update $u$ and proposed successors $x_j$ with nonnegative weights $a_j$, check each component $k$ separately. The lower test is $(\sum_j a_j)(\sum_j a_j x_{jk})\le u_k$. The upper test is $u_k\le(\sum_j a_j\sqrt{x_{jk}})^2$. The weights incorporate the square root of the normalizer, so they need not sum to one.
 
 [`below`](RenewalQEC/GFactorLoose.lean) and [`above`](RenewalQEC/GFactorUpper.lean) justify the tests, including zero components. Each paired row uses products of the two weights, with opposite terminal bits and identical early symbols. [`lower_rate` and `upper_rate`](RenewalQEC/GFactorLimit.lean) transfer row inequalities on all such pairs to the physical line rate. The lower test uses a bounded vector positive somewhere. The upper test uses a vector bounded below by four. These are sufficient conditions for proving a rate bound independently of any floating-point implementation.
+
+### The order-10 localized sign
+
+[`localized_eight`](RenewalQEC/GTenResult.lean) proves $e^{\gamma}<0.98801$ at $p_b=10^{-16}$, $r=10^{-20}$, $q=0.008$, $v=0.03$, $w=0.75$. This statement has **no numerical hypothesis**. The line used for comparison has perfect terminal readout. Its bounds at $t=1/2$ are as follows.
+
+| Line | Checked bound | Paired rows |
+|---|---:|---:|
+| [First same-law rate](RenewalQEC/GTenLeft.lean) | $\ge 0.388171932673$ | 6,848 |
+| [Second same-law rate](RenewalQEC/GTenRight.lean) | $\ge 0.344539400603$ | 7,562 |
+| [Cross-law rate](RenewalQEC/GTenCross.lean) | $\le 0.361309674638$ | 7,250 |
+
+[`covers`](RenewalQEC/GCertData.lean) checks the states, supports, starts and destinations. [`minor` and `major`](RenewalQEC/GCertSide.lean) check integer moment inequalities for each physical symbol. [`pair_eq`](RenewalQEC/GCertPair.lean) identifies the integer sum with the physical action after rescaling. [`lower` and `upper`](RenewalQEC/GCertRate.lean) convert all paired row tests to rate inequalities. The normalized line bound is $<0.988$. [`high_recurrence`](RenewalQEC/GCertTransfer.lean) then uses P11. [`remaining`](RenewalQEC/GTenResult.lean) states exactly which two other line inequalities would suffice for both crossings.
+
+From `lean/`, run `lake build --wfail RenewalQEC.GTenResult`. The integer literals are part of the checked sources. Lean uses `decide +kernel` for the Boolean tests. No external calculation is trusted. To regenerate candidate witnesses, run `python scripts/line_witness.py` with NumPy and SciPy. The script overwrites the three data modules. It uses sparse iteration to propose test vectors and packs consecutive integers in little-endian order. The denominators of the transition weights and lower test vectors are $10^{12}$ and $10^{14}$. Slightly different proposals can require adjusting the last digits of the stated bounds before rebuilding. The numerical code and its particular interpolation graph are outside the proof.
 
 ## G.5. Noisy experiments and the localized square
 
@@ -205,7 +219,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | P9 | [Exact reduction of the physical square](RenewalQEC/GPhysicalP9.lean) and [all-tilt lower bound](RenewalQEC/GColumnChannel.lean). | No path estimate is used. |
 | P10 | [Physical shifted line for any family of covering intervals](RenewalQEC/GIntervalP10.lean). | The construction of the path family from square trials is part of the exterior estimate. |
 | P11 | [Physical comparisons](RenewalQEC/GPhysicalP11.lean) and [transfer to normalized limits](RenewalQEC/GSquareTransition.lean). | The finite bound needs path summability. The limits also use P1. |
-| Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | Only the three numerical reference-line inequalities remain inputs to [both crossings](RenewalQEC/GSquareTransition.lean). |
+| Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | [Two line inequalities](RenewalQEC/GTenResult.lean) remain inputs to both crossings. The third is proved. |
 
 ### Physical likelihoods and coupling
 
@@ -411,7 +425,7 @@ The upper bound applies as soon as the intervals cover the shifted sites. The ph
 | 0.30 | 0.008 | Both same-law pairs | Minimized base above 1.00028 |
 | 0.75 | 0.008 | Cross pair | Half-tilt ratio below 0.988 |
 
-Lean proves all four upper comparisons at the exact constants in P11. The three line inputs are inequalities for the limiting line model. No floating-point output is introduced as a Lean axiom.
+Lean proves all four upper comparisons at the exact constants in P11. The transfer theorem takes three inequalities for the limiting line model. The order-10 proof discharges the third. No floating-point output is introduced as a Lean axiom.
 
 ### Edge and contact costs in P11
 

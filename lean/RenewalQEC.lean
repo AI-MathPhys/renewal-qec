@@ -139,6 +139,7 @@ import RenewalQEC.GGridSupport
 import RenewalQEC.GLatticeCrossings
 import RenewalQEC.GCheckDemo
 import RenewalQEC.GFactorLimit
+import RenewalQEC.GTenResult
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
