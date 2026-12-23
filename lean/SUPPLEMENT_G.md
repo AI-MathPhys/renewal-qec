@@ -22,6 +22,14 @@ $$C e^{C d\Delta^2}\big(\sqrt d\,|\Delta|+d\Delta^2\big).$$
 
 The proof needs no distance-dependent remainder. It bounds [both likelihood directions](RenewalQEC/GQuadratic.lean) and [the decision loss](RenewalQEC/GOne.lean). [G2](RenewalQEC/GTwo.lean) bounds the tilted truncated exponential moment, including the sum of absolute centered count fluctuations divided by $\sqrt d$, by $C/\sqrt d$. Its sample length is any positive integer, separate from the odd code size used to define the law. The estimate splits the sample into two parts, using concentration in one and [first absolute moments](RenewalQEC/GCounts.lean) in the other. The intermediate Gaussian estimates in the text are unnecessary for these proofs.
 
+### A narrow interval separates finite lists from the continuum
+
+For $K=2$, $p=0.03$ and $J=[0.0004999,0.0005001]$, [`Narrow.finite_sets` and `Narrow.constant_order`](RenewalQEC/GNarrowInterval.lean) concern the actual relative minimax excess $D_d$ for odd distances. Every fixed nonempty finite subset of $J$ admits exponentially vanishing excess. On the entire interval the excess is bounded above and away from zero for all sufficiently large distances.
+
+* [Rational bounds on exponentials](RenewalQEC/GNarrowExp.lean) certify the logarithms and tilted weights. The [second derivative estimate](RenewalQEC/GNarrowCurvature.lean) keeps the cancellation of the squared score before bounding the terms, giving $F_v''(w)\le -10.76$ over the full square. The [diagonal identities](RenewalQEC/GNarrowDiagonal.lean) and [mean value theorem](RenewalQEC/GNarrowPair.lean) give $B_{vw}\le F_v(w)\le 1-5.38(w-v)^2$. These strengthen the displayed constants without trusting the numerical script.
+* The [uniform overlap bound](RenewalQEC/GNarrowFamily.lean) allows the tilt to vary with the pair and controls both logical shifts. A [single rule](RenewalQEC/GNarrowMenu.lean) keeps risk bounded on an equally spaced grid with $\lceil\sqrt d\rceil$ cells. The Gaussian sum is bounded at each node by a geometric series. [Interpolation](RenewalQEC/GNarrowInterp.lean) applies separately to the product weights of erroneous histories and then sums them for the fixed syndrome rule. This gives the bound between grid points without giving the decoder access to the histories. The constants are conservative and only establish the asymptotic order.
+* The interval lower bound uses `Model.local_floor` at $v=0.0005$. A singleton uses its own Bayes decoder. The constants in the exponential upper bound for larger lists may depend on the list.
+
 ## G.3. Independent calibration
 
 [`paid` and `cost`](RenewalQEC/GCalibration.lean) let the calibration outcome select an arbitrary randomized decision rule on the entire deployment syndrome. The deployment record is independent of calibration conditional on the common parameter. Assume a compact nondegenerate interval $J\subset(0,1)$ with its lower end strictly below the cutoff.
