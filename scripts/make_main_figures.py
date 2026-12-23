@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replot the six main-text figures using ``results/*.json``, ``results/truncation_risks.csv``
 and ``renewal_qec.exact``. Use --revised for the current manuscript.
+Revised panel 6f reads the fixed 53-job study from results/ibm_transfer/ibm_transfer.json.
 
 Figures produced:
   - ``fig1_witness.pdf`` (+ ``fig1_witness.png``)
@@ -932,6 +933,74 @@ def build_fig5_decision_calibration(results_dir: Path, out_dir: Path, *, revised
     _save(fig, out_dir, "fig5_decision_calibration")
 
 
+def _ibm_transfer_panel(fig: plt.Figure, results_dir: Path) -> None:
+    """Panel 6f. Every point comes from the separate five-round cohort."""
+    transfer = json.loads((results_dir / "ibm_transfer" / "ibm_transfer.json").read_text())
+    data = transfer["configurations"]
+    order = [(dev, d) for dev in ("Kingston", "Pittsburgh", "Fez") for d in (7, 9, 11)]
+    rows = [data[f"ibm_{dev.lower()}/d{d}_r5"] for dev, d in order]
+    # The frozen CLI counts a held-out decision on each parallel chain as one 'shot'.
+    weights = [r["shots"] for r in rows]
+    n_jobs = sum(len(r["snapshot_differences_pp"]) for r in rows)
+    if len(data) != len(rows) or n_jobs != 53 or sum(weights) != 1_091_432:
+        raise ValueError("Figure 6f requires all 53 jobs in the fixed-budget cohort.")
+    errs = np.array([[r["error_percent"][m] for m in ("full", "loo20")] for r in rows])
+    means = np.stack((errs.mean(axis=0), np.average(errs, axis=0, weights=weights)))
+    if not np.isclose(means[0, 1] - means[0, 0], transfer["mean_sparse_minus_full_pp"], atol=1e-12):
+        raise ValueError("Incorrect configuration weighting in IBM transfer results.")
+
+    _draw_card(fig, .508, .010, .480, .320, "f",
+               f"IBM transfer at a 20% budget · {n_jobs} jobs", header_h=.040)
+    ax = fig.add_axes([.755, .053, .217, .198], zorder=2)
+    _style_card_axes(ax)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlim(-.227, .227)
+    ax.set_xticks([-.2, -.1, 0, .1, .2], ["−0.2", "−0.1", "0", "0.1", "0.2"])
+    ax.set_yticks([])
+    ax.set_ylim(-.5, 11.4)
+    ax.grid(axis="x", linestyle=":", color=CARD["grid"], lw=.65)
+    ax.axvline(0, color=CARD["title"], ls="--", lw=.85)
+    for pos, title, ha in [(.522, "Device", "left"), (.611, "d", "center"),
+                           (.678, "Full (%)", "right"), (.751, "Sparse (%)", "right"),
+                           (.864, "Sparse − full (pp)", "center")]:
+        fig.text(pos, .268, title, ha=ha, va="center", size=7.65, color=CARD["title"],
+                 weight="bold", style="italic" if title == "d" else "normal")
+
+    def row_text(x, y, text, *, align="right", bold=False, color=None):
+        # Align the numerical columns to data coordinates on the paired-gap plot.
+        ax.text((x - .755) / .217, y, text, transform=ax.get_yaxis_transform(),
+                ha=align, va="center", size=7.6, fontweight="bold" if bold else "normal",
+                color=color or CARD["title"], clip_on=False)
+
+    for y in [8.2, 4.9, 1.6]:
+        ax.plot([-1.07, 1.0], [y, y], transform=ax.get_yaxis_transform(),
+                clip_on=False, color=CARD["grid"], lw=.7)
+    for i, ((device, d), r) in enumerate(zip(order, rows)):
+        y = 10.85 - i - .30 * (i // 3)
+        if i % 3 == 1:
+            row_text(.522, y, device, align="left", bold=True)
+        row_text(.611, y, str(d), align="center")
+        row_text(.678, y, f"{errs[i, 0]:.3f}")
+        row_text(.751, y, f"{errs[i, 1]:.3f}", color=CARD["blue"])
+        delta = r["sparse_minus_full_pp"]
+        ci = r["paired_snapshot_95_pp"]
+        if device == "Fez":
+            # Fez has only one X and one Z job at each distance. Show both directly.
+            if ci is not None or len(r["snapshot_differences_pp"]) != 2:
+                raise ValueError("Expected two Fez jobs per distance and no confidence interval")
+            ax.plot(r["snapshot_differences_pp"], [y+.27, y-.27], "o", ms=2.65,
+                    mfc="white", mec=CARD["slate"], mew=.8, zorder=3)
+        else:
+            ax.hlines(y, *ci, color=CARD["blue"], lw=1.05, zorder=3)
+        ax.plot(delta, y, "o", color=CARD["blue"], ms=3.5, zorder=4)
+
+    for (y, label), (full, sparse) in zip([(1, "Config. mean"), (0, "Pooled")], means):
+        row_text(.522, y, label, align="left", bold=True)
+        row_text(.678, y, f"{full:.4f}", bold=True)
+        row_text(.751, y, f"{sparse:.4f}", color=CARD["blue"], bold=True)
+        ax.plot(sparse - full, y, "D", ms=3.65, color=CARD["teal"], zorder=4)
+
+
 def build_fig6_experimental_hardware(results_dir: Path, out_dir: Path, *, revised=False) -> None:
     """Figure 6: Cross-vendor hardware validation across IBM Heron, Rigetti Ankaa-2, and Google Willow
     (frozen selection, Rigetti native span & soft readout, readout perturbations, and fixed-budget selection)."""
@@ -941,12 +1010,15 @@ def build_fig6_experimental_hardware(results_dir: Path, out_dir: Path, *, revise
     gs = json.loads((results_dir / "hardware_geometry_selection.json").read_text())
 
     fig = plt.figure(figsize=(9.4, 8.6), facecolor="white")
-    _draw_card(fig, 0.012, 0.678, 0.480, 0.310, "a", "IBM order selection · 9 confirmatory cases" if revised else "Frozen selection on IBM Heron", header_h=0.040)
+    _draw_card(fig, 0.012, 0.678, 0.480, 0.310, "a", "IBM order selection · 9 configurations" if revised else "Frozen selection on IBM Heron", header_h=0.040)
     _draw_card(fig, 0.508, 0.678, 0.480, 0.310, "b", "Detector span and native edges", header_h=0.040)
     _draw_card(fig, 0.012, 0.344, 0.480, 0.320, "c", "Readout-noise perturbations", header_h=0.040)
     _draw_card(fig, 0.508, 0.344, 0.480, 0.320, "d", "Matched hard and soft readout", header_h=0.040)
-    _draw_card(fig, 0.012, 0.010, 0.480, 0.320, "e", "IBM edge selection · 5 exploratory cases" if revised else "IBM selection at fixed budget", header_h=0.040)
-    _draw_card(fig, 0.508, 0.010, 0.480, 0.320, "f", "Limits of sparse augmentation", header_h=0.040)
+    _draw_card(fig, 0.012, 0.010, 0.480, 0.320, "e", "IBM edge budgets · 5 exploratory cases" if revised else "IBM selection at fixed budget", header_h=0.040)
+    if revised:
+        _ibm_transfer_panel(fig, results_dir)
+    else:
+        _draw_card(fig, 0.508, 0.010, 0.480, 0.320, "f", "Limits of sparse augmentation", header_h=0.040)
 
     # Panel a: Frozen selection on 9 untouched IBM Heron configurations
     ibm_u = [c for c in nested["ibm_conditions"] if c["split_role"] != "nested_retrospective"]
@@ -1107,7 +1179,11 @@ def build_fig6_experimental_hardware(results_dir: Path, out_dir: Path, *, revise
                       color=CARD["blue"], fontsize=7.4, weight="bold")
     ax_e.legend(loc="upper center", bbox_to_anchor=(0.48, -0.32), ncol=3, frameon=False, fontsize=6.8, columnspacing=0.7)
 
-    # Panel f: Limits of sparse augmentation (Rigetti no-reset & Google SI1000)
+    if revised:
+        _save(fig, out_dir, "fig6_experimental_hardware")
+        return
+
+    # Archived panel f. In the revision these controls remain in the supplement.
     ax_f1 = fig.add_axes([0.572, 0.105, 0.180, 0.140], zorder=2)
     ax_f2 = fig.add_axes([0.790, 0.105, 0.180, 0.140], zorder=2)
     b_rig = gs["part_b_aggregate_budget_curves"]["rigetti_3_no_reset_configs"]
@@ -1158,7 +1234,7 @@ def main() -> None:
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--revised", action="store_true",
-                        help="Use the low-rate, burst, interval and calibration panels and cohort labels in the revised manuscript.")
+                        help="Use the low-rate, burst, interval and calibration panels and 53-job IBM comparisons in the revised manuscript.")
     parser.add_argument("--figures", nargs="*", choices=sorted(BUILDERS), default=sorted(BUILDERS))
     args = parser.parse_args()
 

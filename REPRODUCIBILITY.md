@@ -110,7 +110,7 @@ python3 scripts/check_manuscript.py
 
 ### Revised figures and consecutive-fault control
 
-See [the figure guide](manuscript/revised/README.md) for the six current PDF files, data provenance and the distinction between the two IBM cohorts. The earlier manuscript, artwork and checksums remain available in the archived inventory.
+See [the figure guide](manuscript/revised/README.md) for the six current PDF files, data provenance and the separate IBM temporal-order, exploratory budget and five-round tests. The earlier manuscript, artwork and checksums remain available in the archived inventory.
 
     python experiments/burst_control.py > results/burst_results.csv
     python experiments/burst_control.py --witness
@@ -119,7 +119,11 @@ See [the figure guide](manuscript/revised/README.md) for the six current PDF fil
     python -m unittest discover -s tests -p test_burst_control.py
     python -m unittest discover -s tests -p test_theorem3_figures.py
 
-The first command uses only the standard library. It writes the two oracle risks normalized by the squared fault rate and the minimax relative excess in percent. The second prints the two posteriors used in Supplementary Section A.8. The tests compare independent path enumeration and linear programming against exact rational arithmetic. The [five-round IBM transfer study](experiments/ibm_transfer.md) is a protocol with a verified metadata inventory. No measurements from this cohort enter Figure 6.
+The first command uses only the standard library. It writes the two oracle risks normalized by the squared fault rate and the minimax relative excess in percent. The second prints the two posteriors used in Supplementary Section A.8. The tests compare independent path enumeration and linear programming against exact rational arithmetic. The [five-round IBM test](experiments/ibm_transfer.md) uses all 53 jobs at distances 7, 9 and 11. For the revised Figure 6, panel e retains the original five-configuration budget sweep. Panel f shows the nine new five-round configurations including both weighting schemes. The Rigetti and Google budget controls appear in Supplementary Figure S13c. Raw bitstrings are required only for a new decoding run.
+
+    python experiments/summarize_ibm_transfer.py --out-dir reproduced/ibm_transfer
+    python scripts/make_main_figures.py --revised --figures 6
+    python -m unittest discover -s tests -p 'test_ibm*.py'
 
 The revision flag writes to figures_reproduced/revised. Omitting the figure list selects all six main or all sixteen supplementary figures with their LaTeX source filenames. The standalone Theorem 3 command regenerates 3, S5, S7 and S16.
 
@@ -128,6 +132,8 @@ The revision flag writes to figures_reproduced/revised. Omitting the figure list
 | Revised figure | LaTeX asset | Sources in `results/` |
 | --- | --- | --- |
 | 3 | `fig3_memory_hierarchy.pdf` | a uses the analytical overlap factors at K = 2 and p = 0.03. b uses `theorem3/interval.csv` and `theorem3/pairs.csv`. c uses `theorem3/budgets.csv`. d uses `truncation_risks.csv`. e–h use `memory_hierarchy_summary.json`. |
+| 6 | `fig6_experimental_hardware.pdf` | a uses `nested_cross_hardware.json`. b and d use `rigetti_reset_intervention.json`. c uses `hardware_readout_degradation.json`. e uses `hardware_geometry_selection.json`. f uses `ibm_transfer/ibm_transfer.json`. |
+| Table S15 | Five-round IBM transfer | [Per-configuration rates and intervals](results/ibm_transfer/configurations.csv), [job counts and Fez pairs](results/ibm_transfer/jobs.csv), [averages](results/ibm_transfer/summary.json) and [exploratory six-configuration intervals](results/ibm_transfer/exploratory_six_intervals.json). |
 | S5 | `figS_uniform_controls.pdf` | `theorem3/interval.csv` and `theorem3/budgets.csv` |
 | S7 | `figS6_exact_bayes_validation.pdf` | `exact_bayes_d3_validation.json`, previously the two exact panels of Figure 3 |
 | S16 | `figS_companion_chains.pdf` | `theorem3/ibm_summary.csv` for the balanced cohort and `theorem3/ibm_paired.csv` for gains and paired bootstrap intervals |

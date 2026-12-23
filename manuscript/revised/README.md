@@ -9,7 +9,7 @@ The six vector figures below accompany the manuscript revision on spatial eviden
 | [3](figures/fig3_memory_hierarchy.pdf) | Growth of spatial evidence versus the cost of truncating memory | [Theorem 3 tables](../../results/theorem3), truncation risks and memory hierarchy |
 | [4](figures/fig4_scaling_phase_diagram.pdf) | Suppression over finite code sizes | Scaling phase diagram and threshold validation |
 | [5](figures/fig5_decision_calibration.pdf) | Calibration at fixed logical tolerance | Adaptive repetition and surface-code experiments |
-| [6](figures/fig6_experimental_hardware.pdf) | Temporal order, measurement architecture and edge selection | Nested cross-hardware, Rigetti reset, readout perturbation and geometry-selection analyses |
+| [6](figures/fig6_experimental_hardware.pdf) | Temporal order, measurement architecture and edge selection | Nested cross-hardware, Rigetti reset, readout perturbation, geometry selection and [five-round IBM transfer](../../results/ibm_transfer/ibm_transfer.json) |
 
 ## Regeneration
 
@@ -35,4 +35,6 @@ At p = 0.001 and a = 0.45 the three-round and six-round excesses are 4.141% and 
 
 Panel (a) evaluates temporal order on nine confirmatory configurations. Panel (e) uses five previously studied configurations to assess which added edges to retain in the decoder. Its 96.7% is a ratio of mean gains over lag one. It measures neither accuracy equivalence nor savings in time.
 
-The [fixed-budget transfer protocol](../../experiments/ibm_transfer.md) identifies a separate five-round cohort of 53 jobs from index metadata. This cohort contributes no outcomes to the figures.
+Panel (f) evaluates the [fixed one-fifth budget](../../experiments/ibm_transfer.md) on all 53 five-round jobs at distances 7, 9 and 11. Positive differences favor the full graph. Whiskers are paired job-bootstrap intervals. Fez has only two jobs at each distance, shown as open circles. The diamonds summarize equal weighting of configurations and pooling of chain decisions. All nine configurations differ from those in panels (a) and (e).
+
+To reproduce only this figure, run `python scripts/make_main_figures.py --revised --figures 6`. The [job counts](../../results/ibm_transfer/jobs.csv) and [derived tables](../../results/ibm_transfer) support the accompanying Supplementary Table S15. The original Rigetti and Google budget curves are in Supplementary Figure S13c.
