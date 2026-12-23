@@ -3099,3 +3099,37 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Line.bill_floor
 #print axioms RenewalQEC.Distance.Surface.Line.bill_limit
 #print axioms RenewalQEC.Distance.Surface.Line.bill_upper
+
+-- Supplement G. Noisy logical decision, normalization, continuity and both strict regimes
+#print axioms RenewalQEC.Distance.Surface.Line.F_continuous
+#print axioms RenewalQEC.Distance.Surface.Line.atSize_continuous
+#print axioms RenewalQEC.Distance.Surface.Line.family_uniform
+#print axioms RenewalQEC.Distance.Surface.Line.family_continuous
+#print axioms RenewalQEC.Distance.Surface.Line.B_continuous
+#print axioms RenewalQEC.Distance.Surface.Line.example_continuous
+#print axioms RenewalQEC.Distance.Surface.Line.example_crossing
+#print axioms RenewalQEC.Distance.Surface.Line.lifts_flip
+#print axioms RenewalQEC.Distance.Surface.Line.test_table
+#print axioms RenewalQEC.Distance.Surface.Line.twice
+#print axioms RenewalQEC.Distance.Surface.Line.oracle_pos
+#print axioms RenewalQEC.Distance.Surface.Line.U_eq
+#print axioms RenewalQEC.Distance.Surface.Line.growth
+#print axioms RenewalQEC.Distance.Surface.Line.d_pos
+#print axioms RenewalQEC.Distance.Surface.Line.d_large
+#print axioms RenewalQEC.Distance.Surface.Line.self_rate
+#print axioms RenewalQEC.Distance.Surface.Line.oracle_limit
+#print axioms RenewalQEC.Distance.Surface.Line.U_limit
+#print axioms RenewalQEC.Distance.Surface.Line.relative_limit
+#print axioms RenewalQEC.Distance.Surface.Line.ratio_eq
+#print axioms RenewalQEC.Distance.Surface.Line.base_at
+#print axioms RenewalQEC.Distance.Surface.Line.oracle_root
+#print axioms RenewalQEC.Distance.Surface.Line.risk_nn
+#print axioms RenewalQEC.Distance.Surface.Line.line_result
+#print axioms RenewalQEC.Distance.Surface.Line.decay
+#print axioms RenewalQEC.Distance.Surface.Line.source_rows
+#print axioms RenewalQEC.Distance.Surface.Line.read_rows
+#print axioms RenewalQEC.Distance.Surface.Line.missing_mask
+#print axioms RenewalQEC.Distance.Surface.Line.edge_one
+#print axioms RenewalQEC.Distance.Surface.Line.joint_one
+#print axioms RenewalQEC.Distance.Surface.Line.shift_test
+#print axioms RenewalQEC.Distance.Surface.Line.changing_test

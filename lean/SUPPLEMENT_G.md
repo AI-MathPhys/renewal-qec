@@ -82,6 +82,12 @@ $$
 
 [`test_cut`](RenewalQEC/GLineTest.lean) gives a lower bound for the test of two successive blocks. The weighted log overlap then has a limit by [one-sided subadditivity](RenewalQEC/GTestLimit.lean). For each block size $k$, [`repeat_test`](RenewalQEC/GLineRepeat.lean) pays $4q^2$ per copy to compare actual observations with a product experiment. [`copies_lower`](RenewalQEC/GTestFloor.lean) bounds the product loss by a fixed score radius times the square root of the number of copies. Letting that number grow and then sending $k$ to infinity identifies the limit. This argument also covers $r=0$ and endpoint tilt minimizers.
 
+[`source_rows` and `joint_one`](RenewalQEC/GLineRows.lean) verify the three masks and normalization. [`lifts_flip`](RenewalQEC/GLineDecision.lean) pairs the two complementary lifts of each syndrome. The same-law test has exactly twice the Bayes risk. [`changing_test`](RenewalQEC/GLineShift.lean) handles convergent log weights per site, so [`U_limit`](RenewalQEC/GLineOracle.lean) uses actual oracle denominators at each distance.
+
+[`base_at` and `line_result`](RenewalQEC/GLineResult.lean) prove the minimum and all three claims of M3087. The index $n$ counts edges, so distance is $n+1$. The limsup conclusion is stated as an eventual bound for each strict upper target. [`decay`](RenewalQEC/GLineResult.lean) gives an exponential upper bound when $B<1$, and [`growth`](RenewalQEC/GLineGrowth.lean) gives an exponential lower bound for every base strictly between one and $B$.
+
+[`family_uniform`](RenewalQEC/GLineContinuity.lean) only needs a positive lower bound on $q$ over the parameter family. [`B_continuous`](RenewalQEC/GLineCrossing.lean) includes $r=0$. At $r=0.008$, continuity gives a crossing in $(0.002,0.008)$ **conditional on the two endpoint inequalities**. The three numerical enclosures in M3064 and their floating-point implementation are outside this proof.
+
 ## G.5. Noisy experiments and the localized square
 
 For any two finite binary tables with positive oracle risks, [`Comparison.sandwich`](RenewalQEC/GComparison.lean) compares normalized opposite-label overlap $U$ and minimax excess $D$ via $U/2\le 1+D$ and $0\le D\le U$. [`experiment_rate`](RenewalQEC/GRiskRate.lean) allows the record space to change with distance. Given a log overlap rate $\gamma$, it gives the rate $\max(0,\gamma)$ for $1+D$ and the upper root bound for $D$. [`corrections` and `correction_limit`](RenewalQEC/GCorrection.lean) quantify which changes of normalization preserve a rate.
