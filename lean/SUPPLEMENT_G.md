@@ -264,6 +264,14 @@ There is an alternative proof of the posterior coupling. Given the same record a
 * At each check, every differing input is on the same side of the switch. [`mix_outcome`](RenewalQEC/GMixRecord.lean) proves that both trials keep their own observations and labels. The center priors are unchanged and the other site weights exchange in equal pairs. [`kernel_symmetry`](RenewalQEC/GMixLaw.lean) gives exact invariance of the conditional product weight.
 * [`posterior_left` and `posterior_right`](RenewalQEC/GCoupling.lean) prove both marginal identities against arbitrary functions. The kernel is zero on null fibres. [`flag_law`](RenewalQEC/GFlagLaw.lean) gives the exact independent flag distribution on any injective list of bulk sites after averaging under either corresponding record law.
 
+### The box inequality in the revised D.4
+
+[`Boxes.patch_tail`](RenewalQEC/GBoxResult.lean) proves the displayed box probability bound on the physical posterior coupling. For a positive integer $L$ we assign each site to the box given by integer division of its row and column by $L$. The [frame](RenewalQEC/GBoxRim.lean) consists of the boxes meeting the maximum-norm neighborhood of the outer rim and center column of radius $4L+4$. For $L\ge4$, its size is at most $605(\lfloor(d-1)/L\rfloor+1)$.
+
+* [Connected prefixes](RenewalQEC/GBoxWalk.lean) are encoded by walks without stationary steps, giving at most $8^{4s}$ possible prefixes for $s$ additions with $s$ at least the frame size.
+* [Color selection](RenewalQEC/GBoxTiles.lean) fixes $k=\lceil s/64\rceil$ boxes with equal row and column residues modulo eight. This choice uses only the prefix. [Site lists](RenewalQEC/GBoxFamily.lean) have at most $L^2$ starting sites and $2\cdot3^L$ possible paths per chosen box. The paths use distinct bulk sites.
+* [`coupled_tail`](RenewalQEC/GBoxTail.lean) yields $2\exp(2Cd)8^{4s}(100L^2\rho^L)^k$ for any connected frame that includes the boxes of the $2L$ neighborhood of the top row and middle column. [`uniform_tail`](RenewalQEC/GBoxVolume.lean) gives the exponential tail when the likelihood constant is bounded and the bulk parameter is bounded strictly below one. [`compact_tail`](RenewalQEC/GBoxCompact.lean) verifies these hypotheses on compact admissible parameter sets and gives a uniform expectation bound. The separate path argument below is still used by the main limit proof.
+
 ### From P1 to sparse cuts on the physical square
 
 [`square_P6`](RenewalQEC/GSquareTail.lean) specializes the probability estimate to these physical histories. It requires a deterministic family of injective lists of $Lk$ bulk sites, the cardinality bound below and a proof that each exceptional connected configuration contains such a list of disagreements. The following construction supplies the family using separated starting sites. It proves the required physical tail with different finite constants from the box argument.

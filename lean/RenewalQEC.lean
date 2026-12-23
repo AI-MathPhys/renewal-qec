@@ -151,6 +151,7 @@ import RenewalQEC.GExactTesting
 import RenewalQEC.GFourierKernel
 import RenewalQEC.GPatchCorrection
 import RenewalQEC.GThresholdIff
+import RenewalQEC.GBoxCompact
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
