@@ -76,7 +76,7 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | Part | What Lean checks | Additional input for the square |
 | --- | --- | --- |
 | P1–P2 | [Measured word probabilities](RenewalQEC/GPosterior.lean), [exact benchmark checks and likelihood comparison](RenewalQEC/GSurface.lean). For $p_b=0.005,r=0.008$ the bulk mass is $0.0226924$ and $\rho<0.894$. At $p_b=0.01,r=0.008$ the criterion fails. | None beyond the model parameters. The [column involution](RenewalQEC/GSquare.lean) and [physical P2](RenewalQEC/GColumnRatio.lean) include both orientations. |
-| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Fixed-block gluing, uniform convergence of the physical moments in log scale and the Z limit are proved below. Mixed-block gluing, the P3 risk lower bound and the oracle limits remain open. |
+| P3–P5, P8 | [Common stochastic channels](RenewalQEC/GChannel.lean), [block overlap](RenewalQEC/GBlock.lean), [finite minimax and attainment](RenewalQEC/GMenu.lean), [finite subcover and variational limits](RenewalQEC/GVariational.lean). | Fixed-block gluing, uniform convergence of the physical moments in log scale and the Z limit are proved below. The oracle exponent and the root upper bound follow as well. The general P3 lower bound and the positive excess exponent remain open. |
 | P6–P7 | [Tilted marginal control](RenewalQEC/GPosterior.lean), the [path cover probability](RenewalQEC/GSparse.lean) and the [exponential tail](RenewalQEC/GPaths.lean) given the geometric inputs. [Union and height correction](RenewalQEC/GBlock.lean) give the one-sided error $(\log J+\log 2+2C\sqrt d)/d$ under the selected mass bounds. | The selected rectangle and P7 are proved below. The reverse direction follows by fixed-block repetition. |
 | Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
 | P9–P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Identify the physical reduced channel, justify contact and piece costs, enumerate exterior paths and establish the line limits. |
@@ -176,7 +176,22 @@ With $c$ from `affordable_both` this proves the fixed-block lower bound with an 
 $$
 \lim_{d\to\infty} d^{-1}\log Z_d=\gamma.
 $$
-The proof does not require uniqueness or convergence of minimizing tilts. The comparison with the logical risks needs an additional lower bound on the weighted overlap.
+The proof does not require uniqueness or convergence of minimizing tilts. The following same-law argument gives the oracle exponent directly.
+
+### Oracle risk and one side of the excess transition
+
+On a same-law lifted block, [`Block.reverse`](RenewalQEC/GOracleBlock.lean) swaps the two full trials and shifts their common report. This involution exchanges the weights even at reports of zero mass. Their affinity is $H_T(1/2)$. The [product bound from Supplement F](RenewalQEC/DistanceOverlap.lean) therefore applies to repeated copies for every positive base strictly below that affinity. [`large_placement`](RenewalQEC/GSquareBayes.lean) supplies arbitrarily many copies with the same cost bound at every sufficiently large distance. The output overlap sums both orientations and equals twice the Bayes risk.
+
+[`oracle_limit`](RenewalQEC/GPhysicalOracle.lean) takes the supremum over the fixed blocks and uses the opposite inequality from the half moment. It proves
+$$
+\lim_d d^{-1}\log R_v^*=f_{vv}(1/2).
+$$
+This proof needs only a single block type at a time. [`excess_root`](RenewalQEC/GPhysicalRisk.lean) applies the pointwise minimum bound at a minimizing tilt of the limiting normalized objective. For every $a>e^\gamma$ it proves $D_d^{1/d}<a$ eventually. In particular [`vanishing` and `risk_nonpositive`](RenewalQEC/GNegative.lean) establish
+$$
+\gamma<0\ \Longrightarrow\ \exists a\in(0,1),\ 0\le D_d<a^d\text{ eventually},
+\qquad \gamma\le0\ \Longrightarrow\ d^{-1}\log(1+D_d)\to0.
+$$
+These are implications under the physical model and P1. They do not determine a numerical sign. For positive $\gamma$ the matching lower bound on $D_d$ still requires a cross-law comparison.
 
 ### Connecting rows and local readout continuity
 

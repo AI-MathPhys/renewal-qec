@@ -2913,3 +2913,25 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.Z_at
 #print axioms RenewalQEC.Distance.Surface.Square.gamma_at
 #print axioms RenewalQEC.Distance.Surface.Square.Z_limit
+
+-- Supplement G. Physical oracle exponent, excess root upper bound and nonpositive regimes
+#print axioms RenewalQEC.Distance.Surface.Square.vanishing
+#print axioms RenewalQEC.Distance.Surface.Square.risk_nonpositive
+#print axioms RenewalQEC.Distance.Surface.Square.Block.reverse_twice
+#print axioms RenewalQEC.Distance.Surface.Square.Block.reverse_left
+#print axioms RenewalQEC.Distance.Surface.Square.Block.reverse_right
+#print axioms RenewalQEC.Distance.Surface.Square.Block.affinity
+#print axioms RenewalQEC.Distance.Surface.Square.Block.overlap_floor
+#print axioms RenewalQEC.Distance.Surface.Square.from_overlap
+#print axioms RenewalQEC.Distance.Surface.Square.oracle_block
+#print axioms RenewalQEC.Distance.Surface.Square.oracle_limit
+#print axioms RenewalQEC.Distance.Surface.Square.tilt_quotient
+#print axioms RenewalQEC.Distance.Surface.Square.cross_upper
+#print axioms RenewalQEC.Distance.Surface.Square.physical_sandwich
+#print axioms RenewalQEC.Distance.Surface.Square.oracle_ratio_limit
+#print axioms RenewalQEC.Distance.Surface.Square.excess_root
+#print axioms RenewalQEC.Distance.Surface.Square.optimal_pos
+#print axioms RenewalQEC.Distance.Surface.Square.twice_optimal
+#print axioms RenewalQEC.Distance.Surface.Square.optimal_upper
+#print axioms RenewalQEC.Distance.Surface.Square.optimal_lower
+#print axioms RenewalQEC.Distance.Surface.Square.large_placement
