@@ -108,6 +108,7 @@ import RenewalQEC.GUp
 import RenewalQEC.GPadTop
 import RenewalQEC.GRepeat
 import RenewalQEC.GFiller
+import RenewalQEC.GPlanProof
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 

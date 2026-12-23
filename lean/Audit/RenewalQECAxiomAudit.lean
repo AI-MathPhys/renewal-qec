@@ -2837,3 +2837,28 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.copies.carry
 #print axioms RenewalQEC.Distance.Surface.Square.adjacent_join
 #print axioms RenewalQEC.Distance.Surface.Square.carries.oddRow
+
+-- Supplement G. From vertical layout rules to the compatible physical placement
+#print axioms RenewalQEC.Distance.Surface.Square.located
+#print axioms RenewalQEC.Distance.Surface.Square.missing
+#print axioms RenewalQEC.Distance.Surface.Square.locate_spec
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.origin_inj
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.read_inj
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.cost
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.exterior
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.interior
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.copied
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.capped
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.noise_outside
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.noise_inside
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.read_copied
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.free
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.forced
+#print axioms RenewalQEC.Distance.Surface.Square.seam.emit
+#print axioms RenewalQEC.Distance.Surface.Square.transition.emit
+#print axioms RenewalQEC.Distance.Surface.Square.follows.agrees
+#print axioms RenewalQEC.Distance.Surface.Square.plan_placement
+#print axioms RenewalQEC.Distance.Surface.Square.endpoint.oddVector
+#print axioms RenewalQEC.Distance.Surface.Square.endpoint.emit
+#print axioms RenewalQEC.Distance.Surface.Square.internal.emit
+#print axioms RenewalQEC.Distance.Surface.Square.Plan.valid
