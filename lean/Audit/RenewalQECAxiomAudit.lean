@@ -4193,3 +4193,33 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.Tilt.norm_one
 #print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.Tilt.norm_dom
 #print axioms RenewalQEC.Distance.Surface.Line.Grid.Factor.Tilt.cover
+
+-- Supplement G. P4 and P5 over every height, odd width and checkerboard phase
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.flux_fill
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.read_fill
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.shifted_half
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.match_fill
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.lift
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.push
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.le_cut
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.full
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.full_score
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.full_support
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.whole_g
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.widen_g
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.envelope
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.all_rectangles_P4
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.Window.size
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.Window.cont
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.Window.convex
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.Window.sign
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.all_rectangles_P5
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.columns
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.expand_at
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.expand_odd
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.expand_support
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.shape
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.invol
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.site_swap
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.invariant
+#print axioms RenewalQEC.Distance.Surface.Square.Rect.fresh

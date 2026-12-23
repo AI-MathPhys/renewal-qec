@@ -287,9 +287,15 @@ There is an alternative proof of the posterior coupling. Given the same record a
 $(1-e^{-d})H_d^{vw}(t)\le J_d H_T(t),\qquad n_T\ge d-2\lfloor\sqrt d\rfloor.$
 Here $J_d$ counts the candidate cuts and shifts. This is an upper comparison. The lower bound uses the reflected pairs constructed below.
 
+### Arbitrary rectangle heights and both phases
+
+[`Rect.shape`](RenewalQEC/GRectShape.lean) embeds height $n>0$ and width $2k+1$ in a square of half-width $k+2n$. Either starting phase works. Both odd edge vectors are extended by zero on groups outside the active columns. [`Window`](RenewalQEC/GRectP4.lean) keeps rectangles with nonempty common support. Its observation uses zero exterior sites and zero readout errors on checks disjoint from the active columns.
+
+The key inequality is [`le_cut`](RenewalQEC/GRectOrder.lean). [Exchange of the exterior](RenewalQEC/GRectSwap.lean) preserves the joint raw law even for two different central parameters. [Adding a common exterior](RenewalQEC/GRectFlux.lean) preserves a shifted match. The [coupling argument](RenewalQEC/GRectLift.lean) then bounds the cropped moment by the full cut moment at every tilt, including both endpoints. Taking all columns recovers every cut exactly. Hence [`envelope` and `all_rectangles_P4`](RenewalQEC/GRectP4.lean) give the same variational formula with no aspect-ratio restriction. [`all_rectangles_P5`](RenewalQEC/GRectP5.lean) gives the lower comparison even without P1. The same file proves continuity, convexity and nonpositivity of each rectangle profile.
+
 ### Upper comparison with the physical block family
 
-[`Block`](RenewalQEC/GBlocks.lean) ranges over all ordered cuts of all finite odd ambient squares with odd shifts and nonempty common support. Its field `width` is the half-width parameter $m$ of the ambient square. This family suffices for the upper estimate because it contains every cut selected by P7. It does not automatically include an independently specified rectangle taller than its width.
+[`Block`](RenewalQEC/GBlocks.lean) ranges over all ordered cuts of all finite odd ambient squares with odd shifts and nonempty common support. Its field `width` is the half-width parameter $m$ of the ambient square. This family suffices for the upper estimate because it contains every cut selected by P7. The rectangle comparison proves this family has the full supremum even when some rectangles are taller than their width.
 
 [The common-support calculation](RenewalQEC/GProfile.lean) proves positivity at every tilt from positivity at a single tilt, continuity and convexity of the logarithm. Each profile $g_T$ is nonpositive. The supremum $G(t)$ is bounded below uniformly by the minimum of a single nonempty profile. [`finite_upper`](RenewalQEC/GUp.lean) proves, for constants $C,B$ independent of distance and tilt,
 $$
@@ -338,7 +344,7 @@ N=(2n+2)(2m+1)+4(m+1).
 $$
 With $c$ from `affordable_both` this proves the fixed-block lower bound with an explicit correction $\log(c^N)/(2M+1)$.
 
-[`physical_P5` and `physical_P4`](RenewalQEC/GPhysicalP5.lean) establish the lower comparison and, under P1, the pointwise limit of the normalized log moment at every tilt, including zero and one. All inputs are model parameters and inequalities. There is no geometric or convergence hypothesis. The supremum is over the cut family defined above. It suffices to prove existence of the physical limit. Equality with the supremum extended to independently specified taller rectangles would need a separate inclusion argument. The weighted minimum in P3 requires a further argument because its minimizing tilt can vary with the block.
+[`physical_P5` and `physical_P4`](RenewalQEC/GPhysicalP5.lean) establish the lower comparison and, under P1, the pointwise limit of the normalized log moment at every tilt, including zero and one. All inputs are model parameters and inequalities. There is no geometric or convergence hypothesis. The supremum is over the cut family defined above. It suffices to prove existence of the physical limit. The rectangle comparison extends this result to all aspect ratios. The weighted minimum in P3 requires a further argument because its minimizing tilt can vary with the block.
 
 ### Uniform convergence and the normalized minimum
 
