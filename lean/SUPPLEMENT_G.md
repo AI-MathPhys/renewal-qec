@@ -69,7 +69,7 @@ This gives a short proof of the strict sign. The following joint argument also c
 
 [`Paired.one_record_rate`](RenewalQEC/GPairedLower.lean) proves $1+D_d^{[1]}\ge c(B^{[1]})^d$ and the analogous inequalities with the full calibration history and with zero calibration. The argument includes every randomized policy. [The two injective maps](RenewalQEC/GPairedMap.lean) keep the calibration history fixed and toggle the deployment history. The two records seen by the policy agree and the correct labels differ. The sum of the conditional error probabilities is one. [Oracle normalization](RenewalQEC/GPairedCharge.lean) cancels the inverse square-root prefactor in the paired overlap. This certifies the stated lower bound. It does not identify the optimal exponent for a decoder trained on one record.
 
-For $K=2$, $p=0.03$ and $v,w\in[0.03,0.10]$, [G3](RenewalQEC/GThree.lean) proves the half-tilt inequality with coefficient $0.03p/4$. It uses [analytic bounds](RenewalQEC/GCoordinates.lean) on the whole interval. [All eight shifts](RenewalQEC/GTranslate.lean) of a site word are controlled. [`syndrome_cap`](RenewalQEC/GSyndrome.lean) bounds the affinity of one observed record by $8\rho^d$. Independence squares the bound for two records.
+For $K=2$, $p=0.03$ and $v,w\in[0.03,0.10]$, [G3](RenewalQEC/GThree.lean) proves the half-tilt inequality with coefficient $0.03p/4$. It uses [analytic bounds](RenewalQEC/GCoordinates.lean) on the whole interval. [`exact_F` and `exact_ratio`](RenewalQEC/GExactCoordinates.lean) retain both unrounded radicals. [`increasing_factor` and `factor_bound`](RenewalQEC/GSharpSlope.lean) prove strict increase on $[0,1/3]$ and an endpoint value below $1.94$. [All eight shifts](RenewalQEC/GTranslate.lean) of a site word are controlled. [`syndrome_cap`](RenewalQEC/GSyndrome.lean) bounds the affinity of one observed record by $8\rho^d$. Independence squares the bound for two records.
 
 Combining the [weighted decision inequality](RenewalQEC/GWeighted.lean) with G3, [`TwoRecords.pair_budget`](RenewalQEC/GTwoBudget.lean) gives
 
@@ -301,7 +301,7 @@ The key inequality is [`le_cut`](RenewalQEC/GRectOrder.lean). [Exchange of the e
 $$
 d^{-1}\log H_d^{vw}(t)\le G(t)+(\log J_d+\log 2+2B\sqrt d)/d.
 $$
-[`overhead_zero`](RenewalQEC/GUp.lean) checks the correction tends to zero. [`limit_of_repetition`](RenewalQEC/GUp.lean) isolates the lower comparison proved in physical P5. For each fixed block $T$ and each $b<g_T(t)$ it needs the normalized log moment to exceed $b$ eventually. The mixed-block lower comparison for P3 is stronger.
+[`overhead_zero`](RenewalQEC/GUp.lean) checks the correction tends to zero. [`all_rectangles_upper`](RenewalQEC/GUpperRate.lean) bounds it by $K\log(d)/\sqrt d$ simultaneously for every tilt and all odd $d\ge15$. The constant depends on the physical parameters. This upper estimate gives no reverse rate. [`limit_of_repetition`](RenewalQEC/GUp.lean) isolates the lower comparison proved in physical P5. For each fixed block $T$ and each $b<g_T(t)$ it needs the normalized log moment to exceed $b$ eventually. The mixed-block lower comparison for P3 is stronger.
 
 ### Lifting a block report to physical trials
 

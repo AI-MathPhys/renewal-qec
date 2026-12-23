@@ -143,6 +143,11 @@ import RenewalQEC.GTenResult
 import RenewalQEC.GReadResult
 import RenewalQEC.GTiltResult
 import RenewalQEC.GRectP5
+import RenewalQEC.GDecisionCost
+import RenewalQEC.GVille
+import RenewalQEC.GSharpSlope
+import RenewalQEC.GUpperRate
+import RenewalQEC.GExactTesting
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 

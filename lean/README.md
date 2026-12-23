@@ -22,7 +22,7 @@ lake build --wfail
 # 3. Run the ledger and reject missing results or unexpected dependencies
 python3 scripts/check_axioms.py
 
-# 4. Scan all 714 owned Lean sources for proof placeholders and custom axioms
+# 4. Scan all 728 owned Lean sources for proof placeholders and custom axioms
 python3 scripts/check_lean_placeholders.py
 
 # 5. Optionally append the directory containing main.tex to check source drift
@@ -31,7 +31,7 @@ python3 scripts/check_manuscript.py
 
 ---
 
-The audit covers 3636 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+The audit covers 3684 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Theorem 3 and Supplement G
 
@@ -169,7 +169,7 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 
 ## Scope Notes
 
-- The [source inventory](MANUSCRIPT.md) pairs the mathematical claims with Lean statements and records two corrections in A.3 and A.6. The sequential results use discrete observation laws. Proofs about idealized models do not certify circuit extraction, floating-point routines, or measured outcomes.
+- The [source inventory](MANUSCRIPT.md) pairs the mathematical claims with Lean statements and records two corrections in A.3 and A.6. S10 uses observation masses. S11 also has a proof for measurable observation spaces. Proofs about idealized models do not certify circuit extraction, floating-point routines, or measured outcomes.
 - For S3(i), [the per-round barrier](RenewalQEC/TerminalReadoutCSS.lean) applies to every admissible history of cost at most $m$ with the required terminal syndrome. [The summed bound](RenewalQEC/MethodsTerminalOrder.lean) is uniform in recurrence and includes destructive readout. Dividing by $p^{m+1}$ gives a vanishing contribution if $q^K/p$ tends to zero.
 - In S1(i), [the finite estimate](RenewalQEC/LinearCorrelatedPairsCSS.lean) bounds the mass of a nonempty net pair history by $B p^2(p+q)$. [Subtracting the probability of no firings](RenewalQEC/MethodsPreserving.lean) also accounts for pair faults that cancel within a round. Their total contribution, including all other histories with a pair firing, is $o(p^2)$ for finite readout scaling. The [unique finite-rate switch](RenewalQEC/MethodsPreservingCrossing.lean) on each interior interval straddling the subcritical root converges to the same threshold as without pairs.
 - For S1(ii), `linearPairs_collapse_rate` gives two-sided linear bounds for both oracle risks, a witness mass bound of order $p^2+p q^K$, and a relative excess bound of order $p+q^K$ for every randomized decoder. It permits any sequence of recurrence probabilities eventually bounded away from one, including $v_A=p$. The proof checks every intermediate round separately for a sole pair fault.
@@ -179,7 +179,9 @@ Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean    
 - **Absolute minimax excess for the full experiment.** For every fixed $K\ge 2$ the [exact leading term](RenewalQEC/MethodsPairAbsolute.lean) is $p/3+o(p)$ along every positive data-rate and nonnegative readout-rate sequence tending to zero. For $K=2$, $q=\sqrt p$, the [full-table excess](RenewalQEC/MethodsPairGlobal.lean) is strictly below $p/3$ for both laws with a [common randomized rule](RenewalQEC/MethodsPairPolicy.lean). The proof retains the exact readout channel in a [one-event approximation](RenewalQEC/MethodsPairApprox.lean), sums [the ambiguous terminal sector](RenewalQEC/MethodsPairSector.lean), and bounds the change in the decision and oracle risks over all 64 records.
 - For the proportional plateau, [the path model](RenewalQEC/DistancePlateauModel.lean) uses the original `experiment` with $v_A=p$, $v_B=3/4$ and $q=cp$. [Kernel evaluation](RenewalQEC/DistancePlateauGrid.lean) checks all 64 records, both labels and all paths. [Per-path bounds](RenewalQEC/DistancePlateauBounds.lean) and [class limits](RenewalQEC/DistancePlateauLimits.lean) give [mixture limits](RenewalQEC/DistancePlateauRows.lean) for every fixed $c \ge 1$, including ties at one. The [collision partition](RenewalQEC/DistanceCollisionGrid.lean) gives four records per family. The [six cellwise limits](RenewalQEC/DistanceCollisionTable.lean) include all three minima for each law even for $0 \le c < 1$. On the plateau the oracle coefficients are $21$ and $27/4$. [The dual argument](RenewalQEC/DistancePlateau.lean) yields the exact $10/71$ relative minimax limit. In the same experiment, [equal-prior decoding](RenewalQEC/DistanceAverageGap.lean) has limiting worst-case relative excess $5/18$. This proves a strict separation even though that decoder minimizes average absolute risk.
 - Theorem S10 allows countably many observation values and a predictable action chosen from the full observed history. A direct bound on the probability of the first failed likelihood test proves the confidence guarantee simultaneously over every finite time. A zero numerator and denominator triggers abstention. The proof allows arbitrary data-dependent selection of the time and the randomized decoder. Its guarantee is on the joint event of certification and excessive risk.
-- Theorem S11 uses discrete observation kernels, a finite nonempty action set, positive costs, and positive error allowance in the finite formula. At [zero error](RenewalQEC/SequentialZeroError.lean), any acceptance event impossible under B must also have zero probability under A at finite expected counts. The common policy may use a private random tape on an arbitrary probability space. Expected counts and stopped event probabilities are defined through their finite-horizon limits. A variational binary test proves the information inequality by induction on the horizon, followed by integration over the tape and passage to the limit. It requires termination under A, finite expected counts under A, and the stated error and abstention bounds. It does not assert a general density-kernel result. The Python code checks numerical instances. Circuit evaluations, approximate decoding benchmarks, and hardware results are empirical claims.
+- The recursive proof of Theorem S11 uses discrete observation kernels, a finite nonempty action set, positive costs, and positive error allowance in the finite formula. At [zero error](RenewalQEC/SequentialZeroError.lean), any acceptance event impossible under B must also have zero probability under A at finite expected counts. The common policy may use a private random tape on an arbitrary probability space. Expected counts and stopped event probabilities are defined through their finite-horizon limits. A variational binary test proves the information inequality by induction on the horizon, followed by integration over the tape and passage to the limit. It requires termination under A, finite expected counts under A, and the stated error and abstention bounds. The second proof below handles general densities. The Python code checks numerical instances. Circuit evaluations, approximate decoding benchmarks, and hardware results are empirical claims.
+
+- **Theorem S11 for measurable observations.** [`Transcript.Plan` and `Draws`](RenewalQEC/GActions.lean) describe stopped histories including private randomness. The transcript space consists of finite histories, as both laws terminate almost surely. No deterministic bound on duration is imposed. A prefix retains the tape, freezes after completion, and updates by the common plan from the current prefix, predictable action and observed value. `Draws` specifies the conditional observation law by integration of nonnegative tests. [`prefixes`](RenewalQEC/GPrefixLaw.lean) and [`density`](RenewalQEC/GStoppedLaw.lean) derive the likelihood ratio, assuming only the forward direction of absolute continuity. [Nonnegative](RenewalQEC/GRewards.lean) and [signed rewards](RenewalQEC/GRewardMean.lean) prove the expectation identity from finite expected visit counts and integrable action log densities. [`identity`](RenewalQEC/GTranscriptKL.lean) proves the stopped log-density formula almost surely and equality of its expectation to both transcript KL and the count-weighted sum of action KLs. [Binary testing](RenewalQEC/GBinaryEvent.lean), [price conversion](RenewalQEC/GAcquisition.lean) and [`S11`](RenewalQEC/GDecisionCost.lean) give the bound for disjoint acceptable output sets, including randomized recovery rules. The finite formula forces strictly positive best information per cost. [`zero_error`](RenewalQEC/GDecisionCost.lean) needs neither the finite-count nor the integrable-log condition.
 
 ---
 
@@ -210,11 +212,11 @@ lean/
 │   ├── Distance*.lean                      # 73 distance modules and 15 for Supplement A
 │   └── FiniteSampleCertification.lean       # Theorem S9 (thm:supp_interval, SI C.3), N = 22,112 (SI C.2)
 ├── Audit/
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 3636 audited declarations
+│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 3684 audited declarations
 ├── scripts/
 │   ├── check_axioms.py                      # Checks the audit against the allowed axioms
 │   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 714 files for sorry/admit/custom axioms
+│   └── check_lean_placeholders.py           # Scans all 728 files for sorry/admit/custom axioms
 ├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
 ├── lake-manifest.json                       # Exact dependency lockfile
 ├── lean-toolchain                           # leanprover/lean4:v4.30.0

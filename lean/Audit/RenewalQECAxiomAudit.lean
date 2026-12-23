@@ -4223,3 +4223,55 @@ of Supplement B, including hypotheses of conditional results, see lean/README.md
 #print axioms RenewalQEC.Distance.Surface.Square.Rect.site_swap
 #print axioms RenewalQEC.Distance.Surface.Square.Rect.invariant
 #print axioms RenewalQEC.Distance.Surface.Square.Rect.fresh
+
+-- Theorem S11. Measurable observations and the stopped KL identity
+#print axioms RenewalQEC.Sequential.Transcript.expected_price
+#print axioms RenewalQEC.Sequential.Transcript.price_lower
+#print axioms RenewalQEC.Sequential.Transcript.stopped
+#print axioms RenewalQEC.Sequential.Transcript.done_meas
+#print axioms RenewalQEC.Sequential.Transcript.done_past
+#print axioms RenewalQEC.Sequential.Transcript.partition
+#print axioms RenewalQEC.Sequential.Transcript.step_take
+#print axioms RenewalQEC.Sequential.Transcript.step_done
+#print axioms RenewalQEC.Sequential.Transcript.step_meas
+#print axioms RenewalQEC.Sequential.Transcript.weight_meas
+#print axioms RenewalQEC.Sequential.Transcript.weight_past
+#print axioms RenewalQEC.Sequential.Transcript.one_event
+#print axioms RenewalQEC.Sequential.Transcript.test_event
+#print axioms RenewalQEC.Sequential.Transcript.binary_event
+#print axioms RenewalQEC.Sequential.Transcript.distinguish
+#print axioms RenewalQEC.Sequential.Transcript.S11
+#print axioms RenewalQEC.Sequential.Transcript.zero_error
+#print axioms RenewalQEC.Sequential.Transcript.restrict_prefix
+#print axioms RenewalQEC.Sequential.Transcript.take_prefix
+#print axioms RenewalQEC.Sequential.Transcript.prefixes
+#print axioms RenewalQEC.Sequential.Transcript.signed
+#print axioms RenewalQEC.Sequential.Transcript.mean_reward
+#print axioms RenewalQEC.Sequential.Transcript.paid_fin
+#print axioms RenewalQEC.Sequential.Transcript.actual_count
+#print axioms RenewalQEC.Sequential.Transcript.paid_meas
+#print axioms RenewalQEC.Sequential.Transcript.wald
+#print axioms RenewalQEC.Sequential.Transcript.real_paid
+#print axioms RenewalQEC.Sequential.Transcript.fixed
+#print axioms RenewalQEC.Sequential.Transcript.union_done
+#print axioms RenewalQEC.Sequential.Transcript.stopped_meas
+#print axioms RenewalQEC.Sequential.Transcript.density
+#print axioms RenewalQEC.Sequential.Transcript.derivative
+#print axioms RenewalQEC.Sequential.Transcript.log_product
+#print axioms RenewalQEC.Sequential.Transcript.stopped_log
+#print axioms RenewalQEC.Sequential.Transcript.identity
+
+-- C.3–4 and G.3–5. Suprema, exact testing, slope constants and finite-size rate
+#print axioms RenewalQEC.Distance.TwoRecords.exact_curve
+#print axioms RenewalQEC.Distance.TwoRecords.exact_F
+#print axioms RenewalQEC.Distance.TwoRecords.exact_ratio
+#print axioms RenewalQEC.Sequential.Transcript.prob_bound
+#print axioms RenewalQEC.Sequential.Transcript.exact_binary
+#print axioms RenewalQEC.Distance.TwoRecords.coef_range
+#print axioms RenewalQEC.Distance.TwoRecords.direction
+#print axioms RenewalQEC.Distance.TwoRecords.increasing_factor
+#print axioms RenewalQEC.Distance.TwoRecords.factor_bound
+#print axioms RenewalQEC.Distance.Surface.Square.overhead_rate
+#print axioms RenewalQEC.Distance.Surface.Square.all_rectangles_upper
+#print axioms RenewalQEC.Sequential.Run.bound_peak
+#print axioms RenewalQEC.Sequential.Run.ville
