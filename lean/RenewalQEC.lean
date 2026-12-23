@@ -130,6 +130,7 @@ import RenewalQEC.GSquareTransition
 import RenewalQEC.GWidening
 import RenewalQEC.GGridCrossings
 import RenewalQEC.GNarrowInterval
+import RenewalQEC.GPairedLower
 import RenewalQEC.ReferenceDeployment
 import RenewalQEC.OrderSelection
 
