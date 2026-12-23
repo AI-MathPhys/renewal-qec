@@ -102,8 +102,8 @@ The following results are in `Distance.Surface`. The physical square requires mo
 | Readout sensitivity | [Independent binary channel derivative and log moment identity](RenewalQEC/GReadout.lean). [Posterior bit ratios and derivative bound](RenewalQEC/GCoupled.lean) give $4\mathbb E_t[D_{\rm sites}]/(dq(1-q))$ for $0<q<1/2$. | All finite readout estimates hold for the physical model. The limiting statement follows from physical P4. |
 | P9 | [Exact reduction of the physical square](RenewalQEC/GPhysicalP9.lean) and [all-tilt lower bound](RenewalQEC/GColumnChannel.lean). | No path estimate is used. |
 | P10 | [Physical shifted line for any family of covering intervals](RenewalQEC/GIntervalP10.lean). | The construction of the path family from square trials is part of the exterior estimate. |
-| P11 | [Finite abelian convolution](RenewalQEC/GConvolution.lean), [path sums](RenewalQEC/GPaths.lean) and [transfer to normalized limits](RenewalQEC/GTransfer.lean). | Convert the trail families into assignment indices and bound the sum of their charges. |
-| Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | The line enclosures and rate comparisons are hypotheses. Crossings also require continuity. |
+| P11 | [Physical comparisons](RenewalQEC/GPhysicalP11.lean) and [transfer to normalized limits](RenewalQEC/GSquareTransition.lean). | The finite bound needs path summability. The limits also use P1. |
+| Signs and crossings | [Exact constants, rational sign propagation and intermediate values](RenewalQEC/GSigns.lean). | Only the three numerical reference-line inequalities remain inputs to [both crossings](RenewalQEC/GSquareTransition.lean). |
 
 ### Physical likelihoods and coupling
 
@@ -301,15 +301,15 @@ The upper bound applies as soon as the intervals cover the shifted sites. The ph
 
 [`transfer`](RenewalQEC/GActualTransfer.lean) applies the actual square and line limits, the lower bound at every tilt and the minimizers. It assumes eventual finite upper bounds at one half of the form $H_\square/H_0\le\exp(C+d k)$ for the cross pair and both same-law pairs. The proof eliminates the boundary constant $C$.
 
-[`transition`](RenewalQEC/GSignInputs.lean) gives the three stated square inequalities and both crossings. It is **conditional** on the following inputs at $p_b=10^{-16}$ and $r=10^{-20}$.
+[`from_line_signs`](RenewalQEC/GSquareTransition.lean) gives the three stated square inequalities and both crossings. It is **conditional** on the following inputs at $p_b=10^{-16}$ and $r=10^{-20}$.
 
-| $w$ | $q$ | P11 upper comparison required | Perfect-terminal line enclosure required |
+| $w$ | $q$ | P11 upper comparison proved | Perfect-terminal line enclosure required |
 | --- | --- | --- | --- |
 | 0.30 | 0.001 | Cross pair | Half-tilt ratio below 0.99917 |
 | 0.30 | 0.008 | Both same-law pairs | Minimized base above 1.00028 |
 | 0.75 | 0.008 | Cross pair | Half-tilt ratio below 0.988 |
 
-The four upper comparisons are evaluated at the exact constants in P11. The three line inputs are inequalities for the limiting line model. No floating-point output is introduced as a Lean axiom.
+Lean proves all four upper comparisons at the exact constants in P11. The three line inputs are inequalities for the limiting line model. No floating-point output is introduced as a Lean axiom.
 
 ### Edge and contact costs in P11
 
@@ -323,7 +323,7 @@ The four upper comparisons are evaluated at the exact constants in P11. The thre
 
 [`marked_pair`](RenewalQEC/GPinProject.lean) sums out the other coordinates by Cauchy-Schwarz. [`pattern_cost`](RenewalQEC/GPinCost.lean) then pays for all early shifts with the actual P10 multiplicities. [`union_product`](RenewalQEC/GPatternCover.lean) works directly with joint masses so zero-probability observations require no posterior convention. [`covered_P9`](RenewalQEC/GPatternUnion.lean) sums each assignment only at its prescribed terminal shift.
 
-[`assigned_sum`](RenewalQEC/GAssigned.lean) bounds the physical square affinity by the line affinity times $(1+15\sqrt{p_b}/c)^{d-1}$ times the sum of assignment charges. Each assignment specifies the two terminal patterns, their shift, intervals, lengths and exceptional contacts. The input `Covers` means that every pair of exterior trials with matching noncontact checks is covered by at least one assignment with the corresponding row shift. The geometric extraction of trails is below. Turning each cover into terminal assignments and summing their charges are additional steps.
+[`assigned_sum`](RenewalQEC/GAssigned.lean) bounds the physical square affinity by the line affinity times $(1+15\sqrt{p_b}/c)^{d-1}$ times the sum of assignment charges. Each assignment specifies the two terminal patterns, their shift, intervals, lengths and exceptional contacts. The input `Covers` means that every pair of exterior trials with matching noncontact checks is covered by at least one assignment with the corresponding row shift. The geometric extraction of trails is below. The last step below sums the resulting assignment charges.
 
 ### Physical trail extraction
 
@@ -332,3 +332,9 @@ The four upper comparisons are evaluated at the exact constants in P11. The thre
 [`physical_cover`](RenewalQEC/GShiftCover.lean) gives the actual row shift as the parity of the retained sites and parallel flips. This construction allows repeated vertices, never repeated edges. It can retain same-level trails. [`trail_span`](RenewalQEC/GRowSpan.lean) uses the entire interval of visited rows, whose length is bounded by the edge count. This covers both the nonzero shift and all contact endpoints, as required for P10.
 
 [`candidates_bound`](RenewalQEC/GBorderStarts.lean) counts at most $8d\,3^{\ell-1}$ possible supports for a trail of length $\ell$. [`no_ports`](RenewalQEC/GInnerPorts.lean) and [`short_size`](RenewalQEC/GShort.lean) bound the number of exceptional one-edge supports by four. [`peel`](RenewalQEC/GPeel.lean) ensures each extracted trail has at most two sites incident to free ends.
+
+### Summing the assignments and passing to the limit
+
+[`covers_all`](RenewalQEC/GCoversAll.lean) chooses the prescribed terminal bits from the first exterior trial. The second trial has the opposite bits on the selected sites. [`charge_total`](RenewalQEC/GChargeSum.lean) sums over these choices and the disjoint trail families. [`length_budget`](RenewalQEC/GLengthCount.lean) bounds the sum by length, separating one-edge trails from the geometric series.
+
+[`physical_P11`](RenewalQEC/GPhysicalP11.lean) gives both finite inequalities at all odd widths. In addition to the physical parameter restrictions it uses $0<r\le p_b\le 1/16$, $0<q\le 1/2$, $v,w\le 0.75$ and $\mathrm{pathRatio}(\sqrt{p_b})<1$. [`physical_transfer`](RenewalQEC/GSquareTransition.lean) applies P1 to obtain the limiting comparison. In the same file `example_upper` instantiates the finite result, and `from_line_signs` applies the line inequalities listed above to the physical square. Neither crossing is asserted to be unique.
