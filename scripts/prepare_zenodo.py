@@ -8,13 +8,17 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import shutil
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
+
+from package_hardware import verify_hardware
+from check_circuit_records import check as check_records
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from renewal_qec.zenodo import (  # noqa: E402
-    build_zenodo_archive, safe_extract_zenodo_archive, verify_sha256sums,
+    build_zenodo_archive, safe_extract_zenodo_archive, verify_sha256sums, sha256_file,
 )
 
 PRIOR = "ec30e6cff26b16e6d5ed7547a3e3cf5d88c17f7a47ad2cb9e1394407945fb296"
@@ -28,7 +32,7 @@ def digest(zf: ZipFile, path: str) -> bytes:
     return hashlib.sha256(zf.read(path)).digest()
 
 
-def verify_bundle(old: Path, new: Path, snapshot: Path, commit: str) -> None:
+def verify_bundle(old: Path, new: Path, snapshot: Path, commit: str, latex: Path) -> None:
     with ZipFile(old) as previous, ZipFile(new) as package, ZipFile(snapshot) as source:
         files = set(package.namelist())
         if len(files) != len(package.namelist()) or package.testzip() is not None:
@@ -45,15 +49,23 @@ def verify_bundle(old: Path, new: Path, snapshot: Path, commit: str) -> None:
                 raise ValueError(f"Changed source file {name}")
         exports = {f"tables/table_S{i}.{ext}" for i in range(1, 17) for ext in ("tex", "md")}
         exports.add("tables/all_supplementary_tables.md")
-        if files != tracked | originals | exports | {"RELEASE.json"}:
+        inputs = {"latex/" + file.relative_to(latex).as_posix(): file
+                  for file in latex.rglob("*") if file.is_file()}
+        for name, path in inputs.items():
+            if package.read(name) != path.read_bytes():
+                raise ValueError(f"Changed paper input {name}")
+        if files != tracked | originals | exports | set(inputs) | {"RELEASE.json"}:
             raise ValueError("Unexpected release contents")
         if json.loads(package.read("RELEASE.json"))["code_commit"] != commit:
             raise ValueError("Wrong code revision")
-        print(f"Verified {len(tracked)} Git files, {len(originals)} prior data files and {len(exports)} exports.")
+        print(f"Verified {len(tracked)} Git files, {len(originals)} prior data files, {len(exports)} exports and {len(inputs)} paper inputs.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--latex", type=Path, required=True, help="Paper Git checkout with pinned commit")
+    parser.add_argument("--replay", type=Path, required=True, help="Archived circuit records ZIP")
+    parser.add_argument("--hardware", type=Path, required=True, help="ZIP built by package_hardware.py")
     parser.add_argument("--prior-archive", type=Path, required=True, help="Original v1.0.0 ZIP")
     parser.add_argument("--out-dir", type=Path, required=True, help="New or empty local directory")
     args = parser.parse_args()
@@ -73,7 +85,18 @@ def main() -> None:
         meta = json.loads((src / ".zenodo.json").read_text(encoding="utf-8"))
         version = meta["version"]
         pin = json.loads((src / "manuscript/paper.json").read_text(encoding="utf-8"))
-        for script, *params in (["check_paper.py"], ["make_supplementary_tables.py", "--out-dir", "tables", "--latex"]):
+        latex = src / "latex"
+        files = [*pin["source_sha256"], "Makefile",
+                 *(row["latex_file"] for row in pin["figures"].values())]
+        for name in files:
+            file = latex / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(subprocess.check_output(
+                ["git", "-C", str(args.latex), "show", pin["latex_commit"] + ":" + name]))
+        for script, *params in (
+            ["check_paper.py", "--latex", "latex", "--embedded"],
+            ["make_supplementary_tables.py", "--out-dir", "tables", "--latex"],
+        ):
             subprocess.run([sys.executable, "-B", f"scripts/{script}", *params], cwd=src, check=True)
         safe_extract_zenodo_archive(args.prior_archive, work / "previous", data_only=True,
                                     import_data_to=src / "data", expected_sha256=PRIOR)
@@ -84,11 +107,49 @@ def main() -> None:
             "concept_doi": "10.5281/zenodo.25070104",
             "data_source_doi": "10.5281/zenodo.25070105",
             "data_source_archive_sha256": PRIOR,
-            "data_selection": "Only data/ from v1.0.0. All other files come from the code commit or its exports.",
+            "data_selection": "Processed batches from v1.0.0, current Git source and exports, pinned TeX inputs.",
+            "replay_file": f"renewal-qec-replay-v{version}.zip",
+            "replay_sha256": sha256_file(args.replay),
+            "hardware_file": f"renewal-qec-hardware-v{version}.zip",
+            "hardware_sha256": sha256_file(args.hardware),
         }
         (src / "RELEASE.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
         summary = build_zenodo_archive(src, output, version)
-        verify_bundle(args.prior_archive, Path(summary["zip_path"]), snapshot, commit)
+        main_zip = Path(summary["zip_path"])
+        verify_bundle(args.prior_archive, main_zip, snapshot, commit, latex)
+        with ZipFile(main_zip, "a") as package:
+            lines = [f"{digest(package, name).hex()}  {name}\n" for name in sorted(package.namelist())]
+            package.writestr("CONTENTS_SHA256SUMS.txt", "".join(lines))
+        replay = output / provenance["replay_file"]
+        shutil.copyfile(args.replay, replay)
+        check_records(replay, src / "data")
+        if sha256_file(replay) != provenance["replay_sha256"]:
+            raise ValueError("Circuit record copy differs")
+        hardware = output / provenance["hardware_file"]
+        shutil.copyfile(args.hardware, hardware)
+        verify_hardware(hardware)
+        if sha256_file(hardware) != provenance["hardware_sha256"]:
+            raise ValueError("Hardware copy differs")
+        guide = output / "ZENODO_README.md"
+        with guide.open("a", encoding="utf-8") as stream:
+            stream.write(
+                "\n## Building the article and replaying device records\n\n"
+                "Use a short extraction path on Windows. Extract the main ZIP first. "
+                "Run `make -C latex` with pdfLaTeX and BibTeX, then "
+                "`python scripts/check_paper.py --latex latex --embedded` after installing the dev extra. "
+                "The original typeset PDF is in manuscript/. The main ZIP includes CONTENTS_SHA256SUMS.txt.\n\n"
+                f"Extract {hardware.name} alongside the main contents to replay hardware experiments. "
+                "See scripts/HARDWARE.md for instructions, data selection and attribution. "
+                "The hardware ZIP has its own HARDWARE_SHA256SUMS.txt. "
+                "The main and hardware archives share the input manifests and hardware guide. "
+                f"Extract {replay.name} into the same root to audit original circuit records. "
+                "See replay/README.md and REPLAY_SHA256SUMS.txt for the reproduction commands and inventory.\n"
+            )
+        targets = [main_zip, hardware, replay, guide]
+        summary.update(n_files=len(lines) + 1, checksums={p.name: sha256_file(p) for p in targets},
+                       zip_size_mb=round(main_zip.stat().st_size / 2**20, 3))
+        (output / "SHA256SUMS.txt").write_text("".join(
+            f"{value}  {key}\n" for key, value in summary["checksums"].items()), encoding="utf-8", newline="\n")
         if not verify_sha256sums(output):
             raise ValueError("SHA256SUMS verification failed")
         meta["related_identifiers"].insert(0, {

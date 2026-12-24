@@ -1,6 +1,6 @@
 # Theorem 3 in Lean
 
-[`RenewalQEC.PaperResults.allThreeParts`](RenewalQEC/PaperResults.lean) states all the conclusions of [Theorem 3](../manuscript/renewal_qec_manuscript.pdf#page=7) together. [`sharp_cutoff`](RenewalQEC/IntervalCutoff.lean) isolates the interval result. Both are available through `import RenewalQEC`.
+[`RenewalQEC.PaperResults.allThreeParts`](RenewalQEC/PaperResults.lean) states all the conclusions of [Theorem 3](../manuscript/renewal_qec_manuscript.pdf#page=8) together. [`sharp_cutoff`](RenewalQEC/IntervalCutoff.lean) isolates the interval result. Both are available through `import RenewalQEC`.
 
 ## Statement and scope
 

@@ -1,5 +1,5 @@
 {
-  "latex_commit": "152b6d42e372f42943bfb0ba8ba7e797b516689a",
+  "latex_commit": "bd44b6b30e31864c3bdb53a7d804dfc6f1258646",
   "title": "Temporal memory and the information required for optimal quantum error correction",
   "burst_table": [
     [
@@ -60,11 +60,11 @@
     ]
   ],
   "source_sha256": {
-    "main.tex": "5aecda0c2e76cacb1bbfc342093a6b5505cecb287e34e064122db1173bac6303",
+    "main.tex": "c9b6d5d0cc86620a3a752d111af5e3fa1c73cb67efb67308bdb063c58be8ef75",
     "structure.tex": "8b53d9b145f9ec536208b35c0752a95c97db9c96e058f964c92c0a41dc58d4e7",
     "references.bib": "988370ec94b4bca14079f6c7cbd1faf783b0526dd66e7622b619824dad71bdb9"
   },
-  "abstract": "Quantum error correction relies on noise calibration, yet compressing long syndrome records into short windows can erase correlations that determine the optimal correction. We show that **temporal memory can be essential even when its strength need not be calibrated precisely**. We study renewal noise, in which faults recur after independent, identically distributed waiting times. As code distance grows, spatial redundancy reveals more about fault recurrence. At and above a critical recurrence probability in our model, a single decoder approaches optimal recovery uniformly, while discarding temporal memory can increase logical error by an exponential factor. Below this cutoff, calibration requirements depend on the desired level of protection. For one interval of recurrence probabilities, **two additional syndrome records** suffice to recover the optimal error exponent, yet closing the relative error gap requires a growing number of records. These findings motivate **decision-oriented calibration**. On IBM records, selecting **one-fifth** of the candidate temporal correlations by their influence on decoding decisions preserves most of the overall error reduction and yields lower mean logical error than ranking by fitted probability.",
+  "abstract": "Quantum error correction relies on noise calibration, yet short windows of syndrome data can hide correlations that determine the optimal correction. We show that **near-optimal recovery can require modeling temporal correlations without precisely estimating their strength**. Under renewal noise, where faults recur after independent, identically distributed waiting times, spatial redundancy reveals more about recurrence as codes grow. At and above a critical recurrence probability, a single decoder approaches optimal recovery uniformly, while ignoring temporal memory can increase logical error by an exponential factor. Below this cutoff, we identify a regime where two additional syndrome records recover the optimal error exponent, yet closing the relative error gap requires a growing number of records. These findings motivate **decision-oriented calibration**, which prioritizes resolving uncertainties that affect logical recovery. Applying this principle to IBM records, we preserve most of the overall reduction in logical error by retaining only **one-fifth** of the candidate temporal correlations, achieving lower mean logical error than probability-based selection at the same budget.",
   "labels": {
     "fig:witness": {
       "number": "1",
@@ -73,37 +73,37 @@
     },
     "thm:general_d": {
       "number": "1",
-      "page": 3,
+      "page": 4,
       "anchor": "theorem.1"
     },
     "eq:horizon_k_minimax": {
       "number": "1",
-      "page": 3,
+      "page": 4,
       "anchor": "equation.1"
     },
     "eq:rev_three_round_witness_weights": {
       "number": "2",
-      "page": 3,
+      "page": 4,
       "anchor": "equation.2"
-    },
-    "thm:css_universal": {
-      "number": "2",
-      "page": 4,
-      "anchor": "theorem.2"
-    },
-    "eq:css_threshold": {
-      "number": "3",
-      "page": 4,
-      "anchor": "equation.3"
     },
     "fig:general_theory": {
       "number": "2",
       "page": 5,
       "anchor": "figure.caption.7"
     },
+    "thm:css_universal": {
+      "number": "2",
+      "page": 6,
+      "anchor": "theorem.2"
+    },
+    "eq:css_threshold": {
+      "number": "3",
+      "page": 6,
+      "anchor": "equation.3"
+    },
     "eq:css_relative_risk_main": {
       "number": "4",
-      "page": 5,
+      "page": 6,
       "anchor": "equation.4"
     },
     "eq:main_joint_noise_scaling": {
@@ -113,703 +113,703 @@
     },
     "thm:distance_separation": {
       "number": "3",
-      "page": 7,
+      "page": 8,
       "anchor": "theorem.3"
     },
     "fig:memory_hierarchy": {
       "number": "3",
-      "page": 8,
+      "page": 9,
       "anchor": "figure.caption.12"
     },
     "fig:supp_companions": {
       "number": "3",
-      "page": 8,
+      "page": 9,
       "anchor": "figure.caption.12"
     },
     "thm:calibration_budgets": {
       "number": "4",
-      "page": 9,
+      "page": 10,
       "anchor": "theorem.4"
     },
     "eq:rev_truncation_regret": {
       "number": "6",
-      "page": 10,
+      "page": 11,
       "anchor": "equation.6"
     },
     "fig:scaling_phase": {
       "number": "4",
-      "page": 11,
+      "page": 12,
       "anchor": "figure.caption.19"
     },
     "eq:main_decision_regret": {
       "number": "7",
-      "page": 12,
+      "page": 13,
       "anchor": "equation.7"
     },
     "eq:main_stop": {
       "number": "8",
-      "page": 12,
+      "page": 13,
       "anchor": "equation.8"
     },
     "fig:decision_calibration": {
       "number": "5",
-      "page": 13,
-      "anchor": "figure.caption.22"
+      "page": 14,
+      "anchor": "figure.caption.24"
     },
     "fig:hardware": {
       "number": "6",
-      "page": 15,
-      "anchor": "figure.caption.25"
+      "page": 16,
+      "anchor": "figure.caption.28"
     },
     "tab:experimental_data_sources": {
       "number": "1",
-      "page": 21,
-      "anchor": "table.caption.45"
+      "page": 22,
+      "anchor": "table.caption.48"
     },
     "lem:common_minimax": {
       "number": "S1",
-      "page": 28,
+      "page": 29,
       "anchor": "lemma.S1"
     },
     "eq:common_minimax": {
       "number": "S1",
-      "page": 28,
+      "page": 29,
       "anchor": "equation.S1"
     },
     "prop:decision_conflict": {
       "number": "S1",
-      "page": 29,
+      "page": 30,
       "anchor": "proposition.S1"
     },
     "cor:minimax_regret": {
       "number": "S1",
-      "page": 29,
+      "page": 30,
       "anchor": "corollary.S1"
     },
     "eq:minimax_floor": {
       "number": "S2",
-      "page": 29,
+      "page": 30,
       "anchor": "equation.S2"
     },
     "thm:switch": {
       "number": "S1",
-      "page": 29,
+      "page": 30,
       "anchor": "theorem.S1"
     },
     "eq:cubic_switch": {
       "number": "S3",
-      "page": 29,
+      "page": 30,
       "anchor": "equation.S3"
     },
     "fig:supp_recurrence_switching": {
       "number": "S1",
-      "page": 30,
-      "anchor": "figure.caption.55"
+      "page": 31,
+      "anchor": "figure.caption.58"
     },
     "cor:css_relative_risk": {
       "number": "S2",
-      "page": 35,
+      "page": 36,
       "anchor": "corollary.S2"
     },
     "eq:css_absolute_risk": {
       "number": "S14",
-      "page": 35,
+      "page": 36,
       "anchor": "equation.S14"
     },
     "eq:css_relative_risk_bound": {
       "number": "S15",
-      "page": 35,
+      "page": 36,
       "anchor": "equation.S15"
     },
     "eq:common_terminal_risk": {
       "number": "S16",
-      "page": 36,
+      "page": 37,
       "anchor": "equation.S16"
     },
     "eq:supp_phenom_syndrome": {
       "number": "S17",
-      "page": 36,
+      "page": 37,
       "anchor": "equation.S17"
     },
     "eq:supp_noisy_witness_rec": {
       "number": "S18",
-      "page": 36,
+      "page": 37,
       "anchor": "equation.S18"
     },
     "eq:supp_mu_min": {
       "number": "S19",
-      "page": 36,
+      "page": 37,
       "anchor": "equation.S19"
     },
     "eq:supp_Q_ro": {
       "number": "S20",
-      "page": 37,
+      "page": 38,
       "anchor": "equation.S20"
     },
     "thm:supp_noisy_css": {
       "number": "S2",
-      "page": 37,
+      "page": 38,
       "anchor": "theorem.S2"
     },
     "eq:supp_kappa_subcrit": {
       "number": "S21",
-      "page": 37,
+      "page": 38,
       "anchor": "Item.7"
     },
     "eq:supp_noisy_leading": {
       "number": "S22",
-      "page": 37,
+      "page": 38,
       "anchor": "Item.8"
     },
     "eq:supp_noisy_rel_minimax": {
       "number": "S23",
-      "page": 37,
+      "page": 38,
       "anchor": "Item.9"
     },
     "eq:supp_term_bayes_ub": {
       "number": "S24",
-      "page": 38,
+      "page": 39,
       "anchor": "equation.S24"
     },
     "cor:supp_joint_scaling_dichotomy": {
       "number": "S3",
-      "page": 38,
+      "page": 39,
       "anchor": "corollary.S3"
     },
     "eq:supp_fixed_q_zero": {
       "number": "S25",
-      "page": 38,
+      "page": 39,
       "anchor": "Item.10"
     },
     "thm:supp_terminal_readout": {
       "number": "S3",
-      "page": 39,
+      "page": 40,
       "anchor": "theorem.S3"
     },
     "eq:supp_term_witness_rec": {
       "number": "S26",
-      "page": 39,
+      "page": 40,
       "anchor": "Item.11"
     },
     "eq:supp_term_leading": {
       "number": "S27",
-      "page": 40,
+      "page": 41,
       "anchor": "Item.12"
     },
     "eq:supp_term_boundary_signs": {
       "number": "S28",
-      "page": 40,
+      "page": 41,
       "anchor": "Item.13"
     },
     "eq:supp_term_data_bayes_ub": {
       "number": "S29",
-      "page": 40,
+      "page": 41,
       "anchor": "Item.14"
     },
     "eq:supp_term_data_rel_minimax": {
       "number": "S30",
-      "page": 40,
+      "page": 41,
       "anchor": "Item.15"
     },
     "eq:supp_bg_superposition": {
       "number": "S31",
-      "page": 41,
+      "page": 42,
       "anchor": "equation.S31"
     },
     "eq:supp_bg_critical": {
       "number": "S32",
-      "page": 41,
+      "page": 42,
       "anchor": "equation.S32"
     },
     "eq:supp_corr_polys": {
       "number": "S33",
-      "page": 41,
+      "page": 42,
       "anchor": "equation.S33"
     },
     "thm:supp_spatial_corr": {
       "number": "S4",
-      "page": 41,
+      "page": 42,
       "anchor": "theorem.S4"
     },
     "eq:supp_deadtime_exclusivity": {
       "number": "S34",
-      "page": 41,
+      "page": 42,
       "anchor": "Item.16"
     },
     "eq:supp_corr_limits": {
       "number": "S35",
-      "page": 42,
+      "page": 43,
       "anchor": "Item.17"
     },
     "eq:supp_rep5_quad_invariance": {
       "number": "S36",
-      "page": 42,
+      "page": 43,
       "anchor": "Item.18"
     },
     "prop:supp_linear_pairs": {
       "number": "S2",
-      "page": 43,
+      "page": 44,
       "anchor": "proposition.S2"
     },
     "eq:supp_linear_pair_window": {
       "number": "S37",
-      "page": 43,
+      "page": 44,
       "anchor": "Item.19"
     },
     "eq:supp_linear_pair_order_p": {
       "number": "S38",
-      "page": 43,
+      "page": 44,
       "anchor": "Item.20"
     },
     "eq:supp_linear_pair_rel_minimax": {
       "number": "S39",
-      "page": 44,
+      "page": 45,
       "anchor": "Item.21"
     },
     "fig:supp_css_verification": {
       "number": "S2",
-      "page": 47,
-      "anchor": "figure.caption.60"
+      "page": 48,
+      "anchor": "figure.caption.63"
     },
     "tab:supp_multilogical_css": {
       "number": "S1",
-      "page": 48,
-      "anchor": "table.caption.61"
+      "page": 49,
+      "anchor": "table.caption.64"
     },
     "fig:supp_noisy_correlated": {
       "number": "S3",
-      "page": 49,
-      "anchor": "figure.caption.64"
+      "page": 50,
+      "anchor": "figure.caption.67"
     },
     "fig:supp_circuit_spatial": {
       "number": "S4",
-      "page": 50,
-      "anchor": "figure.caption.66"
+      "page": 51,
+      "anchor": "figure.caption.69"
     },
     "thm:distance_count": {
       "number": "S5",
-      "page": 53,
+      "page": 54,
       "anchor": "theorem.S5"
     },
     "prop:distance_css": {
       "number": "S3",
-      "page": 54,
+      "page": 55,
       "anchor": "proposition.S3"
     },
     "thm:distance_exponent": {
       "number": "S6",
-      "page": 56,
+      "page": 57,
       "anchor": "theorem.S6"
     },
     "eq:markov_ratio_exponent": {
       "number": "S40",
-      "page": 56,
+      "page": 57,
       "anchor": "equation.S40"
     },
     "lem:mechanisms": {
       "number": "S2",
-      "page": 56,
+      "page": 57,
       "anchor": "lemma.S2"
     },
     "eq:critical_recurrence": {
       "number": "S41",
-      "page": 56,
+      "page": 57,
       "anchor": "equation.S41"
     },
     "lem:localization": {
       "number": "S3",
-      "page": 57,
+      "page": 58,
       "anchor": "lemma.S3"
     },
     "lem:oracle_scale": {
       "number": "S4",
-      "page": 57,
+      "page": 58,
       "anchor": "lemma.S4"
     },
     "thm:finite_lists": {
       "number": "S7",
-      "page": 58,
+      "page": 59,
       "anchor": "theorem.S7"
     },
     "lem:decision_stability": {
       "number": "S5",
-      "page": 59,
+      "page": 60,
       "anchor": "lemma.S5"
     },
     "eq:decision_stability": {
       "number": "S42",
-      "page": 59,
+      "page": 60,
       "anchor": "equation.S42"
     },
     "eq:tilted_margin_bound": {
       "number": "S43",
-      "page": 60,
+      "page": 61,
       "anchor": "equation.S43"
     },
     "cor:finite_interval_gap": {
       "number": "S4",
-      "page": 63,
+      "page": 64,
       "anchor": "corollary.S4"
     },
     "prop:two_records": {
       "number": "S4",
-      "page": 65,
+      "page": 66,
       "anchor": "proposition.S4"
     },
     "eq:calibration_affinity": {
       "number": "S44",
-      "page": 66,
+      "page": 67,
       "anchor": "equation.S44"
     },
     "fig:supp_t3_controls": {
       "number": "S5",
-      "page": 67,
-      "anchor": "figure.caption.83"
+      "page": 68,
+      "anchor": "figure.caption.86"
     },
     "thm:noisy_compare": {
       "number": "S8",
-      "page": 69,
+      "page": 70,
       "anchor": "theorem.S8"
     },
     "thm:noisy_gap": {
       "number": "S9",
-      "page": 69,
+      "page": 70,
       "anchor": "theorem.S9"
     },
     "prop:readout_regimes": {
       "number": "S5",
-      "page": 71,
+      "page": 72,
       "anchor": "proposition.S5"
     },
     "prop:widening_strip": {
       "number": "S6",
-      "page": 73,
+      "page": 74,
       "anchor": "proposition.S6"
     },
     "eq:bulk_condition": {
       "number": "S45",
-      "page": 74,
+      "page": 75,
       "anchor": "equation.S45"
     },
     "eq:patch_likelihood_bound": {
       "number": "S46",
-      "page": 74,
+      "page": 75,
       "anchor": "equation.S46"
     },
     "thm:localized_column": {
       "number": "S10",
-      "page": 74,
+      "page": 75,
       "anchor": "theorem.S10"
     },
     "eq:patch_overlap": {
       "number": "S47",
-      "page": 74,
+      "page": 75,
       "anchor": "equation.S47"
     },
     "cor:localized_signs": {
       "number": "S5",
-      "page": 75,
+      "page": 76,
       "anchor": "corollary.S5"
     },
     "eq:block_moments": {
       "number": "S48",
-      "page": 76,
+      "page": 77,
       "anchor": "equation.S48"
     },
     "eq:block_lower_bound": {
       "number": "S49",
-      "page": 76,
+      "page": 77,
       "anchor": "equation.S49"
     },
     "eq:coupled_tail": {
       "number": "S50",
-      "page": 77,
+      "page": 78,
       "anchor": "equation.S50"
     },
     "eq:cut_upper_bound": {
       "number": "S51",
-      "page": 78,
+      "page": 79,
       "anchor": "equation.S51"
     },
     "eq:block_mixture": {
       "number": "S52",
-      "page": 79,
+      "page": 80,
       "anchor": "equation.S52"
     },
     "eq:exterior_affinities": {
       "number": "S53",
-      "page": 80,
+      "page": 81,
       "anchor": "equation.S53"
     },
     "eq:chain_rejoining": {
       "number": "S54",
-      "page": 80,
+      "page": 81,
       "anchor": "equation.S54"
     },
     "eq:patch_chain_comparison": {
       "number": "S55",
-      "page": 81,
+      "page": 82,
       "anchor": "equation.S55"
     },
     "eq:parity_moments": {
       "number": "S56",
-      "page": 82,
+      "page": 83,
       "anchor": "equation.S56"
     },
     "eq:moment_inversion": {
       "number": "S57",
-      "page": 82,
+      "page": 83,
       "anchor": "equation.S57"
     },
     "prop:identification": {
       "number": "S7",
-      "page": 82,
+      "page": 83,
       "anchor": "proposition.S7"
     },
     "eq:supp_inclusion_exclusion": {
       "number": "S58",
-      "page": 83,
+      "page": 84,
       "anchor": "equation.S58"
     },
     "prop:noisy_readout": {
       "number": "S8",
-      "page": 83,
+      "page": 84,
       "anchor": "proposition.S8"
     },
     "eq:noisy_cancellation": {
       "number": "S59",
-      "page": 83,
+      "page": 84,
       "anchor": "equation.S59"
     },
     "eq:supp_renewal_cone": {
       "number": "S60",
-      "page": 84,
+      "page": 85,
       "anchor": "equation.S60"
     },
     "fig:supp_calibration_reliability": {
       "number": "S6",
-      "page": 85,
-      "anchor": "figure.caption.106"
+      "page": 86,
+      "anchor": "figure.caption.109"
     },
     "tab:supp_calibration_ladder": {
       "number": "S2",
-      "page": 86,
-      "anchor": "table.caption.105"
+      "page": 87,
+      "anchor": "table.caption.108"
     },
     "thm:supp_interval": {
       "number": "S11",
-      "page": 86,
+      "page": 87,
       "anchor": "theorem.S11"
     },
     "thm:supp_sequential_cert": {
       "number": "S12",
-      "page": 87,
+      "page": 88,
       "anchor": "theorem.S12"
     },
     "eq:supp_eprocess": {
       "number": "S61",
-      "page": 87,
+      "page": 88,
       "anchor": "equation.S61"
     },
     "eq:supp_conf_set": {
       "number": "S62",
-      "page": 87,
+      "page": 88,
       "anchor": "equation.S62"
     },
     "eq:supp_risk_bound": {
       "number": "S63",
-      "page": 87,
+      "page": 88,
       "anchor": "equation.S63"
     },
     "eq:main_cost_bound": {
       "number": "S64",
-      "page": 88,
+      "page": 89,
       "anchor": "equation.S64"
     },
     "thm:supp_cost_lb": {
       "number": "S13",
-      "page": 88,
+      "page": 89,
       "anchor": "theorem.S13"
     },
     "eq:supp_cost_lb": {
       "number": "S65",
-      "page": 88,
+      "page": 89,
       "anchor": "equation.S65"
     },
     "thm:supp_uncertain_risk": {
       "number": "S14",
-      "page": 89,
+      "page": 90,
       "anchor": "theorem.S14"
     },
     "eq:supp_uncertain_risk_bound": {
       "number": "S66",
-      "page": 89,
+      "page": 90,
       "anchor": "equation.S66"
     },
     "eq:supp_alpha_total": {
       "number": "S67",
-      "page": 89,
+      "page": 90,
       "anchor": "equation.S67"
     },
     "prop:supp_ref_guard": {
       "number": "S9",
-      "page": 90,
+      "page": 91,
       "anchor": "proposition.S9"
     },
     "eq:supp_ref_disagreement": {
       "number": "S68",
-      "page": 90,
+      "page": 91,
       "anchor": "equation.S68"
     },
     "eq:supp_posterior_decoder": {
       "number": "S69",
-      "page": 93,
+      "page": 94,
       "anchor": "equation.S69"
     },
     "eq:supp_expected_regret": {
       "number": "S70",
-      "page": 93,
+      "page": 94,
       "anchor": "equation.S70"
     },
     "eq:supp_cost_model": {
       "number": "S71",
-      "page": 93,
+      "page": 94,
       "anchor": "equation.S71"
     },
     "eq:supp_acquisition": {
       "number": "S72",
-      "page": 93,
+      "page": 94,
       "anchor": "equation.S72"
     },
     "tab:distance_policies": {
       "number": "S3",
-      "page": 95,
-      "anchor": "table.caption.117"
-    },
-    "tab:supp_exact_bayes": {
-      "number": "S4",
       "page": 96,
       "anchor": "table.caption.120"
     },
+    "tab:supp_exact_bayes": {
+      "number": "S4",
+      "page": 97,
+      "anchor": "table.caption.123"
+    },
     "fig:supp_exact_gain": {
       "number": "S7",
-      "page": 97,
-      "anchor": "figure.caption.119"
+      "page": 98,
+      "anchor": "figure.caption.122"
     },
     "tab:supp_memory_hierarchy": {
       "number": "S5",
-      "page": 98,
-      "anchor": "table.caption.122"
+      "page": 99,
+      "anchor": "table.caption.125"
     },
     "tab:memory_hierarchy": {
       "number": "S5",
-      "page": 98,
-      "anchor": "table.caption.122"
+      "page": 99,
+      "anchor": "table.caption.125"
     },
     "tab:supp_fss": {
       "number": "S6",
-      "page": 100,
-      "anchor": "table.caption.127"
+      "page": 101,
+      "anchor": "table.caption.130"
     },
     "fig:supp_threshold_robustness": {
       "number": "S8",
-      "page": 101,
-      "anchor": "figure.caption.130"
+      "page": 102,
+      "anchor": "figure.caption.133"
     },
     "fig:supp_all4_layouts": {
       "number": "S9",
-      "page": 102,
-      "anchor": "figure.caption.131"
+      "page": 103,
+      "anchor": "figure.caption.134"
     },
     "fig:supp_matched_replay": {
       "number": "S10",
-      "page": 103,
-      "anchor": "figure.caption.132"
+      "page": 104,
+      "anchor": "figure.caption.135"
     },
     "tab:supp_adaptive_rep": {
       "number": "S7",
-      "page": 105,
-      "anchor": "table.caption.135"
-    },
-    "tab:supp_adaptive_surface": {
-      "number": "S8",
       "page": 106,
       "anchor": "table.caption.138"
     },
+    "tab:supp_adaptive_surface": {
+      "number": "S8",
+      "page": 107,
+      "anchor": "table.caption.141"
+    },
     "tab:supp_kl_bounds": {
       "number": "S9",
-      "page": 106,
-      "anchor": "table.caption.141"
+      "page": 107,
+      "anchor": "table.caption.144"
     },
     "tab:supp_risk_matrix": {
       "number": "S10",
-      "page": 107,
-      "anchor": "table.caption.143"
+      "page": 108,
+      "anchor": "table.caption.146"
     },
     "fig:supp_adaptive_robustness": {
       "number": "S11",
-      "page": 108,
-      "anchor": "figure.caption.145"
+      "page": 109,
+      "anchor": "figure.caption.148"
     },
     "fig:supp_robust_and_bounds": {
       "number": "S12",
-      "page": 108,
-      "anchor": "figure.caption.146"
+      "page": 109,
+      "anchor": "figure.caption.149"
     },
     "tab:supp_robust_and_bounds": {
       "number": "S11",
-      "page": 109,
-      "anchor": "table.caption.144"
+      "page": 110,
+      "anchor": "table.caption.147"
     },
     "tab:supp_xhw_nested": {
       "number": "S12",
-      "page": 112,
-      "anchor": "table.caption.157"
+      "page": 113,
+      "anchor": "table.caption.160"
     },
     "eq:supp_delta_reset": {
       "number": "S73",
-      "page": 112,
+      "page": 113,
       "anchor": "equation.S73"
     },
     "tab:supp_rigetti_mechanisms": {
       "number": "S13",
-      "page": 113,
-      "anchor": "table.caption.160"
+      "page": 114,
+      "anchor": "table.caption.163"
     },
     "tab:supp_hw_readout_geometry": {
       "number": "S14",
-      "page": 114,
-      "anchor": "table.caption.162"
+      "page": 115,
+      "anchor": "table.caption.165"
     },
     "fig:supp_hw_readout_geometry": {
       "number": "S13",
-      "page": 115,
-      "anchor": "figure.caption.163"
+      "page": 116,
+      "anchor": "figure.caption.166"
     },
     "tab:ibm_transfer": {
       "number": "S15",
-      "page": 116,
-      "anchor": "table.caption.165"
+      "page": 117,
+      "anchor": "table.caption.168"
     },
     "tab:supp_hardware_summary": {
       "number": "S16",
-      "page": 117,
-      "anchor": "table.caption.166"
+      "page": 118,
+      "anchor": "table.caption.169"
     },
     "tab:hardware_summary": {
       "number": "S16",
-      "page": 117,
-      "anchor": "table.caption.166"
+      "page": 118,
+      "anchor": "table.caption.169"
     },
     "fig:supp_google_hardware": {
       "number": "S14",
-      "page": 119,
-      "anchor": "figure.caption.168"
+      "page": 120,
+      "anchor": "figure.caption.171"
     },
     "fig:supp_cross_hardware": {
       "number": "S15",
-      "page": 120,
-      "anchor": "figure.caption.169"
+      "page": 121,
+      "anchor": "figure.caption.172"
     }
   },
   "figures": {
@@ -828,7 +828,7 @@
       "file": "figures/fig2_general_theory.pdf"
     },
     "fig:memory_hierarchy": {
-      "title": "Spatial evidence can resolve uncertainty about a temporal dependence while the decoder still needs to represent it.",
+      "title": "Spatial evidence can resolve uncertainty about a\ntemporal dependence while the decoder still needs to represent it.",
       "uses": 1,
       "continuations": 0,
       "latex_file": "figures/fig3_memory_hierarchy.pdf",
@@ -981,7 +981,7 @@
     "tab:supp_hardware_summary": "manuscript/tables/table_S16.tex"
   },
   "sha256": {
-    "manuscript/renewal_qec_manuscript.pdf": "a7c3f51bbe494d8e8713885e0b344286d4889d05ae5da25a0710f83320a09e6e",
+    "manuscript/renewal_qec_manuscript.pdf": "756f016340332041fdbea005da69128ac650bb12b146c78505fec2a96265ed93",
     "figures/fig1_witness.png": "a122a26053f5ca64268115b45430710a8fb7cdc60852131ea3c2d4b05d2f24ba",
     "figures/fig1_witness.pdf": "4d5682f3c10d1dd959588b0e114ed239fcb7a9550de0a1681dd2efe29a2702af",
     "figures/fig2_general_theory.pdf": "69677323d1cc337d3f9dc8f1adfd16666e4d844baf7c203a5cb5f68152d7a46d",

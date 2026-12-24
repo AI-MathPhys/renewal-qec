@@ -1,0 +1,160 @@
+{
+  "records": [
+    {
+      "record": 20768087,
+      "url": "https://zenodo.org/records/20768087",
+      "title": "Calibration-Conditioned FiLM Decoders for Low-Latency Decoding of Quantum Error Correction Evaluated on IBM Repetition-Code Experiments - Datasets",
+      "creators": [
+        "Stein, Samuel"
+      ],
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "key": "ibm_fez.tar.gz",
+          "size": 9021652,
+          "checksum": "md5:27ce2827dde0713a436179121bfd7173",
+          "url": "https://zenodo.org/api/records/20768087/files/ibm_fez.tar.gz/content"
+        },
+        {
+          "key": "ibm_kingston.tar.gz",
+          "size": 71399630,
+          "checksum": "md5:7ed09b461e962c174cedb6c7ee44018b",
+          "url": "https://zenodo.org/api/records/20768087/files/ibm_kingston.tar.gz/content"
+        },
+        {
+          "key": "ibm_pittsburgh.tar.gz",
+          "size": 65285202,
+          "checksum": "md5:be1614be0ab19664517b760a8b2bf5bd",
+          "url": "https://zenodo.org/api/records/20768087/files/ibm_pittsburgh.tar.gz/content"
+        }
+      ]
+    },
+    {
+      "record": 15364358,
+      "url": "https://zenodo.org/records/15364358",
+      "title": "Demonstrating real-time and low-latency quantum error correction with superconducting qubits",
+      "creators": [
+        "Caune, Laura",
+        "Skoric, Luka",
+        "Blunt, Nick S.",
+        "Ruban, Archibald",
+        "McDaniel, Jimmy",
+        "Valery, Joseph A.",
+        "Patterson, Andrew D.",
+        "Gramolin, Alexander V.",
+        "Majaniemi, Joonas",
+        "Barnes, Kenton M.",
+        "Bialas, Tomasz",
+        "Buğdaycı, Okan",
+        "Crawford, Ophelia",
+        "Gehér, György P.",
+        "Krovi, Hari",
+        "Matekole, Elisha",
+        "Topal, Canberk",
+        "Poletto, Stefano",
+        "Bryant, Michael",
+        "Snyder, Kalan",
+        "Gillespie, Neil I.",
+        "Jones, Glenn",
+        "Johar, Kauser",
+        "Campbell, Earl T.",
+        "Hill, Alexander D."
+      ],
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "key": "stability_8_with_resets_raw_data.h5",
+          "size": 344102348,
+          "checksum": "md5:74458b3a992d94b76c9a7dd844007e3c",
+          "url": "https://zenodo.org/api/records/15364358/files/stability_8_with_resets_raw_data.h5/content"
+        },
+        {
+          "key": "stability_8_without_resets_raw_data.h5",
+          "size": 740847472,
+          "checksum": "md5:721b7368a819e13eb404fea5154744a4",
+          "url": "https://zenodo.org/api/records/15364358/files/stability_8_without_resets_raw_data.h5/content"
+        }
+      ]
+    },
+    {
+      "record": 13273331,
+      "url": "https://zenodo.org/records/13273331",
+      "title": "Data for \"Quantum error correction below the surface code threshold\"",
+      "creators": [
+        "Google Quantum AI"
+      ],
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "key": "google_105Q_surface_code_d3_d5_d7.zip",
+          "size": 5716907033,
+          "checksum": "md5:21fa6ad35b395d838ebcdbc92e364a12",
+          "url": "https://zenodo.org/api/records/13273331/files/google_105Q_surface_code_d3_d5_d7.zip/content"
+        },
+        {
+          "key": "google_72Q_repetition_code_d29.zip",
+          "size": 65033044069,
+          "checksum": "md5:12c2cc1e5a924c273342b2cb5654394d",
+          "url": "https://zenodo.org/api/records/13273331/files/google_72Q_repetition_code_d29.zip/content"
+        }
+      ]
+    },
+    {
+      "record": 14238907,
+      "url": "https://zenodo.org/records/14238907",
+      "title": "Data for \"Demonstrating dynamic surface codes\"",
+      "creators": [
+        "Google Quantum AI"
+      ],
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "key": "google_dynamic_circuits_d3_d5.zip",
+          "size": 2081742123,
+          "checksum": "md5:3981b6f8ca8e093c705684ff7c9f6697",
+          "url": "https://zenodo.org/api/records/14238907/files/google_dynamic_circuits_d3_d5.zip/content"
+        }
+      ]
+    },
+    {
+      "record": 18896801,
+      "url": "https://zenodo.org/records/18896801",
+      "title": "Data for \"Reinforcement Learning Control of Quantum Error Correction\"",
+      "creators": [
+        "Google Quantum AI"
+      ],
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "key": "google_reinforcement_learning_qec.zip",
+          "size": 7786791716,
+          "checksum": "md5:ca54323082fcd0e3671d5b90ce45d85c",
+          "url": "https://zenodo.org/api/records/18896801/files/google_reinforcement_learning_qec.zip/content"
+        }
+      ]
+    },
+    {
+      "record": 24142014,
+      "url": "https://zenodo.org/records/24142014",
+      "title": "Data for \"Resolving and Suppressing Temporally Correlated Noise in Quantum Error Correction\"",
+      "creators": [
+        "Google Quantum AI"
+      ],
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "key": "stability_paper_data.zip",
+          "size": 42880786814,
+          "checksum": "md5:6a5e3612e0c2e79437ffc71428917c35",
+          "url": "https://zenodo.org/api/records/24142014/files/stability_paper_data.zip/content"
+        }
+      ]
+    }
+  ],
+  "ibm_index": {
+    "key": "index.csv",
+    "size": 20329,
+    "checksum": "sha256:b421c1f5a91038dc850010940564d282f933b3f80fbaef9b1beca8befb2bb47d",
+    "url": "https://raw.githubusercontent.com/Samuelstein1224/calibration-conditioned-decoding/bbabf3158735d1a91f51a5573a34889446dcb0f7/experiment_data/index.csv"
+  }
+}

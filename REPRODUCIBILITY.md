@@ -1,8 +1,8 @@
 # Reproducing the paper
 
-[Manuscript](manuscript/renewal_qec_manuscript.pdf) · [Source 152b6d4](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/152b6d42e372f42943bfb0ba8ba7e797b516689a) · [Page index](manuscript/INDEX.md) · [Library examples](src/renewal_qec/README.md) · [Lean coverage](lean/CURRENT.md)
+[Manuscript](manuscript/renewal_qec_manuscript.pdf) · [Source bd44b6b](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/bd44b6b30e31864c3bdb53a7d804dfc6f1258646) · [Page index](manuscript/INDEX.md) · [Library examples](src/renewal_qec/README.md) · [Lean coverage](lean/CURRENT.md)
 
-The 122-page PDF was built from the pinned `main.tex` using pdfLaTeX and both BibTeX units. The source repository’s committed `main.pdf` and `generate_figures.py` do not track that TeX. Use this checkout for the paper and plotting commands. The PDF, 21 figures, 17 typeset table extracts and 52 JSON or CSV inputs are in this checkout. No hardware access or downloads are needed to inspect them, redraw the figures or generate the analysis tables. The [manifest](manuscript/paper.json) records hashes, LaTeX labels, PDF destinations and printed numbers.
+The 123-page PDF was built from the pinned `main.tex` using pdfLaTeX and both BibTeX units. The source repository’s committed `main.pdf` and `generate_figures.py` do not track that TeX. Use this checkout for the paper and plotting commands. The PDF, 21 figures, 17 typeset table extracts and 52 JSON or CSV inputs are in this checkout. No hardware access or downloads are needed to inspect them, redraw the figures or generate the analysis tables. The [manifest](manuscript/paper.json) records hashes, LaTeX labels, PDF destinations and printed numbers.
 
 ## Installation
 
@@ -125,7 +125,11 @@ python experiments/06_scaling_and_fss_thresholds.py --summarize-only
 python experiments/08_hardware_transfer_and_bursts.py --summarize-only
 ```
 
-The original device records are distributed by their providers. [Table 1](manuscript/tables/table_1.tex) lists Google [Willow and repetition memory](https://doi.org/10.5281/zenodo.13273331), [dynamic circuits](https://doi.org/10.5281/zenodo.14238907), [RL control](https://doi.org/10.5281/zenodo.18896801), [stability and memory](https://doi.org/10.5281/zenodo.24142014), [IBM Heron](https://doi.org/10.5281/zenodo.20768087) and [Rigetti Ankaa-2](https://doi.org/10.5281/zenodo.15364358). Use `--help` on the relevant driver to see its input paths. File order on Google records does not independently establish acquisition chronology.
+For the raw inputs used by the experiment scripts, follow the [hardware guide](scripts/HARDWARE.md). It describes how to verify the hardware ZIP, reconstruct the IBM index, convert Rigetti HDF5 measurements and select the Google files. The original device records are distributed by their providers. [Table 1](manuscript/tables/table_1.tex) lists Google [Willow and repetition memory](https://doi.org/10.5281/zenodo.13273331), [dynamic circuits](https://doi.org/10.5281/zenodo.14238907), [RL control](https://doi.org/10.5281/zenodo.18896801), [stability and memory](https://doi.org/10.5281/zenodo.24142014), [IBM Heron](https://doi.org/10.5281/zenodo.20768087) and [Rigetti Ankaa-2](https://doi.org/10.5281/zenodo.15364358). Use `--help` on the relevant driver to see its input paths. File order on Google records does not independently establish acquisition chronology.
+
+### Circuit records
+
+Extract the replay ZIP beside the main archive for the original circuit draws, fits, predictions and archived implementation. From the release root run `python scripts/check_circuit_records.py renewal-qec-replay-v2.0.0.zip` and `python experiments/07_matched_replay_and_mismatch.py --summarize-only`. The [record checker](scripts/check_circuit_records.py) recomputes the 4,320 groups of error counts, verifies the original scaling analysis and links it to both sets of replay batches. The matched and expanded replays reuse records. Their shot counts overlap with the original 276,480 tests. For fresh decoding of an individual batch, use the replay/README.md instructions inside the archive. The original pre-run workflow and machine-specific CPU times are historical records.
 
 ### Interpreting comparisons
 
@@ -146,8 +150,21 @@ The [Lean guide](lean/README.md) gives the separate build, axiom audit and [stru
 
 ```sh
 git clone https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex.git ../paper-source
-git -C ../paper-source checkout --detach 152b6d42e372f42943bfb0ba8ba7e797b516689a
+git -C ../paper-source checkout --detach bd44b6b30e31864c3bdb53a7d804dfc6f1258646
 python scripts/check_paper.py --latex ../paper-source --embedded
 ```
 
-For a local archive build after committing, run `python scripts/prepare_zenodo.py --prior-archive renewal-qec-data-v1.0.0.zip --out-dir zenodo_release` with the original ZIP. This packages the tracked checkout, processed data and generated tables and verifies their contents without uploading anything.
+## Building the Zenodo release
+
+The main ZIP supplies the tracked companion, the article build inputs under `latex/`, the complete processed batches, and supplementary exports. Run `make -C latex` in an extracted release to build the paper locally. The hardware ZIP is optional for reading the paper, checking the proofs and regenerating plots from the supplied results.
+
+To prepare a release from a clean, committed Git checkout, install the development dependencies and follow the [hardware guide](scripts/HARDWARE.md) to build the hardware ZIP first. Supply the original circuit records ZIP for replay. The paper checkout must contain the pinned Git revision. The builder reads only its three source files, Makefile and 21 referenced graphics. It verifies the data against the original v1 archive and writes local files only.
+
+```sh
+python scripts/prepare_zenodo.py --latex ../paper-source \
+  --prior-archive renewal-qec-data-v1.0.0.zip \
+  --hardware renewal-qec-hardware-v2.0.0.zip \
+  --replay renewal-qec-replay-v2.0.0.zip --out-dir zenodo_release
+```
+
+The five distribution files are the three ZIPs, ZENODO_README.md and SHA256SUMS.txt. The metadata JSON is a separate aid for preparing a new version under the existing concept DOI. Run `sha256sum -c SHA256SUMS.txt` before extraction. Each ZIP also supplies a per-file checksum inventory.

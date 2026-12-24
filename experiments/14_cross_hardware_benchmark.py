@@ -59,7 +59,7 @@ import renewal_qec as rq
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_EXT = ROOT / "data" / "raw_external"
-RAW_GOOGLE = Path("/usr/local/google/home/apelissier/renewal-quantum-error/data/raw")
+RAW_GOOGLE = ROOT / "data" / "raw"
 OUT_JSON = ROOT / "results" / "cross_hardware_validation.json"
 
 

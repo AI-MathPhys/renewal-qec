@@ -42,7 +42,6 @@ import stim
 import renewal_qec as rq
 
 ROOT = Path(__file__).resolve().parents[1]
-ALT_RAW = Path("/usr/local/google/home/apelissier/renewal-quantum-error/data/raw")
 OUT_JSON = ROOT / "results" / "adaptive_hardware.json"
 
 WILLOW_12 = [
@@ -72,10 +71,7 @@ def _resolve_raw_dir(subpath: str) -> Path:
     p1 = ROOT / "data" / "raw" / subpath
     if p1.exists():
         return p1
-    p2 = ALT_RAW / subpath
-    if p2.exists():
-        return p2
-    raise FileNotFoundError(f"Could not locate raw hardware directory {subpath} in {p1} or {p2}")
+    raise FileNotFoundError(f"Could not locate raw hardware directory {p1}")
 
 
 def _load_b8_dets(path: Path, n_shots: int, n_det: int) -> np.ndarray:
@@ -755,9 +751,7 @@ def _run_google_rep_d29(seed: int) -> dict[str, Any]:
     s0 = rep_dir / "sample_00"
     s1 = rep_dir / "sample_01"
     if not (s0 / "detection_events.b8").exists() or not (s1 / "detection_events.b8").exists():
-        arch = Path("/usr/local/google/home/apelissier/renewal-quantum-error/data/hardware_replay")
-        if not arch.exists():
-            arch = ROOT / "data" / "hardware_replay"
+        arch = ROOT / "data" / "hardware_replay"
         summ = rq.summarize_hardware_archive(arch)
         return {"mode": "archived_summary", "summary": summ}
 

@@ -1,6 +1,6 @@
 # Uniform recovery, readout and spatial extent
 
-Read the [theorem](../../manuscript/renewal_qec_manuscript.pdf#page=7) and the [proof inventory](../../lean/CURRENT.md). These calculations concern the cost of using a single recovery rule when the recurrence is unknown. The denominator is each law's own Bayes error. A growing ratio can accompany decreasing absolute logical error. The scripts here do not refit hardware or regenerate any figures.
+Read the [theorem](../../manuscript/renewal_qec_manuscript.pdf#page=8) and the [proof inventory](../../lean/CURRENT.md). These calculations concern the cost of using a single recovery rule when the recurrence is unknown. The denominator is each law's own Bayes error. A growing ratio can accompany decreasing absolute logical error. The scripts here do not refit hardware or regenerate any figures.
 
 ## Reproduction
 
@@ -31,11 +31,11 @@ python check_readout.py
 
 | Section | Files | Scope and reference values |
 |---|---|---|
-| [B.4](../../manuscript/renewal_qec_manuscript.pdf#page=57) | certify.py, finite.py, distances.csv | At K=2 and p=v=0.03 the pair base is about 1.00047009 for w=0.10 and 0.81062696 for w=0.75. The fixed-list crossing is near 0.1146139063. Integer history counts and the exact two-law minimax dual give the finite columns, checked by direct enumeration at d=3,5. The CSV headers encode recurrences in thousandths. |
-| [B.5 and C.1](../../manuscript/renewal_qec_manuscript.pdf#page=59) | certify.py, [interval proof](../../lean/INTERVAL.md), [root checks](../../lean/RenewalQEC/Transition.lean) | Interval cutoff approximately 0.11034792156. The second-derivative enclosure on [0.0004999,0.0005001] distinguishes fixed finite subsets from their interval. The fixed decoder in distances.csv uses 0.111, a rational design above the cutoff. |
-| [C.4](../../manuscript/renewal_qec_manuscript.pdf#page=65) | certify.py, calibration.py, calibration.csv | For [0.03,0.10], one-record lower base above 1.00012344 and the two-record coefficient below 1.94. The CSV evaluates the two endpoints only, with an independent exhaustive two-record dual check through d=9. |
-| [D.2](../../manuscript/renewal_qec_manuscript.pdf#page=70) | check_readout.py, bounds.py, limits.c, audit.py | At r=0.008, v=0.03, w=0.50 the upper bounds at q=0.001 and 0.002 are below 0.99851 and 0.99993. The lower bound at q=0.008 exceeds 1.00017. audit.py checks four extensions against direct observation sums. |
-| [D.3–D.6](../../manuscript/renewal_qec_manuscript.pdf#page=73) | noisy_bounds.py, check.py | Ideal-terminal reference line at the required tilts, exact rational transfer bounds for the square, both checkerboards, connector parities through width 13, and a small common-support gluing check. The sign transfer uses bulk rate 1e-16 and final readout rate 1e-20. The sign at 0.005 bulk and 0.008 readout is open. |
+| [B.4](../../manuscript/renewal_qec_manuscript.pdf#page=58) | certify.py, finite.py, distances.csv | At K=2 and p=v=0.03 the pair base is about 1.00047009 for w=0.10 and 0.81062696 for w=0.75. The fixed-list crossing is near 0.1146139063. Integer history counts and the exact two-law minimax dual give the finite columns, checked by direct enumeration at d=3,5. The CSV headers encode recurrences in thousandths. |
+| [B.5 and C.1](../../manuscript/renewal_qec_manuscript.pdf#page=60) | certify.py, [interval proof](../../lean/INTERVAL.md), [root checks](../../lean/RenewalQEC/Transition.lean) | Interval cutoff approximately 0.11034792156. The second-derivative enclosure on [0.0004999,0.0005001] distinguishes fixed finite subsets from their interval. The fixed decoder in distances.csv uses 0.111, a rational design above the cutoff. |
+| [C.4](../../manuscript/renewal_qec_manuscript.pdf#page=66) | certify.py, calibration.py, calibration.csv | For [0.03,0.10], one-record lower base above 1.00012344 and the two-record coefficient below 1.94. The CSV evaluates the two endpoints only, with an independent exhaustive two-record dual check through d=9. |
+| [D.2](../../manuscript/renewal_qec_manuscript.pdf#page=71) | check_readout.py, bounds.py, limits.c, audit.py | At r=0.008, v=0.03, w=0.50 the upper bounds at q=0.001 and 0.002 are below 0.99851 and 0.99993. The lower bound at q=0.008 exceeds 1.00017. audit.py checks four extensions against direct observation sums. |
+| [D.3–D.6](../../manuscript/renewal_qec_manuscript.pdf#page=74) | noisy_bounds.py, check.py | Ideal-terminal reference line at the required tilts, exact rational transfer bounds for the square, both checkerboards, connector parities through width 13, and a small common-support gluing check. The sign transfer uses bulk rate 1e-16 and final readout rate 1e-20. The sign at 0.005 bulk and 0.008 readout is open. |
 
 ## Proof audit and limitations
 

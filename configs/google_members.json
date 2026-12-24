@@ -1,0 +1,1654 @@
+{
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "670fb074",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/circuit_ideal.stim",
+    "sha256": "d9885fc77007c0b5bd565dc3f477e3e536447496af42dbfbface66dd60838519",
+    "size": 116192
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9afd5c0f",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "9d54bf00f55cc1a1dc9c9efef38bc5d4021afef924e4cf8feb051c3de48b68b1",
+    "size": 1021233
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9773b5c7",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "be5dd5c996a92d3c4d63a7fd1e17fb7bb5c86a73a388b7bee422131e7c95add8",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "f3757036",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "7ef1ec7ae87f73c246ec25bcfab2eac621823548c2dcda782f23fb251e70375d",
+    "size": 1027648
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9afd5c0f",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "9d54bf00f55cc1a1dc9c9efef38bc5d4021afef924e4cf8feb051c3de48b68b1",
+    "size": 1021233
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "f3757036",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "7ef1ec7ae87f73c246ec25bcfab2eac621823548c2dcda782f23fb251e70375d",
+    "size": 1027648
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9afd5c0f",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "9d54bf00f55cc1a1dc9c9efef38bc5d4021afef924e4cf8feb051c3de48b68b1",
+    "size": 1021233
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "def0bfe9",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/detection_events.b8",
+    "sha256": "9eae61ff1f00ba7ddaa9e0b1e982a22b5175cfd08e7189707f096b4e21ae6005",
+    "size": 7500000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "ba51b571",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r50/obs_flips_actual.b8",
+    "sha256": "8e2a9ab0451f95330035ad61077b289f5a35f4325c2f7a33d78cb2f906b441cd",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "c473b55e",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/circuit_ideal.stim",
+    "sha256": "e6628b21e753688e4a132d19166f4098f206259b5c28e0a2561b136ddaec5900",
+    "size": 116192
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "6153a486",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "b8a17cd08f09434a9c237d05bb30bb672880b2979a908ca4996840675747f6e9",
+    "size": 1021358
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "6fac47c9",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "94e524f28a9d0fa26e232943a922caa419c1c3b1e0cf31f757aa50fae7bf25b2",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "a5f0849a",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "b01ed3225c3162a3dbac7b031571a98e727de37aa7eb748d1c846d058cd1419c",
+    "size": 1027584
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "6153a486",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "b8a17cd08f09434a9c237d05bb30bb672880b2979a908ca4996840675747f6e9",
+    "size": 1021358
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "a5f0849a",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "b01ed3225c3162a3dbac7b031571a98e727de37aa7eb748d1c846d058cd1419c",
+    "size": 1027584
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "6153a486",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "b8a17cd08f09434a9c237d05bb30bb672880b2979a908ca4996840675747f6e9",
+    "size": 1021358
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "7646fffc",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/detection_events.b8",
+    "sha256": "0f5d5429fcfe8aad0f2065a20c035dc1e4a8e8f8e8ded63ea74ed6306f0dbf49",
+    "size": 7500000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "7f9290c3",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r50/obs_flips_actual.b8",
+    "sha256": "314a691096b37beb6959eb79a09707d7822ebd6a90e9219b977b6c6fa4c189d2",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "b9ba25d1",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/circuit_ideal.stim",
+    "sha256": "2ea1e004a0a5f1046815897935a19997364e009a1b33e216bc8d8f7333e52b62",
+    "size": 115987
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "dbb42d31",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "375af313af1861b0e9b220cf9f7e80caf19e448f59afe2e8522b8e5dde1c57fb",
+    "size": 1021267
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "df369468",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "fcda59d6f63fccc011053254eb61dbdd666a996918945c901f5436a65aa06c31",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "d90a3560",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "30eddb31d820e1eb0c2af667363b0cb13c98db8c5d8833f22306a77050425d8c",
+    "size": 1027447
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "dbb42d31",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "375af313af1861b0e9b220cf9f7e80caf19e448f59afe2e8522b8e5dde1c57fb",
+    "size": 1021267
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "d90a3560",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "30eddb31d820e1eb0c2af667363b0cb13c98db8c5d8833f22306a77050425d8c",
+    "size": 1027447
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "dbb42d31",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "375af313af1861b0e9b220cf9f7e80caf19e448f59afe2e8522b8e5dde1c57fb",
+    "size": 1021267
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "4bc4ca42",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/detection_events.b8",
+    "sha256": "5112965c9a2aa111aea5edfd73160c413e481ba489befa0c55f1cd589d9787ad",
+    "size": 7500000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "e30fe6a8",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/X/r50/obs_flips_actual.b8",
+    "sha256": "b1aecaa6ad70f6f3375a8562c5c626bafcae08432fbd37f871575ea834bf4d09",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "abbfccb6",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/circuit_ideal.stim",
+    "sha256": "0f0c3884560a3e7d3c6e14b76b79a02ebec6b2b1173e1a5ccbb21cc19566581b",
+    "size": 115987
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9ac34b86",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "ada2047776481a775e127e86d19be7f0d0508873eb3c2f34875fccdd5ab650ba",
+    "size": 1021039
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "55692a45",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "8153f15b984e464558cf8fa53d4d6da9fb16805719acd22e0ee690c80e57e91e",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "4b2b7b48",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "11dc6589d1a360860486c08b7d0a70bf7b8a99bfff6baae38c9906abf23c2148",
+    "size": 1027383
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9ac34b86",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "ada2047776481a775e127e86d19be7f0d0508873eb3c2f34875fccdd5ab650ba",
+    "size": 1021039
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "4b2b7b48",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "11dc6589d1a360860486c08b7d0a70bf7b8a99bfff6baae38c9906abf23c2148",
+    "size": 1027383
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9ac34b86",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "ada2047776481a775e127e86d19be7f0d0508873eb3c2f34875fccdd5ab650ba",
+    "size": 1021039
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "f52d5069",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/detection_events.b8",
+    "sha256": "65765dc7d73eb8c321cb4e9b3ec9e46056eb9b9064bf2b003ad3573ba938de8a",
+    "size": 7500000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "d4ef24a1",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_5/Z/r50/obs_flips_actual.b8",
+    "sha256": "d748b842d60c16f6750a8d6190c8e255e5bc350af5a01c5ba27df53b95052a96",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "f68fe2b8",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/circuit_ideal.stim",
+    "sha256": "84d9b9adb40848f9c23382a632932d7fac12ced49a7a525b0450bf65724ec50b",
+    "size": 120690
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "d4c4a0d3",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "4d88b7e278d1a368fb99b71082ac165f4eae9135fc25f8508cbbf9763bd73b98",
+    "size": 1021309
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "04a05c01",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "c8bded61d59f0b4b2ce62f1131d093f1ca36a6b3ad6a73e1c026c367f746b936",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "42c388fe",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "571219e10452fd590594724edc821b2eef0372759016ce87a9bde41481cb3faf",
+    "size": 1028451
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "d4c4a0d3",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "4d88b7e278d1a368fb99b71082ac165f4eae9135fc25f8508cbbf9763bd73b98",
+    "size": 1021309
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "42c388fe",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "571219e10452fd590594724edc821b2eef0372759016ce87a9bde41481cb3faf",
+    "size": 1028451
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "d4c4a0d3",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "4d88b7e278d1a368fb99b71082ac165f4eae9135fc25f8508cbbf9763bd73b98",
+    "size": 1021309
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "a0c34400",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/detection_events.b8",
+    "sha256": "3f474e5e753edee5a8e188293a211a206a4bfd61969461ac90430f6ecb584062",
+    "size": 7500000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9a438853",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/X/r50/obs_flips_actual.b8",
+    "sha256": "411bbc9b09c638452b953e12c1879807145553fb990d774c0a903d099bd6874b",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "888003f6",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/circuit_ideal.stim",
+    "sha256": "6211134a36ffda9d7dd98b7fe5b0889b9693a76b97e45ff8ce6dc0ac391bd4e0",
+    "size": 120694
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "a0fb1ab6",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "99f5eb7c7104fd1c5e5bceac798e45e9cb397076c271e9ed8d7826446fc19e99",
+    "size": 1021790
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "8c155e69",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "db4e9fd0d6f97a01b38af4ee94ce32c1ad933a66e97b32a235978e4aa5450b17",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "c6cf917f",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "8a9b0e2a4b4a91d4b531cc8dd0b9c7ea034b1ceb1b0f026b8499156585f38a45",
+    "size": 1028391
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "a0fb1ab6",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "99f5eb7c7104fd1c5e5bceac798e45e9cb397076c271e9ed8d7826446fc19e99",
+    "size": 1021790
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "c6cf917f",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "8a9b0e2a4b4a91d4b531cc8dd0b9c7ea034b1ceb1b0f026b8499156585f38a45",
+    "size": 1028391
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "a0fb1ab6",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "99f5eb7c7104fd1c5e5bceac798e45e9cb397076c271e9ed8d7826446fc19e99",
+    "size": 1021790
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "6fa20955",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/detection_events.b8",
+    "sha256": "1a52b51b5505090afab681ce016011ed116a37d0bc89c124718b4009b16b5b13",
+    "size": 7500000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "72ba7251",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q6_9/Z/r50/obs_flips_actual.b8",
+    "sha256": "e648722192108693974af4ffbdf77a49589373ec28b2a94ebee25b12598bc16f",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "005c7a59",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/circuit_ideal.stim",
+    "sha256": "5b7cdde785a157d2c625ef0543cae3db2003db7bb05ea45c0f553a282b9aabd2",
+    "size": 120484
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "606783cd",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "6e899f93073988a0798c6d513d4c97a33b708cd2884b18dbf682da7f88a6dc67",
+    "size": 1021383
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "d04ed7c2",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "358c701a7db71bdfdf497dca1a0b3c46d41012e8bcef3bc282a5363c911738e9",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "3a457d25",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "bf1789f4aef4f700a540bb249db3f746f63894cc7cd3bec753fd8da3ebb9ed8e",
+    "size": 1028249
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "606783cd",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "6e899f93073988a0798c6d513d4c97a33b708cd2884b18dbf682da7f88a6dc67",
+    "size": 1021383
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "3a457d25",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "bf1789f4aef4f700a540bb249db3f746f63894cc7cd3bec753fd8da3ebb9ed8e",
+    "size": 1028249
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "606783cd",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "6e899f93073988a0798c6d513d4c97a33b708cd2884b18dbf682da7f88a6dc67",
+    "size": 1021383
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "13c8535b",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/detection_events.b8",
+    "sha256": "35d7c8eadc213fd3f7d7dc0ea513716e603f4aaf75fc19e51d4fa29674862ee3",
+    "size": 7500000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "44cc96bb",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/X/r50/obs_flips_actual.b8",
+    "sha256": "900cdb16acd0d152713bf54555210f7c6028929545cf67dde76809efad3eeae3",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "4aaeaea6",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/circuit_ideal.stim",
+    "sha256": "e0117554f8c7d4cda4aae0c5b5e844b8c40cc33838d64b675a18e430987aa560",
+    "size": 120488
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9ffea638",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "77f2d6a876c798d0696d564cabd596949e7cbe811235924936674c3635c12648",
+    "size": 1021552
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "2242ced3",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "b2b39092048b93e43c4abe194e6dbf3c5247352f72fed1e702906c4ef361a838",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "7fb4e783",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "a69bbb6e44d4ad65b9c30dd3e4022b66ea4d4c886b4106cabd335094efa4c2fb",
+    "size": 1028189
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9ffea638",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "77f2d6a876c798d0696d564cabd596949e7cbe811235924936674c3635c12648",
+    "size": 1021552
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "7fb4e783",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "a69bbb6e44d4ad65b9c30dd3e4022b66ea4d4c886b4106cabd335094efa4c2fb",
+    "size": 1028189
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9ffea638",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "77f2d6a876c798d0696d564cabd596949e7cbe811235924936674c3635c12648",
+    "size": 1021552
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "5206322c",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/detection_events.b8",
+    "sha256": "27bfb3224d49490e89e02c8cea6afeacc64b1980034f7f7b33d3b9db5871ce3c",
+    "size": 7500000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "750d41ba",
+    "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q8_7/Z/r50/obs_flips_actual.b8",
+    "sha256": "f46006a838b37006a4ef0c56c3b9431523ad5cad49c4ee88c3c246a720622f90",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "93e939e7",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/circuit_ideal.stim",
+    "sha256": "c88934dc3e8be8a23a7a463986d9ea58bec67e72130f8c7bc1523f3b187ad445",
+    "size": 529700
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "86bbcd64",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "71347e5fd289f24dab9917e6a38846e2079c06c9c127a8d0e21ff1c8aa5c04d4",
+    "size": 5210759
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "cad29ff7",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "17552ba693559cdeb4915e10cda57d7fe1ea23afb860ad6f6a88649d83a0b22f",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9ff15bcf",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "bf1bebedae4e544e7c67da5d669d9e56c84f5835e99f857716ac6e924be26cb1",
+    "size": 5240969
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "86bbcd64",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "71347e5fd289f24dab9917e6a38846e2079c06c9c127a8d0e21ff1c8aa5c04d4",
+    "size": 5210759
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "9ff15bcf",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "bf1bebedae4e544e7c67da5d669d9e56c84f5835e99f857716ac6e924be26cb1",
+    "size": 5240969
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "86bbcd64",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "71347e5fd289f24dab9917e6a38846e2079c06c9c127a8d0e21ff1c8aa5c04d4",
+    "size": 5210759
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "07f3cd75",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/detection_events.b8",
+    "sha256": "90dfc8ad450722d4f05acb3deb674b9da740461711cdf6ecae6f8242e0801867",
+    "size": 33000000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "e6f3f9e1",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r110/obs_flips_actual.b8",
+    "sha256": "b491502d0aad6bf968c27d3cc5d06e5667558fb89c53ce529338cdcc84b33912",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "955d94c5",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/circuit_ideal.stim",
+    "sha256": "0fe1cc3af4f714108d98ed3500bbe5c9e131160e86478ff8d5e4e95ed78690b4",
+    "size": 337360
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "838bdaa9",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "22c2225656870aa6f3df6e79bd73b4da321dd4de814778946862768d454e7577",
+    "size": 3276219
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "2d47f4eb",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "7a621a1626beebcd2ed89997d989f4ba82637020cb499e5664eaf72d99ed8af5",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "496e2b2e",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "20cdbdd5ad7fd2e33dd314ef12db7e25a38c6b55c1858a85579cd85392adac66",
+    "size": 3295389
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "838bdaa9",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "22c2225656870aa6f3df6e79bd73b4da321dd4de814778946862768d454e7577",
+    "size": 3276219
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "496e2b2e",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "20cdbdd5ad7fd2e33dd314ef12db7e25a38c6b55c1858a85579cd85392adac66",
+    "size": 3295389
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "838bdaa9",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "22c2225656870aa6f3df6e79bd73b4da321dd4de814778946862768d454e7577",
+    "size": 3276219
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "1d2ea971",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/detection_events.b8",
+    "sha256": "4e32da079cf73b5e9721bb859665a082f4a5a65f753ec469971b3b300c68bb7c",
+    "size": 21000000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "f35a29e4",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/X/r70/obs_flips_actual.b8",
+    "sha256": "c470abbe7b2ebfa56e8892ba73fef20e1fdbbaff1bd958da3b6ecc23c3e4dc01",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "445f744c",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/circuit_ideal.stim",
+    "sha256": "332a744340867258f957fd689c31b282f38eef32b17c2ddab20eb7510a42214b",
+    "size": 529708
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "4e7db359",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "24e8a4381b058cdfd752c319c7579175a26ec36c8fe392fb5c98fffa2fd0fb91",
+    "size": 5210407
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "aa98ef49",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "15a12cf7eef7eea595d1799412c7996b4f62f43ea9242b7b45dd8fe2acc90e01",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "2ac54ecc",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "fc617c03a7acff7da0d1da263077b11c52c33827342c8dbf09272442a9c6d753",
+    "size": 5240912
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "4e7db359",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "24e8a4381b058cdfd752c319c7579175a26ec36c8fe392fb5c98fffa2fd0fb91",
+    "size": 5210407
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "2ac54ecc",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "fc617c03a7acff7da0d1da263077b11c52c33827342c8dbf09272442a9c6d753",
+    "size": 5240912
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "4e7db359",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "24e8a4381b058cdfd752c319c7579175a26ec36c8fe392fb5c98fffa2fd0fb91",
+    "size": 5210407
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "e08133e0",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/detection_events.b8",
+    "sha256": "da682f42c0ddf48e51d3b19373d0b044ff1261dc103a5885b8f8bdeee23b1b8c",
+    "size": 33000000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "898d8a76",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r110/obs_flips_actual.b8",
+    "sha256": "730dd4e23b6dfadc7d372ceee349541dca409fb7cbcfb2c47fdd90da4201490f",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/circuit_ideal.stim": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "df6b16ef",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/circuit_ideal.stim",
+    "sha256": "965c734102a78e63cfb0a7f7828e738fd262c0d82ada329fba1fbf0bf05bd5cf",
+    "size": 337368
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "8e859949",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "4da9faa6ebd7b4308ccf6d9220ad6c06e848252a4abaef60e9301655c4c04f69",
+    "size": 3275987
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "6b20d8d1",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "8dbfb8c391aefc3eaaf251a16400c026db19c2133e0202ebd5d97a8ce4cd0488",
+    "size": 50000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "f920d15f",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "a8c938c5f89695644f647088db9eea9bd7edccb104871280701425178fb2d803",
+    "size": 3295332
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "8e859949",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "4da9faa6ebd7b4308ccf6d9220ad6c06e848252a4abaef60e9301655c4c04f69",
+    "size": 3275987
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "f920d15f",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "a8c938c5f89695644f647088db9eea9bd7edccb104871280701425178fb2d803",
+    "size": 3295332
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "8e859949",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/decoding_results/libra_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "4da9faa6ebd7b4308ccf6d9220ad6c06e848252a4abaef60e9301655c4c04f69",
+    "size": 3275987
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/detection_events.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "dde8248d",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/detection_events.b8",
+    "sha256": "713cf8d551f92cbe723268ea43b1ec67e39bf1427772eb15a04f817d7d82aef7",
+    "size": 21000000
+  },
+  "raw/google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/obs_flips_actual.b8": {
+    "archive": "google_105Q_surface_code_d3_d5_d7.zip",
+    "crc32": "0032a787",
+    "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r70/obs_flips_actual.b8",
+    "sha256": "a9d5ba714c028fc999f8bb29666eabbc6447815719b864d50c1a909156489711",
+    "size": 50000
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/circuit_ideal.stim": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "29091db0",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/circuit_ideal.stim",
+    "sha256": "f06bde72dd12063a05d596c0b3802e9e25cd8702cabc3da7b556c4f442e88c6d",
+    "size": 16282
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/decoding_results/sparse_blossom_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "506e7021",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/decoding_results/sparse_blossom_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "b2db67270aadf149152b550aba7644871dde39abeb808dd25ef89af97c6cc4ee",
+    "size": 181016
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/decoding_results/tesseract_decoder_with_frequency_calibrated_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "6f1d65fb",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/decoding_results/tesseract_decoder_with_frequency_calibrated_prior/error_model.dem",
+    "sha256": "c05ba645fccfa2809fc84520b151efe1fc30b6651cd6b9ea82caa203f18fe268",
+    "size": 3156837
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/decoding_results/tesseract_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "506e7021",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/decoding_results/tesseract_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "b2db67270aadf149152b550aba7644871dde39abeb808dd25ef89af97c6cc4ee",
+    "size": 181016
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/detection_events.b8": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "8612896c",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/detection_events.b8",
+    "sha256": "ce607641f2fce2067521257a3f0443c5377bb8128ff5b0bba6fea5d18b1f7d60",
+    "size": 42000000
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/obs_flips_actual.b8": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "9b49d2dc",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/X/r070/obs_flips_actual.b8",
+    "sha256": "d84107ced51f2af8b81f1ae965d425763e47145c5d4c154a3123ea1f56301ba2",
+    "size": 100000
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/circuit_ideal.stim": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "e2d0fbaa",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/circuit_ideal.stim",
+    "sha256": "97d56d62709e70cf3b01a85dc8c6e528fdb453ceb6715a5d13c1920c3bd37f53",
+    "size": 16302
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/decoding_results/sparse_blossom_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "57ac534a",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/decoding_results/sparse_blossom_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "9e5c5eedddb5b698e2e0201ba6cb4ab69ea16aef3a4144bd76d14d6cc661420c",
+    "size": 181199
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/decoding_results/tesseract_decoder_with_frequency_calibrated_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "04a7c851",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/decoding_results/tesseract_decoder_with_frequency_calibrated_prior/error_model.dem",
+    "sha256": "ab4b969ce08076efbeca97c2704f38ec4360ee06fb8557d13fb51f78f6e971be",
+    "size": 3156920
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/decoding_results/tesseract_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "57ac534a",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/decoding_results/tesseract_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "9e5c5eedddb5b698e2e0201ba6cb4ab69ea16aef3a4144bd76d14d6cc661420c",
+    "size": 181199
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/detection_events.b8": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "ce98d430",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/detection_events.b8",
+    "sha256": "6da26078686b9dc82b14c6936320c60a0db38ba8e9322f1ad3c5d26f0d4e7ed0",
+    "size": 42000000
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/obs_flips_actual.b8": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "59c986ea",
+    "member": "surface_code_distance_3_5_7/traditional_calibration/d7_0+0j/Z/r070/obs_flips_actual.b8",
+    "sha256": "25bd1299e0ca8d9ed165c6203c4cdc78aaf3814e3ff7d54356e7e82ee56be92d",
+    "size": 100000
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/circuit_ideal.stim": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "29091db0",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/circuit_ideal.stim",
+    "sha256": "f06bde72dd12063a05d596c0b3802e9e25cd8702cabc3da7b556c4f442e88c6d",
+    "size": 16282
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/decoding_results/sparse_blossom_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "506e7021",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/decoding_results/sparse_blossom_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "b2db67270aadf149152b550aba7644871dde39abeb808dd25ef89af97c6cc4ee",
+    "size": 181016
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/decoding_results/tesseract_decoder_with_frequency_calibrated_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "5b23839c",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/decoding_results/tesseract_decoder_with_frequency_calibrated_prior/error_model.dem",
+    "sha256": "2131a8fcca4fca7a6bb677337186191590a1194815fe1a1891a982ce241617d0",
+    "size": 3160094
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/decoding_results/tesseract_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "506e7021",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/decoding_results/tesseract_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "b2db67270aadf149152b550aba7644871dde39abeb808dd25ef89af97c6cc4ee",
+    "size": 181016
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/detection_events.b8": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "3fc27728",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/detection_events.b8",
+    "sha256": "b94c7fb936c8eb7de3d3740bc2815cc67dbd91bcf5c5ff48c5678054ba292ec5",
+    "size": 42000000
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/obs_flips_actual.b8": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "31047ec8",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/X/r070/obs_flips_actual.b8",
+    "sha256": "1b84387077b1dc1bafd8a695a82489e6bc5f91fae39593b9703a5b8a1463d374",
+    "size": 100000
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/circuit_ideal.stim": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "e2d0fbaa",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/circuit_ideal.stim",
+    "sha256": "97d56d62709e70cf3b01a85dc8c6e528fdb453ceb6715a5d13c1920c3bd37f53",
+    "size": 16302
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/decoding_results/sparse_blossom_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "57ac534a",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/decoding_results/sparse_blossom_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "9e5c5eedddb5b698e2e0201ba6cb4ab69ea16aef3a4144bd76d14d6cc661420c",
+    "size": 181199
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/decoding_results/tesseract_decoder_with_frequency_calibrated_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "c2f3468c",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/decoding_results/tesseract_decoder_with_frequency_calibrated_prior/error_model.dem",
+    "sha256": "5cd61cc61c063c7e00b533211cebf34f8f89ea1ee46a22c43959d79d5a4ed667",
+    "size": 3159351
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/decoding_results/tesseract_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "57ac534a",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/decoding_results/tesseract_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "9e5c5eedddb5b698e2e0201ba6cb4ab69ea16aef3a4144bd76d14d6cc661420c",
+    "size": 181199
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/detection_events.b8": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "7d761ce3",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/detection_events.b8",
+    "sha256": "71bc827ac2bc64f87399960851297332e4ab024fdb2dba61efff7663a7cf3246",
+    "size": 42000000
+  },
+  "raw/google_2026_rl_qec/surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/obs_flips_actual.b8": {
+    "archive": "google_reinforcement_learning_qec.zip",
+    "crc32": "cdaaabe0",
+    "member": "surface_code_distance_3_5_7/traditional_calibration_and_rl_fine_tuning/d7_0+0j/Z/r070/obs_flips_actual.b8",
+    "sha256": "746d0dd4a83d25258ff4f9f61dc9fea36e92570841682897970766c65a9d3196",
+    "size": 100000
+  },
+  "raw/google_72Q_repetition_code_d29/Z/sample_00/circuit_ideal.stim": {
+    "archive": "google_72Q_repetition_code_d29.zip",
+    "crc32": "8c0900c7",
+    "member": "google_72Q_repetition_code_d29/Z/sample_00/circuit_ideal.stim",
+    "sha256": "89199c0ab70aff58abd4fec5e2f1d409eb1f2fd5c74a3f40f6961354a60d13d8",
+    "size": 2131023
+  },
+  "raw/google_72Q_repetition_code_d29/Z/sample_00/detection_events.b8": {
+    "archive": "google_72Q_repetition_code_d29.zip",
+    "crc32": "61406d1c",
+    "member": "google_72Q_repetition_code_d29/Z/sample_00/detection_events.b8",
+    "sha256": "3643ca0415c64f4900667e2e90020ff0fe8efce5cd3facd7b91c0b0b76b9a388",
+    "size": 350700000
+  },
+  "raw/google_72Q_repetition_code_d29/Z/sample_01/circuit_ideal.stim": {
+    "archive": "google_72Q_repetition_code_d29.zip",
+    "crc32": "8c0900c7",
+    "member": "google_72Q_repetition_code_d29/Z/sample_01/circuit_ideal.stim",
+    "sha256": "89199c0ab70aff58abd4fec5e2f1d409eb1f2fd5c74a3f40f6961354a60d13d8",
+    "size": 2131023
+  },
+  "raw/google_72Q_repetition_code_d29/Z/sample_01/detection_events.b8": {
+    "archive": "google_72Q_repetition_code_d29.zip",
+    "crc32": "1e3aeaee",
+    "member": "google_72Q_repetition_code_d29/Z/sample_01/detection_events.b8",
+    "sha256": "9fbcc08ab40cbc936b6ce5bfd613123198d4844aaee44e315cff631fd4563545",
+    "size": 350700000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/circuit_ideal.stim": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "67b2423d",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/circuit_ideal.stim",
+    "sha256": "ddde092b69accb97fa99c261e8bee920eb898765cc9d2fc7eac6074c44e0f751",
+    "size": 99670
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "a6b575b7",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "32ab7a6428acddce5e1091e1fb3a44ba6a41c2037b8e3a95516e47639c2fe4fb",
+    "size": 930126
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "a2126e46",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "4c940bb1a16cd92ecf83165dfb60be01dc162003cacca09eaa874beff84dce3e",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "96a5143a",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "18a5eab6fd536a46ae8f584b4f04898716fe0e58feb762253f9cb599addea53a",
+    "size": 929569
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "35fe7ba4",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "1a751c49b6a05fc80acc3e1ccb63f8ea5455be6b33b36b3dab8ae53c89cf45f8",
+    "size": 929420
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "96a5143a",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "18a5eab6fd536a46ae8f584b4f04898716fe0e58feb762253f9cb599addea53a",
+    "size": 929569
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/detection_events.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "d2f62a45",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/detection_events.b8",
+    "sha256": "7869790f9a6345172f7786a6ee6782331e7b1cc124139348e47da1efd4859deb",
+    "size": 28800000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/obs_flips_actual.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "fc870499",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/X/r48/obs_flips_actual.b8",
+    "sha256": "2c71a4916ee6777cf16fbfcd47f4034cd7801a69c438408f742ced54918b18f0",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/circuit_ideal.stim": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "9e331693",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/circuit_ideal.stim",
+    "sha256": "f4a776c3758d524d5f5b63a5e288179532d402642ca2be0ac4e15c0a6e1c2aea",
+    "size": 99688
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "48c31874",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "cc49cd05b34d2e364010fb0fe73ccf120fcb7ea2779d1d9d2a737475d9c5cda1",
+    "size": 929142
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "22c22b31",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "0d5349fe1f0365f5ad29d9d8cca8aa7eb022f14001c58801e00196a3a561ad08",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "df53c02c",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "8c85f030b22ffe2cc706533a86238d8d763b9f9249af6a8bc9727f46dbc41e15",
+    "size": 929453
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "45f346b0",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "a52a319f38ba1a300baaf6a7f282921845d6db59bbaf3d43441026b2a514844a",
+    "size": 929410
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "df53c02c",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "8c85f030b22ffe2cc706533a86238d8d763b9f9249af6a8bc9727f46dbc41e15",
+    "size": 929453
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/detection_events.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "4a98681e",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/detection_events.b8",
+    "sha256": "0220838af74552e9044133ac9db86f8c714c3674ac5fa44cfd35701040cc7df2",
+    "size": 28800000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/obs_flips_actual.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "7f6d8c17",
+    "member": "google_dynamic_circuits_d3_d5/hexagonal/d5/Z/r48/obs_flips_actual.b8",
+    "sha256": "513dd5af3ce638d968a572484f9d550070959572c2d309abffbdcdfb9ef10c7b",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/X/r48/circuit_ideal.stim": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "ee2eeb88",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/X/r48/circuit_ideal.stim",
+    "sha256": "a0d53dc91deddffd66fcf21d6a7ef4ed1b6e34dea068349afcfc73b488b1dced",
+    "size": 106038
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "753f384d",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "ae21427f3a23586aa43ce9b6ac4bb7c99cc6d98a915b19625bc326fd99424268",
+    "size": 1002707
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "f0ef8665",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "ebc06001f1101b7a1519a8043f1bd2f9896adcb3f06e2c50d50dab4562ec2bdf",
+    "size": 20000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "df889fe2",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "d2a6998a9a29dceb9ac50647f50bc7ed2b7e091ec5e102fb17354b436dc82a42",
+    "size": 1009534
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "753f384d",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "ae21427f3a23586aa43ce9b6ac4bb7c99cc6d98a915b19625bc326fd99424268",
+    "size": 1002707
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "df889fe2",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/X/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "d2a6998a9a29dceb9ac50647f50bc7ed2b7e091ec5e102fb17354b436dc82a42",
+    "size": 1009534
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/X/r48/detection_events.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "c58821b0",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/X/r48/detection_events.b8",
+    "sha256": "3e7f33e63ba6a8724d392ed4d85c5949945e0206c8ee555baa8f45bfad9867e3",
+    "size": 3480000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/X/r48/obs_flips_actual.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "9f1b8b09",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/X/r48/obs_flips_actual.b8",
+    "sha256": "84448ec0dd2349b4978d8dd0740ee1e8cb3bc3ffe337168c60f417c93e6d91ee",
+    "size": 20000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/circuit_ideal.stim": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "e02adb0e",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/circuit_ideal.stim",
+    "sha256": "48505a82bfbfd351d527a592b04a692c632923e7382e519214c27c055a056232",
+    "size": 106075
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "66327548",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "ce85d4e366163336427ac0a0b74719715272d9fd2df37eae033aee4da12431c6",
+    "size": 1002268
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "e8f05f8a",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "30177ed99ffbcf8251bdb622cc14104a840d341b6e75ccfa5a3317b189e091cb",
+    "size": 20000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "8e32cd6d",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "04ad5116ef1aab20ec152cec7cbac43591a444aeb11cd15b878926b782af0fd5",
+    "size": 1009676
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "66327548",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "ce85d4e366163336427ac0a0b74719715272d9fd2df37eae033aee4da12431c6",
+    "size": 1002268
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "8e32cd6d",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "04ad5116ef1aab20ec152cec7cbac43591a444aeb11cd15b878926b782af0fd5",
+    "size": 1009676
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/detection_events.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "8121590d",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/detection_events.b8",
+    "sha256": "a97eabdcd5f3f9f99f777134ebb18a01c1a2635ffb3ff5977b5bd12fd22860c3",
+    "size": 3500000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/obs_flips_actual.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "5abc4a65",
+    "member": "google_dynamic_circuits_d3_d5/iswap/d5/Z/r48/obs_flips_actual.b8",
+    "sha256": "87f9091296698b3f53e4291d446f9eda4110ff02ea0e36b43e22eb11863820df",
+    "size": 20000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/circuit_ideal.stim": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "cb09689e",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/circuit_ideal.stim",
+    "sha256": "620d89968241a118b74917429f003cca8de365c46e4aeebff92eeb65d2f42b8a",
+    "size": 34992
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "81724b93",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "e02e74ccd175cda277222a22cfa595d3cd28ae180aa5c4b3984e6685db622fc5",
+    "size": 248784
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "360fa85f",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "669cb14f4728253e53c7cbc6c21398f6a0c1dedf80b39c440aa12ecf6f09f3c3",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "43915c82",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "1a3a794a987e2cc04927f656a5e74edfdddde05c94c148a0e48845f0f3a48703",
+    "size": 248005
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "81724b93",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "e02e74ccd175cda277222a22cfa595d3cd28ae180aa5c4b3984e6685db622fc5",
+    "size": 248784
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "43915c82",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "1a3a794a987e2cc04927f656a5e74edfdddde05c94c148a0e48845f0f3a48703",
+    "size": 248005
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/detection_events.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "083f19ab",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/detection_events.b8",
+    "sha256": "ca013ab35be084b888741d585316329678d6a7bf34f065c449326c709f97b8a6",
+    "size": 9600000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/obs_flips_actual.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "7afbafd8",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/X/r48/obs_flips_actual.b8",
+    "sha256": "6325e7aeb7de001a2c0f404a1b1d3f6f690f359b165c433676c2d9a170dfc568",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/circuit_ideal.stim": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "14cdc03f",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/circuit_ideal.stim",
+    "sha256": "c20ee818c614fd4033876c1a1cd889d9b6b6f5232812a974b9ff2bfd064a6891",
+    "size": 34984
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "f1398fcf",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "66b58025f1e71cc6bdc65f76bea025610a68a9c1c2afbf15feea007ef62813cd",
+    "size": 249036
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "4b5dd625",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "7272b38f4d6a33a3f3fa128fefb490e0f42a69b8111932c87e0164545ab9bd1d",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "1b16263f",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "6801b9d17530db48245acbbacb6a14609963897d555ddbf51fb12a2e73a3e88a",
+    "size": 248030
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "f1398fcf",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "66b58025f1e71cc6bdc65f76bea025610a68a9c1c2afbf15feea007ef62813cd",
+    "size": 249036
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "1b16263f",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "6801b9d17530db48245acbbacb6a14609963897d555ddbf51fb12a2e73a3e88a",
+    "size": 248030
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/detection_events.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "049d1b11",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/detection_events.b8",
+    "sha256": "a6e573af95b7c810d6beef4f444d34a4a66457572cc5f9bc534b86f48cf5e028",
+    "size": 9600000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/obs_flips_actual.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "0b7a9d4a",
+    "member": "google_dynamic_circuits_d3_d5/walking/d3_east/Z/r48/obs_flips_actual.b8",
+    "sha256": "6dcfb67323766c3a5f36e5d0bd802b4ccce3e75debe906cd49a2a6057ec22aeb",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/X/r48/circuit_ideal.stim": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "8c84c73a",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/X/r48/circuit_ideal.stim",
+    "sha256": "8c0b63728d30f25c16bffaaec920e9dffa0874c3851fe1e63876e6518af43fb8",
+    "size": 97907
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "a0e46c4d",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "874d7eb698b72f100935a9e0890c6172df9fea621c7c25158bbffae570fa0b0d",
+    "size": 934339
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "d1d8faa8",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "d46af40f4d66cbcb9f7831a28084127cebf55bcd03205a9b36a23466fe5c9f34",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "5155cd15",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "8de66ff07e08984d032259ebfd849e85de584800cfc398d10cac37505b82ce38",
+    "size": 936288
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "a0e46c4d",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "874d7eb698b72f100935a9e0890c6172df9fea621c7c25158bbffae570fa0b0d",
+    "size": 934339
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "5155cd15",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/X/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "8de66ff07e08984d032259ebfd849e85de584800cfc398d10cac37505b82ce38",
+    "size": 936288
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/X/r48/detection_events.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "730b11c8",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/X/r48/detection_events.b8",
+    "sha256": "01ec19b5fbd6ce9c742a942a585ee97c2b3f3c36d9f241ddc9e499be00405c29",
+    "size": 28800000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/X/r48/obs_flips_actual.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "87e2f76e",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/X/r48/obs_flips_actual.b8",
+    "sha256": "0f095deadf5e01361f0d9d0304ce0ee227e3b66d38107bf3fbbf1973fbe08db1",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/Z/r48/circuit_ideal.stim": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "ad872edd",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/Z/r48/circuit_ideal.stim",
+    "sha256": "a63894894dd069dc8c0a234c0ebe02a2897c3da27b784a7a563d8707aef2a317",
+    "size": 97901
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "4ea198d0",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "b5224adaef4927dee20c332ffa4d45b7f40c627821925428706cbae2b6804d2d",
+    "size": 935819
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "d5c94e92",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/obs_flips_predicted.b8",
+    "sha256": "0d96af82644d677d5b1cae85628eded00fbd6ff8d50c2460580852b4177388c3",
+    "size": 200000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "c979dc96",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/correlated_matching_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "22ec0fa87c47d5a92e82163d8e9aba1b52c17d1d9dfafc62c54c138aba8e7704",
+    "size": 938023
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "4ea198d0",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/harmony_decoder_with_rl_optimized_prior/error_model.dem",
+    "sha256": "b5224adaef4927dee20c332ffa4d45b7f40c627821925428706cbae2b6804d2d",
+    "size": 935819
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "c979dc96",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/Z/r48/decoding_results/harmony_decoder_with_si1000_prior/error_model.dem",
+    "sha256": "22ec0fa87c47d5a92e82163d8e9aba1b52c17d1d9dfafc62c54c138aba8e7704",
+    "size": 938023
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/Z/r48/detection_events.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "b9fa751a",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/Z/r48/detection_events.b8",
+    "sha256": "4440b43ee66323031cdb356b9c41f2df89631f463d64bc2e4a8f38ed6329d697",
+    "size": 28800000
+  },
+  "raw_external/google_14238907/google_dynamic_circuits_d3_d5/walking/d5/Z/r48/obs_flips_actual.b8": {
+    "archive": "google_dynamic_circuits_d3_d5.zip",
+    "crc32": "968831fc",
+    "member": "google_dynamic_circuits_d3_d5/walking/d5/Z/r48/obs_flips_actual.b8",
+    "sha256": "5491ce226131e78faf62473377f27ae64e70b99259bb88c44873f71287e70d85",
+    "size": 200000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/X/r024/circuit_ideal.stim": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "3ae7984d",
+    "member": "stability_paper_data/memory/d3_0+2j/X/r024/circuit_ideal.stim",
+    "sha256": "510b5734e6e8c3e38c54c8aa3aff47fdccf8831a1e83cf169a15609a139bcd55",
+    "size": 2915
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/X/r024/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "d4d75040",
+    "member": "stability_paper_data/memory/d3_0+2j/X/r024/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem",
+    "sha256": "b3ee0887c4617630023bb89484d981909902a2fb3bd051d01decae8e54c83cdf",
+    "size": 23546
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/X/r024/detection_events.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "b1ec07f6",
+    "member": "stability_paper_data/memory/d3_0+2j/X/r024/detection_events.b8",
+    "sha256": "71ca44270c083cc6eeeabf0cef1a7f7dae90701762fe6c7143ef0349a1fb154a",
+    "size": 4800000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/X/r024/obs_flips_actual.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "255b87db",
+    "member": "stability_paper_data/memory/d3_0+2j/X/r024/obs_flips_actual.b8",
+    "sha256": "de8f7d8b62b616a40cd8930bd3357a8ec99679ebae99c74a7a299eec03c877fb",
+    "size": 200000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/Z/r024/circuit_ideal.stim": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "3178fef4",
+    "member": "stability_paper_data/memory/d3_0+2j/Z/r024/circuit_ideal.stim",
+    "sha256": "27df43f58836eb2fee8e609e0d90e7c6bb5296e480b5838f81e99efc19839812",
+    "size": 2921
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/Z/r024/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "22c7de69",
+    "member": "stability_paper_data/memory/d3_0+2j/Z/r024/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem",
+    "sha256": "b788ebf920425b12fd1173190709eccf319fa781548aa1eda9d7af2a27c21944",
+    "size": 23781
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/Z/r024/detection_events.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "12037e5b",
+    "member": "stability_paper_data/memory/d3_0+2j/Z/r024/detection_events.b8",
+    "sha256": "fa31efb2e79111a5a0c6fb11341b449a34884dc95c68cae99bb1e4e40802cbbb",
+    "size": 4800000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/Z/r024/obs_flips_actual.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "8e291b03",
+    "member": "stability_paper_data/memory/d3_0+2j/Z/r024/obs_flips_actual.b8",
+    "sha256": "86b7bdd7df13133e915ff78bba2bbfae211a94889c579977cad63420340d7575",
+    "size": 200000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/Z/r048/circuit_ideal.stim": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "aaf1e7b1",
+    "member": "stability_paper_data/memory/d3_0+2j/Z/r048/circuit_ideal.stim",
+    "sha256": "114bad6749a86e2a5f8ee2541060bef5b4b0480a0671a7040867e3453c185e2c",
+    "size": 2921
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/Z/r048/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "9dca728d",
+    "member": "stability_paper_data/memory/d3_0+2j/Z/r048/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem",
+    "sha256": "5ea5c0e93cb7c510ceb844e0db59a4d5ed69dd39f55664b78a1402c7a60ab4d7",
+    "size": 23781
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/Z/r048/detection_events.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "8b50873c",
+    "member": "stability_paper_data/memory/d3_0+2j/Z/r048/detection_events.b8",
+    "sha256": "5892a60341d100680ec93b3fae83c96d4588d9e08789143f90306a6151cc51f2",
+    "size": 9600000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d3_0+2j/Z/r048/obs_flips_actual.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "16b190d3",
+    "member": "stability_paper_data/memory/d3_0+2j/Z/r048/obs_flips_actual.b8",
+    "sha256": "68504f0b30ac71b12cf6990e7d5b0fbe289b9bfd56f6b73da51e9ff7baa8d0fa",
+    "size": 200000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d5_0+2j/X/r048/circuit_ideal.stim": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "43ac8689",
+    "member": "stability_paper_data/memory/d5_0+2j/X/r048/circuit_ideal.stim",
+    "sha256": "2c5b70c797810a8447329a632446ce872941812d79b830db3735a2466f171c6e",
+    "size": 8173
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d5_0+2j/X/r048/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "ee49acbc",
+    "member": "stability_paper_data/memory/d5_0+2j/X/r048/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem",
+    "sha256": "f40904608cc98010dfd4b2948f3814ede336749d16f63ed2fb3c6a6fb018e423",
+    "size": 80209
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d5_0+2j/X/r048/detection_events.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "0b0cc3cd",
+    "member": "stability_paper_data/memory/d5_0+2j/X/r048/detection_events.b8",
+    "sha256": "f2510184dd78cccf179f9fc71493e3a85cf9a5f4f03f3b18dc61803d2f2666ee",
+    "size": 28800000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d5_0+2j/X/r048/obs_flips_actual.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "95de0b47",
+    "member": "stability_paper_data/memory/d5_0+2j/X/r048/obs_flips_actual.b8",
+    "sha256": "418c1b0d364b6166630d1f8957215816e0ea44875dc6f02e7b4604dbfceb063c",
+    "size": 200000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d5_0+2j/Z/r048/circuit_ideal.stim": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "dd083fc3",
+    "member": "stability_paper_data/memory/d5_0+2j/Z/r048/circuit_ideal.stim",
+    "sha256": "df80622e0e7727d6ef742f29ea0f6d7b86100798efcbe5be2c86687a4e05903b",
+    "size": 8181
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d5_0+2j/Z/r048/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "2d321e28",
+    "member": "stability_paper_data/memory/d5_0+2j/Z/r048/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem",
+    "sha256": "d70980fe165ea41af5b62f4c81be52ed69c0d278c27c9b9ecb56952c4d6c2cef",
+    "size": 80494
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d5_0+2j/Z/r048/detection_events.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "5e31d1cd",
+    "member": "stability_paper_data/memory/d5_0+2j/Z/r048/detection_events.b8",
+    "sha256": "0ea8acf30364ae6836ec42c0800e2b8cac6af602fa1e2c9027377f51b8ade7de",
+    "size": 28800000
+  },
+  "raw_external/google_24142014/stability_paper_data/memory/d5_0+2j/Z/r048/obs_flips_actual.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "1bfc365d",
+    "member": "stability_paper_data/memory/d5_0+2j/Z/r048/obs_flips_actual.b8",
+    "sha256": "2f5a7fe5103e95d0c4a306bdf66b09a2e0c1f312095315404d550d8d31c2aa21",
+    "size": 200000
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d3_0+2j/X/r200/circuit_ideal.stim": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "6c9b1ea1",
+    "member": "stability_paper_data/stability/d3_0+2j/X/r200/circuit_ideal.stim",
+    "sha256": "ced6ed86e6542d3c5e0777fd7c3aa1e97de496115157fb9a859c557676b42cb0",
+    "size": 2627
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d3_0+2j/X/r200/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "e5a6c902",
+    "member": "stability_paper_data/stability/d3_0+2j/X/r200/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem",
+    "sha256": "36d22f8d4fa1e33cc678d02f85eb75c3d8c6ef37bad54264654b4d0966c79f56",
+    "size": 16492
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d3_0+2j/X/r200/detection_events.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "a755a880",
+    "member": "stability_paper_data/stability/d3_0+2j/X/r200/detection_events.b8",
+    "sha256": "8210d86bf794c50f93fe6eae655e96a913ac2e6a234b3e218e0274033462603b",
+    "size": 398000000
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d3_0+2j/X/r200/obs_flips_actual.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "fc5c6d98",
+    "member": "stability_paper_data/stability/d3_0+2j/X/r200/obs_flips_actual.b8",
+    "sha256": "735165d346da64ec8af97a7396d1506ae9fdeeb1f08d361351b8cbafd894f66f",
+    "size": 2000000
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d3_0+2j/Z/r200/circuit_ideal.stim": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "b76424e0",
+    "member": "stability_paper_data/stability/d3_0+2j/Z/r200/circuit_ideal.stim",
+    "sha256": "2ca7933805b12f3e2f8fb48b4ed81c35999eb0e3b8c0b555f9cdc29b74f0a00f",
+    "size": 2575
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d3_0+2j/Z/r200/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "b3af5aca",
+    "member": "stability_paper_data/stability/d3_0+2j/Z/r200/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem",
+    "sha256": "27deb8f19090ce8c5f5692f288b079883a6cf10b554ab7866d54e205b91afb53",
+    "size": 14744
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d3_0+2j/Z/r200/detection_events.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "3d1d05d1",
+    "member": "stability_paper_data/stability/d3_0+2j/Z/r200/detection_events.b8",
+    "sha256": "8d40543ff453aaaaf06fca6e399377b504ca89da9983a4a2e449c427388cd5cb",
+    "size": 398000000
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d3_0+2j/Z/r200/obs_flips_actual.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "80d5eedc",
+    "member": "stability_paper_data/stability/d3_0+2j/Z/r200/obs_flips_actual.b8",
+    "sha256": "c31c66e20d72912bb1a96c94e83a9bfa3710a6e7df7b44551558b71c5ffb0aab",
+    "size": 2000000
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d5_0+2j/X/r200/circuit_ideal.stim": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "c147fea2",
+    "member": "stability_paper_data/stability/d5_0+2j/X/r200/circuit_ideal.stim",
+    "sha256": "5587bd42ea3225bec599b68a8fbafbae5faea8028040becf0f7ef6fdf1079d01",
+    "size": 7554
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d5_0+2j/X/r200/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "6058ef80",
+    "member": "stability_paper_data/stability/d5_0+2j/X/r200/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem",
+    "sha256": "7ab63108a277e808b0f306ff04a589af829478d5d16718dadc1fa96a5916bfa0",
+    "size": 68761
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d5_0+2j/X/r200/detection_events.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "ec676421",
+    "member": "stability_paper_data/stability/d5_0+2j/X/r200/detection_events.b8",
+    "sha256": "10d59811fb608acfb270995658493e3519c57307b7775b3cd0094cca788c6f3d",
+    "size": 1194000000
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d5_0+2j/X/r200/obs_flips_actual.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "7519c7e6",
+    "member": "stability_paper_data/stability/d5_0+2j/X/r200/obs_flips_actual.b8",
+    "sha256": "6508fdcb6ab3cac3a948f8ac3e9ccd41d455f047807ff0b2f01952f8c691bf02",
+    "size": 2000000
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d5_0+2j/Z/r200/circuit_ideal.stim": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "e2fbbbe5",
+    "member": "stability_paper_data/stability/d5_0+2j/Z/r200/circuit_ideal.stim",
+    "sha256": "806f5c7e93e85a3f4483ccf25da2dd79d08c66633d36109bb7c5578cf4d4b3ff",
+    "size": 7440
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d5_0+2j/Z/r200/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "f6f54b8e",
+    "member": "stability_paper_data/stability/d5_0+2j/Z/r200/decoding_results/sparse_blossom_with_si1000_prior/error_model.dem",
+    "sha256": "1cacb3172140d2e51ce75080f7e4fb4a5f59e924524daa44f55248957250b4a1",
+    "size": 67347
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d5_0+2j/Z/r200/detection_events.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "6b9c59ed",
+    "member": "stability_paper_data/stability/d5_0+2j/Z/r200/detection_events.b8",
+    "sha256": "ad098d88b563027bd8982542ca900f8200a44b9b14704f8300f94dd4bf87e42f",
+    "size": 1194000000
+  },
+  "raw_external/google_24142014/stability_paper_data/stability/d5_0+2j/Z/r200/obs_flips_actual.b8": {
+    "archive": "stability_paper_data.zip",
+    "crc32": "ef1c1bbf",
+    "member": "stability_paper_data/stability/d5_0+2j/Z/r200/obs_flips_actual.b8",
+    "sha256": "c0452eae9d5bbf7aeca7c8ada478a48fe7a2be887c41630940ffda21aefa1e96",
+    "size": 2000000
+  }
+}

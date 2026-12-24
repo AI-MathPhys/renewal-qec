@@ -12,6 +12,7 @@ import urllib.request
 import zipfile
 
 PROTECTED_REPO_ENTRIES = frozenset({
+    "latex",
     "manuscript",
     "figures",
     "results",
@@ -259,7 +260,7 @@ def build_zenodo_archive(
         data_root = repo_root / "data"
         if data_root.is_dir():
             for sub in sorted(data_root.iterdir()):
-                if not sub.is_dir() or sub.name in ("raw", "raw_external", "zenodo") or sub.name.startswith("raw_"):
+                if not sub.is_dir() or sub.name in ("raw", "raw_external", "downloads", "zenodo") or sub.name.startswith("raw_"):
                     continue
                 add_tree(sub, f"data/{sub.name}")
 
@@ -269,7 +270,7 @@ def build_zenodo_archive(
             add_tree(tdir, "tables")
 
         # 4. Vector figures, manuscript PDF, configs, source code, experiments, scripts, tests, and Lean 4 proofs
-        for folder in ("figures", "manuscript", "configs", "src", "experiments", "scripts", "tests", "lean"):
+        for folder in ("latex", "figures", "manuscript", "configs", "src", "experiments", "scripts", "tests", "lean"):
             add_tree(repo_root / folder, folder)
 
         # 5. Top-level documentation, citation, and lockfile metadata
@@ -319,7 +320,7 @@ def build_zenodo_archive(
         "Data are licensed under CC BY 4.0. Code is licensed under MIT. "
         "Third-party archives retain their own terms.\n\n"
         "## Companion Software & Upstream Raw Hardware Archives\n"
-        "- Code & Python library (`pip install renewal-qec`): https://github.com/AI-MathPhys/renewal-qec\n"
+        "- Code & Python library: https://github.com/AI-MathPhys/renewal-qec\n"
         "- Google Quantum AI 2024 Willow & d=29 repetition code: https://doi.org/10.5281/zenodo.13273331\n"
         "- Google Quantum AI 2025 dynamic surface codes: https://doi.org/10.5281/zenodo.14238907\n"
         "- Google Quantum AI 2026 RL-control Willow: https://doi.org/10.5281/zenodo.18896801\n"
@@ -402,8 +403,12 @@ def download_zenodo_archive(
             sums_entry = f
         if filename and key == filename:
             chosen = f
+        elif not filename and key.startswith("renewal-qec-data-v") and key.endswith(".zip"):
+            chosen = f
         elif not filename and chosen is None and key.endswith(".zip"):
             chosen = f
+    if chosen is None and filename:
+        raise FileNotFoundError(f"{filename} is missing from Zenodo record {record_id}")
     if chosen is None:
         chosen = files[0]
 

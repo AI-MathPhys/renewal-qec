@@ -33,7 +33,7 @@ import stim
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_EXT = ROOT / "data" / "raw_external"
-RAW_GOOGLE = Path("/usr/local/google/home/apelissier/renewal-quantum-error/data/raw")
+RAW_GOOGLE = ROOT / "data" / "raw"
 IN_XHW = ROOT / "results" / "cross_hardware_validation.json"
 OUT_JSON = ROOT / "results" / "conditional_hardware_prediction.json"
 
