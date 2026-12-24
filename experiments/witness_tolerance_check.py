@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Matched-tolerance verification for the three-round witness (Section G.5 / Table S9).
+"""Matched-tolerance verification for the three-round witness (Section G.6 / Table S9).
 
 Compares 10%, 5%, and 2% relative excess-risk tolerances on the two-law three-round
 witness (Laws A and B, ideal and unequal noisy readout q_L=0.05, q_R=0.10) under the
@@ -9,7 +9,7 @@ common random streams across tolerances with seed = 314159 + 1000*i_q + 100*i_h)
 
 Also evaluates the exact pairwise randomized minimax excess risk (3.863% ideal,
 4.109% noisy), verifying that acceptable sets are disjoint at 2% tolerance (where
-Theorem S14 gives exact KL lower bounds 26.97/32.24 ideal and 63.90/68.47 noisy
+Theorem S13 gives exact KL lower bounds 26.97/32.24 ideal and 63.90/68.47 noisy
 rounds for alpha=beta=0.05), whereas at 10% the initial equal-prior rule certifies
 immediately at zero cost.
 """
@@ -75,7 +75,7 @@ def run_witness_tolerance_check(
         mm_rel = rq.pairwise_minimax_excess_risk(dec, 0, 1, relative=True)
         mm_abs = rq.pairwise_minimax_excess_risk(dec, 0, 1, relative=False)
 
-        # Exact Theorem S14 KL lower bounds (alpha=0.05, beta=0.05 -> kl(0.90, 0.05) = 2.3762054)
+        # Exact Theorem S13 KL lower bounds (alpha=0.05, beta=0.05 -> kl(0.90, 0.05) = 2.3762054)
         lb_a = rq.calibration_cost_lower_bound(
             {"T2": obs_t2, "T3": obs_t3},
             {"T2": 2.0 * batch_size, "T3": 3.0 * batch_size},

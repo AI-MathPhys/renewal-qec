@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Experiment 20: Exact verification of noisy-syndrome and spatially correlated
-extensions of logical non-identifiability (SI Sections A.4-A.6; Theorems S2-S4,
-Corollary S3, Proposition S1).
+extensions of logical non-identifiability (SI Sections A.5.1–A.5.3; Theorems S2-S4,
+Corollary S3, Proposition S2).
 
 Computes zero-variance exact logical-coset masses via MacWilliams Walsh-Hadamard
 duality (``renewal_qec.noisy_correlated``) across:
@@ -17,15 +17,15 @@ duality (``renewal_qec.noisy_correlated``) across:
   collapse (``q = 0.05, 0.25``) to identically zero minimax excess risk, and
   destructive terminal data-qubit readout error ``q_data = c_data * p``
   (Theorem S3).
-- **Part C (Spatially correlated background faults, combined noise, and Prop. S1):**
+- **Part C (Spatially correlated background faults, combined noise, and Prop. S2):**
   Weak (``p_2 = p^{2.5}``), critical quadratic (``p_2 = c_2 * p^2``, including
   arbitrarily large ``c_2`` sweep on ``Rep [[5,1,5]]``), linear distance-preserving
-  (vertical pairs on ``[[9,1,3]]``, ``d_eff = 3``; Prop. S1(i)), linear
-  distance-reducing witness collapse (``c = 1``, ``d_eff = 2``; Prop. S1(ii))
+  (vertical pairs on ``[[9,1,3]]``, ``d_eff = 3``; Prop. S2(i)), linear
+  distance-reducing witness collapse (``c = 1``, ``d_eff = 2``; Prop. S2(ii))
   AND the order-``Theta(p)`` global survival counterexample for
   ``1 - v_B < c < 1`` on both ``Rep [[3,1,3]]`` (single & symmetric pairs,
   approaching ``2/(3K+1) = 2/7``) and ``Surf [[9,1,3]]`` (parallel row pairs at
-  ``c = 0.50``, including combined ``q = p``; Prop. S1(iii)), plus combined noisy
+  ``c = 0.50``, including combined ``q = p``; Prop. S2(iii)), plus combined noisy
   syndrome extraction + spatially correlated pairs (Theorem S4).
 - **Part D (CSS code-family noisy witness invariants):**
   Exact ``(d_X, N_0, N_L, v_*, mu_min, Q_ro(0), kappa_c)`` across seven canonical

@@ -1,8 +1,8 @@
 """Publication plots for the six-round calibration study and archived hardware tests.
 
-The revised figures share the width, fonts and panel style of Fig. 3. All
+These figures share the width, fonts and panel style of Fig. 3. All
 coordinates for the layout are PDF points measured from the top left.
-Regenerate with make_main_figures.py --revised --figures 5 6.
+Regenerate with make_main_figures.py --figures 5 6.
 """
 from __future__ import annotations
 

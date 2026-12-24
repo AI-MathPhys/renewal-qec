@@ -5,15 +5,15 @@
 Outputs Markdown tables (and optional LaTeX ``.tex`` tables with ``--latex``)
 indexed by Tables S1–S16 of the manuscript:
   - Table S1:  Multi-logical CSS & qLDPC code verification (Theorem 2; 72 multi-logical / 199 sectors)
-  - Table S2: Deployment rules under two indistinguishable calibration laws
-  - Table S3:  Noisy-readout calibration sample-complexity ladder (Propositions S7–S8)
+  - Table S2:  Noisy-readout calibration sample-complexity ladder (Propositions S7–S8)
+  - Table S3: Deployment rules under two indistinguishable calibration laws
   - Table S4:  Exact Bayesian vs. FastExchange logical-coset decoding on [[9, 1, 3]]
   - Table S5:  Logical error across temporal model orders, regimes, and distances (40,960 paired circuits)
   - Table S6:  Effective crossover sensitivity across FSS models & distance cutoffs
   - Table S7:  Adaptive repetition-code calibration & conventional stopping baselines
   - Table S8:  Adaptive surface-code calibration (Stage A exact d = 3 & Stage B d = 5..11)
-  - Table S9:  Sequential KL calibration cost lower bounds (Theorem S14, alpha = beta = 0.05)
-  - Table S10:  Uncertainty-aware cross-decoding risk-matrix certification (Theorem S15, d = 5, 7)
+  - Table S9:  Sequential KL calibration cost lower bounds (Theorem S13, alpha = beta = 0.05)
+  - Table S10:  Uncertainty-aware cross-decoding risk-matrix certification (Theorem S14, d = 5, 7)
   - Table S11: Misspecification stress tests & reference fallback across V0–V3 (Proposition S9)
   - Table S12: Nested 40/20/40 cross-hardware evaluation & nine untouched IBM Heron benchmarks
   - Table S13: Circuit-native (86.7% share) & matched 20k soft-readout controls on Rigetti Ankaa-2
@@ -95,21 +95,21 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         rows_s1,
     )
 
-    # Table S3: Calibration sample sizes under distinct statistical criteria (Propositions S7-S8)
+    # Table S2: Calibration sample sizes under distinct statistical criteria (Propositions S7-S8)
     gen = json.loads((results_dir / "general_theory_and_calibration.json").read_text())["part_d_calibration_complexity"]
     n_hoeff = gen["hoeffding_outer_box_N"]
     la, lb = gen["laws"]["law_a"], gen["laws"]["law_b"]
-    rows_s3 = [
-        ["Hoeffding outer box", "Distribution-free (Thm. S9)", "--", f"{n_hoeff:,}", "--", f"{n_hoeff:,}"],
-        ["5-moment plug-in", "CLT (Prop. S4)", f"{la['moment_5_n_5pct_clt']:,}", f"{la['moment_5_n_95cert_clt']:,}", f"{lb['moment_5_n_5pct_clt']:,}", f"{lb['moment_5_n_95cert_clt']:,}"],
-        ["64-bin MLE (2 noisy rds)", "Local Fisher CRLB", f"{la['full_mle_5param_n_5pct_crlb']:,}", f"{la['full_mle_5param_n_95cert_crlb']:,}", f"{lb['full_mle_5param_n_5pct_crlb']:,}", f"{lb['full_mle_5param_n_95cert_crlb']:,}"],
+    rows_s2 = [
+        ["Hoeffding outer box", "Distribution-free (Thm. S11)", "--", f"{n_hoeff:,}", "--", f"{n_hoeff:,}"],
+        ["5-moment plug-in", "Asymptotic CLT", f"{la['moment_5_n_5pct_clt']:,}", f"{la['moment_5_n_95cert_clt']:,}", f"{lb['moment_5_n_5pct_clt']:,}", f"{lb['moment_5_n_95cert_clt']:,}"],
         ["64-bin MLE (all 3 noisy)", "Local Fisher CRLB", f"{gen['all3_noisy_crlb']['law_a']['n_5pct_crlb']:,}", f"{gen['all3_noisy_crlb']['law_a']['n_95cert_crlb']:,}", f"{gen['all3_noisy_crlb']['law_b']['n_5pct_crlb']:,}", f"{gen['all3_noisy_crlb']['law_b']['n_95cert_crlb']:,}"],
+        ["64-bin MLE (2 noisy rds)", "Local Fisher CRLB", f"{la['full_mle_5param_n_5pct_crlb']:,}", f"{la['full_mle_5param_n_95cert_crlb']:,}", f"{lb['full_mle_5param_n_5pct_crlb']:,}", f"{lb['full_mle_5param_n_95cert_crlb']:,}"],
     ]
-    tables["S3"] = (
+    tables["S2"] = (
         "Calibration sample sizes under distinct statistical criteria (q_L=0.05, q_R=0.10).",
         "tab:supp_calibration_ladder",
         ["Estimator", "Criterion", "A (5% err.)", "A (95% cert.)", "B (5% err.)", "B (95% cert.)"],
-        rows_s3,
+        rows_s2,
     )
 
     # Table S4: Exact Bayesian vs. FastExchange on [[9,1,3]]
@@ -305,13 +305,13 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
                 f"{e['observed_do_mean_rounds']:.2f}", f"{e['observed_do_median_rounds']:.0f}",
             ])
     tables["S9"] = (
-        "Sequential information bounds (Theorem S14). Witness at 2% tolerance, multi-lag at 10%.",
+        "Sequential information bounds (Theorem S13). Witness at 2% tolerance, multi-lag at 10%.",
         "tab:supp_kl_bounds",
         ["Setting", "True law / disjoint rival", "Max KL/round", "Lower bound", "Policy mean", "Policy median"],
         rows_s9,
     )
 
-    # Table S10: Uncertainty-aware library certification (Theorem S15)
+    # Table S10: Uncertainty-aware library certification (Theorem S14)
     pa_rmb = rmb["part_a_risk_matrix_certification_audit"]
     rows_s10 = []
     for dk, nks in (("d5", ("2048", "8192", "32768")), ("d7", ("2048", "8192"))):
@@ -339,7 +339,7 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
                 f"{int(round(last['median_cost'])):,}",
             ])
     tables["S10"] = (
-        "Uncertainty-aware library certification (Theorem S15; 10% relative criterion, 40 calibration repetitions).",
+        "Uncertainty-aware library certification (Theorem S14; 10% relative criterion, 40 calibration repetitions).",
         "tab:supp_risk_matrix",
         ["Distance", "Regime", "Plug-in (2k)", "Marginal (all)", "Paired (2k)", "Paired (8k)", "Paired (32k)", "Rounds (largest budget)"],
         rows_s10,
@@ -561,7 +561,7 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
             values = [f"{100*row[h][policy+'_excess']:.2f}" for h in "AB"
                       for policy in ("markov", "select", "mixture")]
             rows.append([code + str(row["d"]), condition, *values])
-        tables["S2"] = (
+        tables["S3"] = (
             "Relative excess over each oracle in percent. M is Markov, S selects a law, "
             "Mix averages laws. R is repetition, Z is rotated surface memory. "
             "Circuit rows use background rate 0.002.",

@@ -23,46 +23,12 @@ import argparse
 import csv
 import sys
 
-from renewal_qec.bursts import burst_risks as evaluate, masses, words
+from renewal_qec.bursts import (
+    burst_comparison as comparison, burst_risks as evaluate, markov_words, masses, words,
+)
 
 
 GRID = (F(9,200), F(9,100), F(9,50), F(27,100), F(9,25), F(9,20))
-
-
-def markov_words(T, p, a):
-    """Stationary Markov-1 approximation matching every adjacent two-bit law."""
-    assert T >= 2 and 0 < p < a < 1
-    transition = (p*(1-a)/(1-p), a)  # P(1 | 0) by stationarity, P(1 | 1) by design
-    probs = [1-p, p]
-    for _ in range(1, T):
-        nxt = []
-        for z, w in enumerate(probs):
-            q = transition[z & 1]
-            nxt.extend((w*(1-q), w*q))
-        probs = nxt
-    return probs
-
-
-def cross_risk(true, assumed):
-    """Risk under the true finite-rate law using the assumed class MAP rule."""
-    joint, scale = true
-    twice_risk = 0
-    for ((x, y), fixed), ((u, v), other) in zip(joint, assumed[0], strict=True):
-        assert fixed is None and other is None
-        # Break ties uniformly and accumulate both halves as integers.
-        twice_risk += 2*y if u > v else 2*x if v > u else x+y
-    return F(twice_risk, 2*scale)
-
-
-def comparison(T, p, a):
-    """Compare the two common rules, normalizing by each law's own oracle."""
-    ra, rb, best = evaluate(T, p, a)
-    laws = (masses(T, words(T, p, a, s), limit=False) for s in (F(1,2), F(9,10)))
-    assumed = masses(T, markov_words(T, p, a), limit=False)
-    ma, mb = (cross_risk(law, assumed) for law in laws)
-    worst = max(ma/ra-1, mb/rb-1)
-    assert ma >= ra and mb >= rb and worst >= best
-    return ra, rb, ma, mb, best, worst
 
 
 def main():

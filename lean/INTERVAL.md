@@ -1,6 +1,6 @@
 # Theorem 3 in Lean
 
-[`RenewalQEC.Distance.Interval.theorem3`](RenewalQEC/IntervalTheorem.lean) states all the conclusions of [Theorem 3](../manuscript/renewal_qec_manuscript.pdf#page=7) together. [`sharp_cutoff`](RenewalQEC/IntervalCutoff.lean) isolates the interval result. Both are available through `import RenewalQEC`.
+[`RenewalQEC.PaperResults.allThreeParts`](RenewalQEC/PaperResults.lean) states all the conclusions of [Theorem 3](../manuscript/renewal_qec_manuscript.pdf#page=7) together. [`sharp_cutoff`](RenewalQEC/IntervalCutoff.lean) isolates the interval result. Both are available through `import RenewalQEC`.
 
 ## Statement and scope
 
@@ -36,7 +36,7 @@ The constant is `prefactor K p`. Fixing a small $\varepsilon$ and then letting $
 
 ## The uniform inverse square-root rate
 
-[`uniform_rate`](RenewalQEC/RateTheorem.lean) proves the rate in C.2, step 3. For each fixed $K,p$ as above and every nonempty $V\subseteq[v_c,1)$, [`Model.subset_rate`](RenewalQEC/RateTheorem.lean) gives a finite bound whenever $2^d>K+1$,
+[`uniform_rate`](RenewalQEC/RateTheorem.lean) proves the rate in B.5. For each fixed $K,p$ as above and every nonempty $V\subseteq[v_c,1)$, [`Model.subset_rate`](RenewalQEC/RateTheorem.lean) gives a finite bound whenever $2^d>K+1$,
 
 $$
 0\le D_d(V)\le\sup_{v\in V}\left(\frac{R_v(\delta_{v_c})}{R_v^*}-1\right)
@@ -68,7 +68,7 @@ $$
 4. Evaluate $A=\log(a/b)>0$, $C=\log(c/b)<0$ at $v_0$. The [integer construction](RenewalQEC/IntervalPanel.lean) takes $\sqrt d\le 2t-j\le 5\sqrt d$ and rounds $2i-k$ to within two of $-(C/A)(2t-j)$. For $u=2A+\log 4$, [finite differences of the log odds](RenewalQEC/IntervalOdds.lean) force opposite signs with magnitude at least $\log 4$. [The four-history comparison](RenewalQEC/IntervalMargins.lean) turns this into a bound on the full logical class margins.
 5. The central counts satisfy $|k-dq|\le\sqrt d$ with $q=\sqrt a/(\sqrt a+\sqrt c)$. [A variance bound](RenewalQEC/IntervalSplit.lean) and [change of measure](RenewalQEC/IntervalChange.lean) keep a fixed positive share of the tilted mass. [`Window.single`](RenewalQEC/IntervalWindow.lean) and [`Window.total`](RenewalQEC/IntervalSum.lean) sum the normalized margins. [`Model.local_floor` and `Model.necessity`](RenewalQEC/IntervalCutoff.lean) conclude that some real $c>0$ satisfies $D_d(V)\ge c$ for every sufficiently large odd $d$.
 
-The positive liminf uses `ENNReal.ofReal` so it also covers a possible infinite lower limit. The real eventual bound is proved first. The interval hypothesis matters here because the two competing laws move with distance. The [exact two-law dual](RenewalQEC/ConflictDual.lean) separately gives the maximum over mixtures in C.1, including the case with no strict disagreements.
+The positive liminf uses `ENNReal.ofReal` so it also covers a possible infinite lower limit. The real eventual bound is proved first. The interval hypothesis matters here because the two competing laws move with distance. The [exact two-law dual](RenewalQEC/ConflictDual.lean) separately gives the maximum over mixtures in A.1, including the case with no strict disagreements.
 
 ## Other conclusions and verification
 

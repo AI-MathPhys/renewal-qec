@@ -1,14 +1,10 @@
-# Temporal fault memory and the limits of local noise calibration in quantum error correction
-
-> **Revised manuscript** — [Vector figures and reproduction instructions](manuscript/revised/README.md) for *Temporal memory and the information required for optimal quantum error correction*. Use `--revised` for the burst comparison, spatial sharing on IBM records and equal-budget graph selection. The material below documents the archived preprint.
+# Temporal memory and the information required for optimal quantum error correction
 
 ## Abstract
 
-Quantum error correction relies on calibrated noise models, yet even exact local statistics can leave the optimal recovery uncertain. We establish a **limit on local calibration** by constructing, for any fixed window of at least two rounds, two renewal processes with identical window statistics that require opposite corrections for the same longer syndrome record. As code distance grows, spatial redundancy can resolve this ambiguity for any fixed pair of noise laws in our model. Yet even an arbitrarily narrow interval of uncertainty can sustain a relative penalty through the rare records that dominate logical failure. This motivates **decision-oriented calibration**, which certifies near-optimal recovery without complete noise identification, reducing calibration costs in simulations. On experimental IBM records, we preserve most of the logical error reduction while retaining only **one-fifth** of the candidate temporal correlations in the decoder. Rigetti and Google records further reveal how measurement architecture and readout information can render additional correlations redundant or even detrimental.
+Quantum error correction relies on noise calibration, yet compressing long syndrome records into short windows can erase correlations that determine the optimal correction. We show that **temporal memory can be essential even when its strength need not be calibrated precisely**. We study renewal noise, in which faults recur after independent, identically distributed waiting times. As code distance grows, spatial redundancy reveals more about fault recurrence. At and above a critical recurrence probability in our model, a single decoder approaches optimal recovery uniformly, while discarding temporal memory can increase logical error by an exponential factor. Below this cutoff, calibration requirements depend on the desired level of protection. For one interval of recurrence probabilities, **two additional syndrome records** suffice to recover the optimal error exponent, yet closing the relative error gap requires a growing number of records. These findings motivate **decision-oriented calibration**. On IBM records, selecting **one-fifth** of the candidate temporal correlations by their influence on decoding decisions preserves most of the overall error reduction and yields lower mean logical error than ranking by fitted probability.
 
-**Aurélien Pélissier** · [Read the paper](manuscript/renewal_qec_manuscript.pdf) · [LaTeX source](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/1f51a0538f310233ffa85db6169e5cbb5a808abd) · [Figures and tables](manuscript/INDEX.md) · [Proofs](lean/CURRENT.md) · [Reproduce the results](REPRODUCIBILITY.md)
-
-> **Scope of “any fixed pair” in the abstract.** With one ideal deployment record, relative excess vanishes for the pair in Theorem 1. For some other fixed pairs it grows exponentially. At `K = 2` and `p = 0.03`, the pair {0.03, 0.10} is one such example. [Section C.1](manuscript/renewal_qec_manuscript.pdf#page=57) gives the criterion and [the two-law checks](experiments/transition/README.md) reproduce the comparison.
+**Aurélien Pélissier** · [Read the paper](manuscript/renewal_qec_manuscript.pdf) · [LaTeX source (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/152b6d42e372f42943bfb0ba8ba7e797b516689a) · [Figures and tables](manuscript/INDEX.md) · [Proofs](lean/CURRENT.md) · [Reproduce the results](REPRODUCIBILITY.md)
 
 ## Explore the paper
 
@@ -18,9 +14,9 @@ Quantum error correction relies on calibrated noise models, yet even exact local
 | --- | --- | --- |
 | Can identical calibration windows require opposite corrections? | [Fig. 1](figures/fig1_witness.pdf) · Theorem 1 | [Exact histories](src/renewal_qec/exact.py) · [Enumeration](experiments/01_exact_theory_and_witness.py) |
 | What survives degeneracy, bursts and noisy checks? | [Fig. 2](figures/fig2_general_theory.pdf) · Theorem 2 · A | [CSS codes](src/renewal_qec/css.py) · [Bursts](src/renewal_qec/bursts.py) · [Correlated faults](src/renewal_qec/noisy_correlated.py) |
-| When does code distance compensate for unknown memory? | [Fig. 3](figures/fig3_memory_hierarchy.pdf) · Theorem 3 · B–D | [Repetition risks](src/renewal_qec/repetition.py) · [Interval and calibration experiments](experiments/theorem3/README.md) · [Readout and geometry](experiments/transition/README.md) |
+| When does code distance compensate for unknown memory? | [Fig. 3](figures/fig3_memory_hierarchy.pdf) · Theorems 3–4 · B–D | [Repetition risks](src/renewal_qec/repetition.py) · [Interval and calibration experiments](experiments/theorem3/README.md) · [Readout and geometry](experiments/transition/README.md) |
 | How does memory affect finite-size suppression? | [Fig. 4](figures/fig4_scaling_phase_diagram.pdf) · F–G | [Exact decoding](src/renewal_qec/exact_bayes.py) · [Two-pass decoding](src/renewal_qec/fast_exchange.py) · [Scaling](src/renewal_qec/scaling.py) |
-| How much calibration is enough for recovery? | [Fig. 5](figures/fig5_decision_calibration.pdf) · E–G | [Identification](src/renewal_qec/calibration.py) · [Acquisition](src/renewal_qec/adaptive_calibration.py) · [Stopping certificates](src/renewal_qec/sequential_certification.py) |
+| How can a decoder certify its choice? | [Fig. 5](figures/fig5_decision_calibration.pdf) · E–G | [Identification](src/renewal_qec/calibration.py) · [Acquisition](src/renewal_qec/adaptive_calibration.py) · [Stopping certificates](src/renewal_qec/sequential_certification.py) |
 | Which correlations help on hardware? | [Fig. 6](figures/fig6_experimental_hardware.pdf) · H | [IBM transfer](experiments/ibm_transfer.md) · [Rigetti reset](experiments/18_rigetti_reset_intervention.py) · [Google controls](experiments/08_hardware_transfer_and_bursts.py) |
 
 <a href="figures/fig1_witness.pdf"><img src="figures/fig1_witness.png" width="100%" alt="Figure 1. Relative loss at low fault rates and two laws that require opposite corrections for the same syndrome."/></a>
@@ -62,7 +58,7 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 python -m pytest -q
 ```
 
-- [Figure gallery](figures/README.md) links all six main and sixteen supplementary figures. Both plotting commands write to `figures_reproduced/`. Filter by printed number, for example `--figures S2 S9` on the supplementary command.
+- [Figure gallery](figures/README.md) links all six main and fifteen supplementary figures. Both plotting commands write to `figures_reproduced/`. Filter by printed number, for example `--figures S2 S9` on the supplementary command.
 - [Paper index](manuscript/INDEX.md) links each figure, table, numbered mathematical statement and labelled equation to its PDF page. The [reproduction guide](REPRODUCIBILITY.md) lists scripts, inputs, optional hardware downloads and verification steps.
 - [Lean guide](lean/README.md) explains how to build and audit the proofs. The [coverage map](lean/CURRENT.md) gives assumptions and separates formal proofs from computational checks.
 
@@ -76,7 +72,7 @@ For example, [Table S15](manuscript/tables/table_S15.tex) gives each IBM configu
 
 [Software citation](CITATION.cff) · [Preprint DOI](https://doi.org/10.5281/zenodo.25506464) · [Data DOI](https://doi.org/10.5281/zenodo.25070104) · [PyPI](https://pypi.org/project/renewal-qec/) · [MIT license](LICENSE)
 
-For the exact manuscript and inputs used here, cite the repository commit alongside the archival identifiers. The [manifest](manuscript/paper.json) pins the LaTeX source, PDF and result files.
+The DOI records below retain their archived titles. For the manuscript and inputs in this checkout, cite the Git commit alongside the archival identifiers. The [manifest](manuscript/paper.json) pins the LaTeX source, PDF and result files.
 
 <details>
 <summary>BibTeX</summary>

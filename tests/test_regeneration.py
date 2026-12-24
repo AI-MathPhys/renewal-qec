@@ -78,9 +78,9 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     _run([sys.executable, "scripts/make_supplementary_figures.py", "--out-dir", str(fig_dir)])
     _run([sys.executable, "scripts/make_supplementary_tables.py", "--out-dir", str(tab_dir), "--latex"])
 
-    # Match the names and numbers used by the actual archived article.
+    # Match the names and numbers used by the bundled article.
     expected_figs = [p.name for p in (ROOT / "figures").iterdir() if p.suffix in (".pdf", ".png")]
-    assert sum(name.endswith(".pdf") for name in expected_figs) == 22
+    assert sum(name.endswith(".pdf") for name in expected_figs) == 21
     assert "fig1_witness.png" in expected_figs
     for fname in expected_figs:
         fpath = fig_dir / fname
@@ -105,8 +105,9 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     assert "0.5387" in ibm and "+0.0183" in ibm and "(-0.061,-0.046)" in ibm
     assert "Google" in (tab_dir / "table_S16.md").read_text(encoding="utf-8")
 
-    t2 = (tab_dir / "table_S2.md").read_text(encoding="utf-8")
-    assert "| R7 | Circuit | 0.00 | 5.66 | 6.90 | 174.25 | 26.17 | 18.46 |" in t2
+    assert "66228968" in (tab_dir / "table_S2.md").read_text(encoding="utf-8").replace(",", "")
+    t3 = (tab_dir / "table_S3.md").read_text(encoding="utf-8")
+    assert "| R7 | Circuit | 0.00 | 5.66 | 6.90 | 174.25 | 26.17 | 18.46 |" in t3
 
 
 @pytest.mark.parametrize("module", ["make_main_figures", "make_supplementary_figures"])

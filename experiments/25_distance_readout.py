@@ -1,4 +1,4 @@
-"""Reproduce the exhaustive detector-record comparison in Section B.5 (Table S2)."""
+"""Reproduce the exhaustive detector-record comparison in Section G.1 (Table S3)."""
 from argparse import ArgumentParser
 from fractions import Fraction as F
 import json

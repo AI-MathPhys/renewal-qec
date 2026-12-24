@@ -31,7 +31,12 @@ check = code.verify_non_identifiability(max_d_search=3, scan_partitions=True)
 print(check["v_star"])  # 0.2
 risk = rq.burst_risks(3, p=0.001, a=0.45)
 print(f"{float(risk.minimax_relative):.3%}")  # 4.141%
+comparison = rq.burst_comparison(6, p=0.001, a=0.27)
+print(f"{float(comparison.markov_relative):.2%}")  # 36.33%
+print(f"{float(comparison.minimax_relative):.2%}")  # 0.94%
 ```
+
+For Figure 2b both rules use the same complete test record. Each penalty is relative to the corresponding law’s own oracle. [The Markov transition proof](../../lean/RenewalQEC/Burst.lean) derives both conditional probabilities from the shared adjacent law.
 
 With `p=None`, `burst_risks` returns the leading oracle coefficients after dividing by the squared fault rate, and the limiting relative excess. Enumeration scales as `8**T` for T rounds. [Noisy and correlated faults](noisy_correlated.py) and [detector circuits](circuit_exact.py) have separate observation models.
 
@@ -49,10 +54,12 @@ print(f"{float(risk.markov_on_b / risk.oracle_b):.2f}")  # 2.86
 print(round(rq.recurrence_cutoff(2, 0.03), 6))  # 0.110348
 roots = rq.repetition_exponents(2, 0.03, 0.75)
 print(round(roots.log_ratio, 6))  # 0.004005
+print(rq.probe_probability(2, 0.03, 0.10))  # 12771/125000
 ```
 
 - The default game compares recurrences `p` and `3/4`. Change `v_a` and `v_b` to examine other pairs. The four returned values are exact rational numbers. `minimax_relative` is the worst-case fractional increase above each law’s own oracle for the best common randomized decoder.
 - The cutoff applies to **positive-length intervals** in [0, 1) at `0 < p <= 1/(k+17)`. A pair and its enclosing interval can have very different risks. The [finite scans](../../experiments/theorem3/README.md) estimate interval risks, and [the proof](../../lean/INTERVAL.md) establishes the limit.
+- [Theorem 4](../../lean/RenewalQEC/PaperResults.lean) uses independent lag-K probes with this probability of opposite endpoint increments. For a compact interval of positive length inside (0, 1) extending below the cutoff, vanishing relative excess requires and is achieved by a probe count growing faster than distance, or by any diverging number of full-width calibration records. Two additional records recover the exponent in the [benchmark interval](../../experiments/theorem3/README.md) while allowing nonzero relative excess.
 - The exponent calculation returns the endpoint and interior factors, their maximum (oracle root), the matched Markov root and the natural logarithm of the root ratio. It uses floating-point arithmetic. The rate vanishes at `v = p/(1-(k-1)*p)`.
 - Run `renewal-qec repetition --k 2 --p 0.03 --v 0.75 --distance 15` for a JSON summary under the interval theorem’s rate restriction. The noisy [detector comparison](distance_readout.py) is a different experiment.
 

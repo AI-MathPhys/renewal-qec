@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "renewal-qec"
 version = "2.0.0"
-description = "Temporal fault memory, finite-horizon calibration limits, and history-aware decoding in quantum error correction"
+description = "Temporal memory and the information required for optimal quantum error correction"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

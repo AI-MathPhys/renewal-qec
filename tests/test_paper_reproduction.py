@@ -283,7 +283,7 @@ def test_consolidation_experiments_15_to_19_results() -> None:
     assert hw15["Google_Willow2026"]["mean_unlabeled_eps10_gain_pp"] == 0.0
     assert hw15["Google_Willow2026"]["mean_unprotected_gain_pp"] < -0.25
 
-    # Experiment 16: Theorem S12 paired vs marginal risk-matrix audit & Theorem S11 KL lower bounds (alpha=beta=0.05)
+    # Experiment 16: Theorem S14 paired vs marginal risk-matrix audit & Theorem S13 KL lower bounds (alpha=beta=0.05)
     r16 = json.loads((RESULTS / "risk_matrix_and_info_bounds.json").read_text())
     pa = r16["part_a_risk_matrix_certification_audit"]
     d5_8k = pa["d5"]["ladder"]["8192"]["adaptive_episodes"]
@@ -345,7 +345,7 @@ def test_consolidation_experiments_15_to_19_results() -> None:
 
 
 def test_noisy_and_correlated_theory_results() -> None:
-    """SI Sections A.4-A.6: Theorems S2-S4, Corollary S3, Proposition S1 (Fig. S3)."""
+    """SI Sections A.5.1–A.5.3: Theorems S2-S4, Corollary S3, Proposition S2 (Fig. S3)."""
     d = json.loads((RESULTS / "noisy_and_correlated_theory.json").read_text())
     meta = d["metadata"]
     assert meta["fwht_vs_bruteforce_max_err"] < 1e-14

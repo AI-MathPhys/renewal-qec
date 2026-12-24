@@ -11,7 +11,7 @@ Separately measures and decomposes:
   2. Contribution of the original ``O(p^2)`` temporal witness records (those reversing at ``lam = 0``),
      both as standalone minimax risk and as exact additive share under the global minimax decoder.
   3. Contribution of newly emerging reversing syndrome records (``Y_rev(lam) \\ Y_orig``),
-     including the order-``Theta(p)`` single-increment boundary records of Proposition S1(iii).
+     including the order-``Theta(p)`` single-increment boundary records of Proposition S2(iii).
   4. Exact asymptotic scaling exponents ``d log(R_A*) / d log(p)`` and ``d log(Delta_abs) / d log(p)``
      across ``p in [1e-2, 1e-5]``, demonstrating the sharp three-regime transition:
        - ``lam = 0``: ``(alpha_Bayes, alpha_minimax) = (2, 2)`` (original witness)

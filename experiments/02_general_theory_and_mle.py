@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Experiment 02: Generalized odd-d weight-w refractory boundaries, arbitrary
 calibration horizon K minimax risk (Theorem 1), 64-bin Fisher/CRLB efficiency
-(Proposition S8 & Table S3), and finite-sample constrained vs. unconstrained MLE
+(Proposition S8 & Table S2), and finite-sample constrained vs. unconstrained MLE
 validation with Wald coverage near the r_1 = 0 renewal-cone boundary (Fig. S6).
 
 Uses ``renewal_qec.exact``, ``renewal_qec.calibration``, and ``renewal_qec.stats``.
@@ -72,7 +72,7 @@ def run_mle_calibration(
     seed: int = 202612,
     ns_grid: tuple[int, ...] = (100, 200, 300, 500, 750, 1000, 1500, 2000),
 ) -> dict:
-    """Reproduce Table S3 and Fig. S6 64-bin CRLB, interior r_1 sensitivity, and constrained vs. unconstrained MLE."""
+    """Reproduce Table S2 and Fig. S6 64-bin CRLB, interior r_1 sensitivity, and constrained vs. unconstrained MLE."""
     p0, ql0, qr0 = 1.0 / 3.0, 0.05, 0.10
     crlb: dict[str, dict] = {}
     interior_r1_crlb: dict[str, dict] = {}

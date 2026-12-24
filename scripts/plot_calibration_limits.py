@@ -1,7 +1,7 @@
 """Vector artwork for the low-rate and burst-noise results (Figs. 1–2).
 
-Use scripts/make_main_figures.py --revised --figures 1 2 for the revised
-comparison or omit --revised for the archived edition. The small worked
+Use scripts/make_main_figures.py --figures 1 2 for the paper.
+Add --archive for the earlier preprint. The small worked
 example is evaluated with fractions. The burst panels use the stored
 outputs of experiments/burst_control.py with and without --comparison.
 """

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate S1–S16 from tracked results, using printed numbers.
+"""Regenerate S1–S15 from tracked results, using printed numbers.
 
 Use --latex-names to write the source filenames expected by main.tex.
 The artwork in figures/ is read-only to this command.
@@ -1480,7 +1480,7 @@ def build_figS12(results_dir: Path, out_dir: Path, *,
 def build_figS3(results_dir: Path, out_dir: Path, *,
                 stem: str = "figS3_noisy_and_correlated_theory") -> None:
     """Supplementary Fig. S3 (figS3_noisy_and_correlated_theory.pdf):
-    Proportional readout noise (Thm. S2), joint scaling (Cor. S3), spatial faults & terminal readout (Thms. S3-S4, Prop. S1), and CSS invariants."""
+    Proportional readout noise (Thm. S2), joint scaling (Cor. S3), spatial faults & terminal readout (Thms. S3-S4, Prop. S2), and CSS invariants."""
     nc = json.loads((results_dir / "noisy_and_correlated_theory.json").read_text())
     pa = nc["part_a_proportional_noisy_readout"]
     pb = nc["part_b_joint_scaling_and_disappearance"]
@@ -1965,20 +1965,20 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--latex-names", action="store_true",
                         help="Use filenames from main.tex instead of caption numbers.")
-    parser.add_argument("--revised", action="store_true",
-                        help="Use the new S7 layout and TeX names. S16 now appears in Fig. 3. "
-                             "Request S16 explicitly for a standalone copy.")
+    edition = parser.add_mutually_exclusive_group()
+    edition.add_argument("--revised", action="store_true", help=argparse.SUPPRESS)
+    edition.add_argument("--archive", action="store_true", help="Include the standalone IBM plot and use the earlier S7.")
     builders = _revised_builders()
     parser.add_argument("--figures", nargs="+", choices=builders)
     args = parser.parse_args()
-    if not args.revised:
+    if args.archive:
         if __package__:
             from .plot_theorem3 import build_figS7_archive
         else:
             from plot_theorem3 import build_figS7_archive
         builders["S7"] = build_figS7_archive
     if args.figures is None:
-        args.figures = [key for key in builders if not (args.revised and key == "S16")]
+        args.figures = [key for key in builders if args.archive or key != "S16"]
     out_dir = args.out_dir or (DEFAULT_OUT_DIR / "revised" if args.revised else DEFAULT_OUT_DIR)
     if out_dir.resolve().is_relative_to((ROOT / "figures").resolve()):
         parser.error("Choose a directory outside figures/")
@@ -1986,7 +1986,9 @@ def main() -> None:
     paper = json.loads((ROOT / "manuscript/paper.json").read_text(encoding="utf-8"))
     by_number = {paper["labels"][key]["number"]: item for key, item in paper["figures"].items()}
     for fid in args.figures:
-        item = by_number[fid]
+        # The standalone IBM panels are an optional export of Figure 3e–f.
+        item = ({"latex_file": "figS_companion_chains.pdf", "file": "figS16_companion_chains.pdf"}
+                if fid == "S16" else by_number[fid])
         filename = Path(item["latex_file"]).name
         target = out_dir / (filename if args.latex_names or args.revised else Path(item["file"]).name)
         with TemporaryDirectory() as tmp:

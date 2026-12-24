@@ -25,6 +25,7 @@ PROTECTED_REPO_ENTRIES = frozenset({
     "LICENSE",
     "CITATION.cff",
     ".zenodo.json",
+    ".gitattributes",
     "pyproject.toml",
     "requirements-lock.txt",
 })
@@ -279,6 +280,7 @@ def build_zenodo_archive(
             "LICENSE",
             "CITATION.cff",
             ".zenodo.json",
+            ".gitattributes",
             "pyproject.toml",
             "requirements-lock.txt",
         ):
@@ -300,7 +302,7 @@ def build_zenodo_archive(
 
     readme_txt = (
         f"# Renewal-QEC data and reproducibility archive v{version}\n\n"
-        "**Temporal fault memory and the limits of local noise calibration in quantum error correction**\n\n"
+        "**Temporal memory and the information required for optimal quantum error correction**\n\n"
         "Aurélien Pélissier (2026)\n\n"
         "## Using the archive\n\n"
         "Start with `manuscript/INDEX.md` for page links and `REPRODUCIBILITY.md` for commands. "

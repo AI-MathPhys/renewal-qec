@@ -1,5 +1,5 @@
-"""Unit tests for robust misspecification guards, uncertain risk certification (Thm S12),
-and sequential calibration information lower bounds (Thm S11)."""
+"""Unit tests for robust misspecification guards, uncertain risk certification (Thm S14),
+and sequential calibration information lower bounds (Thm S13)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import renewal_qec as rq
 
 
 def test_uncertain_cross_decoding_paired_sharper_than_marginal_and_valid() -> None:
-    """Theorem S12: paired simultaneous bounds are strictly valid and sharper than marginal."""
+    """Theorem S14: paired simultaneous bounds are strictly valid and sharper than marginal."""
     rng = np.random.default_rng(20261213)
     # 3 models, 3 decoders, N = 2048 paired shots; decoders 0 and 1 agree on 99.5% of shots!
     n = 2048
@@ -43,7 +43,7 @@ def test_uncertain_cross_decoding_paired_sharper_than_marginal_and_valid() -> No
 
 
 def test_information_lower_bound_witness_infinite_at_T2_and_finite_at_T3() -> None:
-    """Theorem S11: T=2 witness has zero KL -> infinite lower bound; T=3 yields finite floor."""
+    """Theorem S13: T=2 witness has zero KL -> infinite lower bound; T=3 yields finite floor."""
     wA = rq.single_site_word_probs_from_gap_law(rq.LAW_A, rounds=3)
     wB = rq.single_site_word_probs_from_gap_law(rq.LAW_B, rounds=3)
     cA = np.stack(rq.exact_repetition3_cosets(wA, rounds=3), axis=-1)
@@ -116,7 +116,7 @@ def test_lowdim_adequacy_guard_power_and_infamily_control() -> None:
 
 
 def test_reference_decoder_safety_guard_and_labeled_gate() -> None:
-    """Proposition S5: model-free disagreement bound + separate labeled calibration gate."""
+    """Proposition S9: model-free disagreement bound + separate labeled calibration gate."""
     guard = rq.ReferenceDecoderSafetyGuard(eps_safe=0.02, alpha_safe=0.05, sequential=False)
     # 0 disagreements in 500 shots -> U_dis ~ 0.006 <= 0.02 -> safe to deploy!
     r_ok = guard.evaluate(0, 500)

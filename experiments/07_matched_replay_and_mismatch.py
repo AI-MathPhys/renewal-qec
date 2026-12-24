@@ -2,7 +2,7 @@
 """Experiment 07: Matched 4-arm renewal-vs-HMM replay audit (5,120 circuits),
 expanded 19-condition mismatch replay (48,640 circuits; Supplementary Fig. S10
 with within-condition Bonferroni-3 confidence intervals), and 120-batch archived
-scaling audit (276,480 circuits; Section G.2).
+scaling audit (276,480 circuits; Section G.4).
 
 Uses ``renewal_qec.stats`` (cluster-robust Student-t CIs, Bonferroni-3 and
 study-wide Bonferroni-57 family adjustments, and paired sign-flip permutation

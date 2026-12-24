@@ -129,7 +129,7 @@ class BurstRisks(NamedTuple):
 
 
 def burst_risks(T: int, p: F | float | None, a: F | float) -> BurstRisks:
-    """Solve the two-state burst game of Section A.8 in rational arithmetic.
+    """Solve the two-state burst game of Section A.6.2 in rational arithmetic.
 
     T is the number of ideal rounds. The active states persist with
     probabilities 1/2 and 9/10. Both laws have rate p and immediate
@@ -138,14 +138,21 @@ def burst_risks(T: int, p: F | float | None, a: F | float) -> BurstRisks:
     histories, so it is intended for short records. Floats use decimal
     strings. Pass Fraction objects for exact non-decimal inputs.
     """
+    return _game(_laws(T, p, a))
+
+
+def _laws(T, p, a):
     if type(T) is not int or T < 2:
         raise ValueError("Expected integer T >= 2")
     a = F(str(a))
     p = None if p is None else F(str(p))
     if not 0 < a < F(1, 2) or (p is not None and not 0 < p < a):
         raise ValueError("Expected 0 < p < a < 1/2, or p=None for the limit")
-    laws = [masses(T, leading_words(T, a, s) if p is None else words(T, p, a, s),
+    return [masses(T, leading_words(T, a, s) if p is None else words(T, p, a, s),
                    limit=p is None) for s in (F(1, 2), F(9, 10))]
+
+
+def _game(laws):
     (na, ra), (nb, rb) = map(oracle, laws)
     pairs = []
     for (ca, first), (cb, second) in zip(laws[0][0], laws[1][0]):
@@ -156,3 +163,58 @@ def burst_risks(T: int, p: F | float | None, a: F | float) -> BurstRisks:
         if da*db < 0:
             pairs.append((F(abs(da), na), F(abs(db), nb)))
     return BurstRisks(ra, rb, minimax(pairs))
+
+
+def markov_words(T, p, a):
+    """Stationary Markov-1 approximation matching every adjacent two-bit law."""
+    assert T >= 2 and 0 < p < a < 1
+    transition = (p*(1-a)/(1-p), a)  # P(1 | 0) by stationarity, P(1 | 1) by design
+    probs = [1-p, p]
+    for _ in range(1, T):
+        nxt = []
+        for z, w in enumerate(probs):
+            q = transition[z & 1]
+            nxt.extend((w*(1-q), w*q))
+        probs = nxt
+    return probs
+
+
+def cross_risk(true, assumed):
+    """Risk under the true finite-rate law using the assumed class MAP rule."""
+    joint, scale = true
+    twice_risk = 0
+    for ((x, y), fixed), ((u, v), other) in zip(joint, assumed[0], strict=True):
+        assert fixed is None and other is None
+        # Break ties uniformly and accumulate both halves as integers.
+        twice_risk += 2*y if u > v else 2*x if v > u else x+y
+    return F(twice_risk, 2*scale)
+
+
+class BurstComparison(NamedTuple):
+    """Finite-rate errors under A and B, followed by two fractional excesses."""
+
+    oracle_a: F
+    oracle_b: F
+    markov_a: F
+    markov_b: F
+    minimax_relative: F
+    markov_relative: F
+
+
+def burst_comparison(T: int, p: F | float, a: F | float) -> BurstComparison:
+    """Evaluate the matched Markov rule and the minimax rule in Fig. 2b.
+
+    Both receive the same complete ideal record. Markov ties split equally.
+    Each relative excess is the maximum over the two laws after division
+    by that law's oracle error and subtraction of one. Requires 0 < p < a < 1/2.
+    """
+    if p is None:
+        raise ValueError("The matched Markov comparison requires positive p")
+    p, a = F(str(p)), F(str(a))
+    laws = _laws(T, p, a)
+    ra, rb, best = _game(laws)
+    assumed = masses(T, markov_words(T, p, a), limit=False)
+    ma, mb = (cross_risk(law, assumed) for law in laws)
+    worst = max(ma / ra - 1, mb / rb - 1)
+    assert ma >= ra and mb >= rb and worst >= best
+    return BurstComparison(ra, rb, ma, mb, best, worst)

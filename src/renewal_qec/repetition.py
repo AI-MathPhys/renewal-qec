@@ -50,6 +50,22 @@ def recurrence_cutoff(k: int, p: float) -> float:
     return x * (2 + x) / (1 + x)**2
 
 
+def probe_probability(k: int, p: F | float, v: F | float) -> F:
+    """Probability of opposite endpoint increments for one ideal check.
+
+    Theorem 4 uses independent probes on two neighbouring renewal sites.
+    The endpoints are separated by k rounds. This is a Bernoulli parameter,
+    not a finite-sample certificate or an estimate from a single trajectory.
+    """
+    p, v = F(str(p)), F(str(v))
+    if type(k) is not int or k < 2 or not 0 < p <= F(1, k + 17) or not 0 <= v < 1:
+        raise ValueError("Expected k >= 2, 0 < p <= 1/(k+17), 0 <= v < 1")
+    # Each site changes with probability 2*p*(1-v). A check changes
+    # when exactly one of its two independent sites changes.
+    change = 2 * p * (1 - v)
+    return 2 * change * (1 - change)
+
+
 def repetition_exponents(k: int, p: float, v: float) -> RepetitionExponents:
     """Evaluate Theorem S6 for fixed recurrence 0 < v < 1.
 

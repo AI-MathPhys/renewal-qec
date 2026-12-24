@@ -1,6 +1,6 @@
 """Exact circuit-level Stim FWHT engine preserving mutually exclusive Pauli channels.
 
-Supports Experiment 21 (Supplementary Section A.7): superimposing two K-round
+Supports Experiment 21 (Supplementary Section A.6.1): superimposing two K-round
 indistinguishable dead-time renewal fault laws on full Stim syndrome-extraction
 circuits (single- and two-qubit gate depolarization, ancilla reset/initialization
 flips, intermediate syndrome measurement flips, and terminal data-qubit readout

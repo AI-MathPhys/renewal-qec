@@ -17,11 +17,11 @@ SHA256 = {
 }
 CURRENT_SHA256 = {
     **SHA256,
-    "main.tex": "b3dd39d65bea4c234cba2885dbc89d6c7a5d6075d8bc3ebaf83ecc760ccd35fd",
+    "main.tex": "5aecda0c2e76cacb1bbfc342093a6b5505cecb287e34e064122db1173bac6303",
 }
 EDITIONS = {
     "MANUSCRIPT.md": (SHA256, (24, 55, 136)),
-    "CURRENT.md": (CURRENT_SHA256, (37, 71, 130)),
+    "CURRENT.md": (CURRENT_SHA256, (37, 71, 131)),
 }
 START = re.compile(r"\\begin\{(theorem|lemma|corollary|proposition)\}")
 LABEL = re.compile(r"\\label\{((?:thm|lem|cor|prop|eq):[^}]+)\}")
@@ -68,11 +68,7 @@ def index(file: str = "MANUSCRIPT.md") -> tuple[Counter[str], set[str], dict[str
                 require(key == anchor and proofs != "Paper", f"Expected a proof row for {key}")
                 numbered[key] = topic
         require(proofs not in {"-", "Paper"}, f"Missing proof entry for {anchor}")
-        if proofs == "Python":
-            require(file == "CURRENT.md" and anchor in {"M1387", "M1432", "M1441"},
-                    f"Unexpected computational check at {anchor}")
-        else:
-            references.update(proofs.split())
+        references.update(proofs.split())
     missing = references - audited
     require(not missing, f"Missing audit entries {sorted(missing)}")
     require(all(v == 1 for v in labels.values()), "A source position or label is listed more than once")
@@ -129,9 +125,6 @@ def main() -> None:
         results = sum(k.split(":")[0] in PREFIX for k in labels)
         equations = sum(k.startswith("eq:") for k in labels)
         positions = sum(bool(POSITION.fullmatch(k)) for k in labels)
-        if file == "CURRENT.md":
-            checks = re.findall(r"^\| (M\d+) \| [^|]+ \| Python \|", (ROOT / file).read_text(encoding="utf-8"), re.M)
-            require(checks == ["M1387", "M1432", "M1441"], "Check A.8 computational scope")
         require((results, equations, positions) == expected,
                 f"Check {file} counts {results}, {equations}, {positions}")
         print(f"{file} contains {results} numbered results, {equations} equation labels, "

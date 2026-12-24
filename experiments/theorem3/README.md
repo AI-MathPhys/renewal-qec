@@ -2,7 +2,7 @@
 
 [Tables and standalone figures](../../results/theorem3) · [Exact boundary orbits](../transition/finite.py) · [Exact small-distance calibration](../transition/calibration.py)
 
-The [plotting commands](../../REPRODUCIBILITY.md#figures-and-tables) use these inputs for Figure 3 and Supplementary Figures S5 and S16. Figure S7 uses the exact distance-three comparison. The standalone plots below show additional diagnostics.
+The [plotting commands](../../REPRODUCIBILITY.md#figures-and-tables) use these inputs for Figure 3 and Supplementary Figure S5. The IBM sharing experiment appears in Figure 3e–f. Figure S7 combines the exact distance-three comparison with the surface-code distance sweeps. The standalone plots below show additional diagnostics.
 
 Throughout the ideal repetition experiments, the horizon is three, K = 2 and p = 0.03. The reported **relative excess** is the minimum over randomized decoders of the worst-case ratio of logical risk to the law-specific oracle risk, minus one. A value of 0.1 in a CSV means 10% excess. The IBM experiment uses empirical error counts and **absolute** differences in rates.
 
@@ -100,7 +100,7 @@ The bars are pointwise percentile intervals from 5,000 paired resamples of whole
 
 [readout.py](readout.py) enumerates all observations of a repetition chain in blocks by forward transfer. Independent flips affect the first two cumulative checks at rate q and terminal data at r = 0.008. The last check is the parity of measured data. The target is the first measured error bit. For {0.03, 0.50} at distance 9 the [16,777,216 records per setting](../../results/theorem3/readout.csv) yield 12.48%, 13.34% and 9.73% relative excess for q = 0.001, 0.002 and 0.008 respectively. The short-chain ordering cannot diagnose the asymptotic transition.
 
-[surface.py](surface.py) uses the rotated square geometry of Supplement G.5. The central column has p = 0.03 and other sites have p = 0.005. The recurrence is 0.03 everywhere under A. Under B a centered strip takes recurrence 0.30, 0.50 or 0.75. Terminal flips have rate 0.008. Two separate questions are measured.
+[surface.py](surface.py) uses the rotated square geometry of Sections D.3–6. The central column has p = 0.03 and other sites have p = 0.005. The recurrence is 0.03 everywhere under A. Under B a centered strip takes recurrence 0.30, 0.50 or 0.75. Terminal flips have rate 0.008. Two separate questions are measured.
 
 * [Logical risk](../../results/theorem3/surface_logical.csv) uses XOR convolution of all site distributions and check noise, with the measured top-row parity as label. At distance 3 with q = 0.008 and alternative 0.75, widening from one column to the full patch lowers equal-prior law error from 44.67% to 42.99% but raises relative minimax excess from 11.18% to 14.69%. Rows marked rounds = 1 retain only the terminal projection of the same three-round histories at distances 3 and 5. There q is unused.
 * [Law identification](../../results/theorem3/surface_strip.csv) covers distances 5 through 1,023. Use disjoint four-site terminal checks at even interfaces, taking the pair containing the center and all other full pairs inside the strip. Compute equal-prior testing error from two independent binomial counts with different success rates. At distance 127 and alternative 0.75, error drops from 23.85% for one column to 0.0713% for the whole patch. This is a restricted observation experiment. It does not measure growing-distance logical risk or locate an asymptotic transition.

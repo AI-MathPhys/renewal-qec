@@ -7,6 +7,8 @@ This command never edits the LaTeX checkout or the reference PDFs.
 from __future__ import annotations
 
 import argparse
+import csv
+from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
@@ -21,11 +23,15 @@ DOC = ROOT / "manuscript"
 PDF = DOC / "renewal_qec_manuscript.pdf"
 PIN = DOC / "paper.json"
 LATEX = "https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex"
+sys.path.insert(0, str(ROOT / "lean/scripts"))
+from check_axioms import locations  # noqa: E402
+from check_manuscript import CURRENT_SHA256  # noqa: E402
+
 NOTES = [
     "Six source DOIs. Raw device files remain at their origin.",
     "Seven named codes checked for rates, weights, counts and thresholds. Print adds a random-code aggregate. The export lists 12 canonical codes.",
-    "All 16 code and condition rows, including all 96 policy entries, checked at printed precision.",
     "All four sample-size rows checked. The Hoeffding bound is sufficient, the Fisher values are local.",
+    "All 16 code and condition rows, including all 96 policy entries, checked at printed precision.",
     "Checked 11 paired comparisons and three exact-only T=5 rows. The export also gives inference diagnostics.",
     "All 12 printed rows checked at d = 3, 7, 11. Figure 3 includes the intermediate distances.",
     "Twelve rows checked with paired bootstrap intervals. The export adds polynomial fits.",
@@ -131,8 +137,11 @@ def figure_guide(data: dict) -> str:
 
 def check_figures(data: dict) -> None:
     labels, items = data["labels"], data["figures"]
-    numbers = [str(i) for i in range(1, 7)] + [f"S{i}" for i in range(1, 17)]
-    require([labels[k]["number"] for k in items] == numbers, "Expected Figures 1–6 and S1–S16")
+    numbers = [str(i) for i in range(1, 7)] + [f"S{i}" for i in range(1, 16)]
+    require([labels[k]["number"] for k in items] == numbers, "Expected Figures 1–6 and S1–S15")
+    # Both aliases occur in the same caption. Count the artwork only once.
+    require(labels["fig:supp_companions"] == labels["fig:memory_hierarchy"],
+            "The companion-chain panels must resolve to Figure 3")
     expected = {"figures/fig1_witness.png"}
     for key, item in items.items():
         n = labels[key]["number"]
@@ -165,7 +174,9 @@ def check_embedded(data: dict) -> None:
     paper = PdfReader(PDF)
     def words(text):
         return re.sub("[^a-z0-9]", "", text.lower().replace("ﬁ", "fi").replace("ﬂ", "fl"))
-    require(words(data["abstract"]) in words(paper.pages[0].extract_text()), "PDF abstract mismatch")
+    cover = words(paper.pages[0].extract_text())
+    require(words(data["title"]) in cover, "PDF title mismatch")
+    require(words(data["abstract"]) in cover, "PDF abstract mismatch")
     destinations = paper.named_destinations
     for name, label in data["labels"].items():
         page = paper.get_destination_page_number(destinations[label["anchor"]]) + 1
@@ -213,12 +224,20 @@ def refresh(source: Path, commit: str, aux: Path) -> dict:
     abstract = manuscript_abstract(source)
     require(abstract in read(ROOT / "README.md"), "Copy the paper abstract to the README")
     sources = {name: sha(source / name) for name in ("main.tex", "structure.tex", "references.bib")}
-    return {"latex_commit": commit, "source_sha256": sources, "abstract": abstract, "labels": labels, "figures": paths, "tables": tables,
-            "sha256": {f.relative_to(ROOT).as_posix(): sha(f) for f in files}}
+    return {
+        "latex_commit": commit, "title": manuscript_title(source),
+        "burst_table": burst_rows(source), "source_sha256": sources, "abstract": abstract,
+        "labels": labels, "figures": paths, "tables": tables,
+        "sha256": {f.relative_to(ROOT).as_posix(): sha(f) for f in files},
+    }
 
 
 def result_files() -> list[Path]:
     return sorted(p for p in (ROOT / "results").rglob("*") if p.suffix in (".csv", ".json"))
+
+
+def manuscript_title(source: Path) -> str:
+    return re.search(r"\\title\{([^{}]+)\}", read(source / "main.tex"))[1]
 
 
 def manuscript_abstract(source: Path) -> str:
@@ -229,7 +248,37 @@ def manuscript_abstract(source: Path) -> str:
     return " ".join(body.replace(r"\%", "%").replace("$", "").split())
 
 
+def burst_rows(source: Path) -> list[list[str]]:
+    """Read the unnumbered A.6.2 table at its printed precision."""
+    block = read(source / "main.tex").split("Immediate return $a$ &", 1)[1].split(r"\end{tabular}", 1)[0]
+    rows = [row.split("&") for row in block.splitlines() if "&" in row]
+    expected = [f"$T={n}$, $" + p + "$" for p in ("p=10^{-3}", r"p\to0") for n in (3, 6)]
+    expected += [f"Markov-1, $T={n}$" for n in (3, 6)]
+    require([r[0].strip() for r in rows[1:]] == expected, "Review A.6.2 row order")
+    return [[v.strip(" $\\") for v in row] for row in [rows[0], *(r[1:] for r in rows[1:])]]
+
+
+def check_bursts(rows: list[list[str]]) -> None:
+    require(len(rows) == 7 and all(len(r) == 6 for r in rows), "A.6.2 table shape")
+    values = {}
+    for file, column in [("burst_results", "minimax_relative_excess_percent"),
+                         ("burst_comparison", "markov1_worst_relative_excess_percent")]:
+        for row in csv.DictReader(read(ROOT / "results" / (file + ".csv")).splitlines()):
+            key = file, int(row["T"]), row["p"], Decimal(row["a"])
+            require(key not in values, f"Duplicate burst result {key}")
+            values[key] = Decimal(row[column])
+    for i, row in enumerate(rows[1:]):
+        file = "burst_comparison" if i >= 4 else "burst_results"
+        p = "limit" if i in (2, 3) else "0.001"
+        for a, text in zip(rows[0], row, strict=True):
+            key = file, (3, 6)[i % 2], p, Decimal(a)
+            x, target = values[key], Decimal(text)
+            require((x if not target else x.quantize(target)) == target, f"A.6.2 {key}")
+
+
 def check_source(source: Path, data: dict) -> None:
+    require(burst_rows(source) == data["burst_table"], "Burst table differs from main.tex")
+    require(manuscript_title(source) == data["title"], "Title differs from main.tex")
     require(manuscript_abstract(source) == data["abstract"], "Abstract differs from main.tex")
     for file, digest in data["source_sha256"].items():
         require(sha(source / file) == digest, f"Source mismatch for {file}")
@@ -322,15 +371,15 @@ def validate_rows(data: dict) -> None:
         require(label == key, f"Wrong label {label} for {n}")
         lines = [s.strip() for s in read(ROOT / file).splitlines() if " & " in s]
         compare_numeric(n, rows, lines)
-        if n == "S2":
-            expected = [s.rstrip(" \\").split(" & ") for s in lines if re.match(r"[RZ]\d+ & ", s)]
-            require(len(rows) == 16 and expected == rows, "Table S2 differs from the policy risks")
         if n == "S3":
+            expected = [s.rstrip(" \\").split(" & ") for s in lines if re.match(r"[RZ]\d+ & ", s)]
+            require(len(rows) == 16 and expected == rows, "Table S3 differs from the policy risks")
+        if n == "S2":
             def ints(s: str) -> list[str]:
                 return re.findall(r"\d+", s.replace("{,}", "").replace(",", ""))
             expected = [ints(" ".join(s.split(" & ")[2:])) for s in lines[1:]]
-            require([ints(" ".join(r[2:])) for r in rows] == [expected[i] for i in (0, 1, 3, 2)],
-                    "Table S3 sample sizes differ")
+            require([ints(" ".join(r[2:])) for r in rows] == expected,
+                    "Table S2 sample sizes differ")
         if n == "S5":
             def values(s: str) -> list[str]:
                 return re.findall(r"[+-]?\d+\.\d+|--", s)
@@ -362,7 +411,7 @@ def render(data: dict) -> str:
         f"[Manuscript PDF]({PDF.name}) · [LaTeX revision {commit[:7]}]({LATEX}/tree/{commit}) "
         "· [Replication guide](../REPRODUCIBILITY.md) · [File digests](paper.json)",
         "",
-        "Run `python scripts/check_paper.py` in the repository root. Add `--latex PATH` for a "
+        "Run `python scripts/check_paper.py` in the repository root. With access to the private source, add `--latex PATH` for a "
         "comparison with the pinned source, tables and artwork. The bundled PDF is compiled from that source.",
         "",
         "## Figures",
@@ -384,6 +433,9 @@ def render(data: dict) -> str:
         out.append(f"{n} | {page(key)} | [{Path(file).name}](../{file}) | {guide('Fig.', n)}")
     out += [
         "", "## Tables", "",
+        "The unnumbered [burst comparison](../results/burst_comparison.csv) in A.6.2 has 36 entries. "
+        "All six rows are checked against the [minimax](../results/burst_results.csv) and matched Markov calculations. "
+        "Zeros must be exact.", "",
         "The linked TeX blocks preserve the manuscript rows, captions and labels with normalized whitespace. "
         "They use the manuscript preamble. The [analysis script](../scripts/make_supplementary_tables.py) "
         "calculates separate summaries from archived data. Run it with `--tables S2 --out-dir tables --latex` "
@@ -397,23 +449,38 @@ def render(data: dict) -> str:
     out += [
         "", "## Mathematical results", "",
         "The [proof map](../lean/CURRENT.md) lists statements, hypotheses and scope. "
-        "The last column gives one entry point in the RenewalQEC namespace. "
-        "The A.8 burst calculation uses exact Python enumeration and a separate linear program. "
+        "The last column links to one starting declaration per row in the RenewalQEC namespace. A grouped result may require several lemmas. "
+        "Section A.6.2 also has [Lean proofs](../lean/RenewalQEC/Burst.lean) and [numerical cross-checks](../tests/test_burst_control.py). "
         "The [verification guide](../lean/README.md) distinguishes proofs from numerical checks.",
         "", "Statement | Page | TeX label | Lean entry under RenewalQEC", "---|---|---|---",
     ]
     index = read(ROOT / "lean/CURRENT.md")
+    # Resolve actual declaration locations independent of internal numbering.
+    proofs = locations()
+    eq_links = {}
+    for line in index.splitlines():
+        if not line.startswith("| "):
+            continue
+        keys, _, names, _ = (cell.strip() for cell in line.strip("|").split("|"))
+        for key in keys.split():
+            if key.startswith("eq:"):
+                eq_links[key] = names.split()[0]
+
+    def link(entry: str) -> str:
+        path, line = proofs["RenewalQEC." + entry]
+        return f"[`{entry}`](../lean/{path.as_posix()}#L{line})"
+
     rows = re.findall(r"^\| ((?:thm|prop|cor|lem):\S+) \| (Theorem|Proposition|Corollary|Lemma) (S?\d+) \| (\S+)", index, re.M)
     require({r[0] for r in rows} == {k for k in labels if k.split(':')[0] in ('thm','prop','lem','cor')},
             "Lean coverage does not match the compiled results")
     for key, kind, n, entry in rows:
         require(labels[key]["number"] == n, f"Number mismatch for {key}")
-        out.append(f"{kind} {n} | {page(key)} | `{key}` | `{entry}`")
-    out += ["", "## Equations", "", "Equation | Page | TeX label", "---|---|---"]
+        out.append(f"{kind} {n} | {page(key)} | `{key}` | {link(entry)}")
+    out += ["", "## Equations", "", "Equation | Page | TeX label | Lean entry under RenewalQEC", "---|---|---|---"]
     for key, item in labels.items():
         if key.startswith("eq:"):
-            require(key in index, key)
-            out.append(f"{item['number']} | {page(key)} | `{key}`")
+            require(key in eq_links, key)
+            out.append(f"{item['number']} | {page(key)} | `{key}` | {link(eq_links[key])}")
     return "\n".join(out) + "\n"
 
 
@@ -434,11 +501,17 @@ def main() -> None:
         data = refresh(args.latex, args.refresh, args.aux or args.latex / "main.aux")
     else:
         data = json.loads(read(PIN))
+    require(data["source_sha256"] == CURRENT_SHA256, "Lean and companion source pins disagree")
+    for guide_file in ("README.md", "REPRODUCIBILITY.md", "lean/CURRENT.md"):
+        require(f"{LATEX}/tree/{data['latex_commit']}" in read(ROOT / guide_file),
+                f"Wrong LaTeX revision in {guide_file}")
+    require(read(ROOT / "README.md").splitlines()[0] == "# " + data["title"],
+            "README title differs from manuscript")
     require(read(ROOT / "README.md").split("## Abstract\n\n", 1)[-1].split("\n\n", 1)[0] == data["abstract"],
             "README abstract differs from manuscript")
     files = {p.relative_to(ROOT).as_posix() for p in result_files()}
     require(files == {p for p in data["sha256"] if p.startswith("results/")}, "Check result file inventory")
-    require(len(data["figures"]) == 22 and len(data["tables"]) == 17, "Float inventory")
+    require(len(data["figures"]) == 21 and len(data["tables"]) == 17, "Float inventory")
     require(sum(k.startswith("eq:") for k in data["labels"]) == 71, "Equation count")
     for path, expected in data["sha256"].items():
         require(sha(ROOT / path) == expected, f"Changed file {path}")
@@ -448,6 +521,7 @@ def main() -> None:
     if args.embedded:
         check_embedded(data)
     validate_rows(data)
+    check_bursts(data["burst_table"])
     index = DOC / "INDEX.md"
     content = render(data)
     gallery = ROOT / "figures/README.md"
@@ -457,8 +531,8 @@ def main() -> None:
         index.write_text(content, encoding="utf-8", newline="\n")
     require(read(gallery) == figure_guide(data), "Review the changed figure guide")
     require(read(index) == content, "Review the changed index")
-    print(f"Checked 22 figures, 17 table extracts, {len(files)} result files, the abstract and the Lean index.")
-    print("All listed numerical table comparisons passed.")
+    print(f"Checked 21 figures, 17 table extracts, {len(files)} result files, the abstract and the Lean index.")
+    print("All listed numerical table comparisons passed, including the 36 entries in A.6.2.")
 
 
 if __name__ == "__main__":

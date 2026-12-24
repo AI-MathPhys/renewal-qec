@@ -1,4 +1,4 @@
-"""Noisy syndrome extraction and spatially correlated background extensions (SI Sections A.4-A.6).
+"""Noisy syndrome extraction and spatially correlated background extensions (SI Sections A.5.1–A.5.3).
 
 Implements exact MacWilliams Walsh-Hadamard (FWHT) logical-coset evaluation and
 combinatorial witness-invariant analysis for:
@@ -12,7 +12,7 @@ combinatorial witness-invariant analysis for:
 - **Theorem S4** (superimposed independent common spatially correlated background
   fault processes — weak ``p_e = o(p^{|e|})`` and critical ``p_e = c_e * p^{|e|}`` —
   simultaneously with noisy syndrome extraction).
-- **Proposition S1** (generalized hyperedge fault distance ``d_eff`` governing
+- **Proposition S2** (generalized hyperedge fault distance ``d_eff`` governing
   survival vs. collapse under linear-rate correlated pairs ``p_2 = c_2 * p``).
 """
 
@@ -368,7 +368,7 @@ def effective_hyperedge_distance(
     linear_hyperedges: Sequence[Sequence[int]],
     max_cost: int = 5,
 ) -> int:
-    """Compute exact generalized fault distance ``d_eff(C, E_lin)`` (Proposition S1).
+    """Compute exact generalized fault distance ``d_eff(C, E_lin)`` (Proposition S2).
 
     Each elementary cost-1 event is either a single physical qubit ``{j}`` or a
     linear-rate correlated hyperedge ``e in linear_hyperedges``. Returns the minimum

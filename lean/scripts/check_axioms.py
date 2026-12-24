@@ -16,8 +16,8 @@ RESULT = re.compile(
 )
 
 
-def declarations() -> dict[str, Path]:
-    """Index public proofs, including the original modules and MathlibExt.
+def locations(*, private: bool = False) -> dict[str, tuple[Path, int]]:
+    """Locate public or private proofs, including the original modules and MathlibExt.
 
     Project convention: public theorem/lemma headers start on their own
     line, possibly after attributes. The Lean run checks all resolved names.
@@ -28,23 +28,31 @@ def declarations() -> dict[str, Path]:
     for path in sorted((ROOT / "RenewalQEC").rglob("*.lean")):
         scopes = []
         source = strip_comments_and_strings(path.read_text(encoding="utf-8"))
-        for line in source.splitlines():
+        for number, line in enumerate(source.splitlines(), 1):
             line = line.strip()
             if match := re.fullmatch(r"namespace (\S+)", line):
                 scopes.append(match[1])
             elif scopes and line == f"end {scopes[-1]}":
                 scopes.pop()
             elif match := re.match(
-                r"(?:@\[.*?\]\s*)*(?:(?:protected|public|nonrec)\s+)*(?:theorem|lemma)\s+(\S+)",
+                r"(?:@\[.*?\]\s*)*" + (r"private\s+" if private else r"(?:(?:protected|public|nonrec)\s+)*")
+                + r"(?:theorem|lemma)\s+(\S+)",
                 line,
             ):
                 name = ".".join([*scopes, match[1]])
+                if private:
+                    module = ".".join(path.relative_to(ROOT).with_suffix("").parts)
+                    name = f"_private.{module}.0.{name}"
                 if name in result:
                     raise ValueError(f"Duplicate proof {name} in {path} and {result[name]}")
-                result[name] = path.relative_to(ROOT)
+                result[name] = (path.relative_to(ROOT), number)
         if scopes:
             raise ValueError(f"Unclosed namespace in {path}: {scopes}")
     return result
+
+
+def declarations() -> dict[str, Path]:
+    return {name: path for name, (path, _) in locations().items()}
 
 
 def check(output: str) -> int:

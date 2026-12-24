@@ -11,7 +11,7 @@ Implements:
   lag-two cross-check correlation is omitted.
 - Proposition S8: Exact cancellation of unknown intermediate readout error rates
   (q_L, q_R) from interior check-change ratios.
-- Theorem S12: Outward dyadic rational interval arithmetic (Band) for finite-sample
+- Theorem S11: Outward dyadic rational interval arithmetic (Band) for finite-sample
   certified logical decision margins.
 - Theorem 1: Arbitrary finite calibration horizon K minimax relative excess risk.
 """
@@ -290,7 +290,7 @@ def witness_figure_values(gaps):
 
 
 # ---------------------------------------------------------------------------
-# Corollary S1, Proposition S8 & Theorem S12: Noisy readout & interval bounds
+# Corollary S1, Proposition S8 & Theorem S11: Noisy readout & interval bounds
 # ---------------------------------------------------------------------------
 
 def observed_sign(ideal_bits, flip_rates):
@@ -403,7 +403,7 @@ def word_band(word, p, returns):
 
 
 def outer_margin(means, radius):
-    """Enclose the Theorem S12 decision interval on the all-zero raw record."""
+    """Enclose the Theorem S11 decision interval on the all-zero raw record."""
     left, right, c0, c1, c2 = [Band(m - radius, m + radius) for m in means]
     try:
         m_sq = ((left * right) / c0).unit()
@@ -430,7 +430,7 @@ def outer_margin(means, radius):
 
 
 def verify_calibration_and_regret():
-    """Verify Corollary S1 regret floor, Proposition S8 noisy inversion, and Theorem S12 bounds."""
+    """Verify Corollary S1 regret floor, Proposition S8 noisy inversion, and Theorem S11 bounds."""
     _, ideal_a = audit_noisy_law(LAW_A, (F(0), F(0)))
     _, ideal_b = audit_noisy_law(LAW_B, (F(0), F(0)))
     a, b = -ideal_a, ideal_b

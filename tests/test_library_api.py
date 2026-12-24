@@ -164,13 +164,14 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
     (fake_repo / "data" / "raw_external" / "huge.b8").write_text("MUST_NOT_PACK\n", encoding="utf-8")
     (fake_repo / "lean" / ".lake" / "cache.olean").write_text("MUST_NOT_PACK\n", encoding="utf-8")
     (fake_repo / "manuscript" / "paper.pdf").write_text("OLD_PDF", encoding="utf-8")
+    (fake_repo / ".gitattributes").write_text("*.pdf binary\n", encoding="utf-8")
     (fake_repo / "LICENSE").write_text("MIT\n", encoding="utf-8")
     (fake_repo / "pyproject.toml").write_text('[project]\nname = "demo"\n', encoding="utf-8")
     (fake_repo / "requirements-lock.txt").write_text("numpy==2.0.0\n", encoding="utf-8")
 
     out_dir = tmp_path / "zenodo_out"
     summary = rq.build_zenodo_archive(fake_repo, out_dir, version="2.0.0")
-    assert summary["n_files"] == 8
+    assert summary["n_files"] == 9
     assert rq.verify_sha256sums(out_dir)
 
     # Modify tracked manuscript in fake_repo to simulate a newer repo version
@@ -186,7 +187,7 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
         checksums_file=out_dir / "SHA256SUMS.txt",
     )
     assert (fake_repo / "manuscript" / "paper.pdf").read_text(encoding="utf-8") == "NEWER_FINAL_PDF"
-    assert ext["n_extracted"] == 1 and ext["n_skipped_non_data"] == 7
+    assert ext["n_extracted"] == 1 and ext["n_skipped_non_data"] == 8
     assert (tmp_path / "imported_data" / "sub" / "batch.txt").read_text(encoding="utf-8") == "payload\n"
 
     # Full extraction into a clean archival directory succeeds even when pyproject.toml precedes requirements-lock.txt
@@ -196,7 +197,7 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
         data_only=False,
         checksums_file=out_dir / "SHA256SUMS.txt",
     )
-    assert full_ext["n_extracted"] == 8
+    assert full_ext["n_extracted"] == 9
     assert (tmp_path / "clean_full_extract/results/ibm_transfer/jobs.csv").is_file()
     assert (tmp_path / "clean_full_extract/results/distances.csv").read_text() == "d,p\n3,0.03\n"
     assert (tmp_path / "clean_full_extract" / "requirements-lock.txt").read_text(encoding="utf-8") == "numpy==2.0.0\n"
@@ -306,3 +307,21 @@ def test_exact_bayes_fwht_and_fast_exchange() -> None:
     assert np.array_equal(d0.decode_batch(det), d0.decode_batch(det, pass1_cache=p1))
     assert np.array_equal(d1.decode_batch(det), d1.decode_batch(det, pass1_cache=p1))
     assert np.array_equal(df.decode_batch(det), df.decode_batch(det, pass1_cache=p1))
+
+
+def test_paper_calibration_and_burst_examples() -> None:
+    check = rq.burst_comparison(6, 0.001, 0.27)
+    assert round(100 * check.markov_relative, 2) == Fraction(3633, 100)
+    assert round(100 * check.minimax_relative, 2) == Fraction(94, 100)
+    assert check.markov_relative == max(check.markov_a / check.oracle_a,
+                                        check.markov_b / check.oracle_b) - 1
+    for p in (None, 0, 0.27):
+        with pytest.raises(ValueError):
+            rq.burst_comparison(3, p, 0.27)
+
+    p = Fraction(3, 100)
+    for v in (Fraction(0), Fraction(1, 10), Fraction(3, 4)):
+        assert rq.probe_probability(2, p, v) == (1 - (1 - 4*p*(1-v))**2) / 2
+    for args in [(1, p, 0), (2, 0.06, 0), (2, p, 1)]:
+        with pytest.raises(ValueError):
+            rq.probe_probability(*args)

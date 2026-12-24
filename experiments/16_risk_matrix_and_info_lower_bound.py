@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Experiment 16: Uncertainty-aware cross-decoding risk certification (Theorem S15)
-and sequential calibration information lower bounds (Theorem S14).
+"""Experiment 16: Uncertainty-aware cross-decoding risk certification (Theorem S14)
+and sequential calibration information lower bounds (Theorem S13).
 
-Part A — Risk-Matrix Certification Audit (Theorem S15):
+Part A — Risk-Matrix Certification Audit (Theorem S14):
   - Simulates paired decoder error tensors (M, J, N) on d=5 (N in {2048, 8192, 32768})
     and d=7 (N in {2048, 8192}), plus a targeted high-shot audit on d=11 lag2_indep
     (where R ~ 0.29%, ~6 errors in 2048 shots), strictly disjoint from calibration and
@@ -14,7 +14,7 @@ Part A — Risk-Matrix Certification Audit (Theorem S15):
   - Quantifies the exact shot-budget requirement for rigorous relative certification
     at large distances, framing Stage B honestly.
 
-Part B — Sequential Calibration Information Lower Bound (Theorem S14):
+Part B — Sequential Calibration Information Lower Bound (Theorem S13):
   - Evaluates exact pairwise minimax excess risk (verifying disjoint acceptable rule
     sets even over randomized decoders) and exact KL change-of-measure lower bounds
     E_A[C] >= kl(1 - alpha - beta, alpha) / max_a [I_a(A, B) / c(a)] on:
@@ -261,7 +261,7 @@ def _d11_sample_complexity_audit() -> dict[str, Any]:
 
 
 def _part_b_information_lower_bounds() -> dict[str, Any]:
-    """Exact sequential KL change-of-measure lower bounds (Theorem S14) vs Experiment 10 costs."""
+    """Exact sequential KL change-of-measure lower bounds (Theorem S13) vs Experiment 10 costs."""
     rep_json = json.loads((ROOT / "results" / "adaptive_repetition.json").read_text())
     out: dict[str, Any] = {}
 
@@ -419,12 +419,12 @@ def main() -> None:
     args = parser.parse_args()
 
     t0 = time.time()
-    print(f"=== Experiment 16: Risk-Matrix Uncertainty (Thm S15) & Calibration Cost Lower Bounds (Thm S14) ===", flush=True)
+    print(f"=== Experiment 16: Risk-Matrix Uncertainty (Thm S14) & Calibration Cost Lower Bounds (Thm S13) ===", flush=True)
 
     # Part B is fast and exact — run first so we see numbers immediately
     t_b = time.time()
     part_b = _part_b_information_lower_bounds()
-    print(f"  [Part B Theorem S14 KL lower bounds done in {time.time()-t_b:.1f}s]", flush=True)
+    print(f"  [Part B Theorem S13 KL lower bounds done in {time.time()-t_b:.1f}s]", flush=True)
     for pk, rows in part_b["multilag_T6_hardest_rival"].items():
         for lk, rv in rows.items():
             if pk == "0.030":

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use renewal-qec or its accompanying datasets in your research, please cite this work."
-title: "Temporal fault memory and the limits of local noise calibration in quantum error correction"
+title: "renewal-qec — Temporal memory and the information required for optimal quantum error correction"
 type: software
 version: "2.0.0"
 authors:

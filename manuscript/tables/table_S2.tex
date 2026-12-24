@@ -1,33 +1,18 @@
-\begin{table}[H]
+\begin{table}[tbp]
 \centering
-\caption{\textbf{Relative excess over each law's oracle in percent.} M denotes the matched Markov prior, S selects a law and Mix averages the candidates. R and Z denote repetition and rotated surface-code $Z$ memories. Readout rows give $q$ and circuit rows use $p_{\rm base}=0.002$. Zero after rounding can include small positive values. The noiseless repetition rows use ideal syndrome increments up to an invertible change of record.}
-\label{tab:distance_policies}
+\caption{\textbf{Calibration sample sizes under distinct statistical criteria.} Laws~A and~B use $q_L=0.05,q_R=0.10$; the respective margins are $1000G_y=-16.95$ and $+10.32$. Distribution-free (FS) sufficient budgets and local asymptotic normal/Fisher scales address different criteria. The $950\times$ and $1{,}590\times$ comparisons use the same asymptotic criterion.}
+\label{tab:supp_calibration_ladder}
 \drntable{%
-\begin{tabular}{llrrrrrr}
-\toprule
- & &\multicolumn{3}{c}{Law A}&\multicolumn{3}{c}{Law B}\\
-\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-Code & Condition & M & S & Mix & M & S & Mix\\
-\midrule
-R3 & Ideal & 0.00 & 0.00 & 0.00 & 48.36 & 48.36 & 48.36 \\
-R3 & Readout 0.002 & 0.00 & 1.04 & 1.04 & 48.36 & 40.32 & 40.32 \\
-R3 & Readout 0.02 & 0.00 & 0.39 & 7.56 & 90.11 & 48.25 & 27.39 \\
-R3 & Circuit & 0.00 & 0.57 & 0.73 & 60.82 & 33.01 & 32.22 \\
-\addlinespace
-R5 & Ideal & 0.00 & 2.59 & 2.59 & 90.31 & 16.91 & 16.91 \\
-R5 & Readout 0.002 & 0.00 & 4.65 & 4.58 & 97.99 & 18.87 & 18.99 \\
-R5 & Readout 0.02 & 0.00 & 1.60 & 4.79 & 162.53 & 43.59 & 26.57 \\
-R5 & Circuit & 0.00 & 3.16 & 4.26 & 115.02 & 18.28 & 14.01 \\
-\addlinespace
-R7 & Ideal & 0.00 & 10.20 & 10.20 & 126.16 & 6.65 & 6.65 \\
-R7 & Readout 0.002 & 0.00 & 9.34 & 9.35 & 150.07 & 22.16 & 21.64 \\
-R7 & Readout 0.02 & 0.00 & 2.90 & 5.59 & 234.66 & 64.07 & 35.28 \\
-R7 & Circuit & 0.00 & 5.66 & 6.90 & 174.25 & 26.17 & 18.46 \\
-\addlinespace
-Z3 & Ideal & 0.00 & 0.11 & 0.45 & 45.90 & 43.65 & 42.84 \\
-Z3 & Readout 0.002 & 0.00 & 1.17 & 1.06 & 44.40 & 36.83 & 36.96 \\
-Z3 & Readout 0.02 & 0.00 & 0.66 & 4.49 & 75.01 & 35.62 & 23.42 \\
-Z3 & Circuit & 0.00 & 4.25 & 4.14 & 39.27 & 20.96 & 20.20 \\
-\bottomrule
-\end{tabular}}
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    \textbf{Estimator} & \textbf{Criterion} & \textbf{A ($5\%$ err.)} & \textbf{A ($95\%$ cert.)} & \textbf{B ($5\%$ err.)} & \textbf{B ($95\%$ cert.)} \\
+    \midrule
+    Hoeffding 5-mom.\ box & Dist.-free FS & --- & $66{,}228{,}968$ & --- & $66{,}228{,}968$ \\
+    \midrule
+    5-moment plug-in & Asymp.\ CLT & $185{,}293$ & $889{,}961$ & $627{,}852$ & $3{,}015{,}568$ \\
+    64-bin MLE (3 rds noisy) & Asymp.\ CRLB & $294$ & $1{,}410$ & $529$ & $2{,}539$ \\
+    64-bin MLE (2 rds noisy) & Asymp.\ CRLB & $\mathbf{195}$ & $\mathbf{934}$ & $\mathbf{395}$ & $\mathbf{1{,}894}$ \\
+    \bottomrule
+  \end{tabular}%
+}
 \end{table}

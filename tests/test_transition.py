@@ -1,4 +1,4 @@
-"""Deterministic checks for the calibration transition in Supplement G."""
+"""Deterministic checks for the calibration transition in Supplements B–D."""
 from pathlib import Path
 import subprocess
 import sys

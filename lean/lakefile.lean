@@ -3,7 +3,7 @@ open Lake DSL
 
 package «renewal-qec» where
   version := v!"1.0.0"
-  description := "Lean 4 formalization of 'Temporal fault memory and the limits of local noise calibration in quantum error correction'"
+  description := "Lean 4 formalization of 'Temporal memory and the information required for optimal quantum error correction'"
   keywords := #["quantum-error-correction", "renewal-processes", "css-codes", "minimax-risk", "formalization"]
   license := "MIT"
 
