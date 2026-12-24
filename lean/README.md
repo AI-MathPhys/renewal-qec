@@ -1,17 +1,15 @@
-# Lean 4 formalization
+# Lean 4 proofs
 
-Self-contained Lean **4.30.0** / Mathlib **`v4.30.0`** formalization accompanying:
+[Paper](../manuscript/renewal_qec_manuscript.pdf) · [Proof map](PROOFS.md) · [Build and verify](#quick-verification) · [Scope](#scope-notes)
 
-> ***Temporal memory and the information required for optimal quantum error correction*** — Aurélien Pélissier (2026)
-
-The [proof map](CURRENT.md) follows the [manuscript](../manuscript/renewal_qec_manuscript.pdf) by LaTeX label and printed number. It indexes 37 numbered results, 71 labelled equations and 131 unlabelled displays. Each row gives its scope and starting declarations. The four A.6.2 displays have formal derivations in [Burst.lean](RenewalQEC/Burst.lean). The [Python experiment](../experiments/burst_control.py) evaluates selected finite examples. Hardware outcomes, floating-point fits and simulation results are empirical.
+The [proof map](PROOFS.md) follows the [manuscript](../manuscript/renewal_qec_manuscript.pdf) by LaTeX label and printed number. It indexes 37 numbered results, 71 labelled equations and 131 unlabelled displays. Each row gives its scope and starting declarations. The four A.6.2 displays have formal derivations in [Burst.lean](RenewalQEC/Burst.lean). The [Python experiment](../experiments/burst_control.py) evaluates selected finite examples. Hardware outcomes, floating-point fits and simulation results are empirical.
 
 | Topic | Paper | Where to start |
 | --- | --- | --- |
-| Identical windows and opposite corrections | A | [Numbered results](CURRENT.md#numbered-results) and [exact witness](../src/renewal_qec/exact.py) |
+| Identical windows and opposite corrections | A | [Numbered results](PROOFS.md#numbered-results) and [exact witness](../src/renewal_qec/exact.py) |
 | Noisy readout and correlated faults | A | [Scope notes](#scope-notes) |
 | Distance and truncation | B | [Distance proofs](#supplement-b) |
-| Uniform recovery and spatial extent | B–D | [Interval argument](INTERVAL.md) and [calibration and geometry](SUPPLEMENT_G.md) |
+| Uniform recovery and spatial extent | B–D | [Interval argument](INTERVAL.md) and [calibration and geometry](CALIBRATION_AND_GEOMETRY.md) |
 | Identification and decision guarantees | E | [Calibration budget](#noisy-three-round-calibration-budget) and [risk matrices](#risk-matrices-and-independent-validation) |
 | Inference, scoring and validation | F–H | [Methods](#supplement-f-methods) and [validation scores](#validation-scores-and-fitted-curves) |
 
@@ -26,32 +24,24 @@ Use the identifiers below after `import RenewalQEC`. The names omit the `Renewal
 | Theorem 3 | [`PaperResults.allThreeParts`](RenewalQEC/PaperResults.lean) | The specified pair, the sharp interval criterion and rate, and the temporal truncation exponent including equality. |
 | Theorem 4 | [`PaperResults.calibrationBudgets`](RenewalQEC/PaperResults.lean) | Independent probes, full records, full histories and arbitrary finite statistics of independent K-round prefixes. |
 
-The [paper index](../manuscript/INDEX.md#mathematical-results) links all numbered statements and labelled equations to their pages and Lean declarations. For stable cross-references use the TeX label. Some module comments and declaration names retain an earlier numbering.
+The [paper index](../manuscript/INDEX.md#mathematical-results) links all numbered statements and labelled equations to their pages and Lean declarations. For stable cross-references use the TeX label. Use the [public source archive](https://doi.org/10.5281/zenodo.25613849) to check the LaTeX labels.
 
-## Quick Verification
+## Quick verification
 
-Install [Elan](https://github.com/leanprover/elan), then run from this directory (`lean/`):
+Install [Elan](https://github.com/leanprover/elan). From the repository root, run the commands below. The toolchain and Mathlib are pinned to 4.30.0.
 
-```bash
-# 1. Fetch prebuilt Mathlib v4.30.0 oleans (fast; avoids building Mathlib from source)
+~~~sh
+cd lean
 lake exe cache get
-
-# 2. Build the entire library with warnings treated as errors
 lake build --wfail
+python scripts/check_lean_placeholders.py
+python scripts/check_axioms.py
+python scripts/check_manuscript.py
+~~~
 
-# 3. Run the ledger and reject missing results or unexpected dependencies
-python3 scripts/check_axioms.py
+The [axiom checker](scripts/check_axioms.py) discovers public theorem and lemma names from the source files and verifies their sorted list against a pinned SHA-256 digest. It asks Lean for each declaration’s transitive dependencies and checks all 3,862 replies. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The [source scan](scripts/check_lean_placeholders.py) rejects placeholders and custom axioms.
 
-# 4. Scan all 762 owned Lean sources for proof placeholders and custom axioms
-python3 scripts/check_lean_placeholders.py
-
-# 5. Optionally append the directory containing main.tex to check source drift
-python3 scripts/check_manuscript.py
-```
-
----
-
-The audit covers 3862 declarations. The checker inventories all public `theorem` and `lemma` headers across the original modules, the shared foundations and the extensions, then checks the ledger against Lean's output. Run `lake env lean Audit/RenewalQECAxiomAudit.lean` to print individual dependencies. The allowed set is `propext`, `Classical.choice` and `Quot.sound`.
+To compare the proof map with the paper, pass the extracted `latex/` directory from the [dataset](https://doi.org/10.5281/zenodo.25613849) to `python scripts/check_manuscript.py`. The checker verifies the source hashes, numbering and display locations.
 
 ## Statement checks
 
@@ -59,11 +49,11 @@ Run `python scripts/check_statements.py` after building. This optional screen in
 
 ## Uniform recovery and spatial extent
 
-[IntervalTheorem.lean](RenewalQEC/IntervalTheorem.lean) proves the cutoff in Theorem 3 for every positive-length interval in $[0,1)$. The [proof guide](INTERVAL.md) traces the minimax risk through the critical Bayes rule, the moving alternatives below the cutoff, the Markov exponent and the original pair. Lean uses a direct bound on disagreements and finite sums over histories. [`uniform_rate`](RenewalQEC/RateTheorem.lean) gives the $O(d^{-1/2})$ bound in B.5. [`Model.geometric`](RenewalQEC/RateInterior.lean) proves exponential decay on intervals separated from the cutoff. The [exact binary minimax formula](RenewalQEC/ConflictDual.lean) allows empty conflict sets and ties. The [calibration and geometry guide](SUPPLEMENT_G.md) traces the finite-list theorem, G1–G3, the calibration budgets and the physical square, posterior coupling and limit arguments for localized columns. [The joint conclusions](RenewalQEC/GTiltResult.lean) include both localized crossings and the noisy-line crossing, with no numerical hypotheses. See the [coverage map](CURRENT.md) and [numerical checks](../experiments/transition/README.md).
+[IntervalTheorem.lean](RenewalQEC/IntervalTheorem.lean) proves the cutoff in Theorem 3 for every positive-length interval in $[0,1)$. The [proof guide](INTERVAL.md) traces the minimax risk through the critical Bayes rule, the moving alternatives below the cutoff, the Markov exponent and the original pair. Lean uses a direct bound on disagreements and finite sums over histories. [`uniform_rate`](RenewalQEC/RateTheorem.lean) gives the $O(d^{-1/2})$ bound in B.5. [`Model.geometric`](RenewalQEC/RateInterior.lean) proves exponential decay on intervals separated from the cutoff. The [exact binary minimax formula](RenewalQEC/ConflictDual.lean) allows empty conflict sets and ties. The [calibration and geometry guide](CALIBRATION_AND_GEOMETRY.md) traces the finite-list theorem, G1–G3, the calibration budgets and the physical square, posterior coupling and limit arguments for localized columns. [The joint conclusions](RenewalQEC/GTiltResult.lean) include both localized crossings and the noisy-line crossing, with no numerical hypotheses. See the [coverage map](PROOFS.md) and [numerical checks](../experiments/transition/README.md).
 
 ## Supplement B
 
-The [two-law specialization of Theorem 3](RenewalQEC/DistanceSeparation.lean) combines [uniform convergence](RenewalQEC/DistanceUniform.lean) and the [log ratio](RenewalQEC/DistanceTiltedSite.lean) at the same fixed rate. The decoder experiment has $2m$ edges and distance $2m+1$. Lean identifiers `Distance.S9`, `Distance.S5`, `Distance.S10`, `Distance.S11`, and `Distance.S12` denote Theorem S5, Proposition S3 and Theorems S6, S8 and S9. See the [label index](CURRENT.md) for the statements and their assumptions.
+The [two-law specialization of Theorem 3](RenewalQEC/DistanceSeparation.lean) combines [uniform convergence](RenewalQEC/DistanceUniform.lean) and the [log ratio](RenewalQEC/DistanceTiltedSite.lean) at the same fixed rate. The decoder experiment has $2m$ edges and distance $2m+1$. Lean identifiers `Distance.S9`, `Distance.S5`, `Distance.S10`, `Distance.S11`, and `Distance.S12` denote Theorem S5, Proposition S3 and Theorems S6, S8 and S9. See the [label index](PROOFS.md) for the statements and their assumptions.
 
 ### Model and conventions
 
@@ -112,35 +102,9 @@ For the odd rotated patch, the [noisy record](RenewalQEC/MethodsPatchRecord.lean
 * Proposition S3 uses the stated geometry for an arbitrary CSS family. For the odd rotated patch, the [coordinate construction](RenewalQEC/MethodsPatchChecks.lean) specifies the plaquettes and the weight-two boundary checks. [Column parity](RenewalQEC/MethodsPatchColumns.lean) gives the [exact X distance](RenewalQEC/MethodsPatchDistance.lean). The proof works in the X-error sector with the terminal column parity as the logical label. This construction does not depend on a circuit file.
 * Experiment 25 evaluates the circuit instances using Python and Stim. Lean proves the mathematical transform and policy identities without certifying the circuit extraction, the executable implementation or the individual entries of Table S3.
 
-## Architecture
+## Foundations and calibration
 
-The reusable modules in `RenewalQEC/MathlibExt/` support the original eleven paper modules shown below. The growing-distance modules build on `BayesDecision` and are listed in the Supplement B table.
-
-```text
-Mathlib v4.30.0 ──┬──► RenewalQEC/MathlibExt/RenewalProcess.lean      (1,156 lines)
-                  │       ├─► ThreeRoundWitness ───────────────────────┐
-                  │       ├─► TwoRoundSwitching                        │
-                  │       ├─► HorizonNonIdentifiability                ├─► SyndromeIdentification ──┐
-                  │       └─► CSSNonIdentifiability ─► CSSRelativeRisk │                            │
-                  │                 └─► NoisySyndromeCSS ──────────────┼─► TerminalReadoutCSS       │
-                  │                        └─► SpatiallyCorrelatedCSS  │                            │
-                  │                              └─► LinearCorrelatedPairsCSS                       │
-                  ├──► RenewalQEC/MathlibExt/BayesDecision.lean        │  (603 lines)               ├─► FiniteSampleCertification
-                  └──► RenewalQEC/MathlibExt/FiniteHoeffding.lean      │  (268 lines)               │
-                          └────────────────────────────────────────────┴────────────────────────────┘
-```
-
-### Layer 1 — Reusable Mathematical Machinery (`RenewalQEC/MathlibExt/`)
-
-| Module | Lines | What It Provides | Used By |
-| :--- | :---: | :--- | :--- |
-| [`MathlibExt/RenewalProcess.lean`](RenewalQEC/MathlibExt/RenewalProcess.lean) | 1,156 | Discrete-time stationary waiting-time laws (`WaitingTimeLaw`), discrete renewal equation (`returnProb`), constructive finite-support dead-time laws (`twoPointPMF`, `deadTimeWaitingLaw`), general finite-set Möbius inversion (`mobiusWord`, `sum_mobiusWord_filter_subset`), exact inclusion–exclusion finite-horizon word laws (`subsetProb`, `wordProb`, `multiWordProb`), and closed forms for `T = 2`, `T = 3`, horizon `T = K`, and `T = K + 1`. | All 11 domain modules |
-| [`MathlibExt/BayesDecision.lean`](RenewalQEC/MathlibExt/BayesDecision.lean) | 603 | Randomized and deterministic decoders (`RandomizedDecoder`, `deterministicDecoder`), unconditional risk (`risk`), Bayes-optimal risk (`bayesRisk`), nonnegative & strict-positivity characterization of truncation regret (`truncation_regret_nonneg`, `truncation_regret_pos_iff`, Main Eq. (6)), Bayes-optimal decoder existence (`exists_bayesOptimal_decoder`), **Lemma S1** (`minimax_single_record_two_law`, `lemma_S1_asymptotic_relative_risk`), expected Bayes regret identity (`expected_bayes_regret_identity_nonneg`, SI F.4), **Theorem S14** joint-event paired & marginal risk-matrix inequalities (`theorem_S8_uncertain_risk_paired_event`, `theorem_S8_uncertain_risk_marginal_event`, SI E.5), **Proposition S9** model-free reference-decoder disagreement safety bound (`prop_S4_reference_disagreement_bound`, SI E.6), and compactness of the randomized-decoder simplex (`exists_min_over_randomizedDecoders`). | `ThreeRoundWitness`, `TwoRoundSwitching`, `HorizonNonIdentifiability`, `CSSRelativeRisk`, `SyndromeIdentification`, `NoisySyndromeCSS`, `TerminalReadoutCSS`, `SpatiallyCorrelatedCSS`, `LinearCorrelatedPairsCSS` |
-| [`MathlibExt/FiniteHoeffding.lean`](RenewalQEC/MathlibExt/FiniteHoeffding.lean) | 268 | Measure-theoretic sub-Gaussian wrapper around Mathlib's `HasSubgaussianMGF` for independent `[-1, 1]`-valued calibration shots: one-sided and two-sided Hoeffding bounds (`hoeffding_mean_ge_le`, `hoeffding_mean_abs_gt_le`), simultaneous `1 - α` union bound across `J ≥ 1` moments at radius $\varepsilon_N = \sqrt{2\log(2J/\alpha)/N}$ (`hoeffding_simultaneous_moments`), and one-sided midpoint misclassification bounds (`hoeffding_midpoint_misclassification_upper`, `hoeffding_midpoint_misclassification_lower`). | `FiniteSampleCertification` |
-
-### Results by statement
-
-Use [the result inventory](CURRENT.md#numbered-results) for theorems, corollaries, propositions and lemmas, and [the equation inventory](CURRENT.md#equations-and-displays) for calculations within proofs. The labels remain useful when a Lean identifier contains a different number.
+[Renewal processes](RenewalQEC/MathlibExt/RenewalProcess.lean) supplies the waiting-time laws and finite-window probabilities. [Bayes decision theory](RenewalQEC/MathlibExt/BayesDecision.lean) defines risk and regret for deterministic and randomized recovery. [Finite-sample concentration](RenewalQEC/MathlibExt/FiniteHoeffding.lean) supplies simultaneous bounds for the calibration moments.
 
 ### Noisy three-round calibration budget
 
@@ -170,16 +134,16 @@ Use [the result inventory](CURRENT.md#numbered-results) for theorems, corollarie
 [Order selection](RenewalQEC/OrderSelection.lean) specifies the rule in H.2 and checks each branch, including the threshold ties. The gain is measured in nats. No inference about logical risk follows from the selected order alone.
 [MethodsEmpirical](RenewalQEC/MethodsEmpirical.lean) proves that the absolute change in validation error from a single edit is bounded by the fraction of predictions it changes. Two additions can have zero individual scores and jointly change every prediction. Separate algebraic results give the fitted crossover, suppression ratio, round recurrence and reset contrast. These identities do not establish that an empirical curve fits the data.
 
-## Scope Notes
+## Scope notes
 
 Three risk lemmas return an assumed positive margin as one of five conclusions. Their other conclusions include substantive risk bounds. For Theorem S2 and the distance-preserving case of Proposition S2, [`PaperResults.readoutMargin`](RenewalQEC/PaperResults.lean) derives the positive interval from the crossing. For Theorem S3 use [`term_boundary_signs`](RenewalQEC/TerminalReadoutCSS.lean). See [the statement checks](#statement-checks) for the screening procedure.
 
 
-- The [source inventory](CURRENT.md) pairs the mathematical claims with Lean statements and gives their scope. Theorem S12 uses observation masses. Theorem S13 also has a proof for measurable observation spaces. Proofs about idealized models do not certify circuit extraction, floating-point routines, or measured outcomes.
+- The [source inventory](PROOFS.md) pairs the mathematical claims with Lean statements and gives their scope. Theorem S12 uses observation masses. Theorem S13 also has a proof for measurable observation spaces. Proofs about idealized models do not certify circuit extraction, floating-point routines, or measured outcomes.
 - For S3(i), [the per-round barrier](RenewalQEC/TerminalReadoutCSS.lean) applies to every admissible history of cost at most $m$ with the required terminal syndrome. [The summed bound](RenewalQEC/MethodsTerminalOrder.lean) is uniform in recurrence and includes destructive readout. Dividing by $p^{m+1}$ gives a vanishing contribution if $q^K/p$ tends to zero.
 - In Proposition S2(i), [the finite estimate](RenewalQEC/LinearCorrelatedPairsCSS.lean) bounds the mass of a nonempty net pair history by $B p^2(p+q)$. [Subtracting the probability of no firings](RenewalQEC/MethodsPreserving.lean) also accounts for pair faults that cancel within a round. Their total contribution, including all other histories with a pair firing, is $o(p^2)$ for finite readout scaling. The [unique finite-rate switch](RenewalQEC/MethodsPreservingCrossing.lean) on each interior interval straddling the subcritical root converges to the same threshold as without pairs.
 - For Proposition S2(ii), `linearPairs_collapse_rate` gives two-sided linear bounds for both oracle risks, a witness mass bound of order $p^2+p q^K$, and a relative excess bound of order $p+q^K$ for every randomized decoder. It permits any sequence of recurrence probabilities eventually bounded away from one, including $v_A=p$. The proof checks every intermediate round separately for a sole pair fault.
-- **A.4, compact interval in Theorem 2.** For $A=N_0$, $B=N_{\ell(\bar L)}$, the leading maximum is $(1-v)^m\max(A(1-v),Bv)$. On $[\varepsilon,1-\varepsilon]$ this is at least $\varepsilon^m AB/(A+B)$. The [uniform error estimate](RenewalQEC/MethodsCompact.lean) subtracts at most $Mp$ after rescaling. The [distance-five counterexample](RenewalQEC/MethodsRep5.lean) disproves the larger constant in the earlier draft. The unique crossing and the theorem remain valid.
+- **A.4, compact interval in Theorem 2.** For $A=N_0$, $B=N_{\ell(\bar L)}$, the leading maximum is $(1-v)^m\max(A(1-v),Bv)$. On $[\varepsilon,1-\varepsilon]$ this is at least $\varepsilon^m AB/(A+B)$. The [uniform error estimate](RenewalQEC/MethodsCompact.lean) subtracts at most $Mp$ after rescaling. The [distance-five counterexample](RenewalQEC/MethodsRep5.lean) shows why the factor depending on the endpoint is needed.
 - **Two boundary records in Proposition S2(iii).** [Time reversal](RenewalQEC/MethodsReversal.lean) preserves the exact class masses on the two records for any identical independent background step law. The reversed prefix is the terminal error XOR the complementary prefix. Thus the intermediate mismatches are permuted, the terminal correction is unchanged, and the two records have the [same leading coefficients](RenewalQEC/MethodsBoundary.lean) uniformly in recurrence. The weighted excess inequalities add before taking the worst law. Under the same hypotheses, [`linearPairs_two_record_bound`](RenewalQEC/LinearCorrelatedPairsCSS.lean) proves the stronger relative lower bound $2ab/((a+b)B_{\rm lin})$ in the limit inferior. This factor of two concerns the bound only. The exact three-site limit is unchanged.
 - The linear-pair emergence theorem (`prop_S4_distance_reducing_order_p_counterexample`) explicitly assumes a common logical coset for matching pairs (`e ⊕ e₀ ∈ S_X`, [automatic](RenewalQEC/MethodsPairCosets.lean) for $k = 1$ with even-weight $X$-stabilizers). For the three-qubit example the [finite model](RenewalQEC/DistancePairModel.lean) adds an independent pair at rate $p/2$ on sites 0 and 1 in every round. Its site law is proved equal to the renewal source. [First-order expansion](RenewalQEC/DistancePairLeading.lean), [record classification](RenewalQEC/DistancePairSupport.lean), and [mixture risks](RenewalQEC/DistancePairRisk.lean) yield [both oracle coefficients and the exact minimax limit](RenewalQEC/DistancePairLimit.lean) for arbitrary $K \ge 2$ and vanishing nonnegative readout rates. The table uses two adjacent checks and the first terminal bit as label. [Uniform lower bounds](RenewalQEC/MethodsPairFloors.lean) hold for every randomized recovery up to any fixed slack in the coefficients. [The restricted minimax limits](RenewalQEC/MethodsBoundaryExcess.lean) give $1/6$ for one boundary record and $1/3$ for both. The upper bound uses the same randomized rule on both records. For $K=2$ and $q=\sqrt{p}$ the [first correction](RenewalQEC/MethodsPairDerivative.lean) to each normalized winning margin is $-3q/2$. The [strict counterexample](RenewalQEC/MethodsPairStrict.lean) chooses the pair class with probability $1/3$ on each boundary record. Both laws then incur strictly less than $p/6$ on each record for all sufficiently small positive $p$.
 - **Absolute minimax excess for the full experiment.** For every fixed $K\ge 2$ the [exact leading term](RenewalQEC/MethodsPairAbsolute.lean) is $p/3+o(p)$ along every positive data-rate and nonnegative readout-rate sequence tending to zero. For $K=2$, $q=\sqrt p$, the [full-table excess](RenewalQEC/MethodsPairGlobal.lean) is strictly below $p/3$ for both laws with a [common randomized rule](RenewalQEC/MethodsPairPolicy.lean). The proof retains the exact readout channel in a [one-event approximation](RenewalQEC/MethodsPairApprox.lean), sums [the ambiguous terminal sector](RenewalQEC/MethodsPairSector.lean), and bounds the change in the decision and oracle risks over all 64 records.
@@ -188,49 +152,3 @@ Three risk lemmas return an assumed positive margin as one of five conclusions. 
 - The recursive proof of Theorem S13 uses discrete observation kernels, a finite nonempty action set, positive costs, and positive error allowance in the finite formula. At [zero error](RenewalQEC/SequentialZeroError.lean), any acceptance event impossible under B must also have zero probability under A at finite expected counts. The common policy may use a private random tape on an arbitrary probability space. Expected counts and stopped event probabilities are defined through their finite-horizon limits. A variational binary test proves the information inequality by induction on the horizon, followed by integration over the tape and passage to the limit. It requires termination under A, finite expected counts under A, and the stated error and abstention bounds. The second proof below handles general densities. The Python code checks numerical instances. Circuit evaluations, approximate decoding benchmarks, and hardware results are empirical claims.
 
 - **Theorem S13 for measurable observations.** [`Transcript.Plan` and `Draws`](RenewalQEC/GActions.lean) describe stopped histories including private randomness. The transcript space consists of finite histories, as both laws terminate almost surely. No deterministic bound on duration is imposed. A prefix retains the tape, freezes after completion, and updates by the common plan from the current prefix, predictable action and observed value. `Draws` specifies the conditional observation law by integration of nonnegative tests. [`prefixes`](RenewalQEC/GPrefixLaw.lean) and [`density`](RenewalQEC/GStoppedLaw.lean) derive the likelihood ratio, assuming only the forward direction of absolute continuity. [Nonnegative](RenewalQEC/GRewards.lean) and [signed rewards](RenewalQEC/GRewardMean.lean) prove the expectation identity from finite expected visit counts and integrable action log densities. [`identity`](RenewalQEC/GTranscriptKL.lean) proves the stopped log-density formula almost surely and equality of its expectation to both transcript KL and the count-weighted sum of action KLs. [Binary testing](RenewalQEC/GBinaryEvent.lean), [price conversion](RenewalQEC/GAcquisition.lean) and [`S11`](RenewalQEC/GDecisionCost.lean) give the bound for disjoint acceptable output sets, including randomized recovery rules. The finite formula forces strictly positive best information per cost. [`zero_error`](RenewalQEC/GDecisionCost.lean) needs neither the finite-count nor the integrable-log condition.
-
----
-
-## Directory Layout
-
-```text
-lean/
-├── RenewalQEC.lean                          # Public umbrella import
-├── RenewalQEC/
-│   ├── MathlibExt/                          # Reusable Mathlib-style foundations (3 files, 2,027 lines)
-│   │   ├── RenewalProcess.lean              #   Waiting-time laws, renewal equation, Möbius word laws
-│   │   ├── BayesDecision.lean               #   Lemma S1, Thm. S14, Prop. S9, truncation & Bayes regret
-│   │   └── FiniteHoeffding.lean             #   Sub-Gaussian Hoeffding bounds & simultaneous union bound
-│   ├── ThreeRoundWitness.lean               # Main Eq. (2), Witness Laws A & B, Corollary S1 (SI A.2)
-│   ├── TwoRoundSwitching.lean               # Theorem S1 (thm:switch), split-syndrome reversal (SI A.2)
-│   ├── HorizonNonIdentifiability.lean       # Main Theorem 1 (thm:general_d), exact limit 10/(21K - 7) (SI A.3)
-│   ├── CSSNonIdentifiability.lean           # Main Theorem 2 (thm:css_universal), arbitrary-rate CSS (SI A.4)
-│   ├── CSSRelativeRisk.lean                 # Corollary S2 (cor:css_relative_risk), spatial union bound (SI A.4)
-│   ├── NoisySyndromeCSS.lean                # Theorem S2, Corollary S3 (3-level), 10/71 plateau (SI A.5.1)
-│   ├── TerminalReadoutCSS.lean              # Theorem S3 (destructive terminal data-qubit readout, SI A.5.2)
-│   ├── SpatiallyCorrelatedCSS.lean          # Theorem S4 (correlated background + combined, [[5,1,5]], SI A.5.3)
-│   ├── LinearCorrelatedPairsCSS.lean        # Proposition S2 (linear-pair trichotomy, [[3,1,3]] Θ(p), SI A.5.3)
-│   ├── SyndromeIdentification.lean          # Propositions S7–S8 (SI E.1), SI E.2 cone, SI H.1 Spitz
-│   ├── Methods*.lean                       # A.1–6, E.2, E.4, F.1–4 and B
-│   ├── Burst.lean                          # A.6.2, matched adjacent law and first-order word limits
-│   ├── DisjointCSS.lean                    # Proposition S3, disjoint check geometry
-│   ├── StripExterior.lean                  # Proposition S6, known exterior laws
-│   ├── PaperResults.lean                   # Joint statements and concrete witnesses
-│   ├── Sequential*.lean                    # S11–S14, Proposition S9, calibration and validation
-│   ├── Rate*.lean                          # B.5, finite bounds and asymptotic rates
-│   ├── Interval*.lean                      # Theorem 3, including both directions of the interval cutoff
-│   ├── Distance*.lean                      # 73 distance modules and 15 for Supplement A
-│   └── FiniteSampleCertification.lean       # Theorem S11 (thm:supp_interval, SI E.3), N = 22,112 (SI E.2)
-├── Audit/
-│   ├── StatementChecks.lean                # Structural screen and controls
-│   └── RenewalQECAxiomAudit.lean            # #print axioms audit for 3862 audited declarations
-├── scripts/
-│   ├── check_statements.py                  # Inspect public and private theorem types
-│   ├── check_axioms.py                      # Checks the audit against the allowed axioms
-│   ├── check_manuscript.py                  # Map source labels to audited Lean results
-│   └── check_lean_placeholders.py           # Scans all 762 files for sorry/admit/custom axioms
-├── lakefile.lean                            # Pinned Lean 4 / Mathlib v4.30.0 package config
-├── lake-manifest.json                       # Exact dependency lockfile
-├── lean-toolchain                           # leanprover/lean4:v4.30.0
-└── README.md                                # This guide
-```

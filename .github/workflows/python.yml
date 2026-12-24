@@ -32,4 +32,5 @@ jobs:
           python -m pip check
           python -I examples/03_decode.py
           python -I examples/04_selection.py
+          python lean/scripts/check_lean_placeholders.py
           python -m pytest -q tests experiments/theorem3/test_numerics.py

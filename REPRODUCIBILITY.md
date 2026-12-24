@@ -1,8 +1,8 @@
 # Reproducing the paper
 
-[Manuscript](manuscript/renewal_qec_manuscript.pdf) · [Source b9100cd](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Page index](manuscript/INDEX.md) · [Library examples](src/renewal_qec/README.md) · [Lean coverage](lean/CURRENT.md)
+[Manuscript](manuscript/renewal_qec_manuscript.pdf) · [Public LaTeX source](https://doi.org/10.5281/zenodo.25613849) · [Source commit (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Page index](manuscript/INDEX.md) · [Library examples](src/renewal_qec/README.md) · [Lean coverage](lean/PROOFS.md)
 
-The 123-page PDF was built from the pinned `main.tex` using pdfLaTeX and both BibTeX units. The source repository’s committed `main.pdf` and `generate_figures.py` do not track that TeX. Use this checkout for the paper and plotting commands. The PDF, 21 figures, 17 typeset table extracts and 52 JSON or CSV inputs are in this checkout. No hardware access or downloads are needed to inspect them, redraw the figures or generate the analysis tables. The [manifest](manuscript/paper.json) records hashes, LaTeX labels, PDF destinations and printed numbers.
+The 123-page PDF was built from the pinned `main.tex` using pdfLaTeX and both BibTeX units. The PDF, 21 figures, 17 typeset table extracts and 52 JSON or CSV inputs are in this checkout. No hardware access or downloads are needed to inspect them, redraw the figures or generate the analysis tables. The [manifest](manuscript/paper.json) records hashes, LaTeX labels, PDF destinations and printed numbers.
 
 ## Zenodo data release
 
@@ -29,7 +29,7 @@ python -m pip install -e ".[all]"
 renewal-qec info
 ```
 
-The `plot` extra suffices for plots. The `dev` extra includes the PDF checker, pandas and pytest. The `circuit` extra adds Stim and the decoder backends. `all` combines the three. [requirements-lock.txt](requirements-lock.txt) records the original batch environment. Use the separate [numerics instructions](experiments/theorem3/README.md#reproduce) for the recorded interval scan environment. Exact arithmetic and independently checked table entries are distinguished from floating-point estimates.
+The `plot` extra suffices for plots. The `dev` extra includes the PDF checker, pandas and pytest. The `circuit` extra adds Stim and the decoder backends. `all` combines the three. The [dependency lock](configs/requirements-lock.txt) records the batch environment. Use the separate [numerics instructions](experiments/theorem3/README.md#reproduce) for the recorded interval scan environment. Exact arithmetic and independently checked table entries are distinguished from floating-point estimates.
 
 ## Figures and tables
 
@@ -44,7 +44,7 @@ The PDF check compares the graphics streams of the 21 [reference PDFs](figures/R
 
 The plotting commands draw independent plots from the numerical inputs. They write six main and fifteen supplementary PDFs plus a PNG preview into `figures_reproduced/`. All main figures and S5 and S7 use the manuscript plotting layouts. The other thirteen supplementary figures are independent replots with differences in labeling, annotations and layout. PDF bytes can vary across software versions. Use `figures/` for exact copies. To supply the supplementary filenames used by `main.tex`, add `--latex-names --out-dir latex_replots` to the supplementary command. The [gallery](figures/README.md) maps both naming conventions.
 
-For selected panels or tables, use the printed numbers. Table S2 gives the calibration ladder and S3 compares deployment rules. The supplementary figure sequence ends at S15. The optional standalone IBM panels can be drawn with `python scripts/plot_theorem3.py --figures S16`.
+For selected panels or tables, use the printed numbers. Table S2 gives the calibration ladder and S3 compares deployment rules. The supplementary figure sequence ends at S15.
 
 ```sh
 python scripts/make_main_figures.py --figures 1 4
@@ -158,26 +158,16 @@ python lean/scripts/check_lean_placeholders.py
 python lean/scripts/check_manuscript.py
 ```
 
-The [Lean guide](lean/README.md) gives the separate build, axiom audit and [structural checks](lean/README.md#statement-checks). The checks above work from this public repository alone. With access to the private LaTeX source, the following optional check also compares its text, tables and artwork. No local LaTeX compilation is required.
+The [Lean guide](lean/README.md) explains the build, axiom dependencies and [statement checks](lean/README.md#statement-checks). To check the exact source, download the [main ZIP](https://zenodo.org/records/25613849/files/renewal-qec-data-v2.0.0.zip) and extract it into a separate directory. Point the following command at its `latex/` subdirectory. No LaTeX installation or private repository access is required.
 
-```sh
-git clone https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex.git ../paper-source
-git -C ../paper-source checkout --detach b9100cda7228fc774ec0b08ec36bd39ae304df77
-python scripts/check_paper.py --latex ../paper-source --embedded
-```
+~~~sh
+python scripts/check_paper.py --latex ../renewal-qec-v2.0.0/latex --embedded
+~~~
 
 ## Building the Zenodo release
 
-The main ZIP includes the PyPI wheel, source distribution and circuit environment lock in `dist/`. It supplies the tracked companion, the article build inputs under `latex/`, the complete processed batches, and supplementary exports. Run `make -C latex` in an extracted release to build the paper locally. The hardware ZIP is optional for reading the paper, checking the proofs and regenerating plots from the supplied results.
+The main ZIP includes the PyPI wheel, source distribution and circuit environment lock in `dist/`.
 
-The builder uses the [original v1.0.0 processed data](https://doi.org/10.5281/zenodo.25070105) as its checksum reference. To prepare a release, export a clean Git snapshot with LF line endings, run `python -m build` there and verify the wheel outside the checkout. In a fresh environment install that wheel with the circuit extra. Save the dependency versions from `python -m pip freeze --exclude renewal-qec` as dist/requirements-circuit.txt beside the two distributions. From the committed Git checkout, install the development dependencies and follow the [hardware guide](scripts/HARDWARE.md) to build the hardware ZIP first. Supply the original circuit records ZIP for replay. The paper checkout must contain the pinned Git revision. The builder reads only its three source files, Makefile and 21 referenced graphics. It verifies the data against the original v1 archive and writes local files only.
+For the exact deposition inputs use [the release commit](https://github.com/AI-MathPhys/renewal-qec/tree/88766f58daaef6655fe301f74703bc3c79a77155). The [packaging script](scripts/prepare_zenodo.py) takes a clean Git checkout, the pinned LaTeX repository, tested distributions, circuit and hardware ZIPs, and the [processed-data reference](https://doi.org/10.5281/zenodo.25070105). Run `python scripts/prepare_zenodo.py --help` for the arguments. Most readers only need the downloads in [Zenodo data release](#zenodo-data-release).
 
-```sh
-python scripts/prepare_zenodo.py --latex ../paper-source \
-  --prior-archive renewal-qec-data-v1.0.0.zip \
-  --dist dist \
-  --hardware renewal-qec-hardware-v2.0.0.zip \
-  --replay renewal-qec-replay-v2.0.0.zip --out-dir zenodo_release
-```
-
-The builder produces three ZIPs, ZENODO_README.md and SHA256SUMS.txt. The published v2.0.0 deposit distributes the hardware ZIP in 30 consecutive byte ranges of 100,000,000 bytes each with a shorter final range. It includes the reconstruction script, a guide and checksums for the individual downloads. The reconstructed hardware ZIP has SHA-256 `c3b9d559c3b3e603fdde43227141a59d3b52822724fd90e98be4f7a75a033fc1`. The metadata JSON is a separate aid for preparing a new version under the existing concept DOI. Run `sha256sum -c SHA256SUMS.txt` before extraction. Each ZIP also supplies a per-file checksum inventory.
+The hardware ZIP is distributed in 30 consecutive byte ranges. The reconstructed file has SHA-256 `c3b9d559c3b3e603fdde43227141a59d3b52822724fd90e98be4f7a75a033fc1`. Each ZIP includes its own per-file checksum inventory.

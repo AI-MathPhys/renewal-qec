@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from functools import partial
 from tempfile import TemporaryDirectory
 import shutil
 import json
@@ -345,8 +344,7 @@ def build_figS2(results_dir: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "figS2_css_verification")
 
 
-def build_figS5(results_dir: Path, out_dir: Path, *,
-                stem: str = "figS5_calibration_reliability") -> None:
+def build_figS6(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S6 (figS5_calibration_reliability.pdf): 600-trial MLE boundary audit, shared checks, and sample scales."""
     p4 = json.loads((results_dir / "validation_css_burst_bootstrap.json").read_text())["part4_mle_boundary_audit"]
     gen = json.loads((results_dir / "general_theory_and_calibration.json").read_text())["part_d_calibration_complexity"]
@@ -468,11 +466,10 @@ def build_figS5(results_dir: Path, out_dir: Path, *,
     ax_f.set_xlim(1e2, 2e6)
     ax_f.set_xlabel("Local 5% sign-error scale (shots)", fontsize=7.9)
 
-    _save(fig, out_dir, stem)
+    _save(fig, out_dir, "figS3_calibration_reliability")
 
 
-def build_figS6(results_dir: Path, out_dir: Path, *,
-                stem: str = "figS6_threshold_robustness") -> None:
+def build_figS8(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S8: Scaling collapses and sensitivity across code distances and fitting models."""
     fss_d = json.loads((results_dir / "threshold_fss_validation.json").read_text())
     fig = plt.figure(figsize=(8.6, 7.2), facecolor="white")
@@ -591,11 +588,10 @@ def build_figS6(results_dir: Path, out_dir: Path, *,
     fig.text(0.750, 0.048, "Open symbols: point estimates only", ha="center", fontsize=7.4, color=CARD["subtitle"])
     fig.text(0.750, 0.028, "All fits: distances 5\u201315", ha="center", fontsize=7.4, color=CARD["subtitle"])
 
-    _save(fig, out_dir, stem)
+    _save(fig, out_dir, "figS4_threshold_robustness")
 
 
-def build_figS7(results_dir: Path, out_dir: Path, *,
-                stem: str = "figS7_geometry_and_suppression") -> None:
+def build_figS9(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S9: All 4 layout/basis combinations (a-d) and 36-cell Lambda heatmaps (e, f)."""
     sp = json.loads((results_dir / "scaling_phase_diagram.json").read_text())["sweep_d_all_4_layouts_p040"]
     ph = json.loads((results_dir / "threshold_fss_validation.json").read_text())["phase_diagram_bootstrap"]
@@ -661,11 +657,10 @@ def build_figS7(results_dir: Path, out_dir: Path, *,
             ax.set_ylabel("Lag-2 return prob. $v$")
         set_panel_title(ax, letter, title)
 
-    _save(fig, out_dir, stem)
+    _save(fig, out_dir, "figS5_geometry_and_suppression")
 
 
-def build_figS8(results_dir: Path, out_dir: Path, *,
-                stem: str = "figS8_matched_memory_models") -> None:
+def build_figS10(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S10: Expanded 19-condition matched replay (48,640 circuits, Bonferroni-3 CIs)."""
     exp = json.loads((results_dir / "expanded_replay_summary.json").read_text())["conditions"]
     keys = list(exp.keys())
@@ -739,10 +734,10 @@ def build_figS8(results_dir: Path, out_dir: Path, *,
     ax_c.set_xlabel("HMM $-$ Renewal (pp, Bonf.-3)")
     set_panel_title(ax_c, "c", "Matched HMM vs. Renewal (19/19 span 0)")
 
-    _save(fig, out_dir, stem)
+    _save(fig, out_dir, "figS6_matched_memory_models")
 
 
-def build_figS9(results_dir: Path, out_dir: Path) -> None:
+def build_figS11(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S11: Calibration reliability, sensitivity, misspecification rescue (V0-V3), and V3 recovery."""
     rob = json.loads((results_dir / "adaptive_robustness.json").read_text())
     rac = json.loads((results_dir / "robust_adaptive_calibration.json").read_text())["part_a_b_synthetic_robustness"]
@@ -947,7 +942,7 @@ def build_figS9(results_dir: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "figS9_calibration_reliability_and_robustness")
 
 
-def build_figS10(results_dir: Path, out_dir: Path) -> None:
+def build_figS12(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S12: Known/joint nuisance calibration, KL lower bounds, and risk-matrix certification."""
     rep = json.loads((results_dir / "adaptive_repetition.json").read_text())
     rmb = json.loads((results_dir / "risk_matrix_and_info_bounds.json").read_text())
@@ -1138,8 +1133,7 @@ def build_figS10(results_dir: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "figS10_calibration_cost_and_risk_bounds")
 
 
-def build_figS13(results_dir: Path, out_dir: Path, *,
-                stem: str = "figS13_cross_hardware_characterization") -> None:
+def build_figS15(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S15 (figS13_cross_hardware_characterization.pdf):
     Cross-hardware correlations, capacity-matched HMM forecasting, pooled/held-out prediction,
     and 30-condition validation-based predictors (Panel e)."""
@@ -1357,11 +1351,10 @@ def build_figS13(results_dir: Path, out_dir: Path, *,
         ax_et.text(6.8, yg, f"{st_g['spearman_rho']:+.3f}", ha="center", va="center", fontsize=7.9, color=col_g)
         ax_et.text(9.1, yg, f"{st_g['pearson_r']:+.3f}", ha="center", va="center", fontsize=7.9, color=col_g)
 
-    _save(fig, out_dir, stem)
+    _save(fig, out_dir, "figS11_cross_hardware_characterization")
 
 
-def build_figS12(results_dir: Path, out_dir: Path, *,
-                stem: str = "figS12_hardware_transfer") -> None:
+def build_figS14(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S14: Detailed Google Willow correlation taxonomy, repetition/surface-code transfer, and 2x2 factorial."""
     hw = json.loads((results_dir / "hardware_joint_temporal.json").read_text())
     hw_ext = json.loads((results_dir / "extended_hardware_summary.json").read_text())
@@ -1474,11 +1467,10 @@ def build_figS12(results_dir: Path, out_dir: Path, *,
             note(left, yy-.012, f"{x:+.3f} pp", color, 8.5)
     note(.023, .023, "Positive values favor the temporal model", size=8.5)
     note(.52, .023, "Additional rate tracking after BP: near zero", size=8.5)
-    _save(fig, out_dir, stem)
+    _save(fig, out_dir, "fig5_hardware_transfer")
 
 
-def build_figS3(results_dir: Path, out_dir: Path, *,
-                stem: str = "figS3_noisy_and_correlated_theory") -> None:
+def build_figS3(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S3 (figS3_noisy_and_correlated_theory.pdf):
     Proportional readout noise (Thm. S2), joint scaling (Cor. S3), spatial faults & terminal readout (Thms. S3-S4, Prop. S2), and CSS invariants."""
     nc = json.loads((results_dir / "noisy_and_correlated_theory.json").read_text())
@@ -1620,11 +1612,10 @@ def build_figS3(results_dir: Path, out_dir: Path, *,
         ax_d.text(8.0, yr, f"{k2['kappa_c']:.3f}", ha="center", va="center", fontsize=7.5, fontweight=fw, color=tcol)
         ax_d.text(9.3, yr, f"{k3['kappa_c']:.3f}", ha="center", va="center", fontsize=7.5, fontweight=fw, color=tcol)
 
-    _save(fig, out_dir, stem)
+    _save(fig, out_dir, "figS14_noisy_and_correlated_theory")
 
 
-def build_figS4(results_dir: Path, out_dir: Path, *,
-                stem: str = "figS4_circuit_and_spatial_transition") -> None:
+def build_figS4(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S4 (figS4_circuit_and_spatial_transition.pdf):
     Six Stim circuit-level sweeps, Rep 3 & Surf 9 channel separation, global/restricted risk, and scaling exponents."""
     cl = json.loads((results_dir / "circuit_level_robustness.json").read_text())
@@ -1735,11 +1726,10 @@ def build_figS4(results_dir: Path, out_dir: Path, *,
     ax_d.set_xlim(-0.03, 1.30)
     ax_d.set_ylim(0.75, 4.25)
 
-    _save(fig, out_dir, stem)
+    _save(fig, out_dir, "figS15_circuit_and_spatial_transition")
 
 
-def build_figS11(results_dir: Path, out_dir: Path, *,
-                stem: str = "figS11_hardware_readout_and_geometry") -> None:
+def build_figS13(results_dir: Path, out_dir: Path) -> None:
     """Supplementary Fig. S13 (figS11_hardware_readout_and_geometry.pdf):
     21-condition readout perturbation, IBM order/diagnostics, sparse controls, and 5-config IBM sweeps & paired contrasts."""
     rd = json.loads((results_dir / "hardware_readout_degradation.json").read_text())
@@ -1914,49 +1904,31 @@ def build_figS11(results_dir: Path, out_dir: Path, *,
     ax_dm.set_xlabel("Edges retained (%)", fontsize=7.2)
     ax_dm.set_ylabel(r"Mean $\sum p_e$", fontsize=7.2)
 
-    _save(fig, out_dir, stem)
+    _save(fig, out_dir, "figS16_hardware_readout_and_geometry")
 
+
+if __package__:
+    from .plot_theorem3 import build_figS5_controls, build_figS7_exact
+else:
+    from plot_theorem3 import build_figS5_controls, build_figS7_exact
 
 BUILDERS = {
     "S1": build_figS1,
     "S2": build_figS2,
     "S3": build_figS3,
     "S4": build_figS4,
-    "S5": build_figS5,
+    "S5": build_figS5_controls,
     "S6": build_figS6,
-    "S7": build_figS7,
+    "S7": build_figS7_exact,
     "S8": build_figS8,
     "S9": build_figS9,
     "S10": build_figS10,
     "S11": build_figS11,
     "S12": build_figS12,
     "S13": build_figS13,
+    "S14": build_figS14,
+    "S15": build_figS15,
 }
-
-
-def _revised_builders():
-    """Keep printed numbers independent of historical TeX asset filenames."""
-    if __package__:
-        from . import plot_theorem3
-    else:
-        import plot_theorem3
-
-    # Insert the three plots implemented in plot_theorem3 in caption order.
-    new = {5: plot_theorem3.build_figS5_controls, 7: plot_theorem3.build_figS7_exact,
-           16: plot_theorem3.build_figS16_companions}
-    renamed = {
-        "S3": partial(BUILDERS["S3"], stem="figS14_noisy_and_correlated_theory"),
-        "S4": partial(BUILDERS["S4"], stem="figS15_circuit_and_spatial_transition"),
-        "S5": partial(BUILDERS["S5"], stem="figS3_calibration_reliability"),
-        "S6": partial(BUILDERS["S6"], stem="figS4_threshold_robustness"),
-        "S7": partial(BUILDERS["S7"], stem="figS5_geometry_and_suppression"),
-        "S8": partial(BUILDERS["S8"], stem="figS6_matched_memory_models"),
-        "S11": partial(BUILDERS["S11"], stem="figS16_hardware_readout_and_geometry"),
-        "S12": partial(BUILDERS["S12"], stem="fig5_hardware_transfer"),
-        "S13": partial(BUILDERS["S13"], stem="figS11_cross_hardware_characterization"),
-    }
-    original = iter((BUILDERS | renamed).values())
-    return {f"S{i}": new[i] if i in new else next(original) for i in range(1, 17)}
 
 
 def main() -> None:
@@ -1965,34 +1937,20 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--latex-names", action="store_true",
                         help="Use filenames from main.tex instead of caption numbers.")
-    edition = parser.add_mutually_exclusive_group()
-    edition.add_argument("--revised", action="store_true", help=argparse.SUPPRESS)
-    edition.add_argument("--archive", action="store_true", help="Include the standalone IBM plot and use the earlier S7.")
-    builders = _revised_builders()
-    parser.add_argument("--figures", nargs="+", choices=builders)
+    parser.add_argument("--figures", nargs="+", choices=BUILDERS, default=list(BUILDERS))
     args = parser.parse_args()
-    if args.archive:
-        if __package__:
-            from .plot_theorem3 import build_figS7_archive
-        else:
-            from plot_theorem3 import build_figS7_archive
-        builders["S7"] = build_figS7_archive
-    if args.figures is None:
-        args.figures = [key for key in builders if args.archive or key != "S16"]
-    out_dir = args.out_dir or (DEFAULT_OUT_DIR / "revised" if args.revised else DEFAULT_OUT_DIR)
+    out_dir = args.out_dir or DEFAULT_OUT_DIR
     if out_dir.resolve().is_relative_to((ROOT / "figures").resolve()):
         parser.error("Choose a directory outside figures/")
     out_dir.mkdir(parents=True, exist_ok=True)
     paper = json.loads((ROOT / "manuscript/paper.json").read_text(encoding="utf-8"))
     by_number = {paper["labels"][key]["number"]: item for key, item in paper["figures"].items()}
     for fid in args.figures:
-        # The standalone IBM panels are an optional export of Figure 3e–f.
-        item = ({"latex_file": "figS_companion_chains.pdf", "file": "figS16_companion_chains.pdf"}
-                if fid == "S16" else by_number[fid])
+        item = by_number[fid]
         filename = Path(item["latex_file"]).name
-        target = out_dir / (filename if args.latex_names or args.revised else Path(item["file"]).name)
+        target = out_dir / (filename if args.latex_names else Path(item["file"]).name)
         with TemporaryDirectory() as tmp:
-            builders[fid](args.results_dir, Path(tmp))
+            BUILDERS[fid](args.results_dir, Path(tmp))
             if [f.name for f in Path(tmp).iterdir()] != [filename]:
                 raise ValueError(f"Expected {filename} for {fid}")
             shutil.copyfile(Path(tmp) / filename, target)

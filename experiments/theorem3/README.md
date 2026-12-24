@@ -1,16 +1,14 @@
 # Finite-distance and calibration experiments
 
-[Tables and standalone figures](../../results/theorem3) · [Exact boundary orbits](../transition/finite.py) · [Exact small-distance calibration](../transition/calibration.py)
+[Numerical tables](../../results/theorem3) · [Exact boundary orbits](../transition/finite.py) · [Exact small-distance calibration](../transition/calibration.py)
 
-The [plotting commands](../../REPRODUCIBILITY.md#figures-and-tables) use these inputs for Figure 3 and Supplementary Figure S5. The IBM sharing experiment appears in Figure 3e–f. Figure S7 combines the exact distance-three comparison with the surface-code distance sweeps. The standalone plots below show additional diagnostics.
+The [plotting commands](../../REPRODUCIBILITY.md#figures-and-tables) use these inputs for Figure 3 and Supplementary Figure S5. The IBM sharing experiment appears in Figure 3e–f. Figure S7 combines the exact distance-three comparison with the surface-code distance sweeps. Run [plot.py](plot.py) to generate additional PNG and SVG diagnostics in `figures_reproduced/diagnostics/`.
 
 Throughout the ideal repetition experiments, the horizon is three, K = 2 and p = 0.03. The reported **relative excess** is the minimum over randomized decoders of the worst-case ratio of logical risk to the law-specific oracle risk, minus one. A value of 0.1 in a CSV means 10% excess. The IBM experiment uses empirical error counts and **absolute** differences in rates.
 
 ## What changes when the decoder must cover an interval?
 
-![Minimax comparisons and calibration budgets](../../results/theorem3/scaling.png)
-
-[Editable SVG](../../results/theorem3/scaling.svg) · [Pairs](../../results/theorem3/pairs.csv) · [Nested lists](../../results/theorem3/lists.csv) · [Interval search](../../results/theorem3/interval.csv)
+[Pairs](../../results/theorem3/pairs.csv) · [Nested lists](../../results/theorem3/lists.csv) · [Interval search](../../results/theorem3/interval.csv)
 
 | Distance | Endpoints {0.03, 0.75} | Whole interval | [cutoff, 0.75] | Fixed cutoff decoder on [cutoff, 0.75] |
 |---:|---:|---:|---:|---:|
@@ -71,9 +69,7 @@ Revealing full words can only help. The rational inequalities and the bound at 2
 
 ## Can companion chains improve logical decisions?
 
-![Paired controlled intervention on archived IBM records](../../results/theorem3/companions.png)
-
-[Editable SVG](../../results/theorem3/companions.svg) · [Paired estimates](../../results/theorem3/ibm_paired.csv) · [By device and distance](../../results/theorem3/ibm_summary.csv) · [Counts per target](../../results/theorem3/ibm_targets.csv) · [Background fits](../../results/theorem3/ibm_fits.csv)
+[Paired estimates](../../results/theorem3/ibm_paired.csv) · [By device and distance](../../results/theorem3/ibm_summary.csv) · [Counts per target](../../results/theorem3/ibm_targets.csv) · [Background fits](../../results/theorem3/ibm_fits.csv)
 
 [ibm.py](ibm.py) applies a **controlled synthetic intervention on archived hardware observations**. It tests whether information about a deliberately shared temporal law helps on real measurement backgrounds. No new device jobs were submitted. The intervention cannot establish that natural IBM faults follow a renewal law.
 

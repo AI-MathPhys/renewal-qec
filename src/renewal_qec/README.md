@@ -2,7 +2,7 @@
 
 [Paper](../../manuscript/renewal_qec_manuscript.pdf) · [Inputs and commands](../../REPRODUCIBILITY.md) · [Tests](../../tests)
 
-Install from the repository root with `python -m pip install -e .` for core calculations or `python -m pip install -e ".[all]"` for the examples, plotting, circuit simulations and tests. All snippets below can run independently. Probabilities and relative excesses are fractions unless a field specifies percent or percentage points.
+Install from the repository root with `python -m pip install -e .` for core calculations or `python -m pip install -e ".[all]"` for the examples, plotting, circuit simulations and tests. Run the examples directly or supply your own detector arrays for the fitting snippets. Probabilities and relative excesses are fractions unless a field specifies percent or percentage points.
 
 ## Four runnable examples
 

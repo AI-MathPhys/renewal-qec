@@ -25,4 +25,6 @@ data/
 zenodo_release/
 /figures_reproduced/
 /tables_reproduced/
+/reproduced/
+/latex_replots/
 /tables/

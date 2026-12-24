@@ -17,7 +17,7 @@ def main() -> None:
         names = Path(folder) / "names.txt"
         names.write_text("\n".join(sorted(public.keys() | private.keys())), encoding="utf-8")
         subprocess.run(
-            ["lake", "env", "lean", "Audit/StatementChecks.lean"],
+            ["lake", "env", "lean", "scripts/StatementChecks.lean"],
             cwd=ROOT, check=True, env={**os.environ, "QEC_STATEMENTS": str(names)},
         )
 

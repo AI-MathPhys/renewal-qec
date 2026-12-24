@@ -10,8 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT / "scripts"), *sys.path]):
-    import make_main_figures as figures
-    import plot_calibration_hardware as revised
+    import plot_calibration_hardware as figures
 
 
 class TestTransferPanel(unittest.TestCase):
@@ -19,7 +18,7 @@ class TestTransferPanel(unittest.TestCase):
         results = ROOT / "results"
         summary = json.loads((results / "ibm_transfer" / "summary.json").read_text())
         data = json.loads((results / "ibm_transfer" / "ibm_transfer.json").read_text())["configurations"]
-        fig = figures.plt.figure(figsize=(9.4, 8.6))
+        fig = figures.plt.figure(figsize=(figures.WIDTH / 72, 611 / 72))
         self.addCleanup(figures.plt.close, fig)
         figures._ibm_transfer_panel(fig, results)
         ax = fig.axes[-1]
@@ -39,7 +38,7 @@ class TestTransferPanel(unittest.TestCase):
         np.testing.assert_allclose([col.get_segments()[0][:, 0] for col in ax.collections],
                                    [data[k]["paired_snapshot_95_pp"] for k in keys[:6]])
 
-    def test_revised_rankings_and_weights(self):
+    def test_rankings_and_weights(self):
         """Rebuild all 44 rate cells and the two signed gaps from paired job counts."""
         results = ROOT / "results"
         with (results / "ibm_transfer" / "jobs.csv").open(newline="") as src:
@@ -58,9 +57,9 @@ class TestTransferPanel(unittest.TestCase):
         self.assertEqual((grid[:, 0] < grid[:, 2]).sum(), 7)
         self.assertTrue((summary[:, :1] < summary[:, 1:3]).all())
 
-        fig = revised.plt.figure(figsize=(revised.WIDTH / 72, 611 / 72))
-        self.addCleanup(revised.plt.close, fig)
-        revised._ibm_transfer_panel(fig, results)
+        fig = figures.plt.figure(figsize=(figures.WIDTH / 72, 611 / 72))
+        self.addCleanup(figures.plt.close, fig)
+        figures._ibm_transfer_panel(fig, results)
         panel, axis = fig.axes
         headers = {"LOO", "Prob.", "Random", "Full"}
         self.assertEqual([t.get_text() for t in sorted(panel.texts, key=lambda t: t.get_position()[0])

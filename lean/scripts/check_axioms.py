@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Run the pinned Lean audit and check every reported dependency."""
+"""Check the axiom dependencies of every public proof in the library."""
 
 from __future__ import annotations
 
+import hashlib
 import re
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIT = Path("Audit/RenewalQECAxiomAudit.lean")
+# SHA-256 of the sorted, newline-separated public names. Changing the proof
+# inventory requires reviewing the added or removed declarations.
+NAMES_SHA256 = "5622ad0c56989634ac3dc2174ab336e215c0931cb894fda4a2b242567255b588"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 RESULT = re.compile(
     r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
@@ -17,7 +21,7 @@ RESULT = re.compile(
 
 
 def locations(*, private: bool = False) -> dict[str, tuple[Path, int]]:
-    """Locate public or private proofs, including the original modules and MathlibExt.
+    """Locate public or private proofs, including MathlibExt.
 
     Project convention: public theorem/lemma headers start on their own
     line, possibly after attributes. The Lean run checks all resolved names.
@@ -51,21 +55,15 @@ def locations(*, private: bool = False) -> dict[str, tuple[Path, int]]:
     return result
 
 
-def declarations() -> dict[str, Path]:
-    return {name: path for name, (path, _) in locations().items()}
+def declarations() -> list[str]:
+    names = sorted(locations())
+    digest = hashlib.sha256("\n".join(names).encode()).hexdigest()
+    if digest != NAMES_SHA256:
+        raise ValueError(f"Review changed proof inventory ({len(names)} names, SHA-256 {digest})")
+    return names
 
 
-def check(output: str) -> int:
-    expected = re.findall(
-        r"^#print axioms (\S+)", (ROOT / AUDIT).read_text(encoding="utf-8"), re.M
-    )
-    if not expected or len(set(expected)) != len(expected):
-        raise ValueError("Empty audit or duplicate audit entry")
-    inventory = declarations()
-    missing = inventory.keys() - set(expected)
-    if missing:
-        name = sorted(missing)[0]
-        raise ValueError(f"Missing audit entry for {inventory[name]} / {name}")
+def check(output: str, expected: list[str]) -> int:
     found = set()
     # Lean may wrap the list after a comma for long declaration names.
     output = re.sub(r",\s*\n\s*", ", ", output)
@@ -74,7 +72,7 @@ def check(output: str) -> int:
             continue
         match = RESULT.fullmatch(line.strip())
         if not match:
-            raise ValueError(f"Unexpected audit output: {line}")
+            raise ValueError(f"Unexpected Lean output: {line}")
         name, deps = match.groups()
         if name in found:
             raise ValueError(f"Duplicate result for {name}")
@@ -83,20 +81,26 @@ def check(output: str) -> int:
         if unexpected:
             raise ValueError(f"{name} depends on {sorted(unexpected)}")
     if found != set(expected):
-        raise ValueError(f"Audit results differ from ledger: {sorted(found ^ set(expected))}")
+        raise ValueError(f"Lean output differs from proof inventory: {sorted(found ^ set(expected))}")
     return len(found)
 
 
 def main() -> int:
-    result = subprocess.run(
-        ["lake", "env", "lean", str(AUDIT)], cwd=ROOT, encoding="utf-8",
-        stdout=subprocess.PIPE, check=False,
-    )
+    names = declarations()
+    source = "import RenewalQEC\n" + "".join(f"#print axioms {name}\n" for name in names)
+    # A temporary module also works with Lake launchers that do not forward stdin.
+    with TemporaryDirectory() as tmp:
+        file = Path(tmp) / "CheckAxioms.lean"
+        file.write_text(source, encoding="utf-8")
+        result = subprocess.run(
+            ["lake", "env", "lean", str(file)], cwd=ROOT, encoding="utf-8",
+            stdout=subprocess.PIPE, check=False,
+        )
     if result.returncode:
         print(result.stdout, file=sys.stderr)
         return result.returncode
     try:
-        count = check(result.stdout)
+        count = check(result.stdout, names)
     except ValueError as exc:
         print(exc, file=sys.stderr)
         return 1

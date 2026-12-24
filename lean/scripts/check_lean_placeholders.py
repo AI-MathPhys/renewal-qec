@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OWNED = [
     ROOT / "RenewalQEC.lean",
     *sorted((ROOT / "RenewalQEC").rglob("*.lean")),
-    *sorted((ROOT / "Audit").rglob("*.lean")),
+    *sorted((ROOT / "scripts").rglob("*.lean")),
 ]
 PLACEHOLDER = re.compile(r"\b(?:sorry\b|admit\b|by\?|exact\?)")
 AXIOM_DECL = re.compile(

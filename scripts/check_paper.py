@@ -448,13 +448,13 @@ def render(data: dict) -> str:
         out.append(f"[{n}](../{file}) | {page(key)} | {guide('Table', n)} | {NOTES[i]}")
     out += [
         "", "## Mathematical results", "",
-        "The [proof map](../lean/CURRENT.md) lists statements, hypotheses and scope. "
+        "The [proof map](../lean/PROOFS.md) lists statements, hypotheses and scope. "
         "The last column links to one starting declaration per row in the RenewalQEC namespace. A grouped result may require several lemmas. "
         "Section A.6.2 also has [Lean proofs](../lean/RenewalQEC/Burst.lean) and [numerical cross-checks](../tests/test_burst_control.py). "
         "The [verification guide](../lean/README.md) distinguishes proofs from numerical checks.",
         "", "Statement | Page | TeX label | Lean entry under RenewalQEC", "---|---|---|---",
     ]
-    index = read(ROOT / "lean/CURRENT.md")
+    index = read(ROOT / "lean/PROOFS.md")
     # Resolve actual declaration locations independent of internal numbering.
     proofs = locations()
     eq_links = {}
@@ -502,12 +502,15 @@ def main() -> None:
     else:
         data = json.loads(read(PIN))
     require(data["source_sha256"] == CURRENT_SHA256, "Lean and companion source pins disagree")
-    for guide_file in ("README.md", "REPRODUCIBILITY.md", "lean/CURRENT.md"):
+    for guide_file in ("REPRODUCIBILITY.md", "lean/PROOFS.md"):
         require(f"{LATEX}/tree/{data['latex_commit']}" in read(ROOT / guide_file),
                 f"Wrong LaTeX revision in {guide_file}")
-    require(read(ROOT / "README.md").splitlines()[0] == "# " + data["title"],
+    readme = read(ROOT / "README.md")
+    for doi in ("10.5281/zenodo.25613977", "10.5281/zenodo.25613849"):
+        require(f"https://doi.org/{doi}" in readme, f"Check README link for {doi}")
+    require(readme.splitlines()[0] == "# " + data["title"],
             "README title differs from manuscript")
-    require(read(ROOT / "README.md").split("## Abstract\n\n", 1)[-1].split("\n\n", 1)[0] == data["abstract"],
+    require(readme.split("## Abstract\n\n", 1)[-1].split("\n\n", 1)[0] == data["abstract"],
             "README abstract differs from manuscript")
     files = {p.relative_to(ROOT).as_posix() for p in result_files()}
     require(files == {p for p in data["sha256"] if p.startswith("results/")}, "Check result file inventory")

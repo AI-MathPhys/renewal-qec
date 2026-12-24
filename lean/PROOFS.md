@@ -1,6 +1,6 @@
 # Mathematical results and proof coverage
 
-The [manuscript source (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) and [PDF](../manuscript/renewal_qec_manuscript.pdf) use the numbering in this map. Each identifier omits `RenewalQEC.`. Use the source labels to locate statements across modules. The [page index](../manuscript/INDEX.md#mathematical-results) links each numbered result and labelled equation directly to a starting declaration. The map covers 37 numbered results, 71 equation labels and 131 unlabelled display positions. The order follows the source within each numbered or display inventory.
+The [public LaTeX source](https://doi.org/10.5281/zenodo.25613849), [source revision (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) and [PDF](../manuscript/renewal_qec_manuscript.pdf) use the numbering in this map. Each identifier omits `RenewalQEC.`. Use the source labels to locate statements across modules. The [page index](../manuscript/INDEX.md#mathematical-results) links each numbered result and labelled equation directly to a starting declaration. The map covers 37 numbered results, 71 equation labels and 131 unlabelled display positions. The order follows the source within each numbered or display inventory.
 
 ## Reading the proofs
 
@@ -10,17 +10,17 @@ The [manuscript source (access required)](https://github.com/Aurelien-Pelissier/
 * [Theorem 3](RenewalQEC/PaperResults.lean), [the uniform rate](RenewalQEC/RateTheorem.lean) and [Lemma S5](RenewalQEC/GAllDistances.lean) have different scopes. The cutoff covers positive-length intervals in $[0,1)$. The stability lemma works on compact subsets of $(0,1)$. [The stronger estimate](RenewalQEC/GExactStability.lean) charges disagreements only to the endpoint component. The rate $O(d^{-1/2})$ holds at the critical design on its whole upper interval.
 * [The exact record threshold](RenewalQEC/GThresholdIff.lean) uses a single deployment record and independent calibration. [Constant order](RenewalQEC/GConstant.lean) means upper and strictly positive lower bounds for each fixed budget. It implies no particular limiting constant. [C.5](RenewalQEC/GWordCost.lean) changes the extra calibration records only. It bounds the change **before** Fourier approximation or numerical maximization.
 * [The localized-column theorem](RenewalQEC/GColumnTheorem.lean) combines the physical limits under the bulk criterion with the measured top-row parity as target. [The finite correction](RenewalQEC/GPatchCorrection.lean) retains both normalization factors. The [numerical corollaries](RenewalQEC/GTiltResult.lean) use independent one-sided certificates checked by the Lean kernel. The conclusions do not assume the output of a floating-point eigensolver.
-* The [technical guide](SUPPLEMENT_G.md) follows the calibration and geometry arguments in B–D. Some formal proofs use different inequalities or constructions from the manuscript. See the [scope notes](README.md#scope-notes).
+* The [technical guide](CALIBRATION_AND_GEOMETRY.md) follows the calibration and geometry arguments in B–D. Some formal proofs use different inequalities or constructions from the manuscript. See the [scope notes](README.md#scope-notes).
 
 ## Verification and limits
 
-From `lean/`, run `lake build --wfail`, `python scripts/check_lean_placeholders.py` and `python scripts/check_axioms.py`. Then run `python scripts/check_manuscript.py path/to/latex` on the exact revision. The last command checks both inventories against the proof ledger, selects the matching source hashes and checks result numbers, labels and display positions. This is a correspondence check. Lean verifies the formal statements, and interpreting the source text remains a mathematical review task.
+From `lean/`, run `lake build --wfail`, `python scripts/check_lean_placeholders.py` and `python scripts/check_axioms.py`. Then run `python scripts/check_manuscript.py path/to/latex` on the exact revision. The last command checks declaration names, source hashes, result numbers, labels and display positions. This is a correspondence check. Lean verifies the formal statements, and interpreting the source text remains a mathematical review task.
 
 The proof map distinguishes theorems, ingredients, definitions and numerical procedures. It covers the mathematical results under the stated models. Circuit implementations, fits, hardware outcomes, table values from runs, the optimization and Fourier errors of the finite scans, and the original binary64 grid radii are separate computational claims. In particular the stated order-17 radius intervals are inputs to the secant calculation. The final physical signs have independent proofs. The higher-background sign at $p_b=0.005$, $q=r=0.008$ is open in the paper. The existence theorem applies there. See the [reproduction guide](../REPRODUCIBILITY.md) for the separate checks on experimental inputs and figures.
 
 ## Numbered results
 
-| Source label or line | Reference | Audited declarations | Scope |
+| Source label or line | Reference | Lean declarations | Scope |
 | --- | --- | --- | --- |
 | thm:general_d | Theorem 1 | horizon_k_theorem1_waitingTimeLaws horizon_k_indistinguishable horizon_bayesRisk_asymptotics horizon_k_minimax_relative_risk horizon_exists_minimax_decoder PaperResults.laws | Arbitrary calibration horizon on the three-site model. |
 | thm:css_universal | Theorem 2 | css_universal_reversal CSSCode.exists_witnessPartition cssWitnessMass_uniform_expansion Methods.CompactCSS.corrected css_universal_crossing css_universal_crossing_compact PaperResults.manyClasses | The uniform lower bound in A.4 excludes all other classes near the crossing. |
@@ -64,7 +64,7 @@ The proof map distinguishes theorems, ingredients, definitions and numerical pro
 
 M and S give source lines in main.tex and structure.tex. Labelled equations use their LaTeX keys. Some rows group related displays.
 
-| Source label or line | Reference | Audited declarations | Scope |
+| Source label or line | Reference | Lean declarations | Scope |
 | --- | --- | --- | --- |
 | eq:horizon_k_minimax | Horizon | horizon_k_minimax_relative_risk | Arbitrary K. |
 | eq:rev_three_round_witness_weights eq:minimax_floor | Minimal witness | three_round_allZero_weights three_round_minimax_regret_floor | Exact weights and lower bound. |
@@ -198,7 +198,7 @@ M and S give source lines in main.tex and structure.tex. Labelled equations use 
 
 The section names follow the manuscript. The technical guide links the detailed arguments.
 
-| Source label or line | Reference | Audited declarations | Scope |
+| Source label or line | Reference | Lean declarations | Scope |
 | --- | --- | --- | --- |
 | A.3/A.6.1/B.1 | Analytic extension and fixed-distance rates | Methods.Rate.dual_price Methods.Rate.sign Methods.Rate.remove Methods.Rate.Germ.extend Methods.Rate.Germ.linear Methods.Rate.stable Methods.Rate.minimax_germ Methods.Rate.penalty_germ Methods.Rate.ideal_linear Methods.Rate.plateau_linear | The finite optimum has an analytic extension from the right whenever its limit is finite under the regularity and positivity hypotheses. The constants in the rate bounds may depend on distance. |
 | A.4 | Compact-interval correction | rep5_leading_pairs Methods.CompactCSS.peak_expansion Methods.CompactCSS.corrected Methods.CompactCSS.counts Methods.CompactCSS.endpoint_test Methods.CompactCSS.peak_limit Methods.CompactCSS.refutation | Original estimate refuted on the five-site repetition code. Corrected estimate proved for arbitrary admissible CSS codes. |

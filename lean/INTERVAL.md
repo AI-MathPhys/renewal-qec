@@ -83,4 +83,4 @@ python scripts/check_axioms.py
 python scripts/check_manuscript.py
 ```
 
-The [axiom ledger](Audit/RenewalQECAxiomAudit.lean) includes both entry points. Supplying the LaTeX checkout path to `check_manuscript.py` also checks source hashes and display locations. See the [calibration and geometry proof guide](SUPPLEMENT_G.md) for G1–G3, the finite-list theorem and calibration thresholds. The [coverage map](CURRENT.md) records the scope of the formal statements.
+The [axiom checker](scripts/check_axioms.py) verifies both entry points. Supplying the LaTeX checkout path to `check_manuscript.py` also checks source hashes and display locations. See the [calibration and geometry proof guide](CALIBRATION_AND_GEOMETRY.md) for G1–G3, the finite-list theorem and calibration thresholds. The [coverage map](PROOFS.md) records the scope of the formal statements.

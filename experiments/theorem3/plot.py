@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 from common import OUT
 
+PLOTS = OUT.parents[1] / "figures_reproduced" / "diagnostics"
+
 plt.rcParams.update({"svg.fonttype":"none", "svg.hashsalt":"renewal-qec-t3",
                      "axes.spines.top":False,"axes.spines.right":False,
                      "axes.edgecolor":"#b4c0c7","text.color":"#162e40",
@@ -34,9 +36,10 @@ def curve(ax, frame, field, label, color, marker):
 
 
 def export(fig,name):
+    PLOTS.mkdir(parents=True, exist_ok=True)
     for ext in ("svg","png"):
-        fig.savefig(OUT/(name+"."+ext),dpi=180,metadata={"Date":None} if ext=="svg" else {})
-    path = OUT/(name+".svg")
+        fig.savefig(PLOTS/(name+"."+ext),dpi=180,metadata={"Date":None} if ext=="svg" else {})
+    path = PLOTS/(name+".svg")
     lines = path.read_text(encoding="utf8").splitlines()
     path.write_text("".join(line.rstrip()+"\n" for line in lines), encoding="utf8", newline="\n")
     plt.close(fig)

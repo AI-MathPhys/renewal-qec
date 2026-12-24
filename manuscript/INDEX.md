@@ -60,7 +60,7 @@ Table | Page | Results and scripts | Scope
 
 ## Mathematical results
 
-The [proof map](../lean/CURRENT.md) lists statements, hypotheses and scope. The last column links to one starting declaration per row in the RenewalQEC namespace. A grouped result may require several lemmas. Section A.6.2 also has [Lean proofs](../lean/RenewalQEC/Burst.lean) and [numerical cross-checks](../tests/test_burst_control.py). The [verification guide](../lean/README.md) distinguishes proofs from numerical checks.
+The [proof map](../lean/PROOFS.md) lists statements, hypotheses and scope. The last column links to one starting declaration per row in the RenewalQEC namespace. A grouped result may require several lemmas. Section A.6.2 also has [Lean proofs](../lean/RenewalQEC/Burst.lean) and [numerical cross-checks](../tests/test_burst_control.py). The [verification guide](../lean/README.md) distinguishes proofs from numerical checks.
 
 Statement | Page | TeX label | Lean entry under RenewalQEC
 ---|---|---|---

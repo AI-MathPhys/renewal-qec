@@ -1,8 +1,7 @@
 """Vector artwork for the low-rate and burst-noise results (Figs. 1–2).
 
 Use scripts/make_main_figures.py --figures 1 2 for the paper.
-Add --archive for the earlier preprint. The small worked
-example is evaluated with fractions. The burst panels use the stored
+The small worked example is evaluated with fractions. The burst panels use the stored
 outputs of experiments/burst_control.py with and without --comparison.
 """
 from __future__ import annotations
@@ -219,26 +218,6 @@ def _calibration_window(fig):
     _label(ax, 121, 117, r"$r_1=\cdots=r_{K-1}=0$ in both laws", size=8.5)
 
 
-def _burst_archive(fig, results_dir):
-    ax = _panel(fig, 1, 5.4, 150, "b", "Faults in bursts", above=46, below=32)
-    with (results_dir / "burst_results.csv").open(encoding="utf-8", newline="") as src:
-        rows = [r for r in csv.DictReader(src) if r["p"] != "limit" and Fraction(r["p"]) == Fraction(1, 1000)]
-    for duration, color, mark, ls, offset in [(3, "rust", "o", "-", 0.38), (6, "teal", "s", "--", -.46)]:
-        line = sorted((r for r in rows if int(r["T"]) == duration), key=lambda r: Fraction(r["a"]))
-        x = [float(Fraction(r["a"])) for r in line]
-        y = [float(Fraction(r["minimax_relative_excess_percent"])) for r in line]
-        if len(line) != 6 or not np.allclose(x, [.045, .09, .18, .27, .36, .45]) or not all(v >= 0 for v in y):
-            raise ValueError(f"Incomplete burst sweep at T={duration}")
-        ax.plot(x, y, lw=1.55, ms=5.8 if duration == 3 else 3.8, marker=mark, ls=ls, color=CARD[color], mew=.6,
-                mec="white", label=f"$T={duration}$ rounds", clip_on=False)
-        _label(ax, x[-1]-.005, y[-1]+offset, f"{y[-1]:.2f}%", color, 7.8, ha="right", weight="bold")
-    ax.set(xlim=(.027, .468), ylim=(-.23, 4.95), yticks=[0, 1, 2, 3, 4],
-           xlabel="Immediate return probability $a$", ylabel="Relative excess risk (%)")
-    ax.set_xticks(x[1:], [f"{v:g}" for v in x[1:]])
-    ax.set_xticks(x[:1], minor=True)
-    _legend(ax)
-
-
 def _burst(fig, results_dir):
     ax = _panel(fig, 1, 5.4, 150, "b", "Recovery under burst noise", above=46, below=32,
                 left=35, right=41)
@@ -375,22 +354,12 @@ def _circuits(fig, results_dir):
 
 
 @mpl.rc_context(STYLE)
-def _fig2(results_dir: Path, out_dir: Path, burst_panel) -> None:
+def build_fig2_general_theory(results_dir: Path, out_dir: Path) -> None:
     fig = plt.figure(figsize=(WIDTH/72, 485/72))
     _calibration_window(fig)
-    burst_panel(fig, results_dir)
+    _burst(fig, results_dir)
     _classes(fig)
     _readout(fig, results_dir)
     _geometry(fig, results_dir)
     _circuits(fig, results_dir)
     _save(fig, out_dir, "fig2_general_theory")
-
-
-def build_fig2_general_theory(results_dir: Path, out_dir: Path) -> None:
-    """Compare the minimax rule and the matched first-order Markov decoder."""
-    _fig2(results_dir, out_dir, _burst)
-
-
-def build_fig2_archive(results_dir: Path, out_dir: Path) -> None:
-    """Reproduce the archived figure with minimax curves alone."""
-    _fig2(results_dir, out_dir, _burst_archive)

@@ -1,86 +1,104 @@
 # Temporal memory and the information required for optimal quantum error correction
 
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](manuscript/renewal_qec_manuscript.pdf)
+[![Zenodo preprint DOI](https://img.shields.io/badge/Zenodo_preprint-10.5281%2Fzenodo.25613977-1666A4.svg)](https://doi.org/10.5281/zenodo.25613977)
+[![Zenodo data DOI](https://img.shields.io/badge/Zenodo_data-10.5281%2Fzenodo.25613849-1666A4.svg)](https://doi.org/10.5281/zenodo.25613849)
+[![PyPI](https://img.shields.io/pypi/v/renewal-qec.svg?label=PyPI)](https://pypi.org/project/renewal-qec/)
+[![Figures](https://img.shields.io/badge/Figures-6_main_%2B_15_supplementary-087f8c.svg)](figures/)
+[![Lean 4](https://img.shields.io/badge/Lean_4-4.30.0_%7C_0_sorry-6f42c1.svg)](lean/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3572a5.svg)](pyproject.toml)
+[![Python tests](https://github.com/AI-MathPhys/renewal-qec/actions/workflows/python.yml/badge.svg?branch=main)](https://github.com/AI-MathPhys/renewal-qec/actions/workflows/python.yml)
+[![MIT licensed software](https://img.shields.io/badge/Code-MIT-30914c.svg)](LICENSE)
+
+**Aurélien Pélissier** · [Python library](#python-library) · [Paper](#paper) · [Lean proofs](#lean-proofs) · [Reproduce the results](#reproduce-the-results) · [Cite](#citation)
+
 ## Abstract
 
 Quantum error correction relies on noise calibration, yet short windows of syndrome data can hide correlations that determine the optimal correction. We show that **near-optimal recovery can require modeling temporal correlations without precisely estimating their strength**. Under renewal noise, where faults recur after independent, identically distributed waiting times, spatial redundancy reveals more about recurrence as codes grow. At and above a critical recurrence probability, a single decoder approaches optimal recovery uniformly, while ignoring temporal memory can increase logical error by an exponential factor. Below this cutoff, we identify a regime where two additional syndrome records recover the optimal error exponent, yet closing the relative error gap requires a growing number of records. These findings motivate **decision-oriented calibration**, which prioritizes resolving uncertainties that affect logical recovery. Applying this principle to IBM records, we preserve most of the overall reduction in logical error by retaining only **one-fifth** of the candidate temporal correlations, achieving lower mean logical error than probability-based selection at the same budget.
 
-**Aurélien Pélissier** · [Read the paper](manuscript/renewal_qec_manuscript.pdf) · [Data and LaTeX source](https://doi.org/10.5281/zenodo.25613849) · [Source revision (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Figures and tables](manuscript/INDEX.md) · [Proofs](lean/CURRENT.md) · [Reproduce the results](REPRODUCIBILITY.md)
+## Python library
 
-## Explore the paper
+Use **`renewal-qec`** to ask which correlations in a fault history change a decoder’s choice of logical correction. You can calculate the best decision for a small code, estimate how much calibration it needs, or compare temporal models on the same detector records.
 
-`renewal-qec` is a Python library for studying which temporal statistics a decoder needs to choose a logical correction. The repository includes the experimental drivers, numerical results and Lean 4 formalization. Each row links a question to the relevant part of the paper and code.
-
-| Question | Paper | Code and data |
-| --- | --- | --- |
-| Can identical calibration windows require opposite corrections? | [Fig. 1](figures/fig1_witness.pdf) · Theorem 1 | [Exact histories](src/renewal_qec/exact.py) · [Enumeration](experiments/01_exact_theory_and_witness.py) |
-| What survives degeneracy, bursts and noisy checks? | [Fig. 2](figures/fig2_general_theory.pdf) · Theorem 2 · A | [CSS codes](src/renewal_qec/css.py) · [Bursts](src/renewal_qec/bursts.py) · [Correlated faults](src/renewal_qec/noisy_correlated.py) |
-| When does code distance compensate for unknown memory? | [Fig. 3](figures/fig3_memory_hierarchy.pdf) · Theorems 3–4 · B–D | [Repetition risks](src/renewal_qec/repetition.py) · [Interval and calibration experiments](experiments/theorem3/README.md) · [Readout and geometry](experiments/transition/README.md) |
-| How does memory affect finite-size suppression? | [Fig. 4](figures/fig4_scaling_phase_diagram.pdf) · F–G | [Exact decoding](src/renewal_qec/exact_bayes.py) · [Two-pass decoding](src/renewal_qec/fast_exchange.py) · [Scaling](src/renewal_qec/scaling.py) |
-| How can a decoder certify its choice? | [Fig. 5](figures/fig5_decision_calibration.pdf) · E–G | [Identification](src/renewal_qec/calibration.py) · [Acquisition](src/renewal_qec/adaptive_calibration.py) · [Stopping certificates](src/renewal_qec/sequential_certification.py) |
-| Which correlations help on hardware? | [Fig. 6](figures/fig6_experimental_hardware.pdf) · H | [IBM transfer](experiments/ibm_transfer.md) · [Rigetti reset](experiments/18_rigetti_reset_intervention.py) · [Google controls](experiments/08_hardware_transfer_and_bursts.py) |
-
-<a href="figures/fig1_witness.pdf"><img src="figures/fig1_witness.png" width="100%" alt="Figure 1. Relative loss at low fault rates and two laws that require opposite corrections for the same syndrome."/></a>
-
-*Figure 1.* Panel a shows the relative cost of incomplete calibration at low fault rates. In the separate example in panels b–d, both laws agree on all adjacent two-round patterns. After three rounds without a detection event, law A favors a logical flip (64.4%) and law B favors identity (58.3%).
-
-## Run a first calculation
-
-Use Python 3.10 or later. Install the [PyPI package](https://pypi.org/project/renewal-qec/2.0.0/) in a fresh virtual environment.
+Install the core package with Python 3.10 or later. The first example needs no hardware data.
 
 ```sh
 python -m pip install renewal-qec==2.0.0
-renewal-qec info
 ```
 
-The [Python guide](src/renewal_qec/README.md) includes four examples. Start with [the correction flip](examples/01_ambiguity.py) and [the two-law probe budget](examples/02_calibration.py). For [matched decoding](examples/03_decode.py) and [decision-sensitive selection](examples/04_selection.py), install the optional backends with `python -m pip install "renewal-qec[circuit]==2.0.0"`.
+### Can the same syndrome call for two different corrections?
 
-For the paper drivers, figures and tests, clone this repository and run `python -m pip install -e ".[all]"` from its root. See the [reproduction guide](REPRODUCIBILITY.md) for data and Lean dependencies.
-
-Try the three-round calculation in Python.
+Consider a three-qubit repetition code. Noise laws A and B agree on the distribution of every pair of adjacent rounds. Given three rounds with no detections, which logical correction should you apply?
 
 ```python
 import renewal_qec as rq
 
-for law in (rq.LAW_A, rq.LAW_B):
+for name, law in [("A", rq.LAW_A), ("B", rq.LAW_B)]:
     posterior = rq.witness_all_zero_posteriors(law)
-    print(f"Logical flip: {float(posterior['p_X123']):.1%}")
+    flip = posterior["p_X123"]
+    decision = "logical X" if flip > posterior["p_I"] else "identity"
+    print(name, f"{float(flip):.1%}", decision)
 ```
 
-The output is `64.4%` and `41.7%`. The class with larger posterior determines the correction. The [library guide](src/renewal_qec/README.md) gives worked examples for general codes, calibration, distance, decoding and hardware data.
+```text
+A 64.4% logical X
+B 41.7% identity
+```
 
-## Reproduce the paper
+The percentages give the posterior probability of a logical flip. The two laws fall on opposite sides of 50%, so the optimal correction changes. A check correlation at lag two distinguishes the laws.
 
-Run these commands in the repository root. The checked-in numerical inputs suffice for the plots, table exports and manuscript checks.
+| What you want to do | Where to start |
+| --- | --- |
+| Inspect exact class probabilities for the three-round record | [Logical ambiguity](examples/01_ambiguity.py) |
+| Compare logical risk across distances and compute a two-law probe budget | [Calibration with `RepetitionStudy`](examples/02_calibration.py) |
+| Fit renewal and HMM priors from syndromes and compare them with truncated memory using the same decoder | [Matched circuit decoding](examples/03_decode.py) |
+| Rank temporal edges by how often their removal changes a validation decision, then evaluate on held-out shots | [Edge selection on synthetic or IBM records](examples/04_selection.py) |
+
+For the last two examples, install `python -m pip install "renewal-qec[circuit]==2.0.0"`. The [Python guide](src/renewal_qec/README.md) explains input shapes, model assumptions and how to use your own records.
+
+## Paper
+
+<a href="figures/fig1_witness.pdf"><img src="figures/fig1_witness.png" width="100%" alt="Figure 1. Two laws agree on adjacent fault patterns but favor opposite corrections after three rounds with no detections."/></a>
+
+**Figure 1.** Panel a shows the relative cost of incomplete calibration as the fault rate falls. Panels b–d illustrate the three-round example above. [Open the vector figure](figures/fig1_witness.pdf) · [Browse all figures](figures/)
+
+The paper asks when spatial redundancy can compensate for missing calibration information and when ignoring temporal memory changes the exponential suppression of logical errors. The hardware studies show how the value of a correlation depends on the readout and the decoder.
+
+[Read the paper](manuscript/renewal_qec_manuscript.pdf) · [Find a figure, table or theorem](manuscript/INDEX.md) · [Public LaTeX source and data](https://doi.org/10.5281/zenodo.25613849)
+
+## Lean proofs
+
+The [proof map](lean/PROOFS.md) connects 37 numbered results to their Lean declarations and states their assumptions. Start with [the four main theorems](lean/README.md#main-results). The formalization covers the mathematical models. The experimental measurements and numerical fits have separate Python checks.
+
+With [Elan](https://github.com/leanprover/elan) installed, run these commands from the repository root.
 
 ```sh
+cd lean
+lake exe cache get
+lake build --wfail
+python scripts/check_lean_placeholders.py
+python scripts/check_axioms.py
+cd ..
+```
+
+## Reproduce the results
+
+From a checkout of this repository, use a fresh Python environment. The included results suffice for the plots and tables. The commands write to separate output directories and leave the paper figures intact.
+
+```sh
+python -m pip install -e ".[all]"
 python scripts/check_paper.py --embedded
 python scripts/make_main_figures.py
 python scripts/make_supplementary_figures.py
 python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
-python -m pytest -q
+python -m pytest -q tests experiments/theorem3/test_numerics.py
 ```
 
-- [Figure gallery](figures/README.md) links all six main and fifteen supplementary figures. Both plotting commands write to `figures_reproduced/`. Filter by printed number, for example `--figures S2 S9` on the supplementary command.
-- [Paper index](manuscript/INDEX.md) links each figure, table, numbered mathematical statement and labelled equation to its PDF page. The [reproduction guide](REPRODUCIBILITY.md) lists scripts, inputs, optional hardware downloads and verification steps.
-- [Lean guide](lean/README.md) explains how to build and audit the proofs. The [coverage map](lean/CURRENT.md) gives assumptions and separates formal proofs from computational checks.
+The [reproduction guide](REPRODUCIBILITY.md) lists [figure inputs](REPRODUCIBILITY.md#figure-inputs), [table inputs](REPRODUCIBILITY.md#table-inputs) and [downloads for circuit and hardware replay](REPRODUCIBILITY.md#zenodo-data-release).
 
-## Reading the results
+## Citation
 
-A decoder can need temporal memory even when it can tolerate uncertainty about the recurrence probability. In the repetition-code model, spatial redundancy helps distinguish fault histories. The [calibration results](lean/SUPPLEMENT_G.md) also distinguish matching the oracle error exponent from approaching its logical error in relative terms.
-
-The circuit comparisons use finite distances and a specified inference procedure. The hardware results illustrate how readout and the choice of error metric affect the value of extra temporal correlations.
-
-| Records | What changed when the decoder used more correlations? |
-| --- | --- |
-| [Rigetti, Table S13](manuscript/tables/table_S13.tex) | Across five reset-free circuits, adding lag two reduced mean logical error by 1.097 percentage points with binary readout. On the same 20,000 shots per circuit, it increased mean error by 0.294 points when the decoder already had analog likelihoods. |
-| [IBM, Table S15](manuscript/tables/table_S15.tex) | Selecting one-fifth of the candidates by their effect on decisions retained 86.0% of the pooled improvement over lag one. The full graph had the lowest pooled error, 0.5203% against 0.5387% for the sparse graph. The primary comparison weights configurations equally. |
-| [Google, Table S12](manuscript/tables/table_S12.tex) | Adding the full set of candidate edges increased mean logical error by 0.130 percentage points across 16 conditions in the nested evaluation. |
-
-## Citation and license
-
-[Software citation](CITATION.cff) · [Preprint DOI](https://doi.org/10.5281/zenodo.25613977) · [Data v2.0.0](https://doi.org/10.5281/zenodo.25613849) · [All data versions](https://doi.org/10.5281/zenodo.25070104) · [PyPI](https://pypi.org/project/renewal-qec/) · [MIT license](LICENSE)
-
-For the results in this paper, cite [the v2.0.0 dataset](https://doi.org/10.5281/zenodo.25613849). It archives the [tagged software](https://github.com/AI-MathPhys/renewal-qec/releases/tag/v2.0.0), paper sources, proof files and experimental records. The [preprint](https://doi.org/10.5281/zenodo.25613977) and the main archive include the same 123-page PDF. The [manifest](manuscript/paper.json) pins the LaTeX source, PDF and result files.
+[Preprint](https://doi.org/10.5281/zenodo.25613977) · [Dataset v2.0.0](https://doi.org/10.5281/zenodo.25613849) · [Software citation](CITATION.cff) · [MIT license](LICENSE)
 
 <details>
 <summary>BibTeX</summary>

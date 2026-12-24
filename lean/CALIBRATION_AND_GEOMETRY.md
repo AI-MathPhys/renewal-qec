@@ -1,6 +1,6 @@
 # Calibration and spatial extent in Lean
 
-The [display inventory](CURRENT.md#equations-and-displays) follows Sections B–D of the [paper](../manuscript/renewal_qec_manuscript.pdf). This guide groups the proofs by dependency. Names below omit the prefix `RenewalQEC.Distance`. The [interval guide](INTERVAL.md) covers the main Theorem 3 and its uniform rate.
+The [display inventory](PROOFS.md#equations-and-displays) follows Sections B–D of the [paper](../manuscript/renewal_qec_manuscript.pdf). This guide groups the proofs by dependency. Names below omit the prefix `RenewalQEC.Distance`. The [interval guide](INTERVAL.md) covers the main Theorem 3 and its uniform rate.
 
 ## B.3–4. Finite lists
 
@@ -442,7 +442,7 @@ The [numerical checks](../experiments/transition/README.md) include finite-list 
 
 ## Verification
 
-Run the [library checks](README.md#quick-verification) from `lean/`. To compare against a local checkout of the paper, pass its directory to `python scripts/check_manuscript.py`. The index check tests source hashes, display positions and declaration references. Inspect theorem signatures to check mathematical scope. All proof entry points are imported by [`RenewalQEC.lean`](RenewalQEC.lean) and the public theorem and lemma names appear in the [axiom ledger](Audit/RenewalQECAxiomAudit.lean).
+Run the [library checks](README.md#quick-verification) from `lean/`. To compare against a local checkout of the paper, pass its directory to `python scripts/check_manuscript.py`. The index check tests source hashes, display positions and declaration references. Inspect theorem signatures to check mathematical scope. All proof entry points are imported by [`RenewalQEC.lean`](RenewalQEC.lean) and the public theorem and lemma names are verified by the [axiom checker](scripts/check_axioms.py).
 
 ### P9 on the physical square
 

@@ -1,4 +1,4 @@
-# Exact pinned experimental environment for renewal-qec v1.0.3
+# Environment for the archived experimental batches
 # Verified with Python 3.12.14 on Linux x86_64
 numpy==2.2.6
 scipy==1.18.1

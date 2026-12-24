@@ -280,12 +280,11 @@ def build_zenodo_archive(
             "RELEASE.json",
             "LICENSE",
             "CITATION.cff",
-            "PYPI.md",
             "MANIFEST.in",
             ".zenodo.json",
             ".gitattributes",
             "pyproject.toml",
-            "requirements-lock.txt",
+            "requirements-lock.txt",  # Also support checkouts with a root-level lock.
         ):
             mp = repo_root / meta_fn
             if mp.is_file():
