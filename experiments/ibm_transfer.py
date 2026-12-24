@@ -4,13 +4,10 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
-import importlib.util
-import itertools
 import json
 from pathlib import Path
 import sys
 
-HERE = Path(__file__).resolve().parent
 INDEX_SHA256 = "b421c1f5a91038dc850010940564d282f933b3f80fbaef9b1beca8befb2bb47d"
 EXPECTED = {"ibm_fez": (2, 2, 2), "ibm_kingston": (7, 7, 9), "ibm_pittsburgh": (8, 7, 9)}
 MODELS = ("lag_one", "full", "loo20", "prob20", "random20")
@@ -37,6 +34,7 @@ def inventory(path):
 def split(entries, dk, d):
     """Preserve the entry order and the within-state chronological split in experiment 24."""
     import numpy as np
+    from renewal_qec import repetition_detectors
     synkey = dk.replace("c_data_", "c_syndrome_")
     chunks = [[], [], []]
     for entry in entries:
@@ -46,8 +44,7 @@ def split(entries, dk, d):
         regs = entry["per_shot_cregs"]
         data = np.asarray(regs[dk], dtype=np.uint8)
         syn = np.asarray(regs[synkey], dtype=np.uint8).reshape(len(data), 5, d - 1)[:, ::-1, :]
-        tail = syn[:, -1, :] ^ data[:, :-1] ^ data[:, 1:]
-        det = np.concatenate([syn[:, :1], syn[:, 1:] ^ syn[:, :-1], tail[:, None, :]], axis=1)
+        det = repetition_detectors(syn, data)
         obs = data[:, 0] ^ int(meta["logical_state"])
         a, b = int(.4 * len(obs)), int(.6 * len(obs))
         chunks[0].append(det[:a])
@@ -57,48 +54,19 @@ def split(entries, dk, d):
     return tuple(np.concatenate(t) for t in (chunks[0], chunks[1], test, labels))
 
 
-def score(chain, exp14, rng):
+def score(chain, rng):
     import numpy as np
-    import pymatching
-    import stim
+    from renewal_qec import DecisionAwareSelector
 
     train, val, test, labels = chain
-    n, t, sites = train.shape
-    fit = train.reshape(n, -1)
-    cap = 2500 if sites + 1 >= 9 else 4000
-    val = val[:cap].reshape(-1, t * sites)
-    test = test.reshape(-1, t * sites)
-    mu = fit.mean(axis=0)
-    centered = fit - mu
-    cov = (centered.T @ centered) / n
-    base = exp14._build_ibm_rep_dem(mu, cov, t, sites, max_dt=1)
-    candidates = []
-    for u, lag in itertools.product(range(t * sites), (2, 3)):
-        v = u + lag * sites
-        if v < t * sites:
-            p = exp14.rq.spitz_lag_edge_prob(float(mu[u]), float(mu[v]), float(cov[u, v]))
-            if p > .002:
-                candidates.append((min(float(p), .45), u, v))
-
-    def decode(indices, data):
-        dem = base.flattened()
-        for i in indices:
-            p, u, v = candidates[i]
-            dem.append("error", p, [stim.target_relative_detector_id(u), stim.target_relative_detector_id(v)])
-        return pymatching.Matching.from_detector_error_model(dem).decode_batch(data)[:, 0]
-
-    count = len(candidates)
-    all_edges = list(range(count))
-    k = max(1, round(.2 * count)) if count else 0
-    pred = decode(all_edges, val)
-    influence = [np.mean(pred != decode(all_edges[:i] + all_edges[i+1:], val)) for i in all_edges]
-    picks = [[], all_edges, np.argsort(influence)[::-1][:k],
-             np.argsort([p for p, _, _ in candidates])[::-1][:k]]
-    draws = [rng.choice(count, size=k, replace=False) for _ in range(10)] if count else [[]]
-    # All choices are fixed before use of the final logical labels.
-    errors = [float(np.count_nonzero(decode(x, test) != labels)) for x in picks]
-    errors.append(float(np.mean([np.count_nonzero(decode(x, test) != labels) for x in draws])))
-    return np.array([len(labels), count, k, *errors], dtype=float)
+    cap = 2500 if train.shape[2] + 1 >= 9 else 4000
+    selector = DecisionAwareSelector().fit(train, validation=val[:cap])
+    models = [selector.build_decoder(m) for m in ("lag_one", "full", "leave_one_out", "probability")]
+    count = len(selector.candidates_)
+    draws = [selector.build_decoder("random", rng=rng) for _ in range(10 if count else 1)]
+    errors = [float(np.count_nonzero(model.predict(test) != labels)) for model in models]
+    errors.append(float(np.mean([np.count_nonzero(model.predict(test) != labels) for model in draws])))
+    return np.array([len(labels), count, len(models[2].edges), *errors], dtype=float)
 
 
 def summarize(snapshots, rng):
@@ -118,7 +86,7 @@ def summarize(snapshots, rng):
                 snapshot_differences_pp=(100 * (arr[:, 5] - arr[:, 4]) / arr[:, 0]).tolist())
 
 
-def _configuration(rows, root, exp14, rng, records):
+def _configuration(rows, root, rng, records):
     """Preserve the original chain order and RNG stream while exporting job counts."""
     import numpy as np
     snapshots = []
@@ -136,7 +104,7 @@ def _configuration(rows, root, exp14, rng, records):
             sizes = [len(e["per_shot_cregs"][key]) for e in entries]
             if sizes != [shots] * 2 or min(sizes) < 125:
                 raise ValueError(f"Unmatched or insufficient shots in {row['path']}")
-        chains = [score(split(entries, key, int(row["d"])), exp14, rng) for key in keys[0]]
+        chains = [score(split(entries, key, int(row["d"])), rng) for key in keys[0]]
         counts = np.sum(chains, axis=0)
         snapshots.append(counts)
         if records is not None:
@@ -165,15 +133,12 @@ def run(configs, root, jobs_csv=None):
     import numpy as np
     import pymatching
     import stim
-    spec = importlib.util.spec_from_file_location("exp14", HERE / "14_cross_hardware_benchmark.py")
-    exp14 = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(exp14)
     seeds = np.random.SeedSequence(314159).spawn(2 * len(configs))
     result = {}
     records = [] if jobs_csv is not None else None
     for i, (name, rows) in enumerate(configs.items()):
         rng = np.random.default_rng(seeds[2*i])
-        snapshots = _configuration(rows, root, exp14, rng, records)
+        snapshots = _configuration(rows, root, rng, records)
         result[name] = summarize(snapshots, np.random.default_rng(seeds[2*i+1]))
     if jobs_csv is not None:
         write_rows(jobs_csv, records)

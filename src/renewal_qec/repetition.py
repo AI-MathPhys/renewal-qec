@@ -3,6 +3,7 @@
 A fault excludes further faults for k-1 rounds. The conditional return
 probability at lag k is v. All risks refer to terminal logical parity.
 """
+from dataclasses import dataclass
 from fractions import Fraction as F
 from math import comb, lcm, log1p, sqrt
 from operator import itemgetter
@@ -122,7 +123,7 @@ def minimax(ra, rb, gaps):
     raise AssertionError("missing intersection")
 
 
-def _score(d, laws, records, extra):
+def _score(d, laws, records, extra, probe_laws=None, probes=0):
     (_, da), (_, db), _ = laws
     ra, rb = extra
     trunc = rb
@@ -135,22 +136,41 @@ def _score(d, laws, records, extra):
         trunc += mult*(b1 if q0 >= q1 else b0)
         if (a0-a1)*(b0-b1) < 0:
             gaps.append((mult*abs(a0-a1), mult*abs(b0-b1)))
-    return RepetitionRisks(F(ra, da**d), F(rb, db**d), F(trunc, db**d), minimax(ra, rb, gaps))
+    if probes and gaps:
+        # Condition on the number of positive probes. For each law scale both
+        # its oracle and its conflicting margins by the same denominator.
+        # This preserves relative regret and keeps the optimization integral.
+        qa, qb = probe_laws
+        def weight(q, j):
+            return q.numerator**j * (q.denominator-q.numerator)**(probes-j)
+
+        expanded = []
+        for j in range(probes+1):
+            mult = comb(probes, j)
+            wa, wb = mult*weight(qa, j), mult*weight(qb, j)
+            expanded.extend((x*wa, y*wb) for x, y in gaps)
+        excess = minimax(ra*qa.denominator**probes, rb*qb.denominator**probes, expanded)
+    else:
+        excess = minimax(ra, rb, gaps)
+    return RepetitionRisks(F(ra, da**d), F(rb, db**d), F(trunc, db**d), excess)
 
 
 def repetition_risks(k: int, d: int, p: F | float, *, v_a: F | float | None = None,
-                     v_b: F | float = F(3, 4)) -> RepetitionRisks:
+                     v_b: F | float = F(3, 4), probes: int = 0) -> RepetitionRisks:
     """Exact two-law minimax game on one ideal (k+1)-round deployment.
 
     The sites are independent. By default the recurrences are p and 3/4.
     Pass Fractions for exact inputs. Floating-point rates are interpreted
-    through their decimal strings. No extra calibration records are used.
+    through their decimal strings. By default there are no extra probes.
+    Optional IID probes follow probe_probability and affect only the minimax rule.
     An odd distance allows one representative per orbit of the four
     simultaneous endpoint shifts. Runtime grows cubically in d in count
     tuples, with additional sorting and arbitrary-precision arithmetic.
     """
     if type(k) is not int or k < 2 or type(d) is not int or d < 3 or d % 2 == 0:
         raise ValueError("Expected integer k >= 2 and odd integer d >= 3")
+    if type(probes) is not int or probes < 0:
+        raise ValueError("probes must be a nonnegative integer")
     p = F(str(p))
     v_a = p if v_a is None else F(str(v_a))
     v_b = F(str(v_b))
@@ -181,4 +201,97 @@ def repetition_risks(k: int, d: int, p: F | float, *, v_a: F | float | None = No
                             odd += (k-1)*s[d]
                         values.append((even, odd))
                     yield mult, values
-    return _score(d, laws, records(), extra)
+    probe_laws = tuple(probe_probability(k, p, v) for v in (v_a, v_b)) if probes else None
+    return _score(d, laws, records(), extra, probe_laws, probes)
+
+
+@dataclass(frozen=True)
+class RepetitionStudy:
+    """Independent sites and ideal checks. Finite games use only the two endpoints.
+
+    The interval cutoff and exponents are floating-point asymptotic quantities.
+    The exact game permits randomized recovery after observing the deployment
+    syndrome and optional independent Bernoulli probes at the same recurrence.
+    A probe is one check on two fresh sites, not an entire calibration record.
+    """
+
+    k: int
+    fault_rate: F | float
+    recurrence_interval: tuple[F | float, F | float]
+
+    def __post_init__(self):
+        p = F(str(self.fault_rate))
+        a, b = (F(str(x)) for x in self.recurrence_interval)
+        if type(self.k) is not int or self.k < 2 or not 0 < p <= F(1, self.k + 17):
+            raise ValueError("Expected integer k >= 2 and 0 < fault_rate <= 1/(k+17)")
+        if not 0 < a < b < 1:
+            raise ValueError("Expected 0 < lower recurrence < upper recurrence < 1")
+        object.__setattr__(self, "fault_rate", p)
+        object.__setattr__(self, "recurrence_interval", (a, b))
+
+    def recurrence_cutoff(self):
+        """Floating-point cutoff for a positive-length recurrence interval."""
+        return recurrence_cutoff(self.k, self.fault_rate)
+
+    def logical_error_exponents(self):
+        """Per-site risk roots and log ratios at the two endpoints."""
+        return tuple(repetition_exponents(self.k, self.fault_rate, v)
+                     for v in self.recurrence_interval)
+
+    def risks(self, distance, *, probes=0):
+        """Return exact risks. Only the minimax rule uses calibration probes."""
+        a, b = self.recurrence_interval
+        return repetition_risks(self.k, distance, self.fault_rate, v_a=a, v_b=b, probes=probes)
+
+    def relative_excess(self, distances, *, probes=0):
+        """Two-endpoint minimax relative excess by distance, in fractions."""
+        return {d: self.risks(d, probes=probes).minimax_relative for d in distances}
+
+    def calibration_budget(self, distance, target_excess, *, max_probes=64):
+        """Least probe count attaining the endpoint target, or None above the cap.
+
+        Binary search is valid because a decoder may always ignore the last
+        probe. The target is a fraction, not a percentage. This is not a
+        uniform upper bound over interior recurrence values.
+        """
+        target = F(str(target_excess))
+        if target < 0 or type(max_probes) is not int or max_probes < 0:
+            raise ValueError("Target and integer probe cap must be nonnegative")
+        def enough(n):
+            return self.risks(distance, probes=n).minimax_relative <= target
+
+        if enough(0):
+            return 0
+        low, high = 0, 1
+        while high <= max_probes and not enough(high):
+            low, high = high, 2 * high
+        if high > max_probes:
+            if low == max_probes or not enough(max_probes):
+                return None
+            high = max_probes
+        while high - low > 1:
+            mid = (high + low) // 2
+            if enough(mid):
+                high = mid
+            else:
+                low = mid
+        return high
+
+    def recurrence_confidence_interval(self, successes, trials, *, alpha=0.05):
+        """Invert a two-sided Clopper-Pearson interval for the probe probability.
+
+        Requires IID probes, known p and fixed sample size. Returns the
+        intersection with the assumed interval or None if disjoint.
+        """
+        from scipy.stats import binomtest
+
+        if (type(trials) is not int or type(successes) is not int
+                or not 0 <= successes <= trials or trials < 1 or not 0 < alpha < 1):
+            raise ValueError("Expected integer 0 <= successes <= trials, trials > 0 and 0 < alpha < 1")
+        ci = binomtest(successes, trials).proportion_ci(confidence_level=1-alpha, method="exact")
+        def inverse(q):
+            return 1 - q / (2 * float(self.fault_rate) * (1 + sqrt(max(0, 1 - 2*q))))
+
+        low, high = self.recurrence_interval
+        lo, hi = max(float(low), inverse(min(ci.high, .5))), min(float(high), inverse(ci.low))
+        return (float(lo), float(hi)) if lo <= hi else None

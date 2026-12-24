@@ -156,13 +156,14 @@ python scripts/check_paper.py --latex ../paper-source --embedded
 
 ## Building the Zenodo release
 
-The main ZIP supplies the tracked companion, the article build inputs under `latex/`, the complete processed batches, and supplementary exports. Run `make -C latex` in an extracted release to build the paper locally. The hardware ZIP is optional for reading the paper, checking the proofs and regenerating plots from the supplied results.
+The main ZIP includes the PyPI wheel, source distribution and circuit environment lock in `dist/`. It supplies the tracked companion, the article build inputs under `latex/`, the complete processed batches, and supplementary exports. Run `make -C latex` in an extracted release to build the paper locally. The hardware ZIP is optional for reading the paper, checking the proofs and regenerating plots from the supplied results.
 
-To prepare a release from a clean, committed Git checkout, install the development dependencies and follow the [hardware guide](scripts/HARDWARE.md) to build the hardware ZIP first. Supply the original circuit records ZIP for replay. The paper checkout must contain the pinned Git revision. The builder reads only its three source files, Makefile and 21 referenced graphics. It verifies the data against the original v1 archive and writes local files only.
+To prepare a release, export a clean Git snapshot with LF line endings, run `python -m build` there and verify the wheel outside the checkout. In a fresh environment install that wheel with the circuit extra. Save the dependency versions from `python -m pip freeze --exclude renewal-qec` as dist/requirements-circuit.txt beside the two distributions. From the committed Git checkout, install the development dependencies and follow the [hardware guide](scripts/HARDWARE.md) to build the hardware ZIP first. Supply the original circuit records ZIP for replay. The paper checkout must contain the pinned Git revision. The builder reads only its three source files, Makefile and 21 referenced graphics. It verifies the data against the original v1 archive and writes local files only.
 
 ```sh
 python scripts/prepare_zenodo.py --latex ../paper-source \
   --prior-archive renewal-qec-data-v1.0.0.zip \
+  --dist dist \
   --hardware renewal-qec-hardware-v2.0.0.zip \
   --replay renewal-qec-replay-v2.0.0.zip --out-dir zenodo_release
 ```

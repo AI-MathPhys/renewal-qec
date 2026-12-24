@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 import shutil
+import tarfile
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
@@ -63,6 +64,7 @@ def verify_bundle(old: Path, new: Path, snapshot: Path, commit: str, latex: Path
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dist", type=Path, required=True, help="Tested wheel, sdist and requirements-circuit.txt")
     parser.add_argument("--latex", type=Path, required=True, help="Paper Git checkout with pinned commit")
     parser.add_argument("--replay", type=Path, required=True, help="Archived circuit records ZIP")
     parser.add_argument("--hardware", type=Path, required=True, help="ZIP built by package_hardware.py")
@@ -100,7 +102,22 @@ def main() -> None:
             subprocess.run([sys.executable, "-B", f"scripts/{script}", *params], cwd=src, check=True)
         safe_extract_zenodo_archive(args.prior_archive, work / "previous", data_only=True,
                                     import_data_to=src / "data", expected_sha256=PRIOR)
+        wheel = args.dist / f"renewal_qec-{version}-py3-none-any.whl"
+        sdist = args.dist / f"renewal_qec-{version}.tar.gz"
+        lock = args.dist / "requirements-circuit.txt"
+        artifacts = (wheel, sdist, lock)
+        # Only accept the distributions built from the same source as the paper companion.
+        with ZipFile(wheel) as binary, tarfile.open(sdist) as source:
+            modules = {file.relative_to(src / "src").as_posix(): file for file in
+                       (src / "src/renewal_qec").glob("*.py")}
+            if {n for n in binary.namelist() if n.endswith(".py")} != set(modules):
+                raise ValueError("Wheel module list differs from Git")
+            for name, file in modules.items():
+                archived = source.extractfile(f"renewal_qec-{version}/src/{name}").read()
+                if binary.read(name) != file.read_bytes() or archived != file.read_bytes():
+                    raise ValueError(f"Package source mismatch: {name}")
         provenance = {
+            "distributions": {item.name: sha256_file(item) for item in artifacts},
             "version": version,
             "code_commit": commit,
             "latex_commit": pin["latex_commit"],
@@ -118,6 +135,11 @@ def main() -> None:
         main_zip = Path(summary["zip_path"])
         verify_bundle(args.prior_archive, main_zip, snapshot, commit, latex)
         with ZipFile(main_zip, "a") as package:
+            for item in artifacts:
+                name = "dist/" + item.name
+                package.write(item, name)
+                if digest(package, name).hex() != provenance["distributions"][item.name]:
+                    raise ValueError(f"Distribution mismatch: {name}")
             lines = [f"{digest(package, name).hex()}  {name}\n" for name in sorted(package.namelist())]
             package.writestr("CONTENTS_SHA256SUMS.txt", "".join(lines))
         replay = output / provenance["replay_file"]
@@ -138,6 +160,10 @@ def main() -> None:
         with guide.open("a", encoding="utf-8") as stream:
             stream.write(
                 "\n## Building the article and replaying device records\n\n"
+                f"The dist/ directory includes the tested PyPI wheel and source distribution for {version}. "
+                f"Install the core with `python -m pip install dist/{wheel.name}`. "
+                "For the release test environment use the circuit requirements in dist/ and the circuit extra. "
+                "See examples/ for four workflows.\n\n"
                 "Use a short extraction path on Windows. Extract the main ZIP first. "
                 "Run `make -C latex` with pdfLaTeX and BibTeX, then "
                 "`python scripts/check_paper.py --latex latex --embedded` after installing the dev extra. "

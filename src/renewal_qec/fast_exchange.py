@@ -915,6 +915,7 @@ def fit_syndrome_only_renewal_and_hmm(
     hmm_laws = {w: stationary_coupled_block(hmm_local, w, hmm_theta) for w in widths}
     diag = {
         "n_ratio_groups": len(emp_ratios),
+        "max_observed_lag": max((row[1] for row in emp_ratios), default=0),
         "ren_loss": best_ren[0],
         "ren_hazards": [float(x) for x in ren_local.transitions[1].sum(axis=1)],
         "ren_theta": ren_theta,

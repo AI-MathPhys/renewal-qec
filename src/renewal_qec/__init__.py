@@ -10,7 +10,7 @@ Core pure-NumPy/SciPy modules (always available):
   - ``renewal_qec.repetition``: two-law games, cutoff, truncation exponents and calibration probes (Theorems 3–4, B–C).
   - ``renewal_qec.css``: arbitrary-rate CSS & quantum LDPC code verification (Theorem 2, Corollary S2).
   - ``renewal_qec.noisy_correlated``: exact FWHT noisy-syndrome, terminal-readout, and spatially correlated extensions (Theorems S2-S4, Corollary S3, Proposition S2).
-  - ``renewal_qec.circuit_exact``: exact 80-bit/50-digit Stim circuit-level FWHT verification preserving mutually exclusive gate-error channels.
+  - ``renewal_qec.circuit_exact``: FWHT arithmetic for mutually exclusive channels. Extracting a circuit requires Stim.
   - ``renewal_qec.models``: stationary renewal laws, EdgeHMM, BlockHMM, exact Markov-k surrogates.
   - ``renewal_qec.calibration``: syndrome-only overlap estimation, variable-horizon repetition likelihoods & 64-bin MLE.
   - ``renewal_qec.decision_risk``: posterior-optimal recovery, exact Bayes regret, risk matrices, KL lower bounds (Theorem S13) & uncertainty-aware certification (Theorem S14).
@@ -33,6 +33,7 @@ __version__ = "2.0.0"
 
 from .bursts import BurstComparison, BurstRisks, burst_comparison, burst_risks
 from .repetition import (
+    RepetitionStudy,
     RepetitionExponents,
     RepetitionRisks,
     probe_probability,
@@ -122,6 +123,8 @@ from .exact import (
     witness_all_zero_posteriors,
     witness_figure_values,
 )
+from .decoder import HMMDecoder, RenewalDecoder, TruncatedDecoder
+from .selection import DecisionAwareSelector, RepetitionDecoder, TemporalEdge, repetition_detectors
 from .hardware import (
     causal_tls_multipliers,
     evaluate_detector_logloss,
@@ -197,10 +200,13 @@ from .zenodo import (
 )
 
 __all__ = [
+    "RenewalDecoder", "HMMDecoder", "TruncatedDecoder",
+    "DecisionAwareSelector", "RepetitionDecoder", "TemporalEdge", "repetition_detectors",
     "__version__",
     "BurstComparison",
     "burst_comparison",
     "BurstRisks",
+    "RepetitionStudy",
     "RepetitionExponents",
     "RepetitionRisks",
     "burst_risks",

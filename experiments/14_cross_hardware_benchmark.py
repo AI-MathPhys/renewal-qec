@@ -56,6 +56,7 @@ import pymatching
 import stim
 
 import renewal_qec as rq
+from renewal_qec.selection import _repetition_dem as _build_ibm_rep_dem
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_EXT = ROOT / "data" / "raw_external"
@@ -412,69 +413,6 @@ def _paired_summary(e_ref: np.ndarray, e_cand: np.ndarray, blk_size: int = 500, 
 # =============================================================================
 # 1. IBM Quantum Heron Repetition-Code Benchmark (Per-Chain, Zero Pooling!)
 # =============================================================================
-
-
-def _build_ibm_rep_dem(
-    mu: np.ndarray,
-    cov: np.ndarray,
-    t_len: int,
-    n_checks: int,
-    max_dt: int,
-    extra_thresh: float = 0.005,
-) -> stim.DetectorErrorModel:
-    dem = stim.DetectorErrorModel()
-    for t in range(t_len):
-        for c in range(n_checks):
-            u = t * n_checks + c
-            if c == 0:
-                dem.append(
-                    "error",
-                    float(np.clip(mu[u] * 0.25, 1e-4, 0.45)),
-                    [stim.target_relative_detector_id(u), stim.target_logical_observable_id(0)],
-                )
-            if c == n_checks - 1:
-                dem.append(
-                    "error",
-                    float(np.clip(mu[u] * 0.25, 1e-4, 0.45)),
-                    [stim.target_relative_detector_id(u)],
-                )
-            if c + 1 < n_checks:
-                v = t * n_checks + (c + 1)
-                pe = rq.spitz_lag_edge_prob(float(mu[u]), float(mu[v]), float(cov[u, v]))
-                dem.append(
-                    "error",
-                    float(np.clip(pe if pe > 0 else 1e-3, 1e-4, 0.45)),
-                    [stim.target_relative_detector_id(u), stim.target_relative_detector_id(v)],
-                )
-            for dt in range(1, max_dt + 1):
-                if t + dt < t_len:
-                    v = (t + dt) * n_checks + c
-                    pe = rq.spitz_lag_edge_prob(float(mu[u]), float(mu[v]), float(cov[u, v]))
-                    if dt == 1 or pe > extra_thresh:
-                        dem.append(
-                            "error",
-                            float(np.clip(pe if pe > 0 else 1e-3, 1e-4, 0.45)),
-                            [stim.target_relative_detector_id(u), stim.target_relative_detector_id(v)],
-                        )
-                    if dt == 1 and c + 1 < n_checks:
-                        vd = (t + 1) * n_checks + (c + 1)
-                        pd = rq.spitz_lag_edge_prob(float(mu[u]), float(mu[vd]), float(cov[u, vd]))
-                        if pd > 0.002:
-                            dem.append(
-                                "error",
-                                float(np.clip(pd, 1e-4, 0.45)),
-                                [stim.target_relative_detector_id(u), stim.target_relative_detector_id(vd)],
-                            )
-                    if dt == 1 and c - 1 >= 0:
-                        vd = (t + 1) * n_checks + (c - 1)
-                        pd = rq.spitz_lag_edge_prob(float(mu[u]), float(mu[vd]), float(cov[u, vd]))
-                        if pd > 0.002:
-                            dem.append(
-                                "error",
-                                float(np.clip(pd, 1e-4, 0.45)),
-                                [stim.target_relative_detector_id(u), stim.target_relative_detector_id(vd)],
-                            )
-    return dem
 
 
 def _eval_ibm_config(job: tuple[str, str, int, int]) -> dict[str, Any]:

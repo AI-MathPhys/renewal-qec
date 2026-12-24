@@ -4,6 +4,48 @@
 
 Install from the repository root with `python -m pip install -e .` for core calculations or `python -m pip install -e ".[all]"` for the examples, plotting, circuit simulations and tests. All snippets below can run independently. Probabilities and relative excesses are fractions unless a field specifies percent or percentage points.
 
+## Four runnable examples
+
+Run these from the repository or the source distribution. The first two use the core install. The others require the circuit extra. The examples generate their own data by default.
+
+| Command | Scope |
+| --- | --- |
+| [python examples/01_ambiguity.py](../../examples/01_ambiguity.py) | Exact logical posteriors |
+| [python examples/02_calibration.py](../../examples/02_calibration.py) | Recurrence cutoff, probe uncertainty and two-law minimax risk |
+| [python examples/03_decode.py](../../examples/03_decode.py) | Same held-out shots and inference schedule for three fitted priors |
+| [python examples/04_selection.py](../../examples/04_selection.py) | Five graph choices on synthetic data or an IBM chain |
+
+### From checks to logical decisions
+
+`repetition_detectors(checks, final_data)` accepts binary arrays shaped (shots, rounds, checks) and (shots, checks + 1). Rows must follow chronological order. The initial check parity must be zero. The result has one extra terminal layer. The IBM example reverses the stored register order first. Use a separate train, validation and test split within each acquisition group.
+
+```python
+import renewal_qec as rq
+
+# train, validation and test contain detector bits, including the terminal layer.
+selector = rq.DecisionAwareSelector(max_lag=3, budget=.2).fit(train, validation=validation)
+decoder = selector.build_decoder()
+predictions = decoder.predict(test)
+```
+
+This graph assumes a single repetition chain with one logical observable. The base includes spatial and adjacent-round edges. The selector fits same-check edges at lags 2 through max_lag above a strict probability threshold (default 0.002). The score is the fraction of validation decisions changed by omitting one candidate from the full graph. Ranking costs one validation decode per candidate plus the full decode. Check held-out error separately. A frequently changed decision can still be wrong.
+
+`candidates_` and `influence_` are aligned tuples. `build_decoder(method)` accepts `leave_one_out`, `probability`, `random`, `lag_one` or `full`. The first three round budget times candidate count to the nearest integer, retaining at least one when both are positive. A zero budget retains none. Use a seeded NumPy generator via `rng=` for repeated random draws. The returned decoder exposes `edges` and predicts a length-shots vector of logical flips. Without explicit validation, fit reserves the last third of input shots. [Table S15 protocol](../../experiments/ibm_transfer.md) uses explicit splits and validation caps. Its ten random draws and aggregation over 53 jobs are separate from the one-chain example.
+
+### Compare temporal priors
+
+`RenewalDecoder(circuit, memory_order=2, shared=False, iterations=20, seed=0)` and `HMMDecoder` fit both priors with the same syndrome-only moment estimator. The circuit is a `RotatedMemoryCircuit` from `renewal_qec.fast_exchange`. The calibration and test arrays are binary matrices shaped (shots, detectors) in Stim order. Calibration needs at least memory_order + 3 rounds and usable interior lag information. To deploy at a different distance, supply the training geometry via `fit(y, calibration_circuit=cal)` and keep the noise and block assumptions consistent.
+
+Use `fitted.with_prior("hmm")` or `fitted.with_prior("markov", order=1)` to reuse the fit. Order zero removes temporal memory. The surrogate is formed from the fitted renewal law and is dense, so the wrapper rejects more than 1,024 states per block. All arms use approximate two-pass FastExchange, with a common iteration count. Fitting effort can differ between models. Inspect `diagnostics_` for moment coverage and fit losses. The small tutorial illustrates usage and has no statistical power to rank decoders.
+
+### Probe calibration and its limits
+
+`RepetitionStudy(k, fault_rate, recurrence_interval)` uses ideal checks, independent sites, positive recurrence endpoints strictly below one and the theorem's rate restriction. `risks(distance, probes=n)` and `relative_excess(distances, probes=n)` give the **two-endpoint** game. They provide a lower bound on the worst-case minimax excess over the whole interval. They do not bound the performance of an arbitrary plug-in decoder from above.
+
+A probe is a binary observation on two independent fresh sites at the deployment recurrence. For each conflicting syndrome, observing j positive probes among n multiplies each law's margin by its binomial mass at j. After normalizing by that law's unchanged oracle error, the same fractional tradeoff calculation gives exact randomized minimax excess. The implementation uses integer masses and rational arithmetic. `calibration_budget(distance, target_excess, max_probes=64)` returns the smallest count meeting the target, or None if the cap is insufficient. The search is monotone because extra observations may be ignored. The number of conflict terms grows by a factor of n + 1. Use modest distances and probe counts.
+
+`recurrence_confidence_interval(successes, trials, alpha=.05)` inverts an equal-tailed binomial interval using the monotone probe law at known fault rate. The result is clipped to the assumed interval, with None for an empty intersection. Coverage assumes a fixed number of independent probes. A narrow parameter interval alone does not certify the optimal logical decision. The paper's [whole-record calibration calculations](../../experiments/theorem3/README.md) use a different observation model.
+
 ## Window statistics and logical ambiguity
 
 [Exact verification](exact.py) enumerates compatible histories. The two laws in Fig. 1b–d are specified by waiting-time probabilities. The all-zero record has three rounds and two checks per round.

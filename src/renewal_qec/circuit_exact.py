@@ -28,7 +28,6 @@ import itertools
 from typing import Any, Sequence
 
 import numpy as np
-import stim
 
 
 def fwht_inplace_generic(a: np.ndarray) -> np.ndarray:
@@ -166,6 +165,10 @@ def extract_stim_circuit_spec(
     if option not in ("terminal_K", "standard_K_plus_1"):
         raise ValueError(f"Unknown circuit option: {option}")
     n_stim_rounds = K + 1 if option == "standard_K_plus_1" else K
+    try:
+        import stim
+    except ImportError as exc:
+        raise ImportError("Install 'renewal-qec[circuit]' for circuit extraction") from exc
     raw = stim.Circuit.generated(
         task,
         rounds=n_stim_rounds,

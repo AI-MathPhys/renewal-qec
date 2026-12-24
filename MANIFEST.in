@@ -1,0 +1,4 @@
+include PYPI.md README.md CITATION.cff requirements-lock.txt
+recursive-include examples *.py
+include src/renewal_qec/README.md
+prune tests

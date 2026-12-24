@@ -270,7 +270,7 @@ def build_zenodo_archive(
             add_tree(tdir, "tables")
 
         # 4. Vector figures, manuscript PDF, configs, source code, experiments, scripts, tests, and Lean 4 proofs
-        for folder in ("latex", "figures", "manuscript", "configs", "src", "experiments", "scripts", "tests", "lean"):
+        for folder in (".github", "examples", "latex", "figures", "manuscript", "configs", "src", "experiments", "scripts", "tests", "lean"):
             add_tree(repo_root / folder, folder)
 
         # 5. Top-level documentation, citation, and lockfile metadata
@@ -280,6 +280,8 @@ def build_zenodo_archive(
             "RELEASE.json",
             "LICENSE",
             "CITATION.cff",
+            "PYPI.md",
+            "MANIFEST.in",
             ".zenodo.json",
             ".gitattributes",
             "pyproject.toml",

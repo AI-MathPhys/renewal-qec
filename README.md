@@ -25,16 +25,18 @@ Quantum error correction relies on noise calibration, yet short windows of syndr
 
 ## Run a first calculation
 
-Use Python 3.10 or later in a fresh virtual environment. Install from this checkout to use the same library as the experiments.
+Use Python 3.10 or later. Install the [PyPI package](https://pypi.org/project/renewal-qec/2.0.0/) in a fresh virtual environment.
 
 ```sh
-git clone https://github.com/AI-MathPhys/renewal-qec.git
-cd renewal-qec
-python -m pip install -e ".[all]"
+python -m pip install renewal-qec==2.0.0
 renewal-qec info
 ```
 
-For just the core library, use `python -m pip install -e .`. Try the three-round calculation in Python.
+The [Python guide](src/renewal_qec/README.md) includes four examples. Start with [the correction flip](examples/01_ambiguity.py) and [the two-law probe budget](examples/02_calibration.py). For [matched decoding](examples/03_decode.py) and [decision-sensitive selection](examples/04_selection.py), install the optional backends with `python -m pip install "renewal-qec[circuit]==2.0.0"`.
+
+For the paper drivers, figures and tests, clone this repository and run `python -m pip install -e ".[all]"` from its root. See the [reproduction guide](REPRODUCIBILITY.md) for data and Lean dependencies.
+
+Try the three-round calculation in Python.
 
 ```python
 import renewal_qec as rq

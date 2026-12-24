@@ -1,7 +1,7 @@
 {
   "title": "Data, Code, Lean 4 Formalization, and Reproducible Results for: Temporal memory and the information required for optimal quantum error correction",
   "upload_type": "dataset",
-  "description": "Reproducibility materials for the manuscript by Aurélien Pélissier on temporal fault memory, logical recovery, calibration and hardware records. The main archive contains the paper and its LaTeX build inputs, 21 reference figures, 17 typeset table extracts, 16 supplementary analysis tables, Python sources and tests, Lean 4 proofs, experiment results and processed data. The proof map distinguishes mathematical statements from numerical checks and empirical observations. A separate replay archive includes the 240 calibration datasets, the 276,480 circuit records with predictions, and the archived decoder implementation. A separate hardware archive contains selected Google files, the IBM device archives and derived job index, and two Rigetti HDF5 inputs. The six original sources and licenses are listed in scripts/HARDWARE.md and configs/hardware_inputs.json. Data are CC BY 4.0 and code is MIT licensed.",
+  "description": "Reproducibility materials for the manuscript by Aurélien Pélissier on temporal fault memory, logical recovery, calibration and hardware records. The main archive contains the paper and its LaTeX build inputs, the tested renewal-qec 2.0.0 wheel and source distribution, a circuit environment lock, four Python examples, 21 reference figures, 17 typeset table extracts, 16 supplementary analysis tables, Python sources and tests, Lean 4 proofs, experiment results and processed data. The proof map distinguishes mathematical statements from numerical checks and empirical observations. A separate replay archive includes the 240 calibration datasets, the 276,480 circuit records with predictions, and the archived decoder implementation. A separate hardware archive contains selected Google files, the IBM device archives and derived job index, and two Rigetti HDF5 inputs. The six original sources and licenses are listed in scripts/HARDWARE.md and configs/hardware_inputs.json. Data are CC BY 4.0 and code is MIT licensed.",
   "creators": [
     {
       "name": "Pélissier, Aurélien",
@@ -38,7 +38,7 @@
       "resource_type": "software"
     },
     {
-      "identifier": "https://pypi.org/project/renewal-qec/",
+      "identifier": "https://pypi.org/project/renewal-qec/2.0.0/",
       "relation": "isSupplementedBy",
       "resource_type": "software"
     },
