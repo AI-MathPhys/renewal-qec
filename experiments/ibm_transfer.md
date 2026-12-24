@@ -31,7 +31,7 @@ From the repository root, the following commands rebuild [configurations.csv](..
 ```sh
 python experiments/summarize_ibm_transfer.py --out-dir reproduced/ibm_transfer
 python -m unittest discover -s tests -p test_ibm_transfer.py
-python scripts/make_main_figures.py --revised --figures 6
+python scripts/make_main_figures.py --figures 6
 ```
 
 For a complete rerun, use the pinned index with original CRLF line endings and extract the three device archives from [Samuel Stein, Zenodo 20768087](https://doi.org/10.5281/zenodo.20768087) under a common directory containing the three `ibm_*` directories. The numerical run used Python 3.12.16, NumPy 2.2.6, SciPy 1.18.1, Stim 1.16.0 and PyMatching 2.4.0. Seed 314159 supplies separate streams per configuration for controls and resampling. The original [frozen decoder](https://github.com/AI-MathPhys/renewal-qec/blob/c9cc6d6815aad75639cb08d114dbef035c94827d/experiments/ibm_transfer.py) and the per-job audit agree on all nine configurations. The current CLI adds optional CSV export. It rejects incomplete input.

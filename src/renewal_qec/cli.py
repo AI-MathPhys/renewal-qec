@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from renewal_qec import __version__
+from renewal_qec import __version__, recurrence_cutoff, repetition_exponents, repetition_risks
 from renewal_qec.css import (
     generalized_bicycle_code,
     hypergraph_product_code,
@@ -26,6 +26,21 @@ from renewal_qec.exact import (
     verify_all_exact_claims,
 )
 from renewal_qec.zenodo import build_zenodo_archive, download_zenodo_archive, upload_zenodo_archive
+
+
+def _cmd_repetition(args: argparse.Namespace) -> int:
+    try:
+        cutoff = recurrence_cutoff(args.k, args.p)
+        roots = repetition_exponents(args.k, args.p, args.v)
+        risks = repetition_risks(args.k, args.distance, args.p, v_b=args.v)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    print(json.dumps({
+        "k": args.k, "p": args.p, "d": args.distance, "v_a": args.p, "v_b": args.v,
+        "cutoff": cutoff, "roots_and_log_ratio_on_b": roots._asdict(),
+        "finite_risks": {k: float(v) for k, v in risks._asdict().items()},
+    }, indent=2))
+    return 0
 
 
 def _cmd_info(_args: argparse.Namespace) -> int:
@@ -154,10 +169,17 @@ def main(argv: list[str] | None = None) -> int:
     p_info = sub.add_parser("info", help="Print library version and installed backends")
     p_info.set_defaults(func=_cmd_info)
 
-    p_th = sub.add_parser("verify-theory", help="Verify Theorem 1, Corollary S1, Theorem S1, Propositions S3-S4 & Theorem S9")
+    p_th = sub.add_parser("verify-theory", help="Verify Theorem 1, Corollary S1, Theorem S1, Propositions S7-S8 & Theorem S12")
     p_th.add_argument("--p", type=float, default=1e-3, help="Fault rate for horizon-K check")
     p_th.add_argument("--max-k", type=int, default=4, help="Maximum calibration horizon K")
     p_th.set_defaults(func=_cmd_verify_theory)
+
+    rep = sub.add_parser("repetition", help="Ideal repetition-code risks and asymptotic factors")
+    rep.add_argument("--k", type=int, default=2, help="Calibration horizon")
+    rep.add_argument("--p", type=float, default=0.03, help="Fault rate and recurrence under law A")
+    rep.add_argument("--v", type=float, default=0.75, help="Recurrence under law B")
+    rep.add_argument("--distance", type=int, default=15, help="Odd distance >= 3")
+    rep.set_defaults(func=_cmd_repetition)
 
     p_css = sub.add_parser("check-css", help="Verify Theorem 2 & Corollary S2 on a canonical CSS/qLDPC code")
     p_css.add_argument(

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Experiment 07: Matched 4-arm renewal-vs-HMM replay audit (5,120 circuits),
-expanded 19-condition mismatch replay (48,640 circuits; Supplementary Fig. S8
+expanded 19-condition mismatch replay (48,640 circuits; Supplementary Fig. S10
 with within-condition Bonferroni-3 confidence intervals), and 120-batch archived
-scaling audit (276,480 circuits; Section E.2).
+scaling audit (276,480 circuits; Section G.2).
 
 Uses ``renewal_qec.stats`` (cluster-robust Student-t CIs, Bonferroni-3 and
 study-wide Bonferroni-57 family adjustments, and paired sign-flip permutation
@@ -113,7 +113,7 @@ def _bonf_contrast_pp(a: np.ndarray, b: np.ndarray, n_cond: int) -> dict[str, An
 
 
 def score_expanded_48640(data_dir: Path) -> dict[str, Any]:
-    """Score all 19 expanded replay conditions with Fig. S8 within-condition Bonferroni-3 CIs."""
+    """Score all 19 expanded replay conditions with Fig. S10 within-condition Bonferroni-3 CIs."""
     n_cond = len(EXPANDED_CONDITIONS)
     results: dict[str, Any] = {}
     n_pos_ren_bonf3 = 0
@@ -168,7 +168,7 @@ def score_expanded_48640(data_dir: Path) -> dict[str, Any]:
                 "hmm_minus_renewal": ct_hr,
                 "archived_hmm_minus_hmm": ct_arch,
             },
-            # Primary Fig. S8 summary fields (within-condition Bonferroni-3 95% CIs)
+            # Primary Fig. S10 summary fields (within-condition Bonferroni-3 95% CIs)
             "mem_gain_pp": ct_ren["ci_bonf3"]["mean_pp"],
             "mem_gain_bonf3_ci95": [ct_ren["ci_bonf3"]["lo_pp"], ct_ren["ci_bonf3"]["hi_pp"]],
             "hmm_minus_ren_pp": ct_hr["ci_bonf3"]["mean_pp"],
@@ -215,7 +215,7 @@ def main() -> None:
     exp48k = score_expanded_48640(args.data_dir / "expanded_replay")
     arch276k = verify_archived_276k(args.data_dir / "scaling_summary" / "scaling_analysis.json")
 
-    print("Experiment 07 — Matched Replay & Mismatch Verification PASSED (Fig. S8 Bonferroni-3 CIs)")
+    print("Experiment 07 — Matched Replay & Mismatch Verification PASSED (Fig. S10 Bonferroni-3 CIs)")
     for d in ("7", "11"):
         g = m5120[d]["contrasts"]["renewal_temporal_gain"]
         hr = m5120[d]["contrasts"]["renewal_vs_hmm"]

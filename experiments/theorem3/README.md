@@ -1,8 +1,8 @@
-# Theorem 3 experiments
+# Finite-distance and calibration experiments
 
 [Tables and standalone figures](../../results/theorem3) · [Exact boundary orbits](../transition/finite.py) · [Exact small-distance calibration](../transition/calibration.py)
 
-The [revised manuscript plots](../../REPRODUCIBILITY.md#revised-theorem-3-figures) use these tables for Figure 3 and Supplementary Figures S5 and S16. Run `python scripts/plot_theorem3.py` at the repository root to regenerate them and the relocated distance-three comparison in S7. The standalone figures below and the archived preprint remain available separately.
+The [plotting commands](../../REPRODUCIBILITY.md#figures-and-tables) use these inputs for Figure 3 and Supplementary Figures S5 and S16. Figure S7 uses the exact distance-three comparison. The standalone plots below show additional diagnostics.
 
 Throughout the ideal repetition experiments, the horizon is three, K = 2 and p = 0.03. The reported **relative excess** is the minimum over randomized decoders of the worst-case ratio of logical risk to the law-specific oracle risk, minus one. A value of 0.1 in a CSV means 10% excess. The IBM experiment uses empirical error counts and **absolute** differences in rates.
 
@@ -112,6 +112,7 @@ All exhaustive probability sums here use binary64 unless explicitly identified a
 From this directory in a fresh Python environment, with assertions enabled, run the following. The recorded environment used Python 3.13.12. Set OPENBLAS_NUM_THREADS and OMP_NUM_THREADS to 1 to limit thread overhead. The scripts overwrite their own output tables in the results directory.
 
 ```sh
+python -m pip install -e ../..
 python -m pip install numpy==2.4.3 scipy==1.17.1 pandas==3.0.1 matplotlib==3.10.8
 python interval.py
 python budgets.py

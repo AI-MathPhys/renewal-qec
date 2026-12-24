@@ -1,7 +1,7 @@
 {
   "title": "Data, Code, Lean 4 Formalization, and Reproducible Results for: Temporal fault memory and the limits of local noise calibration in quantum error correction",
   "upload_type": "dataset",
-  "description": "Reproducibility package for the 103-page manuscript by Aurélien Pélissier. Version 2.0.0 adds the distance separation theorem, the noisy readout comparison, the revised eight-panel Figure 3 and a page-by-page map to the experiments and Lean 4 proofs. The deposit includes 32 JSON result files, the distance CSV, 2,138 processed files from v1.0.0, 19 original figure PDFs, 16 manuscript table extracts, 15 separately calculated supplementary tables, and the Python and Lean sources with tests. The index explains row selections, a fixed-full cost discrepancy in Table S8 and the 0.001 percentage point discrepancy in Table S14. The formalization addresses mathematical statements. Hardware and simulation outcomes are empirical. Raw device data remain at the six linked archives. Data are CC BY 4.0 and code is MIT licensed.",
+  "description": "Reproducibility materials for the manuscript by Aurélien Pélissier on temporal fault memory, logical recovery, calibration and hardware records. The archive contains the paper, 22 reference figures, 17 typeset table extracts, 16 supplementary analysis tables, Python sources and tests, Lean 4 proofs, experiment results and processed data. The proof map distinguishes mathematical statements from numerical checks and empirical observations. Raw device data remain at the six cited archives. Data are CC BY 4.0 and code is MIT licensed.",
   "creators": [
     {
       "name": "Pélissier, Aurélien",

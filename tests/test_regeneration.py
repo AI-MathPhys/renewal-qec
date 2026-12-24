@@ -80,14 +80,14 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
 
     # Match the names and numbers used by the actual archived article.
     expected_figs = [p.name for p in (ROOT / "figures").iterdir() if p.suffix in (".pdf", ".png")]
-    assert sum(name.endswith(".pdf") for name in expected_figs) == 19
+    assert sum(name.endswith(".pdf") for name in expected_figs) == 22
     assert "fig1_witness.png" in expected_figs
     for fname in expected_figs:
         fpath = fig_dir / fname
         assert fpath.is_file() and fpath.stat().st_size > 4096, f"Missing or empty figure: {fname}"
     assert sorted(p.name for p in fig_dir.iterdir()) == sorted(expected_figs)
 
-    expected_tables = tuple(f"S{i}" for i in range(1, 16))
+    expected_tables = tuple(f"S{i}" for i in range(1, 17))
     for tid in expected_tables:
         assert (tab_dir / f"table_{tid}.md").is_file()
         assert (tab_dir / f"table_{tid}.tex").is_file()
@@ -99,6 +99,11 @@ def test_regenerate_all_figures_and_tables(tmp_path: Path) -> None:
     assert "86.7" in t13 and "1.127" in t13 and "-0.294" in t13
     t14 = (tab_dir / "table_S14.md").read_text(encoding="utf-8")
     assert "0.427" in t14 and "0.336" in t14 and "0.465" in t14 and "0.362" in t14
+
+    ibm = (tab_dir / "table_S15.md").read_text(encoding="utf-8")
+    assert "0.6393" in ibm and "0.6416" in ibm
+    assert "0.5387" in ibm and "+0.0183" in ibm and "(-0.061,-0.046)" in ibm
+    assert "Google" in (tab_dir / "table_S16.md").read_text(encoding="utf-8")
 
     t2 = (tab_dir / "table_S2.md").read_text(encoding="utf-8")
     assert "| R7 | Circuit | 0.00 | 5.66 | 6.90 | 174.25 | 26.17 | 18.46 |" in t2

@@ -1,6 +1,6 @@
-# Manuscript coverage
+# Archived proof inventory
 
-For the revised edition see [CURRENT.md](CURRENT.md). This inventory keeps the numbering of the archived PDF.
+For the bundled manuscript use [the proof map](CURRENT.md). This inventory refers only to the source identified below.
 
 This index tracks the [LaTeX source at 3dfbcac](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/3dfbcacdde42b84ae84750e090320e695dc106fa). The [proof map](README.md) describes the mathematical models. The label is the stable identifier because some Lean names predate the journal numbering. Each proof name below omits the namespace `RenewalQEC.`.
 

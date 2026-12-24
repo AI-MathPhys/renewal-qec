@@ -1,8 +1,8 @@
-# Supplement G in Lean
+# Calibration and spatial extent in Lean
 
-The [display inventory](MANUSCRIPT.md#theorem-3-and-supplement-g) follows the [pinned supplement](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/blob/3dfbcacdde42b84ae84750e090320e695dc106fa/main.tex#L2820-L3380). This guide groups the proofs by dependency. Names below omit the prefix `RenewalQEC.Distance`. The [interval guide](INTERVAL.md) covers the main Theorem 3 and its uniform rate.
+The [display inventory](CURRENT.md#equations-and-displays) follows Sections C and D of the [paper](../manuscript/renewal_qec_manuscript.pdf). This guide groups the proofs by dependency. Names below omit the prefix `RenewalQEC.Distance`. The [interval guide](INTERVAL.md) covers the main Theorem 3 and its uniform rate.
 
-## G.1. Finite lists
+## C.1. Finite lists
 
 [`SuppG.finite_list`](RenewalQEC/GListFloor.lean) concerns the paper's minimax **relative excess** over all randomized rules. Take odd distance $d=2m+1$, $K\ge 2$, $0<p\le 1/(K+17)$ and a finite subset $V\subset(0,1)$ with at least two elements. Define $B$ by maximizing [`pairBase`](RenewalQEC/GPairBase.lean) over distinct candidates. The theorem gives positive constants independent of distance. For all sufficiently large odd distances,
 
@@ -22,7 +22,7 @@ With $K=2$, $p=v=0.03$, [`exampleTen`](RenewalQEC/GExampleTen.lean) gives $1.000
 
 These checks use a positive rational probability vector for each case. [Taylor bounds](RenewalQEC/GPreciseExp.lean) enclose the atom scores with log tolerance $5\cdot10^{-14}$, using [square-root bounds](RenewalQEC/GPreciseBoxes.lean) on the oracle constants. The [lower test](RenewalQEC/GPreciseTest.lean) bounds the two mean scores and therefore all tilts. The upper test uses a single rational tilt. The numerical search for these witnesses is outside the proof.
 
-## G.2. Uniform stability
+## C.2. Uniform stability
 
 [`Interval.Model.G1` and `Interval.Model.G2`](RenewalQEC/GStability.lean) use the same restrictions on $K,p$. On any compact $J\subset(0,1)$, G1 bounds the excess of the class MAP rule designed at $w$ under truth $v$, uniformly for $v,w\in J$ and sufficiently large odd $d$. With $\Delta=v-w$, the bound is
 
@@ -42,7 +42,7 @@ For $K=2$, $p=0.03$ and $J=[0.0004999,0.0005001]$, [`Narrow.finite_sets` and `Na
 * The [uniform overlap bound](RenewalQEC/GNarrowFamily.lean) allows the tilt to vary with the pair and controls both logical shifts. A [single rule](RenewalQEC/GNarrowMenu.lean) keeps risk bounded on an equally spaced grid with $\lceil\sqrt d\rceil$ cells. The Gaussian sum is bounded at each node by a geometric series. [Interpolation](RenewalQEC/GNarrowInterp.lean) applies separately to the product weights of erroneous histories and then sums them for the fixed syndrome rule. This gives the bound between grid points without giving the decoder access to the histories. The constants are conservative and only establish the asymptotic order.
 * The interval lower bound uses `Model.local_floor` at $v=0.0005$. A singleton uses its own Bayes decoder. The constants in the exponential upper bound for larger lists may depend on the list.
 
-## G.3. Independent calibration
+## C.3. Independent calibration
 
 [`Model.probe_split`](RenewalQEC/GProbeSplit.lean) gives a finite-sample bound for the same fitted decoder at every parameter in the compact set. It uses an estimate minimizing distance from the sample mean in probe-probability space. With $L$ the inverse error constant and $C$ the stability constant, the conditions are $L\sqrt{d/N}\le 1$ and $CL^2d/N\le 1/32$ for sufficiently large $d$. For any split at $s\ge0$, [`tail_mgf`](RenewalQEC/GDeviation.lean) bounds the large-error probability by $2\exp(-Ns^2/(32L^2))$. [`weighted_moments` and `far_cost`](RenewalQEC/GWeightedMoment.lean) control the weighted moments of orders zero through two and the contribution beyond $s$. [`ordinary_cost`](RenewalQEC/GOrdinaryCost.lean) bounds the contribution of any subset, including the full sample space, by $65CL\exp(1)\sqrt{d/N}$. This uses the global G1 bound and implies the stated order in M3005.
 
@@ -93,7 +93,7 @@ $$D_d^{[2]}(\{v,w\})\le C\sqrt{d+1}\,\exp(-0.000225\,d(v-w)^2).$$
 2. The [simultaneous rule](RenewalQEC/GSharpMenu.lean) pays a sum of terms bounded by $A\exp(-0.000225d(v-w)^2)$. On a [mesh](RenewalQEC/GMesh.lean) of $\lceil\sqrt d\rceil$ subintervals the sum is bounded independently of $d$.
 3. For an off-grid parameter, [supporting inequalities](RenewalQEC/GTangents.lean) apply jointly to three histories and the normalization by the active affinity. The sign of the combined slope selects an adjacent endpoint for each hidden triple. [Summing both endpoint costs](RenewalQEC/GInterpolate.lean) bounds the very same syndrome rule throughout the interval. The interpolation cost $\exp(6000)$ suffices for the order result and is too large to give a useful practical performance estimate.
 
-## G.4. Line moments with two readout stages
+## D.1. Line moments with two readout stages
 
 [`Line.joint`](RenewalQEC/GLineRecord.lean) is the sum over hidden site masks of the product of the measured site laws and the noisy two-bit edge factors. A `Record n` has $n+1$ effective terminal bits and $n$ observed edge masks. For concatenation [`Line.F`](RenewalQEC/GLine.lean) adds one independent uniform two-bit observation at the first site. [`F_augment` and `H_joint`](RenewalQEC/GLineRecord.lean) prove that this divides each likelihood by four and leaves the moment unchanged after summation. [`test_joint`](RenewalQEC/GLineOverlap.lean) gives the same equality for arbitrary weighted overlaps.
 
@@ -122,7 +122,7 @@ $$
 2. A [`Mesh`](RenewalQEC/GGridMesh.lean) supplies normalized forward vectors, positive scales, nonnegative weights and a destination for each symbol and interpolation choice. For `Ordinary` the weighted vectors recover the exact updates after rescaling. For `Powered` the weighted **products** of the two square-root coordinates recover the corresponding products for every pair of coordinates. Independently interpolating the two vectors suffices for this identity. A physical row vector may have zero entries. The proof uses both orientations. An implementation identifying symmetric nodes must supply their two orientations or prove a lifting argument.
 3. [`interpolate_lower`](RenewalQEC/GGridLower.lean) applies Hölder to a common finite mixture at every tilt. [`interpolate_upper`](RenewalQEC/GGridNorm.lean) writes the half-tilt moment for one observed future as the Euclidean norm of an array indexed by pairs of hidden paths, then applies the triangle inequality. [`lower_walk` and `upper_walk`](RenewalQEC/GGridIterate.lean) iterate these comparisons on the exact functions. [`lower_limit` and `upper_limit`](RenewalQEC/GGridTransfer.lean) pass to the physical rate.
 4. The [grid rate](RenewalQEC/GGridRate.lean) is the infimum of $a\ge0$ for which every row sum of every power $n$ is at most $C a^n$ for one finite positive $C$. [`row_bounds`](RenewalQEC/GGridTest.lean) proves both row-ratio tests. [`norm_blend`](RenewalQEC/GGridConvex.lean) proves log convexity for a fixed lower graph normalized by fixed upper bounds on the self comparisons. [`noisy_secant`](RenewalQEC/GOppositeSecant.lean) gives the exact lower bound $1.00017837$ from the three quoted intervals for that one graph.
-5. [`Decays`](RenewalQEC/GGridRows.lean) requires two self lower certificates and a cross upper certificate. [`Samples`](RenewalQEC/GGridGrowth.lean) requires two self upper certificates and three tests on one lower graph. For G.4 the lower tests are at $256t=131,132,133$. For G.5 the tested values are $129,130,131$. Each row test permits its own positive vector.
+5. [`Decays`](RenewalQEC/GGridRows.lean) requires two self lower certificates and a cross upper certificate. [`Samples`](RenewalQEC/GGridGrowth.lean) requires two self upper certificates and three tests on one lower graph. For D.1 the lower tests are at $256t=131,132,133$. For D.2–D.4 the tested values are $129,130,131$. Each row test permits its own positive vector.
 
 ### Exact identities and conditional error budget
 
@@ -227,7 +227,7 @@ Both use $q=0.008$ and $v=0.03$. For $w=0.30,r=0$ the self upper bounds are $0.3
 
 From `lean/` run `lake build --wfail RenewalQEC.GTiltResult` to verify the entire chain. The optional [growth witness generator](scripts/growth_witness.py) overwrites twelve data modules. It uses the other two witness scripts as libraries. Regeneration can vary across numerical libraries. The committed Lean checks need no Python or floating-point computation.
 
-## G.5. Noisy experiments and the localized square
+## D.2–D.4. Noisy experiments and the localized square
 
 ### A widening region
 
@@ -264,7 +264,7 @@ There is an alternative proof of the posterior coupling. Given the same record a
 * At each check, every differing input is on the same side of the switch. [`mix_outcome`](RenewalQEC/GMixRecord.lean) proves that both trials keep their own observations and labels. The center priors are unchanged and the other site weights exchange in equal pairs. [`kernel_symmetry`](RenewalQEC/GMixLaw.lean) gives exact invariance of the conditional product weight.
 * [`posterior_left` and `posterior_right`](RenewalQEC/GCoupling.lean) prove both marginal identities against arbitrary functions. The kernel is zero on null fibres. [`flag_law`](RenewalQEC/GFlagLaw.lean) gives the exact independent flag distribution on any injective list of bulk sites after averaging under either corresponding record law.
 
-### The box inequality in the revised D.4
+### The box inequality in D.4
 
 [`Boxes.patch_tail`](RenewalQEC/GBoxResult.lean) proves the displayed box probability bound on the physical posterior coupling. For a positive integer $L$ we assign each site to the box given by integer division of its row and column by $L$. The [frame](RenewalQEC/GBoxRim.lean) consists of the boxes meeting the maximum-norm neighborhood of the outer rim and center column of radius $4L+4$. For $L\ge4$, its size is at most $605(\lfloor(d-1)/L\rfloor+1)$.
 

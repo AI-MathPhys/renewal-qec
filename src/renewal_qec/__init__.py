@@ -5,14 +5,16 @@ Modular Python library accompanying:
 (Aurélien Pélissier, 2026).
 
 Core pure-NumPy/SciPy modules (always available):
-  - ``renewal_qec.exact``: exact rational verification of analytical results (Theorem 1, Lemma S1, Corollary S1, Theorem S1, Propositions S3-S4, Theorem S9).
+  - ``renewal_qec.exact``: exact rational verification of analytical results (Theorem 1, Lemma S1, Corollary S1, Theorem S1, Propositions S7-S8, Theorem S12).
+  - ``renewal_qec.bursts``: exact matched-window burst control (A.8).
+  - ``renewal_qec.repetition``: two-law games, interval cutoff and truncation exponents (B–C).
   - ``renewal_qec.css``: arbitrary-rate CSS & quantum LDPC code verification (Theorem 2, Corollary S2).
   - ``renewal_qec.noisy_correlated``: exact FWHT noisy-syndrome, terminal-readout, and spatially correlated extensions (Theorems S2-S4, Corollary S3, Proposition S1).
   - ``renewal_qec.circuit_exact``: exact 80-bit/50-digit Stim circuit-level FWHT verification preserving mutually exclusive gate-error channels.
   - ``renewal_qec.models``: stationary renewal laws, EdgeHMM, BlockHMM, exact Markov-k surrogates.
   - ``renewal_qec.calibration``: syndrome-only overlap estimation, variable-horizon repetition likelihoods & 64-bin MLE.
-  - ``renewal_qec.decision_risk``: posterior-optimal recovery, exact Bayes regret, risk matrices, KL lower bounds (Theorem S11) & uncertainty-aware certification (Theorem S12).
-  - ``renewal_qec.sequential_certification``: anytime-valid likelihood-ratio e-processes (Theorem S10), adequacy guards & reference-decoder safety bounds (Proposition S5).
+  - ``renewal_qec.decision_risk``: posterior-optimal recovery, exact Bayes regret, risk matrices, KL lower bounds (Theorem S14) & uncertainty-aware certification (Theorem S15).
+  - ``renewal_qec.sequential_certification``: anytime-valid likelihood-ratio e-processes (Theorem S13), adequacy guards & reference-decoder safety bounds (Proposition S9).
   - ``renewal_qec.adaptive_calibration``: decision-oriented adaptive acquisition & baseline policies.
   - ``renewal_qec.scaling``: binomial-MLE finite-size scaling (FSS), paired bootstrap & suppression factors.
   - ``renewal_qec.stats``: stratified block bootstrap, cluster Student-t, Clopper-Pearson, McNemar.
@@ -29,6 +31,14 @@ from __future__ import annotations
 
 __version__ = "2.0.0"
 
+from .bursts import BurstRisks, burst_risks
+from .repetition import (
+    RepetitionExponents,
+    RepetitionRisks,
+    recurrence_cutoff,
+    repetition_exponents,
+    repetition_risks,
+)
 from .adaptive_calibration import (
     CalibrationAction,
     DiscreteObservationModel,
@@ -187,6 +197,13 @@ from .zenodo import (
 
 __all__ = [
     "__version__",
+    "BurstRisks",
+    "RepetitionExponents",
+    "RepetitionRisks",
+    "burst_risks",
+    "recurrence_cutoff",
+    "repetition_exponents",
+    "repetition_risks",
     "LAW_A",
     "LAW_B",
     "Band",

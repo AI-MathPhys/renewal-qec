@@ -1,0 +1,35 @@
+\begin{table}[!tbp]
+\centering
+\caption{\textbf{Summary of matched Google logical decoding contrasts.} Positive $\Delta$pp favors the candidate over the stated reference. Primary inference uses contiguous block bootstraps (500 shots, or 512 for the factorial); starred intervals use the alternative procedures specified below. For these matched arms, final logical outcomes are reserved for scoring; published reference-prior provenance is discussed in Section~\ref{supp:hardware_data}.}
+\label{tab:supp_hardware_summary}
+\label{tab:hardware_summary}
+\drntable{%
+  \setlength{\tabcolsep}{2pt}%
+  \renewcommand{\arraystretch}{1.02}%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \textbf{\shortstack[c]{Dataset\\(held-out shots)}} & \textbf{Contrast / arm} & \textbf{\shortstack[c]{Base\\(\%)}} & \textbf{$\Delta$pp} & \textbf{\shortstack[c]{Block\\95\% CI}} & \textbf{$p_{\mathrm{boot}}$} & \textbf{$z_{\mathrm{McN}}$} \\
+    \midrule
+    \shortstack[l]{72Q $d{=}29$ Rep.\ 5q\\($8{,}192$)} & \shortstack[l]{Causal age\\(all edges)} & $20.40$ & $-0.04$ & $[-0.63, +0.55]^*$ & --- & $-0.14$ \\
+    \shortstack[l]{2024 Willow, 4m\\($32{,}768$)} & \shortstack[l]{Causal age\\(vs.\ uncorr.)} & $21.40$ & $-0.36$ & $[-0.63, -0.08]^*$ & --- & $-2.54$ \\
+    \midrule
+    \shortstack[l]{2024 Willow, 12m\\($300\text{k}$)} & \shortstack[l]{Spitz\\lag 2--3 edges} & $16.08$ & $\mathbf{-0.039}$ & $[-0.063, -0.015]$ & $0.0016$ & $-3.05$ \\
+    \shortstack[l]{2024 Willow, $d{=}7$\\($100\text{k}$)} & \shortstack[l]{Spitz\\lag 2--3 edges} & $16.04$ & $\mathbf{-0.074}$ & $[-0.130, -0.020]$ & $0.0080$ & $-2.45$ \\
+    \shortstack[l]{2024 Willow, 12m\\($300\text{k}$)} & \shortstack[l]{Causal TLS\\(shrunk)} & $16.08$ & $+0.016$ & $[-0.003, +0.034]$ & $0.094$ & $+1.66$ \\
+    \shortstack[l]{2024 Willow, $Z$\\($150\text{k}$)} & \shortstack[l]{Causal TLS\\(shrunk)} & $15.12$ & $\mathbf{+0.029}$ & $[+0.003, +0.056]$ & $0.025$ & $+2.33$ \\
+    \shortstack[l]{2024 Willow, $d{=}7$\\($100\text{k}$)} & \shortstack[l]{Causal TLS\\(unshrunk)} & $16.04$ & $\mathbf{+0.057}$ & $[+0.008, +0.106]$ & $0.021$ & $+2.42$ \\
+    \midrule
+    \shortstack[l]{2026 RL, \texttt{SI1000}\\($200\text{k}$)} & \shortstack[l]{Causal TLS\\(shrunk)} & $10.50$ & $\mathbf{+0.060}$ & $[+0.019, +0.102]$ & $0.0040$ & $+3.01$ \\
+    \shortstack[l]{2026 RL, \texttt{SI1000}\\($200\text{k}$)} & \shortstack[l]{Causal TLS\\(unshrunk)} & $10.50$ & $\mathbf{+0.070}$ & $[+0.026, +0.117]$ & $0.0030$ & $+3.16$ \\
+    \shortstack[l]{2026 RL, \texttt{Freq.}\\($200\text{k}$)} & \shortstack[l]{Causal TLS\\(shrunk)} & $10.03$ & $-0.001$ & $[-0.012, +0.011]$ & $0.937$ & $-0.08$ \\
+    \midrule
+    \shortstack[l]{2024 4m, $2{\times}2$\\($32{,}768$)} & \shortstack[l]{$A{-}B$:\\TLS in PyMatch.} & $14.28$ & $+0.037$ & $[-0.009, +0.079]$ & $0.127$ & $+1.36$ \\
+    \shortstack[l]{2024 4m, $2{\times}2$\\($32{,}768$)} & \shortstack[l]{$A{-}C$: BP\\(static)} & $14.28$ & $\mathbf{+0.592}$ & $[+0.272, +0.916]$ & $<10^{-4}$ & $+3.18$ \\
+    \shortstack[l]{2024 4m, $2{\times}2$\\($32{,}768$)} & $C{-}D$: TLS in BP & $13.69$ & $+0.003$ & $[-0.040, +0.046]$ & $0.944$ & $+0.13$ \\
+    \shortstack[l]{2024 4m, $2{\times}2$\\($32{,}768$)} & \shortstack[l]{$A{-}D$:\\BP + TLS comb.} & $14.28$ & $\mathbf{+0.595}$ & $[+0.269, +0.919]$ & $0.0012$ & $+3.19$ \\
+    \shortstack[l]{2024 4m, BP\\($32{,}768$)} & \shortstack[l]{Within-shot HMM\\vs.\ $C$} & $13.69$ & $-0.015$ & $[-0.06, +0.03]^*$ & --- & $-0.66$ \\
+    \bottomrule
+  \end{tabular}%
+}
+\par\vspace{2pt}\raggedright{\footnotesize $^*$32-block contiguous Student-$t$ (rep.\ row) or paired normal 95\% CI (Willow age, $998/1{,}115$; within-shot HMM, $26/31$, McNemar $p=0.51$).}
+\end{table}

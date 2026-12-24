@@ -54,6 +54,8 @@ plot = [
 ]
 dev = [
     "pytest>=7.4",
+    "pypdf>=5",
+    "pandas>=2",
     "build>=1.2",
     "twine>=5.0",
 ]
@@ -67,6 +69,7 @@ renewal-qec = "renewal_qec.cli:main"
 [project.urls]
 Homepage = "https://github.com/AI-MathPhys/renewal-qec"
 Repository = "https://github.com/AI-MathPhys/renewal-qec"
+Manuscript = "https://github.com/AI-MathPhys/renewal-qec/blob/main/manuscript/renewal_qec_manuscript.pdf"
 Preprint = "https://doi.org/10.5281/zenodo.25506464"
 Dataset = "https://doi.org/10.5281/zenodo.25070104"
 Issues = "https://github.com/AI-MathPhys/renewal-qec/issues"

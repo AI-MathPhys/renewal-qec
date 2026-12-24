@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Replot the six main-text figures using ``results/*.json``, ``results/truncation_risks.csv``
-and ``renewal_qec.exact``. Use --revised for the current manuscript.
-Revised panel 6f reads the fixed 53-job study from results/ibm_transfer/ibm_transfer.json.
+and ``renewal_qec.exact``.
+Panel 6f reads the fixed 53-job study from results/ibm_transfer/ibm_transfer.json.
 
 Figures produced:
   - ``fig1_witness.pdf`` (+ ``fig1_witness.png``)
@@ -455,7 +455,7 @@ def build_fig2_general_theory(results_dir: Path, out_dir: Path) -> None:
 
 
 def build_fig3_memory_hierarchy(results_dir: Path, out_dir: Path) -> None:
-    """Use the layout of the pinned preprint unless --revised is requested."""
+    """Plot the paired-law comparison from the preprint."""
     plot_theorem3.build_fig3_memory_hierarchy(results_dir, out_dir, revised=False)
 
 
@@ -1220,12 +1220,12 @@ def build_fig6_experimental_hardware(results_dir: Path, out_dir: Path, *, revise
 
 
 BUILDERS = {
-    "1": build_fig1_witness,
-    "2": build_fig2_general_theory,
-    "3": build_fig3_memory_hierarchy,
+    "1": plot_calibration_limits.build_fig1_witness,
+    "2": plot_calibration_limits.build_fig2_general_theory,
+    "3": plot_theorem3.build_fig3_memory_hierarchy,
     "4": build_fig4_scaling_phase,
-    "5": build_fig5_decision_calibration,
-    "6": build_fig6_experimental_hardware,
+    "5": partial(build_fig5_decision_calibration, revised=True),
+    "6": partial(build_fig6_experimental_hardware, revised=True),
 }
 
 
@@ -1233,21 +1233,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--out-dir", type=Path)
-    parser.add_argument("--revised", action="store_true",
-                        help="Use the low-rate, burst, interval and calibration panels and 53-job IBM comparisons in the revised manuscript.")
-    parser.add_argument("--figures", nargs="*", choices=sorted(BUILDERS), default=sorted(BUILDERS))
+    # The LaTeX project's generate_figures.py also calls this entry point.
+    parser.add_argument("--revised", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--figures", nargs="+", choices=sorted(BUILDERS), default=sorted(BUILDERS))
     args = parser.parse_args()
-
     out_dir = args.out_dir or (DEFAULT_OUT_DIR / "revised" if args.revised else DEFAULT_OUT_DIR)
-    builders = BUILDERS.copy()
-    if args.revised:
-        builders["1"] = plot_calibration_limits.build_fig1_witness
-        builders["2"] = plot_calibration_limits.build_fig2_general_theory
-        builders["3"] = plot_theorem3.build_fig3_memory_hierarchy
-        builders["5"] = partial(build_fig5_decision_calibration, revised=True)
-        builders["6"] = partial(build_fig6_experimental_hardware, revised=True)
     for fid in args.figures:
-        builders[fid](args.results_dir, out_dir)
+        BUILDERS[fid](args.results_dir, out_dir)
         print(f"Generated main Figure {fid} -> {out_dir}")
 
 

@@ -1,4 +1,4 @@
-"""Supplement G.5 geometry and rational sufficient bounds. No sampling."""
+"""Sections D.2–D.4 geometry and rational sufficient bounds. No sampling."""
 from fractions import Fraction as F
 from itertools import product
 from math import sqrt

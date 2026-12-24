@@ -1,7 +1,7 @@
 """Orbit-compressed minimax programs and continuous-parameter separation."""
 import sys
 from pathlib import Path
-from math import sqrt
+from renewal_qec.repetition import recurrence_cutoff
 import numpy as np
 from scipy.special import gammaln
 from scipy.optimize import linprog, minimize_scalar
@@ -10,8 +10,7 @@ from common import dual, save
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "transition"))
 import finite
 
-X = 4/(94/3+sqrt((94/3)**2+8*94/3))
-VC = 1-(1+X)**-2
+VC = recurrence_cutoff(2, .03)
 
 
 class Orbits:

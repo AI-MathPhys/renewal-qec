@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
-"""Generate companion analysis tables for all fifteen supplementary tables from
+"""Generate companion analysis tables for all sixteen supplementary tables from
 ``results/*.json``.
 
 Outputs Markdown tables (and optional LaTeX ``.tex`` tables with ``--latex``)
-indexed by Tables S1–S15 of the revised manuscript:
+indexed by Tables S1–S16 of the manuscript:
   - Table S1:  Multi-logical CSS & qLDPC code verification (Theorem 2; 72 multi-logical / 199 sectors)
   - Table S2: Deployment rules under two indistinguishable calibration laws
-  - Table S3:  Noisy-readout calibration sample-complexity ladder (Propositions S3–S4)
+  - Table S3:  Noisy-readout calibration sample-complexity ladder (Propositions S7–S8)
   - Table S4:  Exact Bayesian vs. FastExchange logical-coset decoding on [[9, 1, 3]]
   - Table S5:  Logical error across temporal model orders, regimes, and distances (40,960 paired circuits)
   - Table S6:  Effective crossover sensitivity across FSS models & distance cutoffs
   - Table S7:  Adaptive repetition-code calibration & conventional stopping baselines
   - Table S8:  Adaptive surface-code calibration (Stage A exact d = 3 & Stage B d = 5..11)
-  - Table S9:  Sequential KL calibration cost lower bounds (Theorem S11, alpha = beta = 0.05)
-  - Table S10:  Uncertainty-aware cross-decoding risk-matrix certification (Theorem S12, d = 5, 7)
-  - Table S11: Misspecification stress tests & reference fallback across V0–V3 (Proposition S5)
+  - Table S9:  Sequential KL calibration cost lower bounds (Theorem S14, alpha = beta = 0.05)
+  - Table S10:  Uncertainty-aware cross-decoding risk-matrix certification (Theorem S15, d = 5, 7)
+  - Table S11: Misspecification stress tests & reference fallback across V0–V3 (Proposition S9)
   - Table S12: Nested 40/20/40 cross-hardware evaluation & nine untouched IBM Heron benchmarks
   - Table S13: Circuit-native (86.7% share) & matched 20k soft-readout controls on Rigetti Ankaa-2
   - Table S14: Paired advantage of unlabeled decision-sensitive edge selection on IBM (10% & 20% budget)
-  - Table S15: Summary of matched Google logical decoding contrasts (72Q rep, 2024/2026 Willow, 2x2 factorial)
+  - Table S15: Five-round IBM transfer at a fixed 20% edge budget
+  - Table S16: Summary of matched Google logical decoding contrasts (72Q rep, 2024/2026 Willow, 2x2 factorial)
 """
 
 from __future__ import annotations
@@ -64,7 +65,7 @@ def _tex_table(caption: str, label: str, headers: list[str], rows: list[list[str
 
 
 def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], list[list[str]]]]:
-    """Return mapping ``table_id -> (caption, latex_label, headers, rows)`` for Tables S1–S15 when available."""
+    """Return mapping ``table_id -> (caption, latex_label, headers, rows)`` for Tables S1–S16 when available."""
     tables: dict[str, tuple[str, str, list[str], list[list[str]]]] = {}
 
     # Table S1: Multi-logical CSS & qLDPC verification (Theorem 2)
@@ -94,7 +95,7 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         rows_s1,
     )
 
-    # Table S3: Calibration sample sizes under distinct statistical criteria (Propositions S3-S4)
+    # Table S3: Calibration sample sizes under distinct statistical criteria (Propositions S7-S8)
     gen = json.loads((results_dir / "general_theory_and_calibration.json").read_text())["part_d_calibration_complexity"]
     n_hoeff = gen["hoeffding_outer_box_N"]
     la, lb = gen["laws"]["law_a"], gen["laws"]["law_b"]
@@ -304,13 +305,13 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
                 f"{e['observed_do_mean_rounds']:.2f}", f"{e['observed_do_median_rounds']:.0f}",
             ])
     tables["S9"] = (
-        "Sequential information bounds (Theorem S11). Witness at 2% tolerance, multi-lag at 10%.",
+        "Sequential information bounds (Theorem S14). Witness at 2% tolerance, multi-lag at 10%.",
         "tab:supp_kl_bounds",
         ["Setting", "True law / disjoint rival", "Max KL/round", "Lower bound", "Policy mean", "Policy median"],
         rows_s9,
     )
 
-    # Table S10: Uncertainty-aware library certification (Theorem S12)
+    # Table S10: Uncertainty-aware library certification (Theorem S15)
     pa_rmb = rmb["part_a_risk_matrix_certification_audit"]
     rows_s10 = []
     for dk, nks in (("d5", ("2048", "8192", "32768")), ("d7", ("2048", "8192"))):
@@ -338,13 +339,13 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
                 f"{int(round(last['median_cost'])):,}",
             ])
     tables["S10"] = (
-        "Uncertainty-aware library certification (Theorem S12; 10% relative criterion, 40 calibration repetitions).",
+        "Uncertainty-aware library certification (Theorem S15; 10% relative criterion, 40 calibration repetitions).",
         "tab:supp_risk_matrix",
         ["Distance", "Regime", "Plug-in (2k)", "Marginal (all)", "Paired (2k)", "Paired (8k)", "Paired (32k)", "Rounds (largest budget)"],
         rows_s10,
     )
 
-    # Table S11: Misspecification stress tests & reference fallback (Proposition S5)
+    # Table S11: Misspecification stress tests & reference fallback (Proposition S9)
     rac = json.loads((results_dir / "robust_adaptive_calibration.json").read_text())
     pab = rac["part_a_b_synthetic_robustness"]
     rows_s11 = []
@@ -362,7 +363,7 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
             f"{v3['mean_rel_excess_pct']:.1f}%",
         ])
     tables["S11"] = (
-        "Misspecification stress tests and reference fallback across V0-V3 (Proposition S5, 200 repetitions per generator).",
+        "Misspecification stress tests and reference fallback across V0-V3 (Proposition S9, 200 repetitions per generator).",
         "tab:supp_robust_and_bounds",
         ["True generator", "V0 spur.", "V1 spur.", "V2 spur.", "V3 spur.", "V2 rel. excess", "V3 fallback", "V3 gain vs ref", "V3 rel. excess"],
         rows_s11,
@@ -478,7 +479,42 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         rows_s14,
     )
 
-    # Table S15: Summary of matched Google logical decoding contrasts
+    # S15 uses percentage points. Fez has two jobs, one in each basis.
+    ibm = results_dir / "ibm_transfer"
+    configs = json.loads((ibm / "ibm_transfer.json").read_text(encoding="utf-8"))["configurations"]
+    summary = json.loads((ibm / "summary.json").read_text(encoding="utf-8"))
+    arms = ("lag_one", "full", "loo20", "prob20", "random20")
+    transfer_rows = []
+    for device in ("kingston", "pittsburgh", "fez"):
+        for d in (7, 9, 11):
+            cfg = configs[f"ibm_{device}/d{d}_r5"]
+            gaps = cfg["snapshot_differences_pp"]
+            ci = cfg["paired_snapshot_95_pp"]
+            if ci is None:
+                if device != "fez" or len(gaps) != 2:
+                    raise ValueError("Expected two Fez basis-specific gaps")
+                detail = f"({gaps[0]:+.3f},{gaps[1]:+.3f})"
+            else:
+                detail = f"[{ci[0]:+.3f},{ci[1]:+.3f}]"
+            transfer_rows.append([
+                device.title(), str(d), str(len(gaps)),
+                *(f"{cfg['error_percent'][key]:.3f}" for key in arms),
+                f"{cfg['sparse_minus_full_pp']:+.3f}", detail,
+            ])
+    for label, field in (("Configuration mean", "primary_nine"),
+                         ("Pooled decisions", "pooled_chain_decisions")):
+        item = summary[field]
+        transfer_rows.append([label, "", "", *(f"{item[key]:.4f}" for key in arms),
+                              f"{item['gap_pp']:+.4f}", ""])
+    tables["S15"] = (
+        "Fixed-budget decoding on 53 IBM jobs. Rates in percent, sparse minus full in percentage points.",
+        "tab:ibm_transfer",
+        ["Processor", "d", "Jobs", "Lag one", "Full", "Sparse", "Prob.", "Random",
+         "Gap (pp)", "95% interval or (X,Z)"],
+        transfer_rows,
+    )
+
+    # Table S16: Summary of matched Google logical decoding contrasts
     p3 = json.loads((results_dir / "validation_css_burst_bootstrap.json").read_text())["part3_hardware_bootstrap_factorial"]
     b24, b26, fac = p3["boot_2024"], p3["boot_2026"], p3["factorial_2x2"]["pooled_contrasts_b512"]
     google_entries = [
@@ -495,9 +531,9 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
         ("2024 4m, 2x2 (32,768)", "C-D: TLS in BP", fac["C_minus_D_tls_in_bm"]),
         ("2024 4m, 2x2 (32,768)", "A-D: BP + TLS combined", fac["A_minus_D_combined"]),
     ]
-    rows_s15 = []
+    rows_s16 = []
     for ds_lbl, arm_lbl, st in google_entries:
-        rows_s15.append([
+        rows_s16.append([
             ds_lbl,
             arm_lbl,
             f"{st['delta_pp']:+.3f}",
@@ -505,14 +541,14 @@ def build_all_tables(results_dir: Path) -> dict[str, tuple[str, str, list[str], 
             f"{st['boot_p_two']:.4f}",
             f"{st['mcnemar_z']:+.2f}",
         ])
-    tables["S15"] = (
+    tables["S16"] = (
         "Summary of matched Google logical decoding contrasts (500- and 512-shot contiguous block bootstraps).",
         "tab:supp_hardware_summary",
         ["Dataset (held-out shots)", "Contrast / arm", "Delta (pp)", "Block 95% CI", "p_boot", "z_McN"],
-        rows_s15,
+        rows_s16,
     )
 
-    # Deployment policies were added after the original Zenodo deposit.
+    # Deployment policies on common detector records.
     path = results_dir / "distance_readout.json"
     if path.is_file():
         policies = json.loads(path.read_text(encoding="utf-8"))["results"]

@@ -1,7 +1,6 @@
 """Draw the renewal and calibration panels from the stored experiments.
 
-Run directly to regenerate the four revised LaTeX assets. Both manuscript
-editions share the surface-code panels and the three-round Markov comparison.
+Run directly for the LaTeX filenames of Figures 3, S5, S7 and S16.
 """
 
 from __future__ import annotations
@@ -18,6 +17,8 @@ import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 import numpy as np
 
+from renewal_qec.repetition import recurrence_cutoff
+
 ROOT = Path(__file__).resolve().parents[1]
 
 # Dimensions in PDF points, measured on the original 7.2-inch artwork.
@@ -28,7 +29,9 @@ CARD = {
     "teal": "#158570", "rust": "#b94f44", "amber": "#cf792e", "purple": "#8871ae",
 }
 STYLE = {
+    # Use the same fallback list in the standalone and collection drivers.
     "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans",
+    "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
     "font.size": 8.2, "axes.labelsize": 8.2, "axes.labelpad": 1.5,
     "axes.labelcolor": CARD["title"], "axes.edgecolor": CARD["subtitle"],
     "axes.linewidth": .82, "axes.spines.top": False, "axes.spines.right": False,
@@ -37,7 +40,9 @@ STYLE = {
     "xtick.labelsize": 7.6, "ytick.labelsize": 7.6,
     "xtick.major.size": 2.7, "ytick.major.size": 2.7,
     "xtick.major.pad": 2.3, "ytick.major.pad": 2.3,
-    "pdf.fonttype": 42, "savefig.bbox": None,
+    "axes.titleweight": "bold", "axes.titlesize": 9.0,
+    "pdf.fonttype": 42, "ps.fonttype": 42,
+    "savefig.bbox": None, "savefig.pad_inches": 0.05,
 }
 
 
@@ -101,9 +106,7 @@ def _ordered(rows, distances, name):
 
 def _cutoff(p=.03):
     """Positive crossing of the two overlap factors at K = 2."""
-    ratio = (1 - 2*p) / p
-    x = 4 / (ratio + np.sqrt(ratio**2 + 8*ratio))
-    return 1 - (1 + x)**-2
+    return recurrence_cutoff(2, p)
 
 
 def _interval(results_dir, lo):
@@ -189,7 +192,7 @@ def _theory(fig, results_dir):
 
 
 def figure3_distances(results_dir: Path) -> list[dict[str, float]]:
-    """The seven ideal-check points in archived 3a,b and revised 3d."""
+    """The seven ideal-check points in panel 3d."""
     with (results_dir / "truncation_risks.csv").open(encoding="utf-8", newline="") as src:
         rows = [dict((k, float(v)) for k, v in row.items()) for row in csv.DictReader(src)]
     points = sorted((r for r in rows if r["K"] == 2 and r["p"] == .03 and 3 <= r["d"] <= 15),
@@ -226,7 +229,7 @@ def _markov(ax, points, *, relative=False):
 
 
 def _exact_bayes(fig, results_dir, top, letters):
-    """Same two panels in the published Fig. 3c,d and the revised Fig. S7."""
+    """Two panels of Fig. S7."""
     blue, red, teal = CARD["blue"], CARD["rust"], CARD["teal"]
     ex_data = json.loads((results_dir / "exact_bayes_d3_validation.json").read_text(
         encoding="utf-8"))["part_a_exact_bayes_d3"]
@@ -452,7 +455,7 @@ def main():
     args = parser.parse_args()
     for number in args.figures:
         BUILDERS[number](args.results_dir, args.out_dir)
-        print(f"Generated revised Figure {number} -> {args.out_dir}")
+        print(f"Generated Figure {number} -> {args.out_dir}")
 
 
 if __name__ == "__main__":

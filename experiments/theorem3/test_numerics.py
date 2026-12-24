@@ -16,7 +16,9 @@ import surface
 
 
 def data(name):
-    return pd.read_csv(OUT/(name+".csv"),float_precision="round_trip")
+    # pandas 3.1 uses round-trip precision by default.
+    options = {"float_precision": "round_trip"} if tuple(map(int, pd.__version__.split(".")[:2])) < (3, 1) else {}
+    return pd.read_csv(OUT / (name + ".csv"), **options)
 
 
 class Checks(unittest.TestCase):

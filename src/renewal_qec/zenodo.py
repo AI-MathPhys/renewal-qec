@@ -249,9 +249,10 @@ def build_zenodo_archive(
         # 1. All tracked JSON and CSV results and optional summaries
         results_dir = repo_root / "results"
         if results_dir.is_dir():
-            for p in sorted(results_dir.glob("*")):
-                if p.is_file() and p.suffix in (".json", ".md", ".csv"):
-                    add_file(p, f"results/{p.name}")
+            for p in sorted(results_dir.rglob("*")):
+                if (p.is_file() and not p.is_symlink()
+                        and p.suffix in (".json", ".md", ".csv", ".svg", ".png")):
+                    add_file(p, p.relative_to(repo_root).as_posix())
 
         # 2. All processed simulation & hardware data/ subdirectories (strictly skipping raw*, zenodo)
         data_root = repo_root / "data"
@@ -308,10 +309,7 @@ def build_zenodo_archive(
         f"- `results/` contains {count('results', '.json')} JSON results and {count('results', '.csv')} CSV files.\n"
         f"- `data/` contains {count('data'):,} processed files. The six raw device archives are linked below.\n"
         f"- `manuscript/` includes the compiled paper and {count('manuscript/tables', '.tex')} original table extracts.\n"
-        f"- `tables/` gives {count('tables', '.tex')} supplementary analysis tables in LaTeX and Markdown. "
-        "Table S8 gives 960 rounds for the d=11 shared lag-two fixed-full median. The archive gives 640. "
-        "Table S14 prints 0.091 pp in the 10% mean "
-        "contrast column. The export gives 0.090 pp from unrounded measurements.\n"
+        f"- `tables/` gives {count('tables', '.tex')} supplementary analysis tables in LaTeX and Markdown.\n"
         f"- `figures/` contains {count('figures', '.pdf')} reference PDFs. Replots can differ in typography and layout.\n"
         "- `lean/` includes proof sources and audits. Lean and Mathlib require separate installation. "
         "The proofs cover the mathematics. Experimental results are checked separately.\n"

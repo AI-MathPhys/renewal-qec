@@ -1,6 +1,6 @@
-"""Vector artwork for the low-rate and burst-noise results (revised Figs. 1–2).
+"""Vector artwork for the low-rate and burst-noise results (Figs. 1–2).
 
-Use scripts/make_main_figures.py --revised --figures 1 2. The small worked
+Use scripts/make_main_figures.py --figures 1 2. The small worked
 example is evaluated with fractions. All enumerated curves are read from
 the archived outputs, including results/burst_results.csv.
 """

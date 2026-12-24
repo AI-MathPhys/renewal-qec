@@ -6,83 +6,8 @@ write the illustrative table as CSV on stdout. No sampling. Python 3.10+.
 
 from fractions import Fraction as F
 from itertools import product
-from math import comb, lcm
-from operator import itemgetter
-
-
-def atoms(k, p, v):
-    """Integer masses in the order 0, first, last, both, one interior."""
-    a, b, c = 1 - (k + 1)*p + p*v, p*(1 - v), p*v
-    den = lcm(a.denominator, b.denominator, c.denominator, p.denominator)
-    vals = [int(x * den) for x in (a, b, b, c, p)]
-    assert sum(vals[:4]) + (k - 1)*vals[4] == den
-    return vals, den
-
-
-def model(k, p):
-    assert k >= 2 and 0 < p < F(1, k+2)
-    return [atoms(k, p, v) for v in (p, F(3, 4), p/(1-(k-1)*p))]
-
-
-def minimax(ra, rb, gaps):
-    """Equalize normalized regrets on the optimal fractional tradeoff curve."""
-    left, right = 0, sum(y for x, y in gaps)
-    if not right:
-        return F()
-    for _, x, y in sorted(((F(y, x), x, y) for x, y in gaps),
-                          key=itemgetter(0), reverse=True):
-        if (left+x)*rb >= (right-y)*ra:
-            return F(left*y+right*x, ra*y+rb*x)
-        left += x
-        right -= y
-    raise AssertionError("missing intersection")
-
-
-def score(k, d, p, records, extra):
-    (_, da), (_, db), _ = model(k, p)
-    ra, rb = extra
-    trunc = rb
-    gaps = []
-    for mult, ((a0, a1), (b0, b1), (q0, q1)) in records:
-        ra += mult*min(a0, a1)
-        rb += mult*min(b0, b1)
-        # Fixed deterministic tie convention. Ties with zero mass are harmless.
-        assert q0 != q1 or b0 == b1
-        trunc += mult*(b1 if q0 >= q1 else b0)
-        if (a0-a1)*(b0-b1) < 0:
-            gaps.append((mult*abs(a0-a1), mult*abs(b0-b1)))
-    return F(ra, da**d), F(rb, db**d), F(trunc, db**d), minimax(ra, rb, gaps)
-
-
-def exact(k, d, p):
-    """Count boundary records modulo the four simultaneous endpoint shifts."""
-    assert d >= 3 and d % 2
-    laws = model(k, p)
-    m = d//2
-    powers = [[[x**j for j in range(d+1)] for x in law] for law, _ in laws]
-    # Two-word orbits containing a nonconstant interior: {0,e_t} or {f,e_t}.
-    extra = [(k-1)*sum(comb(d, j)*(a[j]*s[d-j]+c[d-j]*s[j])
-                       for j in range(1, m+1)) for a, _, _, c, s in powers[:2]]
-
-    def records():
-        for i in range((d+3)//4, d+1):
-            for j in range(min(i, d-i)+1):
-                for l in range(min(i, d-i-j)+1):
-                    u = d-i-j-l
-                    # Lexicographically largest count tuple in each orbit.
-                    # Odd d forbids any nonidentity stabilizer of the tuple.
-                    if (i,j,l,u) < max((j,i,u,l), (l,u,i,j), (u,l,j,i)):
-                        continue
-                    mult = comb(d,i)*comb(d-i,j)*comb(d-i-j,l)
-                    values = []
-                    for a,b,_,c,s in powers:
-                        even = (a[i]*c[u] + a[u]*c[i])*b[j+l]
-                        odd = (a[j]*c[l] + a[l]*c[j])*b[i+u]
-                        if i == d:  # all-zero syndrome also allows interior constants
-                            odd += (k-1)*s[d]
-                        values.append((even, odd))
-                    yield mult, values
-    return score(k, d, p, records(), extra)
+from math import comb
+from renewal_qec.repetition import model, repetition_risks as exact
 
 
 def exhaustive(k, d, p):

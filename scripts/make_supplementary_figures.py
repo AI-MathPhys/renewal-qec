@@ -1,30 +1,16 @@
 #!/usr/bin/env python3
-"""Replot the thirteen supplementary figures from
-``results/*.json`` and ``renewal_qec.exact``.
+"""Regenerate S1–S16 from tracked results, using printed numbers.
 
-Use --revised for S1–S16 in the revised LaTeX order, including Theorem 3
-controls, the relocated exact Bayes comparison and the IBM companion experiment.
-The default numbering below follows the pinned preprint.
-  - Fig. S1:  ``figS1_recurrence_switching.pdf``
-  - Fig. S2:  ``figS2_css_verification.pdf``
-  - Fig. S3:  ``figS3_noisy_and_correlated_theory.pdf``
-  - Fig. S4:  ``figS4_circuit_and_spatial_transition.pdf``
-  - Fig. S5:  ``figS5_calibration_reliability.pdf``
-  - Fig. S6:  ``figS6_threshold_robustness.pdf``
-  - Fig. S7:  ``figS7_geometry_and_suppression.pdf``
-  - Fig. S8:  ``figS8_matched_memory_models.pdf``
-  - Fig. S9:  ``figS9_calibration_reliability_and_robustness.pdf``
-  - Fig. S10: ``figS10_calibration_cost_and_risk_bounds.pdf``
-  - Fig. S11: ``figS11_hardware_readout_and_geometry.pdf``
-  - Fig. S12: ``figS12_hardware_transfer.pdf``
-  - Fig. S13: ``figS13_cross_hardware_characterization.pdf``
+Use --latex-names to write the source filenames expected by main.tex.
+The artwork in figures/ is read-only to this command.
 """
-
 from __future__ import annotations
 
 import argparse
 from collections import Counter
 from functools import partial
+from tempfile import TemporaryDirectory
+import shutil
 import json
 from pathlib import Path
 
@@ -361,7 +347,7 @@ def build_figS2(results_dir: Path, out_dir: Path) -> None:
 
 def build_figS5(results_dir: Path, out_dir: Path, *,
                 stem: str = "figS5_calibration_reliability") -> None:
-    """Supplementary Fig. S5 (figS5_calibration_reliability.pdf): 600-trial MLE boundary audit, shared checks, and sample scales."""
+    """Supplementary Fig. S6 (figS5_calibration_reliability.pdf): 600-trial MLE boundary audit, shared checks, and sample scales."""
     p4 = json.loads((results_dir / "validation_css_burst_bootstrap.json").read_text())["part4_mle_boundary_audit"]
     gen = json.loads((results_dir / "general_theory_and_calibration.json").read_text())["part_d_calibration_complexity"]
     emp = p4["empirical_600trials"]
@@ -436,7 +422,7 @@ def build_figS5(results_dir: Path, out_dir: Path, *,
     ax_d.set_ylabel("Shots for 5% sign error", fontsize=7.9)
     ax_d.set_ylim(80, 660)
 
-    # Panel e: Recover memory from shared checks schematic (Propositions S3-S4)
+    # Panel e: Recover memory from shared checks schematic (Propositions S7-S8)
     ax_e = fig.add_axes([0.024, 0.024, 0.456, 0.256], zorder=2)
     ax_e.set_xlim(0.0, 10.0)
     ax_e.set_ylim(0.0, 6.2)
@@ -457,7 +443,7 @@ def build_figS5(results_dir: Path, out_dir: Path, *,
             ax_e.scatter([xq], [y_r], s=260, facecolor="white", edgecolor=c_q, lw=1.3, zorder=3)
             ax_e.text(xq, y_r, f"$S_{j}$", ha="center", va="center", fontsize=7.8, color=c_q, zorder=4)
     ax_e.text(5.0, 1.05, r"$C_k / M = \mathbb{E}[S_{2,t} S_{2,t+k}]$", ha="center", va="center", fontsize=8.2, color=CARD["title"])
-    ax_e.text(5.0, 0.35, r"Noisy readout: $C_k / C_0$ cancels attenuation (Prop. S3--S4)",
+    ax_e.text(5.0, 0.35, r"Noisy readout: $C_k / C_0$ cancels attenuation (Prop. S7--S8)",
               ha="center", va="center", fontsize=7.4, color=CARD["subtitle"])
 
     # Panel f: Local calibration sample scales (Full likelihood vs 5 moments)
@@ -487,7 +473,7 @@ def build_figS5(results_dir: Path, out_dir: Path, *,
 
 def build_figS6(results_dir: Path, out_dir: Path, *,
                 stem: str = "figS6_threshold_robustness") -> None:
-    """Supplementary Fig. S6: Scaling collapses and sensitivity across code distances and fitting models."""
+    """Supplementary Fig. S8: Scaling collapses and sensitivity across code distances and fitting models."""
     fss_d = json.loads((results_dir / "threshold_fss_validation.json").read_text())
     fig = plt.figure(figsize=(8.6, 7.2), facecolor="white")
     cards = [
@@ -610,7 +596,7 @@ def build_figS6(results_dir: Path, out_dir: Path, *,
 
 def build_figS7(results_dir: Path, out_dir: Path, *,
                 stem: str = "figS7_geometry_and_suppression") -> None:
-    """Supplementary Fig. S7: All 4 layout/basis combinations (a-d) and 36-cell Lambda heatmaps (e, f)."""
+    """Supplementary Fig. S9: All 4 layout/basis combinations (a-d) and 36-cell Lambda heatmaps (e, f)."""
     sp = json.loads((results_dir / "scaling_phase_diagram.json").read_text())["sweep_d_all_4_layouts_p040"]
     ph = json.loads((results_dir / "threshold_fss_validation.json").read_text())["phase_diagram_bootstrap"]
 
@@ -680,7 +666,7 @@ def build_figS7(results_dir: Path, out_dir: Path, *,
 
 def build_figS8(results_dir: Path, out_dir: Path, *,
                 stem: str = "figS8_matched_memory_models") -> None:
-    """Supplementary Fig. S8: Expanded 19-condition matched replay (48,640 circuits, Bonferroni-3 CIs)."""
+    """Supplementary Fig. S10: Expanded 19-condition matched replay (48,640 circuits, Bonferroni-3 CIs)."""
     exp = json.loads((results_dir / "expanded_replay_summary.json").read_text())["conditions"]
     keys = list(exp.keys())
 
@@ -757,7 +743,7 @@ def build_figS8(results_dir: Path, out_dir: Path, *,
 
 
 def build_figS9(results_dir: Path, out_dir: Path) -> None:
-    """Supplementary Fig. S9: Calibration reliability, sensitivity, misspecification rescue (V0-V3), and V3 recovery."""
+    """Supplementary Fig. S11: Calibration reliability, sensitivity, misspecification rescue (V0-V3), and V3 recovery."""
     rob = json.loads((results_dir / "adaptive_robustness.json").read_text())
     rac = json.loads((results_dir / "robust_adaptive_calibration.json").read_text())["part_a_b_synthetic_robustness"]
 
@@ -962,7 +948,7 @@ def build_figS9(results_dir: Path, out_dir: Path) -> None:
 
 
 def build_figS10(results_dir: Path, out_dir: Path) -> None:
-    """Supplementary Fig. S10: Known/joint nuisance calibration, KL lower bounds, and risk-matrix certification."""
+    """Supplementary Fig. S12: Known/joint nuisance calibration, KL lower bounds, and risk-matrix certification."""
     rep = json.loads((results_dir / "adaptive_repetition.json").read_text())
     rmb = json.loads((results_dir / "risk_matrix_and_info_bounds.json").read_text())
 
@@ -1154,7 +1140,7 @@ def build_figS10(results_dir: Path, out_dir: Path) -> None:
 
 def build_figS13(results_dir: Path, out_dir: Path, *,
                 stem: str = "figS13_cross_hardware_characterization") -> None:
-    """Supplementary Fig. S13 (figS13_cross_hardware_characterization.pdf):
+    """Supplementary Fig. S15 (figS13_cross_hardware_characterization.pdf):
     Cross-hardware correlations, capacity-matched HMM forecasting, pooled/held-out prediction,
     and 30-condition validation-based predictors (Panel e)."""
     xhw = json.loads((results_dir / "cross_hardware_validation.json").read_text())
@@ -1376,7 +1362,7 @@ def build_figS13(results_dir: Path, out_dir: Path, *,
 
 def build_figS12(results_dir: Path, out_dir: Path, *,
                 stem: str = "figS12_hardware_transfer") -> None:
-    """Supplementary Fig. S12: Detailed Google Willow correlation taxonomy, repetition/surface-code transfer, and 2x2 factorial."""
+    """Supplementary Fig. S14: Detailed Google Willow correlation taxonomy, repetition/surface-code transfer, and 2x2 factorial."""
     hw = json.loads((results_dir / "hardware_joint_temporal.json").read_text())
     hw_ext = json.loads((results_dir / "extended_hardware_summary.json").read_text())
     hw_rep = json.loads((results_dir / "hardware_transfer_summary.json").read_text())
@@ -1754,7 +1740,7 @@ def build_figS4(results_dir: Path, out_dir: Path, *,
 
 def build_figS11(results_dir: Path, out_dir: Path, *,
                 stem: str = "figS11_hardware_readout_and_geometry") -> None:
-    """Supplementary Fig. S11 (figS11_hardware_readout_and_geometry.pdf):
+    """Supplementary Fig. S13 (figS11_hardware_readout_and_geometry.pdf):
     21-condition readout perturbation, IBM order/diagnostics, sparse controls, and 5-config IBM sweeps & paired contrasts."""
     rd = json.loads((results_dir / "hardware_readout_degradation.json").read_text())
     gs = json.loads((results_dir / "hardware_geometry_selection.json").read_text())
@@ -1955,7 +1941,7 @@ def _revised_builders():
     else:
         import plot_theorem3
 
-    # The 13 original plots retain their relative order. These three are new.
+    # Insert the three plots implemented in plot_theorem3 in caption order.
     new = {5: plot_theorem3.build_figS5_controls, 7: plot_theorem3.build_figS7_exact,
            16: plot_theorem3.build_figS16_companions}
     renamed = {
@@ -1977,20 +1963,28 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--out-dir", type=Path)
-    parser.add_argument("--revised", action="store_true",
-                        help="Use revised numbering S1–S16 and LaTeX source filenames.")
-    parser.add_argument("--figures", nargs="*", metavar="S#")
+    parser.add_argument("--latex-names", action="store_true",
+                        help="Use filenames from main.tex instead of caption numbers.")
+    parser.add_argument("--revised", action="store_true", help=argparse.SUPPRESS)
+    builders = _revised_builders()
+    parser.add_argument("--figures", nargs="+", choices=builders, default=list(builders))
     args = parser.parse_args()
-
-    builders = _revised_builders() if args.revised else BUILDERS
-    selected = list(builders) if args.figures is None else args.figures
-    for fid in selected:
-        if fid not in builders:
-            parser.error(f"Unknown figure {fid}. Choose from {', '.join(builders)}")
     out_dir = args.out_dir or (DEFAULT_OUT_DIR / "revised" if args.revised else DEFAULT_OUT_DIR)
-    for fid in selected:
-        builders[fid](args.results_dir, out_dir)
-        print(f"Generated supplementary Figure {fid} -> {out_dir}")
+    if out_dir.resolve().is_relative_to((ROOT / "figures").resolve()):
+        parser.error("Choose a directory outside figures/")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paper = json.loads((ROOT / "manuscript/paper.json").read_text(encoding="utf-8"))
+    by_number = {paper["labels"][key]["number"]: item for key, item in paper["figures"].items()}
+    for fid in args.figures:
+        item = by_number[fid]
+        filename = Path(item["latex_file"]).name
+        target = out_dir / (filename if args.latex_names or args.revised else Path(item["file"]).name)
+        with TemporaryDirectory() as tmp:
+            builders[fid](args.results_dir, Path(tmp))
+            if [f.name for f in Path(tmp).iterdir()] != [filename]:
+                raise ValueError(f"Expected {filename} for {fid}")
+            shutil.copyfile(Path(tmp) / filename, target)
+        print(f"Generated supplementary Figure {fid} -> {target}")
 
 
 if __name__ == "__main__":

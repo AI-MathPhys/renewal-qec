@@ -43,7 +43,7 @@ def verify_bundle(old: Path, new: Path, snapshot: Path, commit: str) -> None:
         for name in tracked:
             if digest(source, name) != digest(package, name):
                 raise ValueError(f"Changed source file {name}")
-        exports = {f"tables/table_S{i}.{ext}" for i in range(1, 16) for ext in ("tex", "md")}
+        exports = {f"tables/table_S{i}.{ext}" for i in range(1, 17) for ext in ("tex", "md")}
         exports.add("tables/all_supplementary_tables.md")
         if files != tracked | originals | exports | {"RELEASE.json"}:
             raise ValueError("Unexpected release contents")

@@ -688,7 +688,7 @@ class UncertainCrossDecodingRiskProblem(CrossDecodingRiskProblem):
 
 
 # =============================================================================
-# Information-Theoretic Calibration Cost Lower Bound (Theorem S11)
+# Information-Theoretic Calibration Cost Lower Bound (Theorem S14)
 # =============================================================================
 
 
@@ -769,7 +769,7 @@ def calibration_cost_lower_bound(
     alpha: float = 0.05,
     beta: float = 0.0,
 ) -> dict[str, Any]:
-    """Sequential KL change-of-measure lower bound on expected calibration cost (Theorem S11).
+    """Sequential KL change-of-measure lower bound on expected calibration cost (Theorem S14).
 
     For two laws ``A, B`` with disjoint ``tolerance``-acceptable recovery sets, any
     ``(alpha, beta)``-sound adaptive calibration rule satisfies:

@@ -10,7 +10,7 @@ Implements and validates the three successive algorithmic robustness upgrades:
      disjoint 25% calibration/validation splitting and alpha-spent exact
      Bernstein bounds over marginal, overlapping-check, lagged, triple-run,
      and dispersion syndrome statistics).
-  C. Model-free reference-decoder safety guard (Proposition S5:
+  C. Model-free reference-decoder safety guard (Proposition S9:
      R(delta_1) - R(delta_0) <= P(delta_1(Y) != delta_0(Y))) with exact
      Clopper-Pearson upper confidence bound U_dis <= eps_safe, plus an
      explicitly separate small-budget labeled calibration gate on hardware
@@ -275,7 +275,7 @@ def _run_synthetic_variant_job(job: tuple[str, str, int, int, int]) -> tuple[str
     stop_reasons: dict[str, int] = {}
 
     n_val_adeq = 1024  # independent pre-certification unlabeled T6 validation shots for low-dim adequacy
-    n_val_ref = 512  # independent unlabeled validation shots for Proposition S5 guard
+    n_val_ref = 512  # independent unlabeled validation shots for Proposition S9 guard
     eps_safe = 0.01  # 1.0 pp conservative reference safety tolerance
     p_true_t6 = obs_t["T6"]
     cdf_t6 = np.cumsum(p_true_t6)
@@ -338,7 +338,7 @@ def _run_synthetic_variant_job(job: tuple[str, str, int, int, int]) -> tuple[str
             fell_back = True
             n_fallback_ref += 1
 
-        # Proposition S5 reference-decoder disagreement safety guard (model-free!)
+        # Proposition S9 reference-decoder disagreement safety guard (model-free!)
         if use_ref_guard and (not fell_back):
             rng_val = np.random.default_rng(seed + rep * 97 + 777777)
             u = rng_val.random(n_val_ref)
@@ -479,7 +479,7 @@ def _eval_hardware_safety_condition(
     eps_safe_grid: tuple[float, ...] = (0.005, 0.01, 0.02),
     seed: int = 0,
 ) -> dict[str, Any]:
-    """Evaluate Proposition S5 unlabeled disagreement guard + separate labeled calibration gate.
+    """Evaluate Proposition S9 unlabeled disagreement guard + separate labeled calibration gate.
 
     Strict anti-leakage:
       - Unlabeled guard uses ONLY ``pred_ref_val != pred_cand_val`` (zero logical labels!).
@@ -497,7 +497,7 @@ def _eval_hardware_safety_condition(
     # 1. Unprotected adaptive selector
     err_unprot = err_cand_test if unprotected_selected_ext else err_ref_test
 
-    # 2. Strictly unlabeled safety-guarded selector (Proposition S5) across eps_safe thresholds
+    # 2. Strictly unlabeled safety-guarded selector (Proposition S9) across eps_safe thresholds
     unlabeled_modes = {}
     for eps_s in eps_safe_grid:
         rg = rq.ReferenceDecoderSafetyGuard(eps_safe=eps_s, alpha_safe=0.05, sequential=False)
@@ -598,7 +598,7 @@ def _fast_ll_gain_beyond_lag1_mnats(grid_tr: np.ndarray, grid_val: np.ndarray) -
 
 
 def _run_hardware_safety_suite(seed: int) -> list[dict[str, Any]]:
-    """Run Proposition S5 & hybrid labeled calibration gate across IBM, Rigetti, Willow 2026, & Google dynamic."""
+    """Run Proposition S9 & hybrid labeled calibration gate across IBM, Rigetti, Willow 2026, & Google dynamic."""
     exp14 = _load_exp14_helpers()
     exp12_sp = importlib.util.spec_from_file_location("exp12", ROOT / "experiments" / "12_adaptive_hardware.py")
     exp12 = importlib.util.module_from_spec(exp12_sp)

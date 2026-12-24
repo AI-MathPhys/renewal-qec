@@ -1,35 +1,27 @@
-\begin{table}[!tbp]
+\begin{table}[H]
 \centering
-\caption{\textbf{Summary of matched Google logical decoding contrasts.} Positive $\Delta$pp favors the candidate over the stated reference. Primary inference uses contiguous block bootstraps (500 shots, or 512 for the factorial); starred intervals use the alternative procedures specified below. For these matched arms, final logical outcomes are reserved for scoring; published reference-prior provenance is discussed in Section~\ref{supp:hardware_data}.}
-\label{tab:supp_hardware_summary}
-\label{tab:hardware_summary}
+\caption{\textbf{Fixed-budget decoding on 53 IBM jobs.} Error rates (\%) use a common lag-one graph, all candidate additions, or a fifth chosen by removal sensitivity (sparse), fitted probability (prob.) or random sampling. The gap is sparse minus full error in percentage points. Brackets give pointwise 95\% intervals from 10,000 paired resamples of whole jobs within a configuration, keeping parallel chains together. Fez has one job per basis, so the final column gives the two gaps in $(X,Z)$ order.}
+\label{tab:ibm_transfer}
 \drntable{%
-  \setlength{\tabcolsep}{2pt}%
-  \renewcommand{\arraystretch}{1.02}%
-  \begin{tabular}{@{}llccccc@{}}
-    \toprule
-    \textbf{\shortstack[c]{Dataset\\(held-out shots)}} & \textbf{Contrast / arm} & \textbf{\shortstack[c]{Base\\(\%)}} & \textbf{$\Delta$pp} & \textbf{\shortstack[c]{Block\\95\% CI}} & \textbf{$p_{\mathrm{boot}}$} & \textbf{$z_{\mathrm{McN}}$} \\
-    \midrule
-    \shortstack[l]{72Q $d{=}29$ Rep.\ 5q\\($8{,}192$)} & \shortstack[l]{Causal age\\(all edges)} & $20.40$ & $-0.04$ & $[-0.63, +0.55]^*$ & --- & $-0.14$ \\
-    \shortstack[l]{2024 Willow, 4m\\($32{,}768$)} & \shortstack[l]{Causal age\\(vs.\ uncorr.)} & $21.40$ & $-0.36$ & $[-0.63, -0.08]^*$ & --- & $-2.54$ \\
-    \midrule
-    \shortstack[l]{2024 Willow, 12m\\($300\text{k}$)} & \shortstack[l]{Spitz\\lag 2--3 edges} & $16.08$ & $\mathbf{-0.039}$ & $[-0.063, -0.015]$ & $0.0016$ & $-3.05$ \\
-    \shortstack[l]{2024 Willow, $d{=}7$\\($100\text{k}$)} & \shortstack[l]{Spitz\\lag 2--3 edges} & $16.04$ & $\mathbf{-0.074}$ & $[-0.130, -0.020]$ & $0.0080$ & $-2.45$ \\
-    \shortstack[l]{2024 Willow, 12m\\($300\text{k}$)} & \shortstack[l]{Causal TLS\\(shrunk)} & $16.08$ & $+0.016$ & $[-0.003, +0.034]$ & $0.094$ & $+1.66$ \\
-    \shortstack[l]{2024 Willow, $Z$\\($150\text{k}$)} & \shortstack[l]{Causal TLS\\(shrunk)} & $15.12$ & $\mathbf{+0.029}$ & $[+0.003, +0.056]$ & $0.025$ & $+2.33$ \\
-    \shortstack[l]{2024 Willow, $d{=}7$\\($100\text{k}$)} & \shortstack[l]{Causal TLS\\(unshrunk)} & $16.04$ & $\mathbf{+0.057}$ & $[+0.008, +0.106]$ & $0.021$ & $+2.42$ \\
-    \midrule
-    \shortstack[l]{2026 RL, \texttt{SI1000}\\($200\text{k}$)} & \shortstack[l]{Causal TLS\\(shrunk)} & $10.50$ & $\mathbf{+0.060}$ & $[+0.019, +0.102]$ & $0.0040$ & $+3.01$ \\
-    \shortstack[l]{2026 RL, \texttt{SI1000}\\($200\text{k}$)} & \shortstack[l]{Causal TLS\\(unshrunk)} & $10.50$ & $\mathbf{+0.070}$ & $[+0.026, +0.117]$ & $0.0030$ & $+3.16$ \\
-    \shortstack[l]{2026 RL, \texttt{Freq.}\\($200\text{k}$)} & \shortstack[l]{Causal TLS\\(shrunk)} & $10.03$ & $-0.001$ & $[-0.012, +0.011]$ & $0.937$ & $-0.08$ \\
-    \midrule
-    \shortstack[l]{2024 4m, $2{\times}2$\\($32{,}768$)} & \shortstack[l]{$A{-}B$:\\TLS in PyMatch.} & $14.28$ & $+0.037$ & $[-0.009, +0.079]$ & $0.127$ & $+1.36$ \\
-    \shortstack[l]{2024 4m, $2{\times}2$\\($32{,}768$)} & \shortstack[l]{$A{-}C$: BP\\(static)} & $14.28$ & $\mathbf{+0.592}$ & $[+0.272, +0.916]$ & $<10^{-4}$ & $+3.18$ \\
-    \shortstack[l]{2024 4m, $2{\times}2$\\($32{,}768$)} & $C{-}D$: TLS in BP & $13.69$ & $+0.003$ & $[-0.040, +0.046]$ & $0.944$ & $+0.13$ \\
-    \shortstack[l]{2024 4m, $2{\times}2$\\($32{,}768$)} & \shortstack[l]{$A{-}D$:\\BP + TLS comb.} & $14.28$ & $\mathbf{+0.595}$ & $[+0.269, +0.919]$ & $0.0012$ & $+3.19$ \\
-    \shortstack[l]{2024 4m, BP\\($32{,}768$)} & \shortstack[l]{Within-shot HMM\\vs.\ $C$} & $13.69$ & $-0.015$ & $[-0.06, +0.03]^*$ & --- & $-0.66$ \\
-    \bottomrule
-  \end{tabular}%
-}
-\par\vspace{2pt}\raggedright{\footnotesize $^*$32-block contiguous Student-$t$ (rep.\ row) or paired normal 95\% CI (Willow age, $998/1{,}115$; within-shot HMM, $26/31$, McNemar $p=0.51$).}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr rrrrr r l@{}}
+\toprule
+Processor & $d$ & Jobs & Lag one & Full & Sparse & Prob. & Random & Gap & Interval or $(X,Z)$ \\
+\midrule
+Kingston & 7 & 7 & 0.782 & 0.520 & 0.590 & 0.570 & 0.642 & $+0.070$ & $[+0.029,+0.185]$ \\
+ & 9 & 7 & 1.096 & 0.920 & 0.921 & 0.934 & 1.003 & $+0.002$ & $[-0.033,+0.058]$ \\
+ & 11 & 9 & 0.351 & 0.206 & 0.240 & 0.278 & 0.270 & $+0.034$ & $[+0.008,+0.063]$ \\
+\addlinespace[2pt]
+Pittsburgh & 7 & 8 & 0.900 & 0.756 & 0.761 & 0.795 & 0.796 & $+0.005$ & $[-0.010,+0.023]$ \\
+ & 9 & 7 & 0.423 & 0.364 & 0.375 & 0.390 & 0.392 & $+0.011$ & $[-0.010,+0.033]$ \\
+ & 11 & 9 & 0.112 & 0.104 & 0.103 & 0.097 & 0.101 & $-0.001$ & $[-0.014,+0.014]$ \\
+\addlinespace[2pt]
+Fez & 7 & 2 & 0.869 & 0.930 & 0.877 & 0.880 & 0.871 & $-0.053$ & $(-0.061,-0.046)$ \\
+ & 9 & 2 & 1.195 & 1.244 & 1.171 & 1.238 & 1.196 & $-0.073$ & $(-0.207,+0.061)$ \\
+ & 11 & 2 & 0.724 & 0.732 & 0.716 & 0.755 & 0.737 & $-0.015$ & $(-0.015,-0.015)$ \\
+\midrule
+\multicolumn{3}{@{}l}{Configuration mean} & 0.7169 & 0.6416 & 0.6393 & 0.6596 & 0.6674 & $-0.0023$ & \\
+\multicolumn{3}{@{}l}{Pooled decisions} & 0.6511 & 0.5203 & 0.5387 & 0.5512 & 0.5740 & $+0.0183$ & \\
+\bottomrule
+\end{tabular}}
 \end{table}

@@ -156,6 +156,8 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
     (fake_repo / "data" / "raw_external").mkdir(parents=True)
     (fake_repo / "lean" / ".lake").mkdir(parents=True)
     (fake_repo / "manuscript").mkdir(parents=True)
+    (fake_repo / "results" / "ibm_transfer").mkdir()
+    (fake_repo / "results" / "ibm_transfer/jobs.csv").write_text("jobs\n53\n", encoding="utf-8")
     (fake_repo / "results" / "sample.json").write_text('{"ok": true}\n', encoding="utf-8")
     (fake_repo / "results" / "distances.csv").write_text("d,p\n3,0.03\n", encoding="utf-8")
     (fake_repo / "data" / "sub" / "batch.txt").write_text("payload\n", encoding="utf-8")
@@ -168,7 +170,7 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
 
     out_dir = tmp_path / "zenodo_out"
     summary = rq.build_zenodo_archive(fake_repo, out_dir, version="2.0.0")
-    assert summary["n_files"] == 7
+    assert summary["n_files"] == 8
     assert rq.verify_sha256sums(out_dir)
 
     # Modify tracked manuscript in fake_repo to simulate a newer repo version
@@ -184,7 +186,7 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
         checksums_file=out_dir / "SHA256SUMS.txt",
     )
     assert (fake_repo / "manuscript" / "paper.pdf").read_text(encoding="utf-8") == "NEWER_FINAL_PDF"
-    assert ext["n_extracted"] == 1 and ext["n_skipped_non_data"] == 6
+    assert ext["n_extracted"] == 1 and ext["n_skipped_non_data"] == 7
     assert (tmp_path / "imported_data" / "sub" / "batch.txt").read_text(encoding="utf-8") == "payload\n"
 
     # Full extraction into a clean archival directory succeeds even when pyproject.toml precedes requirements-lock.txt
@@ -194,7 +196,8 @@ def test_zenodo_archive_and_cli(tmp_path: Path, capsys: pytest.CaptureFixture[st
         data_only=False,
         checksums_file=out_dir / "SHA256SUMS.txt",
     )
-    assert full_ext["n_extracted"] == 7
+    assert full_ext["n_extracted"] == 8
+    assert (tmp_path / "clean_full_extract/results/ibm_transfer/jobs.csv").is_file()
     assert (tmp_path / "clean_full_extract/results/distances.csv").read_text() == "d,p\n3,0.03\n"
     assert (tmp_path / "clean_full_extract" / "requirements-lock.txt").read_text(encoding="utf-8") == "numpy==2.0.0\n"
 
