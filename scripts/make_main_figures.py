@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Replot the six main-text figures using ``results/*.json``, ``results/truncation_risks.csv``
 and ``renewal_qec.exact``.
-Panel 6f reads the fixed 53-job study from results/ibm_transfer/ibm_transfer.json.
+Use --revised for the draft with burst and Markov risks, spatial sharing,
+and equal-budget IBM graph comparisons. The default reproduces the pinned edition.
 
 Figures produced:
   - ``fig1_witness.pdf`` (+ ``fig1_witness.png``)
@@ -32,9 +33,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 if __package__:
-    from . import plot_calibration_limits, plot_theorem3
+    from . import plot_calibration_limits, plot_calibration_hardware, plot_theorem3
 else:
-    import plot_calibration_limits, plot_theorem3
+    import plot_calibration_limits, plot_calibration_hardware, plot_theorem3
 
 figure3_distances = plot_theorem3.figure3_distances
 
@@ -1234,12 +1235,20 @@ def main() -> None:
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
     parser.add_argument("--out-dir", type=Path)
     # The LaTeX project's generate_figures.py also calls this entry point.
-    parser.add_argument("--revised", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--revised", action="store_true",
+                        help="Use the new manuscript layouts and comparisons.")
     parser.add_argument("--figures", nargs="+", choices=sorted(BUILDERS), default=sorted(BUILDERS))
     args = parser.parse_args()
     out_dir = args.out_dir or (DEFAULT_OUT_DIR / "revised" if args.revised else DEFAULT_OUT_DIR)
+    builders = dict(BUILDERS)
+    if args.revised:
+        builders.update({"5": plot_calibration_hardware.build_fig5_decision_calibration,
+                         "6": plot_calibration_hardware.build_fig6_experimental_hardware})
+    else:
+        builders.update({"2": plot_calibration_limits.build_fig2_archive,
+                         "3": plot_theorem3.build_fig3_archive})
     for fid in args.figures:
-        BUILDERS[fid](args.results_dir, out_dir)
+        builders[fid](args.results_dir, out_dir)
         print(f"Generated main Figure {fid} -> {out_dir}")
 
 

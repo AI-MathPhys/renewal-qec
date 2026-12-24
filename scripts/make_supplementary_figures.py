@@ -1965,10 +1965,20 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--latex-names", action="store_true",
                         help="Use filenames from main.tex instead of caption numbers.")
-    parser.add_argument("--revised", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--revised", action="store_true",
+                        help="Use the new S7 layout and TeX names. S16 now appears in Fig. 3. "
+                             "Request S16 explicitly for a standalone copy.")
     builders = _revised_builders()
-    parser.add_argument("--figures", nargs="+", choices=builders, default=list(builders))
+    parser.add_argument("--figures", nargs="+", choices=builders)
     args = parser.parse_args()
+    if not args.revised:
+        if __package__:
+            from .plot_theorem3 import build_figS7_archive
+        else:
+            from plot_theorem3 import build_figS7_archive
+        builders["S7"] = build_figS7_archive
+    if args.figures is None:
+        args.figures = [key for key in builders if not (args.revised and key == "S16")]
     out_dir = args.out_dir or (DEFAULT_OUT_DIR / "revised" if args.revised else DEFAULT_OUT_DIR)
     if out_dir.resolve().is_relative_to((ROOT / "figures").resolve()):
         parser.error("Choose a directory outside figures/")

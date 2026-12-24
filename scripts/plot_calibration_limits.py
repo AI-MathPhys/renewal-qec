@@ -1,8 +1,9 @@
 """Vector artwork for the low-rate and burst-noise results (Figs. 1–2).
 
-Use scripts/make_main_figures.py --figures 1 2. The small worked
-example is evaluated with fractions. All enumerated curves are read from
-the archived outputs, including results/burst_results.csv.
+Use scripts/make_main_figures.py --revised --figures 1 2 for the revised
+comparison or omit --revised for the archived edition. The small worked
+example is evaluated with fractions. The burst panels use the stored
+outputs of experiments/burst_control.py with and without --comparison.
 """
 from __future__ import annotations
 
@@ -218,7 +219,7 @@ def _calibration_window(fig):
     _label(ax, 121, 117, r"$r_1=\cdots=r_{K-1}=0$ in both laws", size=8.5)
 
 
-def _burst(fig, results_dir):
+def _burst_archive(fig, results_dir):
     ax = _panel(fig, 1, 5.4, 150, "b", "Faults in bursts", above=46, below=32)
     with (results_dir / "burst_results.csv").open(encoding="utf-8", newline="") as src:
         rows = [r for r in csv.DictReader(src) if r["p"] != "limit" and Fraction(r["p"]) == Fraction(1, 1000)]
@@ -236,6 +237,46 @@ def _burst(fig, results_dir):
     ax.set_xticks(x[1:], [f"{v:g}" for v in x[1:]])
     ax.set_xticks(x[:1], minor=True)
     _legend(ax)
+
+
+def _burst(fig, results_dir):
+    ax = _panel(fig, 1, 5.4, 150, "b", "Recovery under burst noise", above=46, below=32,
+                left=35, right=41)
+    with (results_dir / "burst_comparison.csv").open(encoding="utf-8", newline="") as src:
+        rows = list(csv.DictReader(src))
+    if len(rows) != 12 or any(Fraction(row["p"]) != Fraction(1, 1000) for row in rows):
+        raise ValueError("Expected twelve burst comparisons at p=0.001")
+    for duration, marker, ls in [(3, "o", "-"), (6, "s", "--")]:
+        line = sorted((r for r in rows if int(r["T"]) == duration), key=lambda r: Fraction(r["a"]))
+        x = [float(Fraction(r["a"])) for r in line]
+        if len(line) != 6 or not np.allclose(x, [.045, .09, .18, .27, .36, .45]):
+            raise ValueError(f"Incomplete burst sweep at T={duration}")
+        best = np.array([float(Fraction(r["minimax_relative_excess_percent"])) for r in line])
+        markov = np.array([float(Fraction(r["markov1_worst_relative_excess_percent"])) for r in line])
+        if not np.all((0 <= best) & (best <= markov)):
+            raise ValueError("Inconsistent minimax and matched-decoder penalties")
+        for y, color in [(best, "teal"), (markov, "rust")]:
+            ax.plot(x, y, lw=1.42, ms=5.4 if duration == 3 else 3.45, marker=marker, ls=ls,
+                    color=CARD[color], mew=.6, mec="white", clip_on=False, zorder=duration)
+            offset = -1 if color == "teal" and duration == 6 else 0
+            ax.annotate(f"{y[-1]:.2f}%", (x[-1], y[-1]), xytext=(5.5, offset),
+                        textcoords="offset points", ha="left", va="center", color=CARD[color],
+                        fontsize=7.65, weight="bold")
+    # A square-root ordinate retains the zero penalties and enlarges their low end.
+    ax.set_yscale("function", functions=(lambda x: np.sign(x)*np.sqrt(np.abs(x)),
+                                         lambda y: y*np.abs(y)))
+    ax.set(xlim=(.027, .458), ylim=(-.07, 40), xlabel="Immediate return probability $a$",
+           ylabel="Relative excess (%)")
+    ax.set_yticks([0, 1, 4, 10, 20, 30, 40])
+    ax.set_xticks(x[1:], [f"{v:g}" for v in x[1:]])
+    ax.set_xticks(x[:1], minor=True)
+    handles = [mpl.lines.Line2D([], [], color=CARD[col], label=name, lw=2)
+               for col, name in [("teal", "Minimax"), ("rust", "Markov-1")]]
+    handles += [mpl.lines.Line2D([], [], color=CARD["subtitle"], marker=m, ls=ls, ms=3.7,
+                                label=f"$T={t}$") for t,m,ls in [(3,"o","-"),(6,"s","--")]]
+    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5, 1.05), ncol=4,
+              fontsize=7.55, handlelength=1.6, columnspacing=1, handletextpad=.4,
+              borderaxespad=.2)
 
 
 def _classes(fig):
@@ -334,12 +375,22 @@ def _circuits(fig, results_dir):
 
 
 @mpl.rc_context(STYLE)
-def build_fig2_general_theory(results_dir: Path, out_dir: Path) -> None:
+def _fig2(results_dir: Path, out_dir: Path, burst_panel) -> None:
     fig = plt.figure(figsize=(WIDTH/72, 485/72))
     _calibration_window(fig)
-    _burst(fig, results_dir)
+    burst_panel(fig, results_dir)
     _classes(fig)
     _readout(fig, results_dir)
     _geometry(fig, results_dir)
     _circuits(fig, results_dir)
     _save(fig, out_dir, "fig2_general_theory")
+
+
+def build_fig2_general_theory(results_dir: Path, out_dir: Path) -> None:
+    """Compare the minimax rule and the matched first-order Markov decoder."""
+    _fig2(results_dir, out_dir, _burst)
+
+
+def build_fig2_archive(results_dir: Path, out_dir: Path) -> None:
+    """Reproduce the archived figure with minimax curves alone."""
+    _fig2(results_dir, out_dir, _burst_archive)

@@ -73,6 +73,27 @@ def check_output_and_witness():
     assert round(float(b["prob_even_parity_on_site_1"]), 3) == .375
 
 
+def check_comparison(T, a):
+    p = F(1,1000)
+    probs = bc.markov_words(T, p, a)
+    for k in range(T-1):
+        pair = [sum(w for i,w in enumerate(probs) if (i >> k) & 3 == j)
+                for j in range(4)]
+        assert pair == [1-2*p+p*a, p*(1-a), p*(1-a), p*a]
+    ra, rb, ma, mb, minimax, worst = bc.comparison(T, p, a)
+    assert (ra, rb, minimax) == bc.evaluate(T, p, a)
+
+    # Independent hidden-path summation. Setting s=a gives unit emission,
+    # so the hidden state is itself the observed first-order fault chain.
+    _, mm = class_masses(T, float(p), float(a), float(a))
+    for s, oracle, matched in [(.5,ra,ma), (.9,rb,mb)]:
+        risk, margin = class_masses(T, float(p), float(a), s)
+        excess = abs(margin)[mm*margin < 0].sum() + abs(margin)[mm == 0].sum()/2
+        np.testing.assert_allclose([float(oracle), float(matched)], [risk, risk+excess],
+                                   rtol=1e-11, atol=0)
+    assert worst == max(ma/ra-1, mb/rb-1) >= minimax
+
+
 class TestBurstControl(unittest.TestCase):
     def test_minimax_and_limits(self):
         for T in (3, 6):
@@ -82,6 +103,21 @@ class TestBurstControl(unittest.TestCase):
 
     def test_archived_output_and_witness(self):
         check_output_and_witness()
+
+    def test_markov_comparison(self):
+        for T in (3, 6):
+            for a in bc.GRID:
+                with self.subTest(T=T, a=a):
+                    check_comparison(T, a)
+        cmd = [sys.executable, str(ROOT / 'experiments' / 'burst_control.py'), '--comparison']
+        output = subprocess.check_output(cmd, text=True)
+        self.assertEqual(output, (ROOT / 'results' / 'burst_comparison.csv').read_text())
+        rows = list(csv.DictReader(output.splitlines()))
+        self.assertEqual(len(rows), 12)
+        for row, expected in zip((rows[5], rows[11]), ((4.14,8.46), (1.84,27.52))):
+            self.assertEqual(float(row['a']), .45)
+            self.assertEqual(round(float(row['minimax_relative_excess_percent']), 2), expected[0])
+            self.assertEqual(round(float(row['markov1_worst_relative_excess_percent']), 2), expected[1])
 
 
 if __name__ == "__main__":

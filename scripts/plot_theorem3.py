@@ -1,6 +1,9 @@
 """Draw the renewal and calibration panels from the stored experiments.
 
-Run directly for the LaTeX filenames of Figures 3, S5, S7 and S16.
+The revised Figure 3 joins the ideal-check results with synthetic injections
+on archived IBM records. The distance sweeps now accompany the exact surface
+code comparison in Figure S7. The S16 selector still generates the standalone
+IBM panels for earlier manuscript versions.
 """
 
 from __future__ import annotations
@@ -291,7 +294,8 @@ def _exact_bayes(fig, results_dir, top, letters):
               handlelength=1.4, columnspacing=1, handletextpad=.4)
 
 
-def _surface_panels(fig, results_dir):
+def _surface_panels(fig, results_dir, *, top=330.4, height=125, letters="efgh"):
+    """Show the same four distance sweeps in the original Figure 3 or revised S7."""
     data = json.loads((results_dir / "memory_hierarchy_summary.json").read_text(encoding="utf-8"))
     regimes = [
         ("lag2_shared_x", "Lag-2 recurrence, coupled $X$"),
@@ -310,8 +314,9 @@ def _surface_panels(fig, results_dir):
         "oracle": ("Model oracle", "#172129", ":", ".", 1.35, 3.9),
     }
     handles_all: dict[str, mpl.lines.Line2D] = {}
-    for i, (key, title) in enumerate(regimes, 4):
-        ax = _panel(fig, i % 2, 330.4 if i < 6 else 462.4, 125, "abcdefgh"[i], title)
+    for i, (key, title) in enumerate(regimes):
+        y = top + (height + 7) * (i // 2)
+        ax = _panel(fig, i % 2, y, height, letters[i], title)
         reg = data["regimes"][key]
         ds = reg["spec"]["distances"]
         for arm in reg["arms"]:
@@ -319,17 +324,17 @@ def _surface_panels(fig, results_dir):
             vals = [reg["distances"][str(d)]["error_rate_pct"][arm] for d in ds]
             line, = ax.plot(ds, [v["mean_pp"] for v in vals], ls=ls, marker=mk, color=color,
                             lw=lw, ms=ms, mew=.9, label=label)
-            if arm in ("markov_1", "renewal_fit") or (i == 6 and arm == "markov_2"):
+            if arm in ("markov_1", "renewal_fit") or (key == "lag3_shared_x" and arm == "markov_2"):
                 ax.fill_between(ds, [v["lo_pp"] for v in vals], [v["hi_pp"] for v in vals],
                                 color=color, alpha=.115, lw=0)
             handles_all.setdefault(arm, line)
-        ax.set(xticks=ds, xlim=(2.6, 11.85), ylim=(0, [13.2, 7.2, 18, 17][i-4]),
+        ax.set(xticks=ds, xlim=(2.6, 11.85), ylim=(0, [13.2, 7.2, 18, 17][i]),
                xlabel="Code distance $d$", ylabel="Logical error (%)")
-        if i == 4:
+        if i == 0:
             ax.set_yticks(range(0, 13, 3))
-        elif i == 5:
+        elif i == 1:
             ax.set_yticks(range(0, 7, 2))
-        if i < 7:
+        if i < 3:
             v = reg["distances"]["11"]["error_rate_pct"]
             a, b = (v[k]["mean_pp"] for k in ("markov_1", "renewal_fit"))
             ax.annotate("", (11, a), (11, b), arrowprops={"arrowstyle": "<->", "color": CARD["title"]})
@@ -340,29 +345,59 @@ def _surface_panels(fig, results_dir):
                handletextpad=.65, columnspacing=2.6, borderaxespad=.37, labelcolor="#172129")
 
 
+def _ideal_panels(fig, results_dir):
+    """Keep the first four theory panels identical in both layouts."""
+    _theory(fig, results_dir)
+    _markov(_panel(fig, 1, 167.4, 156, "d", "Error cost of temporal truncation", above=34),
+            figure3_distances(results_dir))
+
+
+@mpl.rc_context(STYLE)
+def build_fig3_archive(results_dir: Path, out_dir: Path) -> None:
+    """Reproduce the archived paper with surface-code sweeps in panels e–h."""
+    fig = plt.figure(figsize=(7.2, 619/72))
+    _ideal_panels(fig, results_dir)
+    _surface_panels(fig, results_dir)
+    _save(fig, out_dir, "fig3_memory_hierarchy")
+
+
+@mpl.rc_context(STYLE)
 def build_fig3_memory_hierarchy(results_dir: Path, out_dir: Path, *, revised=True) -> None:
-    """Generate either layout from raw tables, without reading manuscript PDFs."""
-    points = figure3_distances(results_dir)
-    with mpl.rc_context(STYLE):
+    """Draw the manuscript layout, retaining the earlier preprint option."""
+    if revised:
+        fig = plt.figure(figsize=(7.2, 510/72))
+        _ideal_panels(fig, results_dir)
+        e = _panel(fig, 0, 330.4, 174.2, "e", "Synthetic faults on IBM records",
+                   above=43, right=17)
+        f = _panel(fig, 1, 330.4, 174.2, "f", "Logical errors avoided by pooling",
+                   above=43, left=44, right=19)
+        _companion_panels(e, f, results_dir, annotate=True)
+    else:
+        points = figure3_distances(results_dir)
         fig = plt.figure(figsize=(7.2, 619/72))
-        title = "Error cost of temporal truncation" if revised else "Temporal truncation under law B"
-        if revised:
-            _theory(fig, results_dir)
-            _markov(_panel(fig, 1, 167.4, 156, "d", title, above=34), points)
-        else:
-            _markov(_panel(fig, 0, 5.4, 143, "a", "Cost of calibration uncertainty"),
-                    points, relative=True)
-            _markov(_panel(fig, 1, 5.4, 143, "b", title), points)
-            _exact_bayes(fig, results_dir, 155.4, "cd")
+        _markov(_panel(fig, 0, 5.4, 143, "a", "Cost of calibration uncertainty"),
+                points, relative=True)
+        _markov(_panel(fig, 1, 5.4, 143, "b", "Temporal truncation under law B"), points)
+        _exact_bayes(fig, results_dir, 155.4, "cd")
         _surface_panels(fig, results_dir)
-        _save(fig, out_dir, "fig3_memory_hierarchy")
+    _save(fig, out_dir, "fig3_memory_hierarchy")
 
 
+@mpl.rc_context(STYLE)
+def build_figS7_archive(results_dir: Path, out_dir: Path) -> None:
+    """Reproduce the archived two-panel supplement."""
+    fig = plt.figure(figsize=(7.2, 178.8/72))
+    _exact_bayes(fig, results_dir, 5.4, "ab")
+    _save(fig, out_dir, "figS6_exact_bayes_validation")
+
+
+@mpl.rc_context(STYLE)
 def build_figS7_exact(results_dir: Path, out_dir: Path) -> None:
-    with mpl.rc_context(STYLE):
-        fig = plt.figure(figsize=(7.2, 178.8/72))
-        _exact_bayes(fig, results_dir, 5.4, "ab")
-        _save(fig, out_dir, "figS6_exact_bayes_validation")
+    """Keep the distance-three comparison and add the four distance sweeps."""
+    fig = plt.figure(figsize=(7.2, 513/72))
+    _exact_bayes(fig, results_dir, 5.4, "ab")
+    _surface_panels(fig, results_dir, top=180.4, height=147, letters="cdef")
+    _save(fig, out_dir, "figS6_exact_bayes_validation")
 
 
 def _supp_pair(height, left, right):
@@ -394,13 +429,11 @@ def build_figS5_controls(results_dir: Path, out_dir: Path) -> None:
     _save(fig, out_dir, "figS_uniform_controls")
 
 
-@mpl.rc_context(STYLE)
-def build_figS16_companions(results_dir: Path, out_dir: Path) -> None:
+def _companion_panels(a, b, results_dir, *, annotate=False):
     """Use only matched IBM jobs and the paired job-bootstrap intervals."""
     summary = [r for r in _csv(results_dir, "ibm_summary") if r["cohort"] == "balanced"]
     paired = _csv(results_dir, "ibm_paired")
     counts = np.arange(4)
-    fig, a, b = _supp_pair(185, "Identifying the injected law", "Logical errors avoided")
     b.axhline(0, color=CARD["title"], lw=.7)
     for offset, metric, label, color, marker in [
         (-.105, "shared_gain", "Shared", "blue", "o"),
@@ -422,20 +455,44 @@ def build_figS16_companions(results_dir: Path, out_dir: Path) -> None:
                     raise ValueError(f"Unmatched IBM cohort for {metric} at k={r['k']}")
                 correct = sum(round(int(g["shots"]) * float(g["law_correct"])) for g in group)
                 accuracy.append(100 * correct / shots)
+                gain = sum(int(g["saved"]) - int(g["harmed"]) for g in group) / shots
+                if not np.isclose(gain, float(r["estimate"]), atol=1e-12, rtol=0):
+                    raise ValueError(f"Inconsistent IBM gain for {arm} at k={r['k']}")
             a.plot(counts, accuracy, color=CARD[color], marker=marker, label=label,
                    lw=1.65, ms=4.6, mec="white", mew=.5)
+            if annotate:
+                if arm == "shared":
+                    a.annotate(f"{accuracy[0]:.1f}%", (0, accuracy[0]), xytext=(-3, 13),
+                               textcoords="offset points", size=8.1, weight="bold")
+                a.annotate(f"{accuracy[-1]:.1f}%", (3, accuracy[-1]),
+                           xytext=(4, 6 if arm == "shared" else -12), ha="right",
+                           textcoords="offset points", size=8.1, color=CARD[color], weight="bold")
         # The contrast and both limits come directly from the paired resamples.
         y, low, high = 1e5 * np.array([[float(r[key]) for r in rows]
                                       for key in ("estimate", "low", "high")])
         b.errorbar(counts + offset, y, yerr=[y - low, high - y], color=CARD[color], label=label,
                    marker=marker, ls="--" if contrast else "-", ms=4, lw=1.5, capsize=2, elinewidth=1)
-    a.set(ylabel="Correct assignments (%)", ylim=(50, 74), yticks=[50, 55, 60, 65, 70])
+        if annotate:
+            b.annotate(f"{y[-1]:.2f}".replace("-", "−"), (3.105, y[-1]), xytext=(5, 0),
+                       va="center", textcoords="offset points", size=8, weight="bold",
+                       color=CARD[color])
+    a.set(ylabel="Injected law identified (%)" if annotate else "Correct assignments (%)",
+          ylim=(50, 74), yticks=[50, 55, 60, 65, 70])
     b.set(ylabel="Per 100,000 target evaluations", ylim=(-6.5, 11.9), yticks=[-5, 0, 5, 10])
     for ax in (a, b):
         ax.set(xticks=counts, xlim=(-.27, 3.27))
         ax.set_xlabel("Companion chains", labelpad=2)
+    if annotate:
+        b.set_xlim(-.27, 3.72)
     _legend(a)
     _legend(b, 7.1)
+
+
+@mpl.rc_context(STYLE)
+def build_figS16_companions(results_dir: Path, out_dir: Path) -> None:
+    """Generate the standalone companion figure for previous editions."""
+    fig, a, b = _supp_pair(185, "Identifying the injected law", "Logical errors avoided")
+    _companion_panels(a, b, results_dir)
     _save(fig, out_dir, "figS_companion_chains")
 
 

@@ -40,6 +40,42 @@ class TestTheorem3Figures(unittest.TestCase):
             assert data.startswith(b"%PDF-") and len(data) > 4096
             assert data == (separate / name).read_bytes()
 
+    def test_spatial_sharing_and_surface_sweeps(self):
+        """Check the plotted contrasts and transfer of the four distance sweeps."""
+        with patch.object(sys, "path", [str(SCRIPTS), *sys.path]):
+            import plot_theorem3 as plots
+
+        def draw(builder):
+            with patch.object(plots, "_save") as save:
+                builder(RESULTS, Path("."))
+                fig = save.call_args.args[0]
+                self.addCleanup(plots.plt.close, fig)
+                return fig
+
+        main = draw(plots.build_fig3_memory_hierarchy)
+        supp = draw(plots.build_figS7_exact)
+        archived = draw(plots.build_fig3_archive)
+        self.assertEqual(len(main.axes), 6)
+        self.assertEqual(len(supp.axes), 6)
+        self.assertEqual(len(archived.axes), 8)
+
+        accuracy, gains = main.axes[4:]
+        np.testing.assert_allclose(accuracy.lines[0].get_ydata()[[0, -1]],
+                                   [59.01, 69.58], atol=.005)
+        plotted = {series.get_label(): series.lines[0].get_ydata()
+                   for series in gains.containers}
+        np.testing.assert_allclose(plotted["Shared"] - plotted["Independent"],
+                                   plotted["Difference"], atol=1e-10)
+        np.testing.assert_allclose([plotted[k][-1] for k in
+                                    ("Shared", "Independent", "Difference")],
+                                   [5.60, -2.20, 7.80], atol=.005)
+        for before, after in zip(archived.axes[4:], supp.axes[2:]):
+            self.assertEqual(len(before.lines), len(after.lines))
+            self.assertEqual(len(before.collections), len(after.collections))
+            for old, new in zip(before.lines, after.lines):
+                self.assertEqual(old.get_label(), new.get_label())
+                np.testing.assert_array_equal(old.get_xydata(), new.get_xydata())
+
     def test_theorem3_data_and_guards(self):
         with patch.object(sys, "path", [str(SCRIPTS), *sys.path]):
             import plot_theorem3 as plots

@@ -974,6 +974,7 @@
     "results/adaptive_repetition.json": "bfad60f5c97db3adf9cd815024d83551759b8f5f002ccae56ea89470bba59c7d",
     "results/adaptive_robustness.json": "076379f7444d375a8b7f1795bc44355685edd5b90902ae893a5c774bcbc8f635",
     "results/adaptive_surface_code.json": "ec21a03b89f0d31c4eb176c0cd56a200c459f6dda17efddd98aeb6d61d832fb3",
+    "results/burst_comparison.csv": "61b1e89ec2fc95f50788653bcac3c54e335788b917fc5f0154b0107bf08aca19",
     "results/burst_results.csv": "e7392519a0db36eabe08df556645920a4eaed06e3a28406f4c202672c847f454",
     "results/circuit_level_robustness.json": "863b408b26e3ca8be350eefe29699c089ed065c9e6c5e0859bb5e176e774bbf4",
     "results/conditional_hardware_prediction.json": "9983c2efbb9d25f076b81596a0238c6b280e9b472348026bf0336c7ee36fb716",

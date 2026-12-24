@@ -1,5 +1,7 @@
 # Reproducing the paper
 
+> **Revised manuscript** — [Vector figures and reproduction instructions](manuscript/revised/README.md) for *Temporal memory and the information required for optimal quantum error correction*. Use `--revised` for the burst comparison, spatial sharing on IBM records and equal-budget graph selection. The material below documents the archived preprint.
+
 [Manuscript](manuscript/renewal_qec_manuscript.pdf) · [Source 1f51a05](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/1f51a0538f310233ffa85db6169e5cbb5a808abd) · [Page index](manuscript/INDEX.md) · [Library examples](src/renewal_qec/README.md) · [Lean coverage](lean/CURRENT.md)
 
 The 116-page PDF was built from the pinned `main.tex` using pdfLaTeX and both BibTeX units. The source repository’s committed `main.pdf` and `generate_figures.py` do not track that TeX. Use this checkout for the paper and plotting commands. The PDF, 22 figures, 17 typeset table extracts and 51 JSON or CSV inputs are in this checkout. No hardware access or downloads are needed to inspect them, redraw the figures or generate the analysis tables. The [manifest](manuscript/paper.json) records hashes, LaTeX labels, PDF destinations and printed numbers.
