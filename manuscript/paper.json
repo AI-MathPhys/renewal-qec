@@ -1,5 +1,5 @@
 {
-  "latex_commit": "bd44b6b30e31864c3bdb53a7d804dfc6f1258646",
+  "latex_commit": "b9100cda7228fc774ec0b08ec36bd39ae304df77",
   "title": "Temporal memory and the information required for optimal quantum error correction",
   "burst_table": [
     [
@@ -60,7 +60,7 @@
     ]
   ],
   "source_sha256": {
-    "main.tex": "c9b6d5d0cc86620a3a752d111af5e3fa1c73cb67efb67308bdb063c58be8ef75",
+    "main.tex": "26280f78c522d3b45efc7c3e6217877966e247bfe08baf8a419bea4411125a81",
     "structure.tex": "8b53d9b145f9ec536208b35c0752a95c97db9c96e058f964c92c0a41dc58d4e7",
     "references.bib": "988370ec94b4bca14079f6c7cbd1faf783b0526dd66e7622b619824dad71bdb9"
   },
@@ -981,7 +981,7 @@
     "tab:supp_hardware_summary": "manuscript/tables/table_S16.tex"
   },
   "sha256": {
-    "manuscript/renewal_qec_manuscript.pdf": "756f016340332041fdbea005da69128ac650bb12b146c78505fec2a96265ed93",
+    "manuscript/renewal_qec_manuscript.pdf": "1339f6ec150c03f76056bfb6451853c94b72fdc3ae1082f128d8abd08006a274",
     "figures/fig1_witness.png": "a122a26053f5ca64268115b45430710a8fb7cdc60852131ea3c2d4b05d2f24ba",
     "figures/fig1_witness.pdf": "4d5682f3c10d1dd959588b0e114ed239fcb7a9550de0a1681dd2efe29a2702af",
     "figures/fig2_general_theory.pdf": "69677323d1cc337d3f9dc8f1adfd16666e4d844baf7c203a5cb5f68152d7a46d",

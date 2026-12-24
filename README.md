@@ -4,7 +4,7 @@
 
 Quantum error correction relies on noise calibration, yet short windows of syndrome data can hide correlations that determine the optimal correction. We show that **near-optimal recovery can require modeling temporal correlations without precisely estimating their strength**. Under renewal noise, where faults recur after independent, identically distributed waiting times, spatial redundancy reveals more about recurrence as codes grow. At and above a critical recurrence probability, a single decoder approaches optimal recovery uniformly, while ignoring temporal memory can increase logical error by an exponential factor. Below this cutoff, we identify a regime where two additional syndrome records recover the optimal error exponent, yet closing the relative error gap requires a growing number of records. These findings motivate **decision-oriented calibration**, which prioritizes resolving uncertainties that affect logical recovery. Applying this principle to IBM records, we preserve most of the overall reduction in logical error by retaining only **one-fifth** of the candidate temporal correlations, achieving lower mean logical error than probability-based selection at the same budget.
 
-**Aurélien Pélissier** · [Read the paper](manuscript/renewal_qec_manuscript.pdf) · [LaTeX source (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/bd44b6b30e31864c3bdb53a7d804dfc6f1258646) · [Figures and tables](manuscript/INDEX.md) · [Proofs](lean/CURRENT.md) · [Reproduce the results](REPRODUCIBILITY.md)
+**Aurélien Pélissier** · [Read the paper](manuscript/renewal_qec_manuscript.pdf) · [LaTeX source (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Figures and tables](manuscript/INDEX.md) · [Proofs](lean/CURRENT.md) · [Reproduce the results](REPRODUCIBILITY.md)
 
 ## Explore the paper
 
@@ -64,9 +64,15 @@ python -m pytest -q
 
 ## Reading the results
 
-The circuit comparisons use finite distances and a specified inference procedure. The hardware analyses test decisions on particular records. Their results depend on measurement geometry and how the observations are weighted.
+A decoder can need temporal memory even when it can tolerate uncertainty about the recurrence probability. In the repetition-code model, spatial redundancy helps distinguish fault histories. The [calibration results](lean/SUPPLEMENT_G.md) also distinguish matching the oracle error exponent from approaching its logical error in relative terms.
 
-For example, [Table S15](manuscript/tables/table_S15.tex) gives each IBM configuration equal weight for the primary comparison. Pooling chain decisions instead gives 0.5387% error with the sparse graph and 0.5203% with the full graph. Neither comparison establishes statistical equivalence.
+The circuit comparisons use finite distances and a specified inference procedure. The hardware results illustrate how readout and the choice of error metric affect the value of extra temporal correlations.
+
+| Records | What changed when the decoder used more correlations? |
+| --- | --- |
+| [Rigetti, Table S13](manuscript/tables/table_S13.tex) | Across five reset-free circuits, adding lag two reduced mean logical error by 1.097 percentage points with binary readout. On the same 20,000 shots per circuit, it increased mean error by 0.294 points when the decoder already had analog likelihoods. |
+| [IBM, Table S15](manuscript/tables/table_S15.tex) | Selecting one-fifth of the candidates by their effect on decisions retained 86.0% of the pooled improvement over lag one. The full graph had the lowest pooled error, 0.5203% against 0.5387% for the sparse graph. The primary comparison weights configurations equally. |
+| [Google, Table S12](manuscript/tables/table_S12.tex) | Adding the full set of candidate edges increased mean logical error by 0.130 percentage points across 16 conditions in the nested evaluation. |
 
 ## Citation and license
 

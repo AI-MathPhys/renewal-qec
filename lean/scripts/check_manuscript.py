@@ -17,7 +17,7 @@ SHA256 = {
 }
 CURRENT_SHA256 = {
     **SHA256,
-    "main.tex": "c9b6d5d0cc86620a3a752d111af5e3fa1c73cb67efb67308bdb063c58be8ef75",
+    "main.tex": "26280f78c522d3b45efc7c3e6217877966e247bfe08baf8a419bea4411125a81",
 }
 EDITIONS = {
     "MANUSCRIPT.md": (SHA256, (24, 55, 136)),

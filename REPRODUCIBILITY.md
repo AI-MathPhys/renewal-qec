@@ -1,6 +1,6 @@
 # Reproducing the paper
 
-[Manuscript](manuscript/renewal_qec_manuscript.pdf) · [Source bd44b6b](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/bd44b6b30e31864c3bdb53a7d804dfc6f1258646) · [Page index](manuscript/INDEX.md) · [Library examples](src/renewal_qec/README.md) · [Lean coverage](lean/CURRENT.md)
+[Manuscript](manuscript/renewal_qec_manuscript.pdf) · [Source b9100cd](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Page index](manuscript/INDEX.md) · [Library examples](src/renewal_qec/README.md) · [Lean coverage](lean/CURRENT.md)
 
 The 123-page PDF was built from the pinned `main.tex` using pdfLaTeX and both BibTeX units. The source repository’s committed `main.pdf` and `generate_figures.py` do not track that TeX. Use this checkout for the paper and plotting commands. The PDF, 21 figures, 17 typeset table extracts and 52 JSON or CSV inputs are in this checkout. No hardware access or downloads are needed to inspect them, redraw the figures or generate the analysis tables. The [manifest](manuscript/paper.json) records hashes, LaTeX labels, PDF destinations and printed numbers.
 
@@ -150,7 +150,7 @@ The [Lean guide](lean/README.md) gives the separate build, axiom audit and [stru
 
 ```sh
 git clone https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex.git ../paper-source
-git -C ../paper-source checkout --detach bd44b6b30e31864c3bdb53a7d804dfc6f1258646
+git -C ../paper-source checkout --detach b9100cda7228fc774ec0b08ec36bd39ae304df77
 python scripts/check_paper.py --latex ../paper-source --embedded
 ```
 

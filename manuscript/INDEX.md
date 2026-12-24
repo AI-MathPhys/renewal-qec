@@ -1,6 +1,6 @@
 # From the paper to the code
 
-[Zenodo preprint](https://doi.org/10.5281/zenodo.25506464) · [Manuscript PDF](renewal_qec_manuscript.pdf) · [LaTeX revision bd44b6b](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/bd44b6b30e31864c3bdb53a7d804dfc6f1258646) · [Replication guide](../REPRODUCIBILITY.md) · [File digests](paper.json)
+[Zenodo preprint](https://doi.org/10.5281/zenodo.25506464) · [Manuscript PDF](renewal_qec_manuscript.pdf) · [LaTeX revision b9100cd](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Replication guide](../REPRODUCIBILITY.md) · [File digests](paper.json)
 
 Run `python scripts/check_paper.py` in the repository root. With access to the private source, add `--latex PATH` for a comparison with the pinned source, tables and artwork. The bundled PDF is compiled from that source.
 
