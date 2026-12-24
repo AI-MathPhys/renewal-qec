@@ -12,9 +12,9 @@ The 123-page PDF was built from the pinned `main.tex` using pdfLaTeX and both Bi
 | --- | --- |
 | [renewal-qec-data-v2.0.0.zip](https://zenodo.org/records/25613849/files/renewal-qec-data-v2.0.0.zip) | Paper and LaTeX build inputs, figures, proofs, software distributions, results and processed batches |
 | [renewal-qec-replay-v2.0.0.zip](https://zenodo.org/records/25613849/files/renewal-qec-replay-v2.0.0.zip) | Circuit records, fits, predictions and original decoder implementation |
-| [renewal-qec-hardware-v2.0.0.zip](https://zenodo.org/records/25613849/files/renewal-qec-hardware-v2.0.0.zip) | Selected Google, IBM and Rigetti inputs, about 3 GB |
+| [Hardware ZIP parts .001–.030](https://doi.org/10.5281/zenodo.25613849) | Selected Google, IBM and Rigetti inputs, about 3 GB in total |
 
-Download [SHA256SUMS.txt](https://zenodo.org/records/25613849/files/SHA256SUMS.txt) and [ZENODO_README.md](https://zenodo.org/records/25613849/files/ZENODO_README.md) alongside the archives. Run `sha256sum -c --ignore-missing SHA256SUMS.txt` in that directory and check that each downloaded file reports OK. Extract the ZIPs into one new directory. Run `make -C latex` there to build the paper. The [concept DOI](https://doi.org/10.5281/zenodo.25070104) covers all versions.
+Download [SHA256SUMS.txt](https://zenodo.org/records/25613849/files/SHA256SUMS.txt) and [ZENODO_README.md](https://zenodo.org/records/25613849/files/ZENODO_README.md) alongside the archives. Run `sha256sum -c --ignore-missing SHA256SUMS.txt` in that directory and check that each downloaded file reports OK. For hardware replay, download all 30 numbered parts and [join_hardware.py](https://zenodo.org/records/25613849/files/join_hardware.py) alongside SHA256SUMS.txt. Run `python join_hardware.py` with Python 3.10 or later. The script checks each part and the reconstructed ZIP. Allow an additional 3 GB of disk space. Extract the main, replay and reconstructed hardware ZIPs as needed into one new directory. Run `make -C latex` there to build the paper. The [concept DOI](https://doi.org/10.5281/zenodo.25070104) covers all versions.
 
 ## Installation
 
@@ -180,4 +180,4 @@ python scripts/prepare_zenodo.py --latex ../paper-source \
   --replay renewal-qec-replay-v2.0.0.zip --out-dir zenodo_release
 ```
 
-The five distribution files are the three ZIPs, ZENODO_README.md and SHA256SUMS.txt. The metadata JSON is a separate aid for preparing a new version under the existing concept DOI. Run `sha256sum -c SHA256SUMS.txt` before extraction. Each ZIP also supplies a per-file checksum inventory.
+The builder produces three ZIPs, ZENODO_README.md and SHA256SUMS.txt. The published v2.0.0 deposit distributes the hardware ZIP in 30 consecutive byte ranges of 100,000,000 bytes each with a shorter final range. It includes the reconstruction script, a guide and checksums for the individual downloads. The reconstructed hardware ZIP has SHA-256 `c3b9d559c3b3e603fdde43227141a59d3b52822724fd90e98be4f7a75a033fc1`. The metadata JSON is a separate aid for preparing a new version under the existing concept DOI. Run `sha256sum -c SHA256SUMS.txt` before extraction. Each ZIP also supplies a per-file checksum inventory.
