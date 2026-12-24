@@ -137,7 +137,8 @@ def main() -> None:
         with ZipFile(main_zip, "a") as package:
             for item in artifacts:
                 name = "dist/" + item.name
-                package.write(item, name)
+                # Keep ZIP member paths in POSIX form during immediate readback on Windows.
+                package.writestr(name, item.read_bytes())
                 if digest(package, name).hex() != provenance["distributions"][item.name]:
                     raise ValueError(f"Distribution mismatch: {name}")
             lines = [f"{digest(package, name).hex()}  {name}\n" for name in sorted(package.namelist())]
