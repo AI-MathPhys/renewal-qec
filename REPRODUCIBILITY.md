@@ -4,6 +4,18 @@
 
 The 123-page PDF was built from the pinned `main.tex` using pdfLaTeX and both BibTeX units. The source repository’s committed `main.pdf` and `generate_figures.py` do not track that TeX. Use this checkout for the paper and plotting commands. The PDF, 21 figures, 17 typeset table extracts and 52 JSON or CSV inputs are in this checkout. No hardware access or downloads are needed to inspect them, redraw the figures or generate the analysis tables. The [manifest](manuscript/paper.json) records hashes, LaTeX labels, PDF destinations and printed numbers.
 
+## Zenodo data release
+
+[Version 2.0.0](https://doi.org/10.5281/zenodo.25613849) preserves [commit 88766f5](https://github.com/AI-MathPhys/renewal-qec/tree/88766f58daaef6655fe301f74703bc3c79a77155). Start with the main ZIP. Add the other archives only for the experiments you want to replay.
+
+| File | Contents |
+| --- | --- |
+| [renewal-qec-data-v2.0.0.zip](https://zenodo.org/records/25613849/files/renewal-qec-data-v2.0.0.zip) | Paper and LaTeX build inputs, figures, proofs, software distributions, results and processed batches |
+| [renewal-qec-replay-v2.0.0.zip](https://zenodo.org/records/25613849/files/renewal-qec-replay-v2.0.0.zip) | Circuit records, fits, predictions and original decoder implementation |
+| [renewal-qec-hardware-v2.0.0.zip](https://zenodo.org/records/25613849/files/renewal-qec-hardware-v2.0.0.zip) | Selected Google, IBM and Rigetti inputs, about 3 GB |
+
+Download [SHA256SUMS.txt](https://zenodo.org/records/25613849/files/SHA256SUMS.txt) and [ZENODO_README.md](https://zenodo.org/records/25613849/files/ZENODO_README.md) alongside the archives. Run `sha256sum -c --ignore-missing SHA256SUMS.txt` in that directory and check that each downloaded file reports OK. Extract the ZIPs into one new directory. Run `make -C latex` there to build the paper. The [concept DOI](https://doi.org/10.5281/zenodo.25070104) covers all versions.
+
 ## Installation
 
 Use Python 3.10 or later. From the repository root create and activate a virtual environment, then install the project.
@@ -116,10 +128,10 @@ Run from the repository root. Use a separate checkout for full reruns because ma
 
 ### Processed batches and raw records
 
-To reanalyze the processed batches, import the `data/` subtree of the [processed-data archive](https://doi.org/10.5281/zenodo.25070105) into a fresh checkout. This download is optional.
+To reanalyze the processed batches, import the `data/` subtree of the [v2.0.0 main archive](https://doi.org/10.5281/zenodo.25613849) into a fresh checkout. This download is optional.
 
 ```sh
-renewal-qec fetch-zenodo --record-id 25070105 --dest data/zenodo --import-data-dir data --expected-sha256 ec30e6cff26b16e6d5ed7547a3e3cf5d88c17f7a47ad2cb9e1394407945fb296
+renewal-qec fetch-zenodo --record-id 25613849 --filename renewal-qec-data-v2.0.0.zip --dest data/zenodo --import-data-dir data --expected-sha256 f876ec7d6a9db89c72870ad6024a45913e4161482f8cbb58116270c8911b7aa8
 python experiments/05_memory_hierarchy.py --summarize-only
 python experiments/06_scaling_and_fss_thresholds.py --summarize-only
 python experiments/08_hardware_transfer_and_bursts.py --summarize-only
@@ -158,7 +170,7 @@ python scripts/check_paper.py --latex ../paper-source --embedded
 
 The main ZIP includes the PyPI wheel, source distribution and circuit environment lock in `dist/`. It supplies the tracked companion, the article build inputs under `latex/`, the complete processed batches, and supplementary exports. Run `make -C latex` in an extracted release to build the paper locally. The hardware ZIP is optional for reading the paper, checking the proofs and regenerating plots from the supplied results.
 
-To prepare a release, export a clean Git snapshot with LF line endings, run `python -m build` there and verify the wheel outside the checkout. In a fresh environment install that wheel with the circuit extra. Save the dependency versions from `python -m pip freeze --exclude renewal-qec` as dist/requirements-circuit.txt beside the two distributions. From the committed Git checkout, install the development dependencies and follow the [hardware guide](scripts/HARDWARE.md) to build the hardware ZIP first. Supply the original circuit records ZIP for replay. The paper checkout must contain the pinned Git revision. The builder reads only its three source files, Makefile and 21 referenced graphics. It verifies the data against the original v1 archive and writes local files only.
+The builder uses the [original v1.0.0 processed data](https://doi.org/10.5281/zenodo.25070105) as its checksum reference. To prepare a release, export a clean Git snapshot with LF line endings, run `python -m build` there and verify the wheel outside the checkout. In a fresh environment install that wheel with the circuit extra. Save the dependency versions from `python -m pip freeze --exclude renewal-qec` as dist/requirements-circuit.txt beside the two distributions. From the committed Git checkout, install the development dependencies and follow the [hardware guide](scripts/HARDWARE.md) to build the hardware ZIP first. Supply the original circuit records ZIP for replay. The paper checkout must contain the pinned Git revision. The builder reads only its three source files, Makefile and 21 referenced graphics. It verifies the data against the original v1 archive and writes local files only.
 
 ```sh
 python scripts/prepare_zenodo.py --latex ../paper-source \

@@ -105,7 +105,7 @@ def figure_inventory(source: Path, labels: dict) -> dict:
 def figure_guide(data: dict) -> str:
     out = [
         "# Figures in manuscript order", "",
-        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25506464) · "
+        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25613977) · [Data and LaTeX source v2.0.0](https://doi.org/10.5281/zenodo.25613849) · "
         "[Manuscript](../manuscript/renewal_qec_manuscript.pdf) · "
         "[Data and experiment links](../manuscript/INDEX.md#figures)", "",
         "These PDFs are the original vector artwork. File numbers follow the printed captions. "
@@ -407,7 +407,7 @@ def render(data: dict) -> str:
     out = [
         "# From the paper to the code",
         "",
-        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25506464) · "
+        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25613977) · [Data and LaTeX source v2.0.0](https://doi.org/10.5281/zenodo.25613849) · "
         f"[Manuscript PDF]({PDF.name}) · [LaTeX revision {commit[:7]}]({LATEX}/tree/{commit}) "
         "· [Replication guide](../REPRODUCIBILITY.md) · [File digests](paper.json)",
         "",

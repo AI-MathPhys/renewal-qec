@@ -72,8 +72,9 @@ renewal-qec = "renewal_qec.cli:main"
 Homepage = "https://github.com/AI-MathPhys/renewal-qec"
 Repository = "https://github.com/AI-MathPhys/renewal-qec"
 Manuscript = "https://github.com/AI-MathPhys/renewal-qec/blob/main/manuscript/renewal_qec_manuscript.pdf"
-Preprint = "https://doi.org/10.5281/zenodo.25506464"
-Dataset = "https://doi.org/10.5281/zenodo.25070104"
+Preprint = "https://doi.org/10.5281/zenodo.25613977"
+Dataset = "https://doi.org/10.5281/zenodo.25613849"
+"All data versions" = "https://doi.org/10.5281/zenodo.25070104"
 Issues = "https://github.com/AI-MathPhys/renewal-qec/issues"
 
 [tool.setuptools.package-data]

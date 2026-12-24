@@ -1,6 +1,6 @@
 # Figures in manuscript order
 
-[Zenodo preprint](https://doi.org/10.5281/zenodo.25506464) · [Manuscript](../manuscript/renewal_qec_manuscript.pdf) · [Data and experiment links](../manuscript/INDEX.md#figures)
+[Zenodo preprint](https://doi.org/10.5281/zenodo.25613977) · [Data and LaTeX source v2.0.0](https://doi.org/10.5281/zenodo.25613849) · [Manuscript](../manuscript/renewal_qec_manuscript.pdf) · [Data and experiment links](../manuscript/INDEX.md#figures)
 
 These PDFs are the original vector artwork. File numbers follow the printed captions. The last column gives the source name when it differs. Use the printed numbers in both plotting commands. The source filenames match the LaTeX checkout.
 

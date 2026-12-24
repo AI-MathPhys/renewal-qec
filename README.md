@@ -4,7 +4,7 @@
 
 Quantum error correction relies on noise calibration, yet short windows of syndrome data can hide correlations that determine the optimal correction. We show that **near-optimal recovery can require modeling temporal correlations without precisely estimating their strength**. Under renewal noise, where faults recur after independent, identically distributed waiting times, spatial redundancy reveals more about recurrence as codes grow. At and above a critical recurrence probability, a single decoder approaches optimal recovery uniformly, while ignoring temporal memory can increase logical error by an exponential factor. Below this cutoff, we identify a regime where two additional syndrome records recover the optimal error exponent, yet closing the relative error gap requires a growing number of records. These findings motivate **decision-oriented calibration**, which prioritizes resolving uncertainties that affect logical recovery. Applying this principle to IBM records, we preserve most of the overall reduction in logical error by retaining only **one-fifth** of the candidate temporal correlations, achieving lower mean logical error than probability-based selection at the same budget.
 
-**Aurélien Pélissier** · [Read the paper](manuscript/renewal_qec_manuscript.pdf) · [LaTeX source (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Figures and tables](manuscript/INDEX.md) · [Proofs](lean/CURRENT.md) · [Reproduce the results](REPRODUCIBILITY.md)
+**Aurélien Pélissier** · [Read the paper](manuscript/renewal_qec_manuscript.pdf) · [Data and LaTeX source](https://doi.org/10.5281/zenodo.25613849) · [Source revision (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Figures and tables](manuscript/INDEX.md) · [Proofs](lean/CURRENT.md) · [Reproduce the results](REPRODUCIBILITY.md)
 
 ## Explore the paper
 
@@ -78,31 +78,32 @@ The circuit comparisons use finite distances and a specified inference procedure
 
 ## Citation and license
 
-[Software citation](CITATION.cff) · [Preprint DOI](https://doi.org/10.5281/zenodo.25506464) · [Data DOI](https://doi.org/10.5281/zenodo.25070104) · [PyPI](https://pypi.org/project/renewal-qec/) · [MIT license](LICENSE)
+[Software citation](CITATION.cff) · [Preprint DOI](https://doi.org/10.5281/zenodo.25613977) · [Data v2.0.0](https://doi.org/10.5281/zenodo.25613849) · [All data versions](https://doi.org/10.5281/zenodo.25070104) · [PyPI](https://pypi.org/project/renewal-qec/) · [MIT license](LICENSE)
 
-The DOI records below retain their archived titles. For the manuscript and inputs in this checkout, cite the Git commit alongside the archival identifiers. The [manifest](manuscript/paper.json) pins the LaTeX source, PDF and result files.
+For the results in this paper, cite [the v2.0.0 dataset](https://doi.org/10.5281/zenodo.25613849). It archives the [tagged software](https://github.com/AI-MathPhys/renewal-qec/releases/tag/v2.0.0), paper sources, proof files and experimental records. The [preprint](https://doi.org/10.5281/zenodo.25613977) and the main archive include the same 123-page PDF. The [manifest](manuscript/paper.json) pins the LaTeX source, PDF and result files.
 
 <details>
 <summary>BibTeX</summary>
 
 ```bibtex
 @misc{pelissier2026renewalqec,
-  title   = {Temporal fault memory and the limits of local noise calibration in quantum error correction},
+  title   = {Temporal memory and the information required for optimal quantum error correction},
   author  = {P{\'e}lissier, Aur{\'e}lien},
   year    = {2026},
   publisher = {Zenodo},
-  note    = {Preprint},
-  doi     = {10.5281/zenodo.25506464},
-  url     = {https://doi.org/10.5281/zenodo.25506464}
+  note    = {Preprint, version 2},
+  doi     = {10.5281/zenodo.25613977},
+  url     = {https://doi.org/10.5281/zenodo.25613977}
 }
 
 @dataset{pelissier2026renewalqec_data,
-  title     = {Data, Code, Lean 4 Formalization, and Reproducible Results for: Temporal fault memory and the limits of local noise calibration in quantum error correction},
+  title     = {Data, Code, Lean 4 Formalization, and Reproducible Results for: Temporal memory and the information required for optimal quantum error correction},
   author    = {P{\'e}lissier, Aur{\'e}lien},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25070104},
-  url       = {https://doi.org/10.5281/zenodo.25070104}
+  version   = {2.0.0},
+  doi       = {10.5281/zenodo.25613849},
+  url       = {https://doi.org/10.5281/zenodo.25613849}
 }
 ```
 

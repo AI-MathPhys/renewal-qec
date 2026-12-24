@@ -9,7 +9,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6638-5829"
 repository-code: "https://github.com/AI-MathPhys/renewal-qec"
 url: "https://pypi.org/project/renewal-qec/"
-doi: "10.5281/zenodo.25070104"
+doi: "10.5281/zenodo.25613849"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25070104"
@@ -31,11 +31,12 @@ preferred-citation:
   type: article
   publisher:
     name: Zenodo
-  doi: "10.5281/zenodo.25506464"
-  url: "https://doi.org/10.5281/zenodo.25506464"
-  title: "Temporal fault memory and the limits of local noise calibration in quantum error correction"
+  doi: "10.5281/zenodo.25613977"
+  url: "https://doi.org/10.5281/zenodo.25613977"
+  title: "Temporal memory and the information required for optimal quantum error correction"
   authors:
     - family-names: "Pélissier"
       given-names: "Aurélien"
       orcid: "https://orcid.org/0000-0001-6638-5829"
+  version: "2"
   year: 2026
