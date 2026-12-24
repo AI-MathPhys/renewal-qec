@@ -79,7 +79,7 @@ def main() -> None:
         work = Path(tmp)
         src = work / "src"
         snapshot = work / "tracked.zip"
-        git("archive", "--format=zip", "-o", str(snapshot), commit)
+        git("-c", "core.autocrlf=false", "archive", "--format=zip", "-o", str(snapshot), commit)
         with ZipFile(snapshot) as zf:
             zf.extractall(src)  # Only Git's archive of this trusted local commit.
         meta = json.loads((src / ".zenodo.json").read_text(encoding="utf-8"))
@@ -128,6 +128,10 @@ def main() -> None:
         hardware = output / provenance["hardware_file"]
         shutil.copyfile(args.hardware, hardware)
         verify_hardware(hardware)
+        with ZipFile(main_zip) as main, ZipFile(hardware) as raw:
+            for name in set(main.namelist()) & set(raw.namelist()):
+                if main.read(name) != raw.read(name):
+                    raise ValueError(f"Inconsistent file across archives: {name}")
         if sha256_file(hardware) != provenance["hardware_sha256"]:
             raise ValueError("Hardware copy differs")
         guide = output / "ZENODO_README.md"

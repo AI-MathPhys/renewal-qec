@@ -55,8 +55,9 @@ def build(path, raw, selected=None):
                     archive.close()
             print(f"Verified inputs from {key}", flush=True)
         for file in ("configs/google_members.json", "configs/hardware_inputs.json", "scripts/HARDWARE.md"):
-            package.write(ROOT / file, file)
-            sums[file] = hashlib.sha256((ROOT / file).read_bytes()).hexdigest()
+            content = (ROOT / file).read_bytes().replace(b"\r\n", b"\n")
+            package.writestr(file, content)
+            sums[file] = hashlib.sha256(content).hexdigest()
         package.writestr("HARDWARE_SHA256SUMS.txt", "".join(
             f"{value}  {name}\n" for name, value in sorted(sums.items())))
     verify_hardware(path)
