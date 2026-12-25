@@ -2,7 +2,7 @@
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](manuscript/renewal_qec_manuscript.pdf)
 [![Zenodo preprint DOI](https://img.shields.io/badge/Zenodo_preprint-10.5281%2Fzenodo.25613977-1666A4.svg)](https://doi.org/10.5281/zenodo.25613977)
-[![Zenodo data DOI](https://img.shields.io/badge/Zenodo_data-10.5281%2Fzenodo.25613849-1666A4.svg)](https://doi.org/10.5281/zenodo.25613849)
+[![Zenodo data DOI](https://img.shields.io/badge/Zenodo_data-10.5281%2Fzenodo.25617003-1666A4.svg)](https://doi.org/10.5281/zenodo.25617003)
 [![PyPI](https://img.shields.io/pypi/v/renewal-qec.svg?label=PyPI)](https://pypi.org/project/renewal-qec/)
 [![Figures](https://img.shields.io/badge/Figures-6_main_%2B_15_supplementary-087f8c.svg)](figures/)
 [![Lean 4](https://img.shields.io/badge/Lean_4-4.30.0_%7C_0_sorry-6f42c1.svg)](lean/)
@@ -64,7 +64,7 @@ For the last two examples, install `python -m pip install "renewal-qec[circuit]=
 
 The paper asks when spatial redundancy can compensate for missing calibration information and when ignoring temporal memory changes the exponential suppression of logical errors. The hardware studies show how the value of a correlation depends on the readout and the decoder.
 
-[Read the paper](manuscript/renewal_qec_manuscript.pdf) · [Find a figure, table or theorem](manuscript/INDEX.md) · [Public LaTeX source and data](https://doi.org/10.5281/zenodo.25613849)
+[Read the paper](manuscript/renewal_qec_manuscript.pdf) · [Find a figure, table or theorem](manuscript/INDEX.md) · [Public LaTeX source and data](https://doi.org/10.5281/zenodo.25617003)
 
 ## Lean proofs
 
@@ -98,7 +98,7 @@ The [reproduction guide](REPRODUCIBILITY.md) lists [figure inputs](REPRODUCIBILI
 
 ## Citation
 
-[Preprint](https://doi.org/10.5281/zenodo.25613977) · [Dataset v2.0.0](https://doi.org/10.5281/zenodo.25613849) · [Software citation](CITATION.cff) · [MIT license](LICENSE)
+[Preprint](https://doi.org/10.5281/zenodo.25613977) · [Dataset v2.0.1](https://doi.org/10.5281/zenodo.25617003) · [Software citation](CITATION.cff) · [MIT license](LICENSE)
 
 <details>
 <summary>BibTeX</summary>
@@ -119,9 +119,9 @@ The [reproduction guide](REPRODUCIBILITY.md) lists [figure inputs](REPRODUCIBILI
   author    = {P{\'e}lissier, Aur{\'e}lien},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {2.0.0},
-  doi       = {10.5281/zenodo.25613849},
-  url       = {https://doi.org/10.5281/zenodo.25613849}
+  version   = {2.0.1},
+  doi       = {10.5281/zenodo.25617003},
+  url       = {https://doi.org/10.5281/zenodo.25617003}
 }
 ```
 

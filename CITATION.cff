@@ -9,14 +9,14 @@ authors:
     orcid: "https://orcid.org/0000-0001-6638-5829"
 repository-code: "https://github.com/AI-MathPhys/renewal-qec"
 url: "https://pypi.org/project/renewal-qec/"
-doi: "10.5281/zenodo.25613849"
+doi: "10.5281/zenodo.25617003"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25070104"
     description: "Zenodo concept DOI (all versions)"
   - type: doi
-    value: "10.5281/zenodo.25070105"
-    description: "Zenodo archival data & results release (v1.0.0)"
+    value: "10.5281/zenodo.25613977"
+    description: "Preprint"
 license: MIT
 keywords:
   - quantum error correction

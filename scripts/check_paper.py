@@ -105,7 +105,7 @@ def figure_inventory(source: Path, labels: dict) -> dict:
 def figure_guide(data: dict) -> str:
     out = [
         "# Figures in manuscript order", "",
-        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25613977) · [Data and LaTeX source v2.0.0](https://doi.org/10.5281/zenodo.25613849) · "
+        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25613977) · [Data and LaTeX source v2.0.1](https://doi.org/10.5281/zenodo.25617003) · "
         "[Manuscript](../manuscript/renewal_qec_manuscript.pdf) · "
         "[Data and experiment links](../manuscript/INDEX.md#figures)", "",
         "These PDFs are the original vector artwork. File numbers follow the printed captions. "
@@ -407,7 +407,7 @@ def render(data: dict) -> str:
     out = [
         "# From the paper to the code",
         "",
-        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25613977) · [Data and LaTeX source v2.0.0](https://doi.org/10.5281/zenodo.25613849) · "
+        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25613977) · [Data and LaTeX source v2.0.1](https://doi.org/10.5281/zenodo.25617003) · "
         f"[Manuscript PDF]({PDF.name}) · [LaTeX revision {commit[:7]}]({LATEX}/tree/{commit}) "
         "· [Replication guide](../REPRODUCIBILITY.md) · [File digests](paper.json)",
         "",
@@ -506,7 +506,7 @@ def main() -> None:
         require(f"{LATEX}/tree/{data['latex_commit']}" in read(ROOT / guide_file),
                 f"Wrong LaTeX revision in {guide_file}")
     readme = read(ROOT / "README.md")
-    for doi in ("10.5281/zenodo.25613977", "10.5281/zenodo.25613849"):
+    for doi in ("10.5281/zenodo.25613977", "10.5281/zenodo.25617003"):
         require(f"https://doi.org/{doi}" in readme, f"Check README link for {doi}")
     require(readme.splitlines()[0] == "# " + data["title"],
             "README title differs from manuscript")

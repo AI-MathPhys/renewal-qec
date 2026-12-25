@@ -1,20 +1,20 @@
 # Reproducing the paper
 
-[Manuscript](manuscript/renewal_qec_manuscript.pdf) · [Public LaTeX source](https://doi.org/10.5281/zenodo.25613849) · [Source commit (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Page index](manuscript/INDEX.md) · [Library examples](src/renewal_qec/README.md) · [Lean coverage](lean/PROOFS.md)
+[Manuscript](manuscript/renewal_qec_manuscript.pdf) · [Public LaTeX source](https://doi.org/10.5281/zenodo.25617003) · [Source commit (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) · [Page index](manuscript/INDEX.md) · [Library examples](src/renewal_qec/README.md) · [Lean coverage](lean/PROOFS.md)
 
 The 123-page PDF was built from the pinned `main.tex` using pdfLaTeX and both BibTeX units. The PDF, 21 figures, 17 typeset table extracts and 52 JSON or CSV inputs are in this checkout. No hardware access or downloads are needed to inspect them, redraw the figures or generate the analysis tables. The [manifest](manuscript/paper.json) records hashes, LaTeX labels, PDF destinations and printed numbers.
 
 ## Zenodo data release
 
-[Version 2.0.0](https://doi.org/10.5281/zenodo.25613849) preserves [commit 88766f5](https://github.com/AI-MathPhys/renewal-qec/tree/88766f58daaef6655fe301f74703bc3c79a77155). Start with the main ZIP. Add the other archives only for the experiments you want to replay.
+[Dataset v2.0.1](https://doi.org/10.5281/zenodo.25617003) includes the Python package v2.0.0. Start with the main ZIP. The circuit replay and hardware files retain their v2.0.0 filenames and checksums. Download them only for the experiments you want to replay.
 
 | File | Contents |
 | --- | --- |
-| [renewal-qec-data-v2.0.0.zip](https://zenodo.org/records/25613849/files/renewal-qec-data-v2.0.0.zip) | Paper and LaTeX build inputs, figures, proofs, software distributions, results and processed batches |
-| [renewal-qec-replay-v2.0.0.zip](https://zenodo.org/records/25613849/files/renewal-qec-replay-v2.0.0.zip) | Circuit records, fits, predictions and original decoder implementation |
-| [Hardware ZIP parts .001–.030](https://doi.org/10.5281/zenodo.25613849) | Selected Google, IBM and Rigetti inputs, about 3 GB in total |
+| [renewal-qec-data-v2.0.1.zip](https://zenodo.org/records/25617003/files/renewal-qec-data-v2.0.1.zip) | Paper and LaTeX build inputs, figures, proofs, software distributions, results and processed batches |
+| [renewal-qec-replay-v2.0.0.zip](https://zenodo.org/records/25617003/files/renewal-qec-replay-v2.0.0.zip) | Circuit records, fits, predictions and original decoder implementation |
+| [Hardware ZIP parts .001–.030](https://doi.org/10.5281/zenodo.25617003) | Selected Google, IBM and Rigetti inputs, about 3 GB in total |
 
-Download [SHA256SUMS.txt](https://zenodo.org/records/25613849/files/SHA256SUMS.txt) and [ZENODO_README.md](https://zenodo.org/records/25613849/files/ZENODO_README.md) alongside the archives. Run `sha256sum -c --ignore-missing SHA256SUMS.txt` in that directory and check that each downloaded file reports OK. For hardware replay, download all 30 numbered parts and [join_hardware.py](https://zenodo.org/records/25613849/files/join_hardware.py) alongside SHA256SUMS.txt. Run `python join_hardware.py` with Python 3.10 or later. The script checks each part and the reconstructed ZIP. Allow an additional 3 GB of disk space. Extract the main, replay and reconstructed hardware ZIPs as needed into one new directory. Run `make -C latex` there to build the paper. The [concept DOI](https://doi.org/10.5281/zenodo.25070104) covers all versions.
+Download [SHA256SUMS.txt](https://zenodo.org/records/25617003/files/SHA256SUMS.txt) and [ZENODO_README.md](https://zenodo.org/records/25617003/files/ZENODO_README.md) alongside the archives. Run `sha256sum -c --ignore-missing SHA256SUMS.txt` in that directory and check that each downloaded file reports OK. For hardware replay, download all 30 numbered parts and [join_hardware.py](https://zenodo.org/records/25617003/files/join_hardware.py) alongside SHA256SUMS.txt. Run `python join_hardware.py` with Python 3.10 or later. The script checks each part and the reconstructed ZIP. Allow an additional 3 GB of disk space. Extract the main, replay and reconstructed hardware ZIPs as needed into one new directory. Run `make -C latex` there to build the paper. The [concept DOI](https://doi.org/10.5281/zenodo.25070104) covers all versions.
 
 ## Installation
 
@@ -128,10 +128,10 @@ Run from the repository root. Use a separate checkout for full reruns because ma
 
 ### Processed batches and raw records
 
-To reanalyze the processed batches, import the `data/` subtree of the [v2.0.0 main archive](https://doi.org/10.5281/zenodo.25613849) into a fresh checkout. This download is optional.
+To reanalyze the processed batches, import the `data/` subtree of the [v2.0.1 main archive](https://doi.org/10.5281/zenodo.25617003) into a fresh checkout. The command verifies the ZIP against the record’s SHA256SUMS.txt before extraction. Skip the download if you already extracted the main ZIP.
 
 ```sh
-renewal-qec fetch-zenodo --record-id 25613849 --filename renewal-qec-data-v2.0.0.zip --dest data/zenodo --import-data-dir data --expected-sha256 f876ec7d6a9db89c72870ad6024a45913e4161482f8cbb58116270c8911b7aa8
+renewal-qec fetch-zenodo --record-id 25617003 --filename renewal-qec-data-v2.0.1.zip --dest data/zenodo --import-data-dir data
 python experiments/05_memory_hierarchy.py --summarize-only
 python experiments/06_scaling_and_fss_thresholds.py --summarize-only
 python experiments/08_hardware_transfer_and_bursts.py --summarize-only
@@ -158,16 +158,16 @@ python lean/scripts/check_lean_placeholders.py
 python lean/scripts/check_manuscript.py
 ```
 
-The [Lean guide](lean/README.md) explains the build, axiom dependencies and [statement checks](lean/README.md#statement-checks). To check the exact source, download the [main ZIP](https://zenodo.org/records/25613849/files/renewal-qec-data-v2.0.0.zip) and extract it into a separate directory. Point the following command at its `latex/` subdirectory. No LaTeX installation or private repository access is required.
+The [Lean guide](lean/README.md) explains the build, axiom dependencies and [statement checks](lean/README.md#statement-checks). To check the exact source, download the [main ZIP](https://zenodo.org/records/25617003/files/renewal-qec-data-v2.0.1.zip) and extract it into a separate directory. Point the following command at its `latex/` subdirectory. No LaTeX installation or private repository access is required.
 
 ~~~sh
-python scripts/check_paper.py --latex ../renewal-qec-v2.0.0/latex --embedded
+python scripts/check_paper.py --latex ../renewal-qec-v2.0.1/latex --embedded
 ~~~
 
 ## Building the Zenodo release
 
 The main ZIP includes the PyPI wheel, source distribution and circuit environment lock in `dist/`.
 
-For the exact deposition inputs use [the release commit](https://github.com/AI-MathPhys/renewal-qec/tree/88766f58daaef6655fe301f74703bc3c79a77155). The [packaging script](scripts/prepare_zenodo.py) takes a clean Git checkout, the pinned LaTeX repository, tested distributions, circuit and hardware ZIPs, and the [processed-data reference](https://doi.org/10.5281/zenodo.25070105). Run `python scripts/prepare_zenodo.py --help` for the arguments. Most readers only need the downloads in [Zenodo data release](#zenodo-data-release).
+For the exact source revision, check out the Git commit recorded as `code_commit` in `RELEASE.json` inside the main ZIP. The [packaging script](scripts/prepare_zenodo.py) takes a clean Git checkout, the pinned LaTeX repository, tested distributions, circuit and hardware ZIPs, and the [processed-data reference](https://doi.org/10.5281/zenodo.25070105). Run `python scripts/prepare_zenodo.py --help` for the arguments. Most readers only need the downloads in [Zenodo data release](#zenodo-data-release).
 
 The hardware ZIP is distributed in 30 consecutive byte ranges. The reconstructed file has SHA-256 `c3b9d559c3b3e603fdde43227141a59d3b52822724fd90e98be4f7a75a033fc1`. Each ZIP includes its own per-file checksum inventory.

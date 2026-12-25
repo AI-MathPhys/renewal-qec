@@ -24,7 +24,7 @@ Use the identifiers below after `import RenewalQEC`. The names omit the `Renewal
 | Theorem 3 | [`PaperResults.allThreeParts`](RenewalQEC/PaperResults.lean) | The specified pair, the sharp interval criterion and rate, and the temporal truncation exponent including equality. |
 | Theorem 4 | [`PaperResults.calibrationBudgets`](RenewalQEC/PaperResults.lean) | Independent probes, full records, full histories and arbitrary finite statistics of independent K-round prefixes. |
 
-The [paper index](../manuscript/INDEX.md#mathematical-results) links all numbered statements and labelled equations to their pages and Lean declarations. For stable cross-references use the TeX label. Use the [public source archive](https://doi.org/10.5281/zenodo.25613849) to check the LaTeX labels.
+The [paper index](../manuscript/INDEX.md#mathematical-results) links all numbered statements and labelled equations to their pages and Lean declarations. For stable cross-references use the TeX label. Use the [public source archive](https://doi.org/10.5281/zenodo.25617003) to check the LaTeX labels.
 
 ## Quick verification
 
@@ -41,7 +41,7 @@ python scripts/check_manuscript.py
 
 The [axiom checker](scripts/check_axioms.py) discovers public theorem and lemma names from the source files and verifies their sorted list against a pinned SHA-256 digest. It asks Lean for each declaration’s transitive dependencies and checks all 3,862 replies. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The [source scan](scripts/check_lean_placeholders.py) rejects placeholders and custom axioms.
 
-To compare the proof map with the paper, pass the extracted `latex/` directory from the [dataset](https://doi.org/10.5281/zenodo.25613849) to `python scripts/check_manuscript.py`. The checker verifies the source hashes, numbering and display locations.
+To compare the proof map with the paper, pass the extracted `latex/` directory from the [dataset](https://doi.org/10.5281/zenodo.25617003) to `python scripts/check_manuscript.py`. The checker verifies the source hashes, numbering and display locations.
 
 ## Statement checks
 

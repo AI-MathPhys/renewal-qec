@@ -86,6 +86,9 @@ def main() -> None:
             zf.extractall(src)  # Only Git's archive of this trusted local commit.
         meta = json.loads((src / ".zenodo.json").read_text(encoding="utf-8"))
         version = meta["version"]
+        # The dataset and the unchanged PyPI and replay artifacts have separate versions.
+        software = "2.0.0"
+        ancillary = "2.0.0"
         pin = json.loads((src / "manuscript/paper.json").read_text(encoding="utf-8"))
         latex = src / "latex"
         files = [*pin["source_sha256"], "Makefile",
@@ -102,8 +105,8 @@ def main() -> None:
             subprocess.run([sys.executable, "-B", f"scripts/{script}", *params], cwd=src, check=True)
         safe_extract_zenodo_archive(args.prior_archive, work / "previous", data_only=True,
                                     import_data_to=src / "data", expected_sha256=PRIOR)
-        wheel = args.dist / f"renewal_qec-{version}-py3-none-any.whl"
-        sdist = args.dist / f"renewal_qec-{version}.tar.gz"
+        wheel = args.dist / f"renewal_qec-{software}-py3-none-any.whl"
+        sdist = args.dist / f"renewal_qec-{software}.tar.gz"
         lock = args.dist / "requirements-circuit.txt"
         artifacts = (wheel, sdist, lock)
         # Only accept the distributions built from the same source as the paper companion.
@@ -113,21 +116,22 @@ def main() -> None:
             if {n for n in binary.namelist() if n.endswith(".py")} != set(modules):
                 raise ValueError("Wheel module list differs from Git")
             for name, file in modules.items():
-                archived = source.extractfile(f"renewal_qec-{version}/src/{name}").read()
+                archived = source.extractfile(f"renewal_qec-{software}/src/{name}").read()
                 if binary.read(name) != file.read_bytes() or archived != file.read_bytes():
                     raise ValueError(f"Package source mismatch: {name}")
         provenance = {
             "distributions": {item.name: sha256_file(item) for item in artifacts},
             "version": version,
+            "software_version": software,
             "code_commit": commit,
             "latex_commit": pin["latex_commit"],
             "concept_doi": "10.5281/zenodo.25070104",
             "data_source_doi": "10.5281/zenodo.25070105",
             "data_source_archive_sha256": PRIOR,
             "data_selection": "Processed batches from v1.0.0, current Git source and exports, pinned TeX inputs.",
-            "replay_file": f"renewal-qec-replay-v{version}.zip",
+            "replay_file": f"renewal-qec-replay-v{ancillary}.zip",
             "replay_sha256": sha256_file(args.replay),
-            "hardware_file": f"renewal-qec-hardware-v{version}.zip",
+            "hardware_file": f"renewal-qec-hardware-v{ancillary}.zip",
             "hardware_sha256": sha256_file(args.hardware),
         }
         (src / "RELEASE.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
@@ -161,7 +165,7 @@ def main() -> None:
         with guide.open("a", encoding="utf-8") as stream:
             stream.write(
                 "\n## Building the article and replaying device records\n\n"
-                f"The dist/ directory includes the tested PyPI wheel and source distribution for {version}. "
+                f"The dist/ directory includes the tested PyPI wheel and source distribution for {software}. "
                 f"Install the core with `python -m pip install dist/{wheel.name}`. "
                 "For the release test environment use the circuit requirements in dist/ and the circuit extra. "
                 "See examples/ for four workflows.\n\n"

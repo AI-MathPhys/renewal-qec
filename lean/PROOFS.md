@@ -1,6 +1,6 @@
 # Mathematical results and proof coverage
 
-The [public LaTeX source](https://doi.org/10.5281/zenodo.25613849), [source revision (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) and [PDF](../manuscript/renewal_qec_manuscript.pdf) use the numbering in this map. Each identifier omits `RenewalQEC.`. Use the source labels to locate statements across modules. The [page index](../manuscript/INDEX.md#mathematical-results) links each numbered result and labelled equation directly to a starting declaration. The map covers 37 numbered results, 71 equation labels and 131 unlabelled display positions. The order follows the source within each numbered or display inventory.
+The [public LaTeX source](https://doi.org/10.5281/zenodo.25617003), [source revision (access required)](https://github.com/Aurelien-Pelissier/renewal-quantum-error-latex/tree/b9100cda7228fc774ec0b08ec36bd39ae304df77) and [PDF](../manuscript/renewal_qec_manuscript.pdf) use the numbering in this map. Each identifier omits `RenewalQEC.`. Use the source labels to locate statements across modules. The [page index](../manuscript/INDEX.md#mathematical-results) links each numbered result and labelled equation directly to a starting declaration. The map covers 37 numbered results, 71 equation labels and 131 unlabelled display positions. The order follows the source within each numbered or display inventory.
 
 ## Reading the proofs
 
