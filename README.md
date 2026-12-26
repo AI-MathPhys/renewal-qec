@@ -1,5 +1,7 @@
 # Temporal memory and the information required for optimal quantum error correction
 
+**Aurélien Pélissier**
+
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](manuscript/renewal_qec_manuscript.pdf)
 [![Zenodo preprint DOI](https://img.shields.io/badge/Zenodo_preprint-10.5281%2Fzenodo.25613977-1666A4.svg)](https://doi.org/10.5281/zenodo.25613977)
 [![Zenodo data DOI](https://img.shields.io/badge/Zenodo_data-10.5281%2Fzenodo.25617003-1666A4.svg)](https://doi.org/10.5281/zenodo.25617003)
@@ -10,95 +12,75 @@
 [![Python tests](https://github.com/AI-MathPhys/renewal-qec/actions/workflows/python.yml/badge.svg?branch=main)](https://github.com/AI-MathPhys/renewal-qec/actions/workflows/python.yml)
 [![MIT licensed software](https://img.shields.io/badge/Code-MIT-30914c.svg)](LICENSE)
 
-**Aurélien Pélissier** · [Python library](#python-library) · [Paper](#paper) · [Lean proofs](#lean-proofs) · [Reproduce the results](#reproduce-the-results) · [Cite](#citation)
-
 ## Abstract
 
 Quantum error correction relies on noise calibration, yet short windows of syndrome data can hide correlations that determine the optimal correction. We show that **near-optimal recovery can require modeling temporal correlations without precisely estimating their strength**. Under renewal noise, where faults recur after independent, identically distributed waiting times, spatial redundancy reveals more about recurrence as codes grow. At and above a critical recurrence probability, a single decoder approaches optimal recovery uniformly, while ignoring temporal memory can increase logical error by an exponential factor. Below this cutoff, we identify a regime where two additional syndrome records recover the optimal error exponent, yet closing the relative error gap requires a growing number of records. These findings motivate **decision-oriented calibration**, which prioritizes resolving uncertainties that affect logical recovery. Applying this principle to IBM records, we preserve most of the overall reduction in logical error by retaining only **one-fifth** of the candidate temporal correlations, achieving lower mean logical error than probability-based selection at the same budget.
 
-## Python library
+## The `renewal-qec` Python library
 
-Use **`renewal-qec`** to ask which correlations in a fault history change a decoder’s choice of logical correction. You can calculate the best decision for a small code, estimate how much calibration it needs, or compare temporal models on the same detector records.
+**How much of a qubit’s fault history should a decoder remember?** Two noise sources can have the same average fault rate, yet one may be much more likely to produce another fault two rounds later. A renewal model describes the waiting times between successive faults.
 
-Install the core package with Python 3.10 or later. The first example needs no hardware data.
+Use `renewal-qec` to calculate the best correction for a small code, estimate how much calibration a repetition code needs, or compare surface-code decoders on the same measurement records.
+
+### Try it on three qubits
+
+Install the [Python package](https://pypi.org/project/renewal-qec/) with Python 3.10 or later. This example runs locally without hardware data.
 
 ```sh
-python -m pip install renewal-qec==2.0.0
+python -m pip install renewal-qec
 ```
 
-### Can the same syndrome call for two different corrections?
-
-Consider a three-qubit repetition code. Noise laws A and B agree on the distribution of every pair of adjacent rounds. Given three rounds with no detections, which logical correction should you apply?
+Suppose both parity checks of a three-qubit repetition code read zero for three rounds. A flip of all three qubits leaves the checks unchanged. Should you apply a logical X or leave the state alone?
 
 ```python
 import renewal_qec as rq
 
-for name, law in [("A", rq.LAW_A), ("B", rq.LAW_B)]:
-    posterior = rq.witness_all_zero_posteriors(law)
-    flip = posterior["p_X123"]
-    decision = "logical X" if flip > posterior["p_I"] else "identity"
-    print(name, f"{float(flip):.1%}", decision)
+for name, model in [("A", rq.LAW_A), ("B", rq.LAW_B)]:
+    posterior = rq.witness_all_zero_posteriors(model)
+    p_flip = posterior["p_X123"]
+    action = "apply logical X" if p_flip > posterior["p_I"] else "do nothing"
+    print(f"Model {name}   {float(p_flip):.1%}   {action}")
 ```
 
 ```text
-A 64.4% logical X
-B 41.7% identity
+Model A   64.4%   apply logical X
+Model B   41.7%   do nothing
 ```
 
-The percentages give the posterior probability of a logical flip. The two laws fall on opposite sides of 50%, so the optimal correction changes. A check correlation at lag two distinguishes the laws.
+The percentages are the probabilities of a logical flip given the same six readings. The two models agree on the fault distribution of every pair of adjacent rounds. They differ in how often faults recur two rounds apart. That difference pushes the probability above 50% for A and below 50% for B, reversing the optimal decision.
 
-| What you want to do | Where to start |
+### Use the library in your own analysis
+
+| Runnable example | What you can do |
 | --- | --- |
-| Inspect exact class probabilities for the three-round record | [Logical ambiguity](examples/01_ambiguity.py) |
-| Compare logical risk across distances and compute a two-law probe budget | [Calibration with `RepetitionStudy`](examples/02_calibration.py) |
-| Fit renewal and HMM priors from syndromes and compare them with truncated memory using the same decoder | [Matched circuit decoding](examples/03_decode.py) |
-| Rank temporal edges by how often their removal changes a validation decision, then evaluate on held-out shots | [Edge selection on synthetic or IBM records](examples/04_selection.py) |
+| [Logical corrections](examples/01_ambiguity.py) | Compute the exact probabilities behind the three-qubit example. |
+| [Calibration budgets](examples/02_calibration.py) | Find the minimum number of probes needed to meet a target error bound for two candidate models. |
+| [Surface-code decoding](examples/03_decode.py) | Fit renewal and hidden Markov models from detector bits and compare them with a short-memory model on held-out shots. |
+| [Correlation selection](examples/04_selection.py) | Keep the edges that most often change a decision and test the resulting graph on synthetic or IBM records. |
 
-For the last two examples, install `python -m pip install "renewal-qec[circuit]==2.0.0"`. The [Python guide](src/renewal_qec/README.md) explains input shapes, model assumptions and how to use your own records.
+The first two examples use the core package. For the circuit and hardware examples, install `python -m pip install "renewal-qec[circuit]"`. The [Python guide](src/renewal_qec/README.md) explains how to prepare your own detector arrays and interpret the results.
 
-## Paper
+## Reproducing the paper
 
-<a href="figures/fig1_witness.pdf"><img src="figures/fig1_witness.png" width="100%" alt="Figure 1. Two laws agree on adjacent fault patterns but favor opposite corrections after three rounds with no detections."/></a>
+[Read the paper](manuscript/renewal_qec_manuscript.pdf) · [Find a result by page](manuscript/INDEX.md) · [Download the LaTeX source and data](https://doi.org/10.5281/zenodo.25617003)
 
-**Figure 1.** Panel a shows the relative cost of incomplete calibration as the fault rate falls. Panels b–d illustrate the three-round example above. [Open the vector figure](figures/fig1_witness.pdf) · [Browse all figures](figures/)
+<a href="figures/fig1_witness.pdf"><img src="figures/fig1_witness.png" width="100%" alt="Figure 1. The cost of incomplete calibration at low fault rates and the opposite logical decisions for the three-qubit example."/></a>
 
-The paper asks when spatial redundancy can compensate for missing calibration information and when ignoring temporal memory changes the exponential suppression of logical errors. The hardware studies show how the value of a correlation depends on the readout and the decoder.
+**Figure 1.** Panel a shows how the relative cost of incomplete calibration changes as faults become rare. Panels b–d show the two noise models from the example above.
 
-[Read the paper](manuscript/renewal_qec_manuscript.pdf) · [Find a figure, table or theorem](manuscript/INDEX.md) · [Public LaTeX source and data](https://doi.org/10.5281/zenodo.25617003)
+The repository includes the numerical results needed for all 21 figures and the analysis tables.
+
+- [Rebuild the paper and tables](REPRODUCIBILITY.md) from the archived LaTeX source and the included results.
+- [Redraw a figure](figures/README.md) using its command, input files and plotting scripts.
+- [Replay the experiments](REPRODUCIBILITY.md#calculations-and-experiments) with the simulation batches or hardware records.
 
 ## Lean proofs
 
-The [proof map](lean/PROOFS.md) connects 37 numbered results to their Lean declarations and states their assumptions. Start with [the four main theorems](lean/README.md#main-results). The formalization covers the mathematical models. The experimental measurements and numerical fits have separate Python checks.
-
-With [Elan](https://github.com/leanprover/elan) installed, run these commands from the repository root.
-
-```sh
-cd lean
-lake exe cache get
-lake build --wfail
-python scripts/check_lean_placeholders.py
-python scripts/check_axioms.py
-cd ..
-```
-
-## Reproduce the results
-
-From a checkout of this repository, use a fresh Python environment. The included results suffice for the plots and tables. The commands write to separate output directories and leave the paper figures intact.
-
-```sh
-python -m pip install -e ".[all]"
-python scripts/check_paper.py --embedded
-python scripts/make_main_figures.py
-python scripts/make_supplementary_figures.py
-python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
-python -m pytest -q tests experiments/theorem3/test_numerics.py
-```
-
-The [reproduction guide](REPRODUCIBILITY.md) lists [figure inputs](REPRODUCIBILITY.md#figure-inputs), [table inputs](REPRODUCIBILITY.md#table-inputs) and [downloads for circuit and hardware replay](REPRODUCIBILITY.md#zenodo-data-release).
+The [Lean guide](lean/README.md) links the paper’s mathematical results to their formal statements and explains how to build and check the proofs.
 
 ## Citation
 
-[Preprint](https://doi.org/10.5281/zenodo.25613977) · [Dataset v2.0.1](https://doi.org/10.5281/zenodo.25617003) · [Software citation](CITATION.cff) · [MIT license](LICENSE)
+[Preprint](https://doi.org/10.5281/zenodo.25613977) · [Dataset](https://doi.org/10.5281/zenodo.25617003) · [Software citation](CITATION.cff) · [MIT license](LICENSE)
 
 <details>
 <summary>BibTeX</summary>

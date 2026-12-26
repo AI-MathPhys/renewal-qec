@@ -1,6 +1,6 @@
 # Lean 4 proofs
 
-[Paper](../manuscript/renewal_qec_manuscript.pdf) · [Proof map](PROOFS.md) · [Build and verify](#quick-verification) · [Scope](#scope-notes)
+[Paper](../manuscript/renewal_qec_manuscript.pdf) · [Main theorems](#main-results) · [Proof map](PROOFS.md) · [Build and verify](#quick-verification) · [Statement checks](#statement-checks) · [Scope](#scope-notes)
 
 The [proof map](PROOFS.md) follows the [manuscript](../manuscript/renewal_qec_manuscript.pdf) by LaTeX label and printed number. It indexes 37 numbered results, 71 labelled equations and 131 unlabelled displays. Each row gives its scope and starting declarations. The four A.6.2 displays have formal derivations in [Burst.lean](RenewalQEC/Burst.lean). The [Python experiment](../experiments/burst_control.py) evaluates selected finite examples. Hardware outcomes, floating-point fits and simulation results are empirical.
 
@@ -38,6 +38,8 @@ python scripts/check_lean_placeholders.py
 python scripts/check_axioms.py
 python scripts/check_manuscript.py
 ~~~
+
+These commands leave you in `lean/`. Run the optional checks below from there. Use `cd ..` to return to the repository root for the [Python examples](../src/renewal_qec/README.md) or [figure commands](../figures/README.md).
 
 The [axiom checker](scripts/check_axioms.py) discovers public theorem and lemma names from the source files and verifies their sorted list against a pinned SHA-256 digest. It asks Lean for each declaration’s transitive dependencies and checks all 3,862 replies. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The [source scan](scripts/check_lean_placeholders.py) rejects placeholders and custom axioms.
 

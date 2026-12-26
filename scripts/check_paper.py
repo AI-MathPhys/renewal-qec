@@ -102,36 +102,210 @@ def figure_inventory(source: Path, labels: dict) -> dict:
     return items
 
 
+# Printed number -> plotting helper, direct results, experiment drivers.
+FIGURE_SOURCES = {
+    "1": (
+        "plot_calibration_limits.py",
+        ("general_theory_and_calibration.json",),
+        ("01_exact_theory_and_witness.py", "02_general_theory_and_mle.py"),
+    ),
+    "2": (
+        "plot_calibration_limits.py",
+        ("burst_comparison.csv", "noisy_and_correlated_theory.json",
+         "spatial_mechanism_transition.json", "circuit_level_robustness.json"),
+        ("burst_control.py", "20_noisy_and_correlated_theory.py", "21_circuit_level_robustness.py",
+         "22_spatial_mechanism_transition.py"),
+    ),
+    "3": (
+        "plot_theorem3.py",
+        ("theorem3/interval.csv", "theorem3/budgets.csv", "theorem3/pairs.csv", "truncation_risks.csv",
+         "theorem3/ibm_paired.csv", "theorem3/ibm_summary.csv"),
+        ("theorem3/interval.py", "theorem3/budgets.py", "check_truncation.py", "theorem3/ibm.py"),
+    ),
+    "4": (
+        None,
+        ("scaling_phase_diagram.json", "threshold_fss_validation.json"),
+        ("06_scaling_and_fss_thresholds.py",),
+    ),
+    "5": (
+        "plot_calibration_hardware.py",
+        ("adaptive_repetition.json", "robust_adaptive_calibration.json", "adaptive_surface_code.json",
+         "risk_matrix_and_info_bounds.json"),
+        ("10_adaptive_repetition.py", "11_adaptive_surface_code.py",
+         "15_robust_adaptive_calibration.py", "16_risk_matrix_and_info_lower_bound.py"),
+    ),
+    "6": (
+        "plot_calibration_hardware.py",
+        ("nested_cross_hardware.json", "rigetti_reset_intervention.json",
+         "hardware_readout_degradation.json", "hardware_geometry_selection.json",
+         "ibm_transfer/ibm_transfer.json"),
+        ("17_nested_cross_hardware.py", "18_rigetti_reset_intervention.py",
+         "23_hardware_readout_degradation.py", "24_hardware_geometry_selection.py", "ibm_transfer.py"),
+    ),
+    "S1": (
+        None,
+        ("general_theory_and_calibration.json",),
+        ("02_general_theory_and_mle.py",),
+    ),
+    "S2": (
+        None,
+        ("validation_css_burst_bootstrap.json", "multilogical_css_qldpc.json",
+         "general_theory_and_calibration.json"),
+        ("03_css_and_qldpc_verification.py", "02_general_theory_and_mle.py"),
+    ),
+    "S3": (
+        None,
+        ("noisy_and_correlated_theory.json",),
+        ("20_noisy_and_correlated_theory.py",),
+    ),
+    "S4": (
+        None,
+        ("circuit_level_robustness.json", "spatial_mechanism_transition.json"),
+        ("21_circuit_level_robustness.py", "22_spatial_mechanism_transition.py"),
+    ),
+    "S5": (
+        "plot_theorem3.py",
+        ("theorem3/interval.csv", "theorem3/budgets.csv"),
+        ("theorem3/interval.py", "theorem3/budgets.py"),
+    ),
+    "S6": (
+        None,
+        ("validation_css_burst_bootstrap.json", "general_theory_and_calibration.json"),
+        ("02_general_theory_and_mle.py", "03_css_and_qldpc_verification.py"),
+    ),
+    "S7": (
+        "plot_theorem3.py",
+        ("exact_bayes_d3_validation.json", "memory_hierarchy_summary.json"),
+        ("04_exact_bayes_d3_surface.py", "05_memory_hierarchy.py"),
+    ),
+    "S8": (
+        None,
+        ("threshold_fss_validation.json",),
+        ("06_scaling_and_fss_thresholds.py",),
+    ),
+    "S9": (
+        None,
+        ("scaling_phase_diagram.json", "threshold_fss_validation.json"),
+        ("06_scaling_and_fss_thresholds.py",),
+    ),
+    "S10": (
+        None,
+        ("expanded_replay_summary.json",),
+        ("07_matched_replay_and_mismatch.py",),
+    ),
+    "S11": (
+        None,
+        ("adaptive_robustness.json", "robust_adaptive_calibration.json"),
+        ("13_adaptive_robustness.py", "15_robust_adaptive_calibration.py"),
+    ),
+    "S12": (
+        None,
+        ("adaptive_repetition.json", "risk_matrix_and_info_bounds.json"),
+        ("10_adaptive_repetition.py", "16_risk_matrix_and_info_lower_bound.py"),
+    ),
+    "S13": (
+        None,
+        ("hardware_readout_degradation.json", "hardware_geometry_selection.json"),
+        ("23_hardware_readout_degradation.py", "24_hardware_geometry_selection.py"),
+    ),
+    "S14": (
+        None,
+        ("hardware_joint_temporal.json", "extended_hardware_summary.json",
+         "hardware_transfer_summary.json", "validation_css_burst_bootstrap.json"),
+        ("08_hardware_transfer_and_bursts.py", "09_hardware_raw_willow.py"),
+    ),
+    "S15": (
+        None,
+        ("cross_hardware_validation.json", "conditional_hardware_prediction.json",
+         "hardware_geometry_selection.json"),
+        ("14_cross_hardware_benchmark.py", "19_conditional_hardware_prediction.py",
+         "24_hardware_geometry_selection.py"),
+    ),
+}
+
+FIGURE_NOTES = {
+    "1": "The plotting code also evaluates the three-round example with rational arithmetic. "
+         "[Run the same example](../examples/01_ambiguity.py) to see both posterior probabilities.",
+    "2": "Panel b and the unnumbered table in A.6.2 share a burst calculation. "
+         "Run `python experiments/burst_control.py --comparison` to print the matched comparison. "
+         "The [risk grid](../results/burst_results.csv) provides an independent check.",
+    "3": "Panels a–d use ideal repetition checks. Panels e–f add synthetic faults to archived IBM records. "
+         "See the [distance and calibration calculations](../experiments/theorem3/README.md).",
+    "6": "Panel f and Table S15 use the same 53 IBM jobs. The [job counts](../results/ibm_transfer/jobs.csv) "
+         "support the [independent check](../tests/test_ibm_panel.py) of the plotted summary. "
+         "See the [IBM protocol](../experiments/ibm_transfer.md) for the two averaging conventions.",
+    "S7": "The first two panels compare exact and approximate decoding. The remaining four panels show "
+          "how the logical error rate changes with distance in four simulated noise regimes.",
+}
+
+
 def figure_guide(data: dict) -> str:
-    out = [
-        "# Figures in manuscript order", "",
-        "[Zenodo preprint](https://doi.org/10.5281/zenodo.25613977) · [Data and LaTeX source v2.0.1](https://doi.org/10.5281/zenodo.25617003) · "
-        "[Manuscript](../manuscript/renewal_qec_manuscript.pdf) · "
-        "[Data and experiment links](../manuscript/INDEX.md#figures)", "",
-        "These PDFs are the original vector artwork. File numbers follow the printed captions. "
-        "The last column gives the source name when it differs. "
-        "Use the printed numbers in both plotting commands. The source filenames match the LaTeX checkout.", "",
-    ]
-    for k, row in data["figures"].items():
-        label = data["labels"][k]
-        n, p = label["number"], label["page"]
+    out = ["""# Reproduce the figures
+
+[Main figures](#main-text) · [Supplementary figures](#supplementary-information) · [Verification](#verification) · [Paper](../manuscript/renewal_qec_manuscript.pdf) · [Tables and experiments](../REPRODUCIBILITY.md)
+
+The PDFs in this folder are the original artwork. The commands below read the numerical results included in the repository. You can redraw every figure without downloading device records or rerunning simulations.
+
+## Getting started
+
+From the repository root, use a fresh Python 3.10 or later environment. Run both plotting scripts to redraw everything, or use the individual commands below.
+
+```sh
+python -m pip install -e ".[plot]"
+python scripts/make_main_figures.py
+python scripts/make_supplementary_figures.py
+```
+
+The scripts write six main PDFs, fifteen supplementary PDFs and a PNG preview of Figure 1 to `figures_reproduced/`. For a subset, pass several printed numbers to the same command, for example `--figures S3 S10 S15`. For the filenames used by the [LaTeX source](https://doi.org/10.5281/zenodo.25617003), add `--latex-names --out-dir latex_replots` to the supplementary command.
+
+All six main figures and Figures S5 and S7 use the paper’s layouts. The other thirteen supplementary plots can differ in labels, typography and layout. To use the exact artwork, follow the PDF links below.
+
+Each entry lists the data read by the plotting script. The experiment links show how those results were obtained or checked. For full reruns, see [simulation and hardware inputs](../REPRODUCIBILITY.md#processed-batches-and-raw-records).""", ""]
+    labels = data["labels"]
+    require({labels[k]["number"] for k in data["figures"]} == set(FIGURE_SOURCES),
+            "Check figure source mapping")
+
+    def links(folder: str, files: tuple[str, ...]) -> str:
+        for name in files:
+            require((ROOT / folder / name).is_file(), f"Missing {folder}/{name}")
+        return " · ".join(f"[{Path(name).name}](../{folder}/{name})" for name in files)
+
+    for key, item in data["figures"].items():
+        n, p = labels[key]["number"], labels[key]["page"]
+        supp = n.startswith("S")
         if n in ("1", "S1"):
-            out.extend(["## " + ("Main text" if n == "1" else "Supplementary information"), "",
-                        "Figure | Page | Caption | Original TeX filename if different", "---|---|---|---"])
-        file = Path(row["file"]).name
-        original = Path(row["latex_file"]).name
-        source = f"`{original}`" if original != file else "Same"
-        pages = ", ".join(f"[{j}](../manuscript/renewal_qec_manuscript.pdf#page={j})"
-                          for j in range(p, p+row["continuations"]+1))
-        out.append(f"[{n}]({file}) | {pages} | {row['title']} | {source}")
-        if n == "6":
-            out.append("")
-    out.extend(["", "## Preview and recalculation", "",
-                "[![Figure 1. Low-rate loss and three-round recovery reversal](fig1_witness.png)](fig1_witness.pdf)", "",
-                "The preview is rendered directly from the first PDF. "
-                "The [plotting instructions](../REPRODUCIBILITY.md#figures-and-tables) "
-                "describe how to replot the data independently in `figures_reproduced/`. "
-                "Fonts, spacing and annotations can differ. Use the linked PDFs to reproduce the published appearance."])
+            group = "Supplementary information" if supp else "Main text"
+            numbers = [i for i in FIGURE_SOURCES if i.startswith("S") == supp]
+            out += [f"## {group}", "", " · ".join(f"[{i}](#figure-{i.lower()})" for i in numbers), ""]
+        script = "make_supplementary_figures.py" if supp else "make_main_figures.py"
+        helper, inputs, experiments = FIGURE_SOURCES[n]
+        plots = (script, helper) if helper else (script,)
+        file = Path(item["file"]).name
+        original = Path(item["latex_file"]).name
+        pages = " · ".join(f"[Page {j}](../manuscript/renewal_qec_manuscript.pdf#page={j})"
+                           for j in range(p, p + item["continuations"] + 1))
+        caption = " ".join(item["title"].split())
+        out += [f"### Figure {n}", "", f"**{caption}** [PDF]({file}) · {pages}", "",
+                "```sh", f"python scripts/{script} --figures {n}", "```", "",
+                f"- Plotting code — {links('scripts', plots)}",
+                f"- Data — {links('results', inputs)}",
+                f"- Experiments — {links('experiments', experiments)}"]
+        if original != file:
+            out.append(f"- LaTeX filename — `{original}`")
+        if n in FIGURE_NOTES:
+            out.extend(["", FIGURE_NOTES[n]])
+        out.append("")
+    out.append("""## Verification
+
+To check the original PDFs against the graphics embedded in the manuscript and test the calculations behind Figures 2, 3, 6, S5 and S7, run these commands from the repository root.
+
+```sh
+python -m pip install -e ".[all]"
+python scripts/check_paper.py --embedded
+python -m pytest -q tests/test_burst_control.py tests/test_ibm_panel.py tests/test_theorem3_figures.py
+```
+
+The embedded check compares the reference artwork with the paper. A regenerated PDF can have different bytes across plotting environments.""")
     return "\n".join(out) + "\n"
 
 
@@ -388,8 +562,8 @@ def validate_rows(data: dict) -> None:
                     "Table S5 risks or paired intervals differ")
 
 
-def guide(kind: str, number: str) -> str:
-    tag = "| **" + kind + " " + number + "**"
+def table_guide(number: str) -> str:
+    tag = "| **Table " + number + "**"
     line = next(s for s in read(ROOT / "REPRODUCIBILITY.md").splitlines() if s.startswith(tag))
     links = []
     for path in re.findall(r"(?:experiments|results|scripts)/(?:[\w.-]+/)*[\w.-]+", line):
@@ -416,11 +590,10 @@ def render(data: dict) -> str:
         "",
         "## Figures",
         "",
-        "The [figure guide](../figures/README.md) lists captions and source filenames. The PDFs are the original artwork. Use [main](../scripts/make_main_figures.py) "
-        "or [supplementary](../scripts/make_supplementary_figures.py) with `--figures NUMBER` as printed. "
-        "Replots go to `figures_reproduced/` and can differ in typography and layout.",
+        "The [figure guide](../figures/README.md) gives the plotting command, data, experiment scripts "
+        "and LaTeX filename for each figure. The PDFs link to the original artwork.",
         "",
-        "Figure | Page | Artwork | Results and upstream scripts", "---|---|---|---",
+        "Figure | Page | Artwork | Reproduction instructions", "---|---|---|---",
     ]
 
     def page(key: str) -> str:
@@ -430,7 +603,8 @@ def render(data: dict) -> str:
 
     for key, item in data["figures"].items():
         n, file = labels[key]["number"], item["file"]
-        out.append(f"{n} | {page(key)} | [{Path(file).name}](../{file}) | {guide('Fig.', n)}")
+        out.append(f"{n} | {page(key)} | [{Path(file).name}](../{file}) | "
+                   f"[Reproduce Figure {n}](../figures/README.md#figure-{n.lower()})")
     out += [
         "", "## Tables", "",
         "The unnumbered [burst comparison](../results/burst_comparison.csv) in A.6.2 has 36 entries. "
@@ -445,7 +619,7 @@ def render(data: dict) -> str:
     for i, (key, file) in enumerate(data["tables"].items()):
         n = labels[key]["number"]
         require(n == ("1" if not i else f"S{i}"), f"Review order of {key}")
-        out.append(f"[{n}](../{file}) | {page(key)} | {guide('Table', n)} | {NOTES[i]}")
+        out.append(f"[{n}](../{file}) | {page(key)} | {table_guide(n)} | {NOTES[i]}")
     out += [
         "", "## Mathematical results", "",
         "The [proof map](../lean/PROOFS.md) lists statements, hypotheses and scope. "

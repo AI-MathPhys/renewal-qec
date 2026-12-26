@@ -2,7 +2,7 @@
 
 [Numerical tables](../../results/theorem3) · [Exact boundary orbits](../transition/finite.py) · [Exact small-distance calibration](../transition/calibration.py)
 
-The [plotting commands](../../REPRODUCIBILITY.md#figures-and-tables) use these inputs for Figure 3 and Supplementary Figure S5. The IBM sharing experiment appears in Figure 3e–f. Figure S7 combines the exact distance-three comparison with the surface-code distance sweeps. Run [plot.py](plot.py) to generate additional PNG and SVG diagnostics in `figures_reproduced/diagnostics/`.
+The [plotting commands](../../figures/README.md#figure-3) use these inputs for Figure 3 and Supplementary Figure S5. The IBM sharing experiment appears in Figure 3e–f. Figure S7 combines the exact distance-three comparison with the surface-code distance sweeps. Run [plot.py](plot.py) to generate additional PNG and SVG diagnostics in `figures_reproduced/diagnostics/`.
 
 Throughout the ideal repetition experiments, the horizon is three, K = 2 and p = 0.03. The reported **relative excess** is the minimum over randomized decoders of the worst-case ratio of logical risk to the law-specific oracle risk, minus one. A value of 0.1 in a CSV means 10% excess. The IBM experiment uses empirical error counts and **absolute** differences in rates.
 

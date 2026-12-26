@@ -14,11 +14,23 @@ The 123-page PDF was built from the pinned `main.tex` using pdfLaTeX and both Bi
 | [renewal-qec-replay-v2.0.0.zip](https://zenodo.org/records/25617003/files/renewal-qec-replay-v2.0.0.zip) | Circuit records, fits, predictions and original decoder implementation |
 | [Hardware ZIP parts .001–.030](https://doi.org/10.5281/zenodo.25617003) | Selected Google, IBM and Rigetti inputs, about 3 GB in total |
 
-Download [SHA256SUMS.txt](https://zenodo.org/records/25617003/files/SHA256SUMS.txt) and [ZENODO_README.md](https://zenodo.org/records/25617003/files/ZENODO_README.md) alongside the archives. Run `sha256sum -c --ignore-missing SHA256SUMS.txt` in that directory and check that each downloaded file reports OK. For hardware replay, download all 30 numbered parts and [join_hardware.py](https://zenodo.org/records/25617003/files/join_hardware.py) alongside SHA256SUMS.txt. Run `python join_hardware.py` with Python 3.10 or later. The script checks each part and the reconstructed ZIP. Allow an additional 3 GB of disk space. Extract the main, replay and reconstructed hardware ZIPs as needed into one new directory. Run `make -C latex` there to build the paper. The [concept DOI](https://doi.org/10.5281/zenodo.25070104) covers all versions.
+## Build the paper
+
+Download the [main ZIP](https://zenodo.org/records/25617003/files/renewal-qec-data-v2.0.1.zip) and [SHA256SUMS.txt](https://zenodo.org/records/25617003/files/SHA256SUMS.txt) into a new folder. The main ZIP contains everything needed to compile the article, including its original figure PDFs. With Make, pdfLaTeX and BibTeX installed, run the following commands from that folder.
+
+```sh
+sha256sum -c --ignore-missing SHA256SUMS.txt
+unzip renewal-qec-data-v2.0.1.zip -d renewal-qec-v2.0.1
+make -C renewal-qec-v2.0.1/latex
+```
+
+Check that the main ZIP reports `OK` before extracting it. The build produces `renewal-qec-v2.0.1/latex/main.pdf`. The [reference PDF](manuscript/renewal_qec_manuscript.pdf) preserves the pagination used in the [paper index](manuscript/INDEX.md).
+
+For device replay, save [join_hardware.py](https://zenodo.org/records/25617003/files/join_hardware.py) and all 30 numbered parts alongside the checksum file. Run `python join_hardware.py` to verify the parts and reconstruct the hardware ZIP. Allow an extra 3 GB for that ZIP. Extract any additional archives into the same folder as the extracted main ZIP contents. The [download guide](https://zenodo.org/records/25617003/files/ZENODO_README.md) explains which files to use for each experiment. The [concept DOI](https://doi.org/10.5281/zenodo.25070104) covers all versions.
 
 ## Installation
 
-Use Python 3.10 or later. From the repository root create and activate a virtual environment, then install the project.
+For the Python commands below, start in the repository root with Python 3.10 or later. Create and activate a virtual environment, then install the project.
 
 ```sh
 python -m venv .venv
@@ -42,54 +54,13 @@ python scripts/make_supplementary_tables.py --out-dir tables_reproduced --latex
 
 The PDF check compares the graphics streams of the 21 [reference PDFs](figures/README.md) with their embedded forms and checks destination pages. It also checks the README title and abstract, source pins, input hashes, table comparisons and proof links. The unnumbered table in A.6.2 has a separate check of all 36 displayed percentages, including exact zeros. Omit `--embedded` for the lightweight checks.
 
-The plotting commands draw independent plots from the numerical inputs. They write six main and fifteen supplementary PDFs plus a PNG preview into `figures_reproduced/`. All main figures and S5 and S7 use the manuscript plotting layouts. The other thirteen supplementary figures are independent replots with differences in labeling, annotations and layout. PDF bytes can vary across software versions. Use `figures/` for exact copies. To supply the supplementary filenames used by `main.tex`, add `--latex-names --out-dir latex_replots` to the supplementary command. The [gallery](figures/README.md) maps both naming conventions.
-
-For selected panels or tables, use the printed numbers. Table S2 gives the calibration ladder and S3 compares deployment rules. The supplementary figure sequence ends at S15.
-
-```sh
-python scripts/make_main_figures.py --figures 1 4
-python scripts/make_supplementary_figures.py --figures S3 S10 S15
-python scripts/make_supplementary_tables.py --tables S2 S15 --out-dir tables_reproduced --latex
-```
+For selected tables, use the printed numbers, for example `python scripts/make_supplementary_tables.py --tables S2 S15 --out-dir tables_reproduced --latex`.
 
 The [table extracts](manuscript/tables) preserve the paper’s TeX blocks and require its preamble. The [analysis exporter](scripts/make_supplementary_tables.py) generates Markdown and LaTeX for S1–S16. Several exports include extra diagnostics or subsets. The [index](manuscript/INDEX.md#tables) states which printed fields are compared. Table 1 lists original data sources.
 
 ## Figure inputs
 
-The first script in each row is the plotting command. Helper modules implement individual panels. The experiment scripts in the last column produce or analyze the inputs. Some require processed batches or raw records as described below.
-
-Figure | Plotting scripts | Inputs | Experiments
----|---|---|---
-| **Fig. 1** | [make_main_figures](scripts/make_main_figures.py) · [plot_calibration_limits](scripts/plot_calibration_limits.py) | [general_theory_and_calibration](results/general_theory_and_calibration.json) | [01_exact_theory_and_witness](experiments/01_exact_theory_and_witness.py) · [02_general_theory_and_mle](experiments/02_general_theory_and_mle.py) |
-| **Fig. 2** | [make_main_figures](scripts/make_main_figures.py) · [plot_calibration_limits](scripts/plot_calibration_limits.py) | [burst_comparison](results/burst_comparison.csv) · [burst_results](results/burst_results.csv) · [noisy_and_correlated_theory](results/noisy_and_correlated_theory.json) · [spatial_mechanism_transition](results/spatial_mechanism_transition.json) · [circuit_level_robustness](results/circuit_level_robustness.json) | [burst_control](experiments/burst_control.py) · [20_noisy_and_correlated_theory](experiments/20_noisy_and_correlated_theory.py) · [21_circuit_level_robustness](experiments/21_circuit_level_robustness.py) · [22_spatial_mechanism_transition](experiments/22_spatial_mechanism_transition.py) |
-| **Fig. 3** | [make_main_figures](scripts/make_main_figures.py) · [plot_theorem3](scripts/plot_theorem3.py) | [interval](results/theorem3/interval.csv) · [budgets](results/theorem3/budgets.csv) · [pairs](results/theorem3/pairs.csv) · [truncation_risks](results/truncation_risks.csv) · [ibm_paired](results/theorem3/ibm_paired.csv) · [ibm_summary](results/theorem3/ibm_summary.csv) | [interval](experiments/theorem3/interval.py) · [budgets](experiments/theorem3/budgets.py) · [check_truncation](experiments/check_truncation.py) · [ibm](experiments/theorem3/ibm.py) |
-| **Fig. 4** | [make_main_figures](scripts/make_main_figures.py) | [scaling_phase_diagram](results/scaling_phase_diagram.json) · [threshold_fss_validation](results/threshold_fss_validation.json) | [06_scaling_and_fss_thresholds](experiments/06_scaling_and_fss_thresholds.py) |
-| **Fig. 5** | [make_main_figures](scripts/make_main_figures.py) · [plot_calibration_hardware](scripts/plot_calibration_hardware.py) | [adaptive_repetition](results/adaptive_repetition.json) · [robust_adaptive_calibration](results/robust_adaptive_calibration.json) · [adaptive_surface_code](results/adaptive_surface_code.json) · [risk_matrix_and_info_bounds](results/risk_matrix_and_info_bounds.json) | [10_adaptive_repetition](experiments/10_adaptive_repetition.py) · [11_adaptive_surface_code](experiments/11_adaptive_surface_code.py) · [15_robust_adaptive_calibration](experiments/15_robust_adaptive_calibration.py) · [16_risk_matrix_and_info_lower_bound](experiments/16_risk_matrix_and_info_lower_bound.py) |
-| **Fig. 6** | [make_main_figures](scripts/make_main_figures.py) · [plot_calibration_hardware](scripts/plot_calibration_hardware.py) | [nested_cross_hardware](results/nested_cross_hardware.json) · [rigetti_reset_intervention](results/rigetti_reset_intervention.json) · [hardware_readout_degradation](results/hardware_readout_degradation.json) · [hardware_geometry_selection](results/hardware_geometry_selection.json) · [ibm_transfer](results/ibm_transfer/ibm_transfer.json) · [jobs](results/ibm_transfer/jobs.csv) | [17_nested_cross_hardware](experiments/17_nested_cross_hardware.py) · [18_rigetti_reset_intervention](experiments/18_rigetti_reset_intervention.py) · [23_hardware_readout_degradation](experiments/23_hardware_readout_degradation.py) · [24_hardware_geometry_selection](experiments/24_hardware_geometry_selection.py) · [ibm_transfer](experiments/ibm_transfer.py) |
-| **Fig. S1** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [general_theory_and_calibration](results/general_theory_and_calibration.json) | [02_general_theory_and_mle](experiments/02_general_theory_and_mle.py) |
-| **Fig. S2** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [validation_css_burst_bootstrap](results/validation_css_burst_bootstrap.json) · [multilogical_css_qldpc](results/multilogical_css_qldpc.json) · [general_theory_and_calibration](results/general_theory_and_calibration.json) | [03_css_and_qldpc_verification](experiments/03_css_and_qldpc_verification.py) · [02_general_theory_and_mle](experiments/02_general_theory_and_mle.py) |
-| **Fig. S3** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [noisy_and_correlated_theory](results/noisy_and_correlated_theory.json) | [20_noisy_and_correlated_theory](experiments/20_noisy_and_correlated_theory.py) |
-| **Fig. S4** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [circuit_level_robustness](results/circuit_level_robustness.json) · [spatial_mechanism_transition](results/spatial_mechanism_transition.json) | [21_circuit_level_robustness](experiments/21_circuit_level_robustness.py) · [22_spatial_mechanism_transition](experiments/22_spatial_mechanism_transition.py) |
-| **Fig. S5** | [make_supplementary_figures](scripts/make_supplementary_figures.py) · [plot_theorem3](scripts/plot_theorem3.py) | [interval](results/theorem3/interval.csv) · [budgets](results/theorem3/budgets.csv) | [interval](experiments/theorem3/interval.py) · [budgets](experiments/theorem3/budgets.py) |
-| **Fig. S6** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [validation_css_burst_bootstrap](results/validation_css_burst_bootstrap.json) · [general_theory_and_calibration](results/general_theory_and_calibration.json) | [02_general_theory_and_mle](experiments/02_general_theory_and_mle.py) · [03_css_and_qldpc_verification](experiments/03_css_and_qldpc_verification.py) |
-| **Fig. S7** | [make_supplementary_figures](scripts/make_supplementary_figures.py) · [plot_theorem3](scripts/plot_theorem3.py) | [exact_bayes_d3_validation](results/exact_bayes_d3_validation.json) · [memory_hierarchy_summary](results/memory_hierarchy_summary.json) | [04_exact_bayes_d3_surface](experiments/04_exact_bayes_d3_surface.py) · [05_memory_hierarchy](experiments/05_memory_hierarchy.py) |
-| **Fig. S8** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [threshold_fss_validation](results/threshold_fss_validation.json) | [06_scaling_and_fss_thresholds](experiments/06_scaling_and_fss_thresholds.py) |
-| **Fig. S9** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [scaling_phase_diagram](results/scaling_phase_diagram.json) · [threshold_fss_validation](results/threshold_fss_validation.json) | [06_scaling_and_fss_thresholds](experiments/06_scaling_and_fss_thresholds.py) |
-| **Fig. S10** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [expanded_replay_summary](results/expanded_replay_summary.json) | [07_matched_replay_and_mismatch](experiments/07_matched_replay_and_mismatch.py) |
-| **Fig. S11** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [adaptive_robustness](results/adaptive_robustness.json) · [robust_adaptive_calibration](results/robust_adaptive_calibration.json) | [13_adaptive_robustness](experiments/13_adaptive_robustness.py) · [15_robust_adaptive_calibration](experiments/15_robust_adaptive_calibration.py) |
-| **Fig. S12** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [adaptive_repetition](results/adaptive_repetition.json) · [risk_matrix_and_info_bounds](results/risk_matrix_and_info_bounds.json) | [10_adaptive_repetition](experiments/10_adaptive_repetition.py) · [16_risk_matrix_and_info_lower_bound](experiments/16_risk_matrix_and_info_lower_bound.py) |
-| **Fig. S13** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [hardware_readout_degradation](results/hardware_readout_degradation.json) · [hardware_geometry_selection](results/hardware_geometry_selection.json) | [23_hardware_readout_degradation](experiments/23_hardware_readout_degradation.py) · [24_hardware_geometry_selection](experiments/24_hardware_geometry_selection.py) |
-| **Fig. S14** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [hardware_joint_temporal](results/hardware_joint_temporal.json) · [extended_hardware_summary](results/extended_hardware_summary.json) · [hardware_transfer_summary](results/hardware_transfer_summary.json) · [validation_css_burst_bootstrap](results/validation_css_burst_bootstrap.json) | [08_hardware_transfer_and_bursts](experiments/08_hardware_transfer_and_bursts.py) · [09_hardware_raw_willow](experiments/09_hardware_raw_willow.py) |
-| **Fig. S15** | [make_supplementary_figures](scripts/make_supplementary_figures.py) | [cross_hardware_validation](results/cross_hardware_validation.json) · [conditional_hardware_prediction](results/conditional_hardware_prediction.json) · [hardware_geometry_selection](results/hardware_geometry_selection.json) | [14_cross_hardware_benchmark](experiments/14_cross_hardware_benchmark.py) · [19_conditional_hardware_prediction](experiments/19_conditional_hardware_prediction.py) · [24_hardware_geometry_selection](experiments/24_hardware_geometry_selection.py) |
-
-Figure 1 also uses the rational three-round witness. Figure 2b and the unnumbered table in A.6.2 use the same [burst enumeration](experiments/burst_control.py). Figure 3 uses ideal repetition checks in a–d and synthetic faults added to archived IBM measurements in e–f. Figure S7 combines the exact comparison with the four simulated surface-code sweeps. Figure 6f uses the same 53-job cohort as Table S15.
-
-To verify the matched first-order baseline, run the following commands. Both policies receive the complete test record. The grid illustrates the mechanism at selected parameters. It is separate from the hardware tests.
-
-```sh
-python experiments/burst_control.py --comparison
-python -m pytest -q tests/test_burst_control.py tests/test_ibm_panel.py tests/test_theorem3_figures.py
-```
+Choose [Figures 1–6](figures/README.md#main-text) or [Figures S1–S15](figures/README.md#supplementary-information). Each entry links the files used to redraw the figure and the experiments behind them.
 
 ## Table inputs
 
@@ -154,11 +125,9 @@ Extract the replay ZIP beside the main archive for the original circuit draws, f
 ```sh
 python -m pytest -q
 python -m pytest -q experiments/theorem3/test_numerics.py
-python lean/scripts/check_lean_placeholders.py
-python lean/scripts/check_manuscript.py
 ```
 
-The [Lean guide](lean/README.md) explains the build, axiom dependencies and [statement checks](lean/README.md#statement-checks). To check the exact source, download the [main ZIP](https://zenodo.org/records/25617003/files/renewal-qec-data-v2.0.1.zip) and extract it into a separate directory. Point the following command at its `latex/` subdirectory. No LaTeX installation or private repository access is required.
+For the formal proofs, follow the [Lean verification instructions](lean/README.md#quick-verification). To check the exact source, download the [main ZIP](https://zenodo.org/records/25617003/files/renewal-qec-data-v2.0.1.zip) and extract it into a separate directory. Point the following command at its `latex/` subdirectory. No LaTeX installation or private repository access is required.
 
 ~~~sh
 python scripts/check_paper.py --latex ../renewal-qec-v2.0.1/latex --embedded
