@@ -24,10 +24,10 @@ Use `renewal-qec` to calculate the best correction for a small code, estimate ho
 
 ### Try it on three qubits
 
-Install the [Python package](https://pypi.org/project/renewal-qec/) with Python 3.10 or later. This example runs locally without hardware data.
+Install [renewal-qec 2.0.1](https://pypi.org/project/renewal-qec/2.0.1/) with Python 3.10 or later. This example runs locally without hardware data.
 
 ```sh
-python -m pip install renewal-qec
+python -m pip install renewal-qec==2.0.1
 ```
 
 Suppose both parity checks of a three-qubit repetition code read zero for three rounds. A flip of all three qubits leaves the checks unchanged. Should you apply a logical X or leave the state alone?
@@ -58,7 +58,7 @@ The percentages are the probabilities of a logical flip given the same six readi
 | [Surface-code decoding](examples/03_decode.py) | Fit renewal and hidden Markov models from detector bits and compare them with a short-memory model on held-out shots. |
 | [Correlation selection](examples/04_selection.py) | Keep the edges that most often change a decision and test the resulting graph on synthetic or IBM records. |
 
-The first two examples use the core package. For the circuit and hardware examples, install `python -m pip install "renewal-qec[circuit]"`. The [Python guide](src/renewal_qec/README.md) explains how to prepare your own detector arrays and interpret the results.
+The first two examples use the core package. For the circuit and hardware examples, install `python -m pip install "renewal-qec[circuit]==2.0.1"`. The [Python guide](src/renewal_qec/README.md) explains how to prepare your own detector arrays and interpret the results.
 
 ## Reproducing the paper
 

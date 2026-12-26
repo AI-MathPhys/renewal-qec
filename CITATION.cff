@@ -2,15 +2,17 @@ cff-version: 1.2.0
 message: "If you use renewal-qec or its accompanying datasets in your research, please cite this work."
 title: "renewal-qec — Temporal memory and the information required for optimal quantum error correction"
 type: software
-version: "2.0.0"
+version: "2.0.1"
 authors:
   - family-names: "Pélissier"
     given-names: "Aurélien"
     orcid: "https://orcid.org/0000-0001-6638-5829"
 repository-code: "https://github.com/AI-MathPhys/renewal-qec"
-url: "https://pypi.org/project/renewal-qec/"
-doi: "10.5281/zenodo.25617003"
+url: "https://pypi.org/project/renewal-qec/2.0.1/"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25617003"
+    description: "Companion dataset"
   - type: doi
     value: "10.5281/zenodo.25070104"
     description: "Zenodo concept DOI (all versions)"

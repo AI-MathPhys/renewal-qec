@@ -29,7 +29,7 @@ Optional circuit-decoding modules (``pip install "renewal-qec[circuit]"``):
 
 from __future__ import annotations
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 
 from .bursts import BurstComparison, BurstRisks, burst_comparison, burst_risks
 from .repetition import (
